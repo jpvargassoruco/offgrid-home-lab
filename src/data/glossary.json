@@ -41,7 +41,40 @@
     "analogyEs": "Piensa en lo caliente que se pone el interior de un auto estacionado al sol con las ventanas cerradas: el horno solar aprovecha ese mismo fenómeno, multiplicado con reflectores y aislamiento.",
     "boliviaNoteEs": "En Santa Cruz, Beni y Pando funciona excelente en época seca (mayo–septiembre) en patio soleado, pero requiere respaldo en días nublados o lluviosos de noviembre a marzo.",
     "simpleEn": "A fuel-free cooker using reflective panels, insulation, and a dark pot under glass to trap solar heat at 95–150 °C.",
-    "related": ["olla-bruja", "estufa-cohete"]
+    "related": ["efecto-invernadero", "mylar", "olla-bruja"]
+  },
+  {
+    "id": "efecto-invernadero",
+    "termEs": "Efecto Invernadero (en Horno Solar)",
+    "termEn": "Greenhouse Effect (Solar Box)",
+    "category": "cooking",
+    "simpleEs": "Fenómeno físico por el cual la luz solar visible atraviesa fácilmente un vidrio transparente, calienta la olla negra mate en el interior y se convierte en calor infrarrojo que ya NO puede volver a salir por el vidrio.",
+    "analogyEs": "El vidrio actúa como una puerta de un solo sentido: deja entrar la luz solar sin problema, pero encierra el calor adentro.",
+    "boliviaNoteEs": "Un vidrio común de ventana de 4 mm (de cualquier vidriería local) funciona perfecto; si dejas 1 cm de cámara de aire entre dos vidrios, el horno sube 15–25 °C extra.",
+    "simpleEn": "Sunlight passes through glass, warms a matte-black pot inside, and turns into infrared heat trapped behind the glass.",
+    "related": ["horno-solar", "mylar", "pasteurizacion-solar"]
+  },
+  {
+    "id": "mylar",
+    "termEs": "Mylar / Lámina Reflectante",
+    "termEn": "Mylar / Reflective Foil",
+    "category": "cooking",
+    "simpleEs": "Película plástica metalizada muy brillante (como las mantas térmicas de emergencia o láminas reflectantes) capaz de rebotar hasta el 90–95% de la luz solar hacia el interior de una cocina solar.",
+    "analogyEs": "Es como un espejo flexible, liviano e irrompible que se puede pegar sobre cartón o madera.",
+    "boliviaNoteEs": "Si no consigues Mylar en ferretería, sirve papel aluminio grueso pegado bien liso (sin arrugas) con cola blanca sobre cartón, o el lado plateado de bolsas de café/snacks limpias.",
+    "simpleEn": "Highly reflective metallized film (similar to emergency blankets) that bounces 90–95% of sunlight into a solar cooker.",
+    "related": ["horno-solar", "efecto-invernadero"]
+  },
+  {
+    "id": "pasteurizacion-solar",
+    "termEs": "Pasteurización Solar de Agua (65 °C)",
+    "termEn": "Solar Water Pasteurization (65 °C)",
+    "category": "safety",
+    "simpleEs": "Calentar agua hasta al menos 65 °C durante 6 minutos (no hace falta que llegue a hervir a 100 °C) para eliminar bacterias, virus y parásitos causantes de enfermedades gastrointestinales.",
+    "analogyEs": "Es el mismo proceso térmico que hace segura la leche pasteurizada, pero usando solo el sol en un horno solar.",
+    "boliviaNoteEs": "En una emergencia sin gas ni agua potable en el Llano, tu horno solar de caja puede pasteurizar 3–4 litros de agua en 1–2 horas de sol.",
+    "simpleEn": "Heating water to at least 65 °C for 6 minutes using solar heat to kill waterborne pathogens without needing a full 100 °C boil.",
+    "related": ["horno-solar", "zona-peligro-alimentos"]
   },
   {
     "id": "estufa-cohete",
@@ -52,7 +85,18 @@
     "analogyEs": "Si un fogón abierto es como quemar leña en medio del viento perdiendo el 80% del calor, una estufa cohete es como un soplete vertical que concentra casi todo el calor justo debajo de la olla.",
     "boliviaNoteEs": "Ideal para patio techado en el Llano como respaldo para época de lluvias; usa 60–80% menos madera que un fogón tradicional y funciona con ramas secas de poda.",
     "simpleEn": "An insulated L-shaped biomass stove that creates strong draft and high combustion temperatures using small dry twigs with minimal smoke.",
-    "related": ["tlud", "biomasa", "pirolisis"]
+    "related": ["tlud", "biomasa", "ladrillo-refractario"]
+  },
+  {
+    "id": "ladrillo-refractario",
+    "termEs": "Ladrillo Refractario vs Ladrillo Común",
+    "termEn": "Firebrick vs Common Clay Brick",
+    "category": "cooking",
+    "simpleEs": "El ladrillo refractario soporta temperaturas extremas (> 1.000 °C) sin rajarse y conserva el calor dentro de la estufa; el ladrillo común macizo (adobito) también sirve para prototipos económicos, aunque con muchos usos puede fisurarse.",
+    "analogyEs": "El ladrillo común es como una taza normal; el refractario aislante es como una fuente de horno gruesa hecha para fuego directo.",
+    "boliviaNoteEs": "Para empezar hoy en Santa Cruz/Beni/Pando puedes armar tu Estufa Cohete en seco con 16 ladrillos adobito macizos (~2–3 Bs c/u) y reemplazar solo los 4 del núcleo por refractarios si la usas a diario.",
+    "simpleEn": "Heat-resistant bricks engineered for direct flame (> 1,000 °C); common solid clay bricks work well for low-cost DIY prototypes.",
+    "related": ["estufa-cohete", "biomasa"]
   },
   {
     "id": "tlud",
@@ -63,7 +107,18 @@
     "analogyEs": "En vez de quemar la leña de golpe como una fogata, la estufa 'cocina' la leña en una lata interior para extraer su gas invisible y quema ese gas como si fuera una hornalla.",
     "boliviaNoteEs": "Gran opción para patio urbano/periurbano porque produce casi cero humo frente a los vecinos y al terminar deja biocarbón útil para abonar el patio o reutilizar como brasa.",
     "simpleEn": "A double-walled top-lit biomass stove that gasifies dry wood into clean-burning wood gas and leaves behind charcoal (biochar).",
-    "related": ["pirolisis", "biocarbon", "estufa-cohete", "biomasa"]
+    "related": ["aire-primario-secundario", "pirolisis", "biocarbon", "estufa-cohete"]
+  },
+  {
+    "id": "aire-primario-secundario",
+    "termEs": "Aire Primario y Aire Secundario (en TLUD)",
+    "termEn": "Primary & Secondary Air (TLUD Stove)",
+    "category": "cooking",
+    "simpleEs": "En una TLUD el aire se divide en dos flujos: el aire primario entra por abajo en poca cantidad para generar gas de madera sin quemar todo de golpe; el aire secundario sube precalentado entre las dos paredes y sale por agujeros arriba para quemar ese gas limpiamente sin humo.",
+    "analogyEs": "El aire primario es el acelerador bajo que 'fabrica' el gas; el aire secundario es el mezclador de oxígeno caliente que lo enciende como un mechero azul limpio.",
+    "boliviaNoteEs": "Si una TLUD casera echa humo, casi siempre faltan orificios de aire secundario arriba o la leña está húmeda.",
+    "simpleEn": "Split airflow in a TLUD: limited primary air below drives pyrolysis gas generation, while preheated secondary air above burns that gas cleanly.",
+    "related": ["tlud", "pirolisis", "biomasa"]
   },
   {
     "id": "pirolisis",
@@ -162,7 +217,7 @@
     "analogyEs": "Es la 'temperatura cómoda' para las bacterias: por debajo de 5 °C (heladera) casi no crecen, y por encima de 65 °C se mueren o no pueden reproducirse.",
     "boliviaNoteEs": "Regla de oro al usar olla bruja u horno solar: la comida debe entrar hirviendo (100 °C) y mantenerse sobre 65 °C hasta servir. Un termómetro digital barato (~30–50 Bs) garantiza seguridad total.",
     "simpleEn": "Temperature band (5–60 °C) where foodborne bacteria multiply rapidly; retained-heat and solar-cooked foods should stay above 65 °C.",
-    "related": ["olla-bruja", "horno-solar"]
+    "related": ["olla-bruja", "horno-solar", "pasteurizacion-solar"]
   },
   {
     "id": "watt-watthora",

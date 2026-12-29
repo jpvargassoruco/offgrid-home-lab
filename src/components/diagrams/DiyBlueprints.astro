@@ -1,0 +1,268 @@
+---
+interface Props {
+	blueprint: 'solar-box-diy' | 'rocket-bricks-diy' | 'tlud-holes-diy';
+}
+
+const { blueprint } = Astro.props;
+---
+
+{
+	blueprint === 'solar-box-diy' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 680 300" role="img" aria-labelledby="bp-solar-title">
+				<title id="bp-solar-title">Plano DIY acotado: Horno Solar de Doble Caja</title>
+				<rect x="0" y="0" width="680" height="300" rx="12" fill="#f8fafc" />
+				<text x="340" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY: Horno Solar de Doble Caja (Medidas recomendadas)
+				</text>
+
+				<!-- Tapa reflectora abatible -->
+				<line x1="395" y1="115" x2="470" y2="48" stroke="#475569" stroke-width="6" stroke-linecap="round" />
+				<line x1="393" y1="113" x2="466" y2="46" stroke="#e2e8f0" stroke-width="2.5" />
+				<text x="480" y="56" font-size="11.5" font-weight="700" fill="#0f172a">Reflector: 50 × 50 cm</text>
+				<text x="480" y="72" font-size="10.5" fill="#475569">Cartón/triplay + aluminio o Mylar</text>
+				<text x="480" y="86" font-size="10.5" fill="#0f766e">Varilla ajustable (60°–110°)</text>
+
+				<!-- Marco de vidrio -->
+				<rect x="120" y="108" width="275" height="12" rx="3" fill="#0284c7" stroke="#0369a1" stroke-width="1.5" />
+				<text x="415" y="118" font-size="11.5" font-weight="700" fill="#0284c7">Vidrio 4 mm (50 × 50 cm)</text>
+				<text x="415" y="133" font-size="10.5" fill="#475569">Sellado con burlete o silicona neutra</text>
+
+				<!-- Caja exterior (52x52x30 cm) -->
+				<rect x="120" y="120" width="275" height="136" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2" />
+				<!-- Aislamiento 6-8 cm -->
+				<rect x="130" y="126" width="255" height="122" fill="#fef3c7" stroke="#b45309" stroke-width="1.2" stroke-dasharray="5 3" />
+				<!-- Caja interior reflectante (38x38x22 cm) -->
+				<rect x="162" y="128" width="191" height="92" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+				<!-- Bandeja negra absorbente -->
+				<rect x="166" y="210" width="183" height="8" fill="#0f172a" />
+				<!-- Olla negra mate -->
+				<rect x="218" y="160" width="78" height="48" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1.5" />
+				<rect x="213" y="155" width="88" height="7" rx="2" fill="#1e293b" />
+				<text x="257" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fbbf24">Olla negra</text>
+
+				<!-- Cotas -->
+				<!-- Ancho exterior -->
+				<line x1="120" y1="274" x2="395" y2="274" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="120" y1="268" x2="120" y2="280" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="395" y1="268" x2="395" y2="280" stroke="#0f172a" stroke-width="1.5" />
+				<text x="257" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">
+					Caja exterior: 52 × 52 cm (interior: 38 × 38 cm)
+				</text>
+
+				<!-- Alto exterior -->
+				<line x1="98" y1="120" x2="98" y2="256" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="92" y1="120" x2="104" y2="120" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="92" y1="256" x2="104" y2="256" stroke="#0f172a" stroke-width="1.5" />
+				<text x="52" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">30 cm</text>
+
+				<!-- Etiquetas técnicas derecha -->
+				<text x="415" y="170" font-size="11.5" font-weight="700" fill="#92400e">Aislamiento: 6–7 cm</text>
+				<text x="415" y="185" font-size="10.5" fill="#475569">Periódico arrugado, cartón o paja</text>
+				<text x="415" y="200" font-size="10.5" fill="#b91c1c">(NO usar plastoformo directo al calor)</text>
+
+				<text x="415" y="232" font-size="11.5" font-weight="700" fill="#0f172a">Fondo negro absorbente</text>
+				<text x="415" y="247" font-size="10.5" fill="#475569">Lata o chapa pintada negro mate</text>
+			</svg>
+			<figcaption>
+				<strong>Dimensiones DIY probadas:</strong> 6–7 cm de aislante sin derretimiento (papel arrugado o cartón corrugado), vidrio de 4 mm y bandeja negra mate.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	blueprint === 'rocket-bricks-diy' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 680 305" role="img" aria-labelledby="bp-rocket-title">
+				<title id="bp-rocket-title">Plano DIY: Estufa Cohete de 16 Ladrillos sin Soldadura</title>
+				<rect x="0" y="0" width="680" height="305" rx="12" fill="#f8fafc" />
+				<text x="340" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY: Estufa Cohete de 16 Ladrillos (Sin Soldadura · Armado en 30 min)
+				</text>
+
+				<!-- VISTA LATERAL (CORTE) -->
+				<text x="175" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">
+					Corte Lateral (Regla 1 : 1 : 2.5)
+				</text>
+
+				<!-- Base de ladrillos -->
+				<rect x="55" y="234" width="240" height="22" fill="#c2410c" stroke="#7c2d12" stroke-width="1.5" />
+				<text x="175" y="249" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Capa 1: Base plana (4 ladrillos)</text>
+
+				<!-- Paredes cámara de combustión y chimenea -->
+				<rect x="175" y="94" width="32" height="140" fill="#ea580c" stroke="#7c2d12" stroke-width="1.5" />
+				<rect x="255" y="94" width="32" height="140" fill="#ea580c" stroke="#7c2d12" stroke-width="1.5" />
+				<!-- Techo boca alimentación -->
+				<rect x="85" y="164" width="90" height="22" fill="#c2410c" stroke="#7c2d12" stroke-width="1.5" />
+
+				<!-- Canal en L interior (vacío negro) -->
+				<path d="M 85 186 L 207 186 L 207 94 L 255 94 L 255 234 L 85 234 Z" fill="#1e293b" />
+				<!-- Rejilla elevada 2 cm -->
+				<line x1="88" y1="214" x2="205" y2="214" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 3" />
+				<!-- Ramas encima de rejilla -->
+				<rect x="46" y="202" width="130" height="9" rx="2" fill="#a16207" />
+				<!-- Flecha aire frío debajo -->
+				<line x1="56" y1="224" x2="155" y2="224" stroke="#38bdf8" stroke-width="2.5" />
+				<polygon points="155,219 166,224 155,229" fill="#38bdf8" />
+				<!-- Llama saliendo arriba -->
+				<polygon points="214,94 231,58 248,94" fill="#f97316" />
+				<polygon points="222,94 231,70 240,94" fill="#fde047" />
+				<!-- Soportes olla (2 cm) -->
+				<rect x="192" y="84" width="16" height="10" fill="#475569" />
+				<rect x="254" y="84" width="16" height="10" fill="#475569" />
+
+				<!-- Cotas izquierda -->
+				<text x="48" y="196" font-size="10" font-weight="700" fill="#7c2d12">Ramas</text>
+				<text x="44" y="229" font-size="10" font-weight="700" fill="#0284c7">Aire</text>
+				<text x="294" y="166" font-size="10.5" font-weight="700" fill="#0f172a">Alto chimenea:</text>
+				<text x="294" y="180" font-size="10.5" fill="#475569">30–35 cm</text>
+				<text x="294" y="198" font-size="10.5" font-weight="700" fill="#0f172a">Hueco interno:</text>
+				<text x="294" y="212" font-size="10.5" fill="#475569">12 × 12 cm</text>
+
+				<!-- Divisor -->
+				<line x1="395" y1="48" x2="395" y2="280" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
+
+				<!-- VISTA SUPERIOR (CAPAS 2 A 5) -->
+				<text x="535" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">
+					Vista Superior: Cómo trabar cada capa
+				</text>
+
+				<!-- Molinete de 4 ladrillos alrededor de hueco 12x12 cm -->
+				<rect x="445" y="76" width="115" height="44" fill="#ea580c" stroke="#7c2d12" stroke-width="2" />
+				<rect x="560" y="76" width="44" height="115" fill="#c2410c" stroke="#7c2d12" stroke-width="2" />
+				<rect x="489" y="191" width="115" height="44" fill="#ea580c" stroke="#7c2d12" stroke-width="2" />
+				<rect x="445" y="120" width="44" height="115" fill="#c2410c" stroke="#7c2d12" stroke-width="2" />
+				<!-- Hueco central -->
+				<rect x="489" y="120" width="71" height="71" fill="#1e293b" />
+				<text x="524" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#fde047">Hueco</text>
+				<text x="524" y="168" text-anchor="middle" font-size="10.5" fill="#ffffff">12×12 cm</text>
+
+				<!-- Notas derecha -->
+				<text x="535" y="258" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">
+					Capa 2: deja boca abierta de 12 cm al frente
+				</text>
+				<text x="535" y="274" text-anchor="middle" font-size="10.5" fill="#475569">
+					Capas 3, 4 y 5: 4 ladrillos en "molinete" alternando sentido
+				</text>
+				<text x="535" y="290" text-anchor="middle" font-size="10.5" fill="#0f766e">
+					3 piedras o fierros arriba = 2 cm de salida de gases bajo la olla
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Geometría clave:</strong> mantener el mismo ancho de conducto (~12 × 12 cm) en entrada, codo y chimenea vertical + rejilla elevada 2 cm para que entre aire limpio debajo de las ramas.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	blueprint === 'tlud-holes-diy' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 680 310" role="img" aria-labelledby="bp-tlud-title">
+				<title id="bp-tlud-title">Plano DIY: Estufa Gasificadora TLUD de Doble Lata con Perforaciones Exactas</title>
+				<rect x="0" y="0" width="680" height="310" rx="12" fill="#f8fafc" />
+				<text x="340" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY: Estufa TLUD de Doble Lata (Perforaciones de Aire Primario y Secundario)
+				</text>
+
+				<!-- Lata exterior (4L: Ø 17-18 cm, alto 20 cm) -->
+				<rect x="118" y="88" width="214" height="176" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2.5" />
+				<!-- Hueco superior tapa donde encaja lata interior -->
+				<line x1="118" y1="88" x2="154" y2="88" stroke="#0f172a" stroke-width="4" />
+				<line x1="296" y1="88" x2="332" y2="88" stroke="#0f172a" stroke-width="4" />
+
+				<!-- Lata interior (Ø 11-12 cm, alto 16 cm) -->
+				<rect x="156" y="88" width="138" height="148" rx="4" fill="#78350f" stroke="#1e293b" stroke-width="2" />
+				<!-- Zona superior pirólisis -->
+				<rect x="158" y="90" width="134" height="24" fill="#ea580c" opacity="0.85" />
+				<text x="225" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">
+					Zona de pirólisis (se enciende arriba)
+				</text>
+				<text x="225" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="#fef3c7">
+					Lata interior llena de
+				</text>
+				<text x="225" y="180" text-anchor="middle" font-size="11" fill="#fde68a">
+					trozos secos (2–3 cm)
+				</text>
+
+				<!-- Corona de orificios de aire SECUNDARIO (arriba en lata interior) -->
+				<circle cx="172" cy="100" r="3.5" fill="#38bdf8" />
+				<circle cx="190" cy="100" r="3.5" fill="#38bdf8" />
+				<circle cx="208" cy="100" r="3.5" fill="#38bdf8" />
+				<circle cx="242" cy="100" r="3.5" fill="#38bdf8" />
+				<circle cx="260" cy="100" r="3.5" fill="#38bdf8" />
+				<circle cx="278" cy="100" r="3.5" fill="#38bdf8" />
+
+				<!-- Orificios de aire PRIMARIO (fondo lata interior) -->
+				<circle cx="175" cy="236" r="3.5" fill="#0284c7" />
+				<circle cx="195" cy="236" r="3.5" fill="#0284c7" />
+				<circle cx="215" cy="236" r="3.5" fill="#0284c7" />
+				<circle cx="235" cy="236" r="3.5" fill="#0284c7" />
+				<circle cx="255" cy="236" r="3.5" fill="#0284c7" />
+				<circle cx="275" cy="236" r="3.5" fill="#0284c7" />
+
+				<!-- Entradas grandes abajo en lata EXTERIOR -->
+				<rect x="128" y="246" width="22" height="16" rx="3" fill="#0f172a" />
+				<rect x="300" y="246" width="22" height="16" rx="3" fill="#0f172a" />
+
+				<!-- Flechas aire secundario entre paredes (cámara de 2.5-3 cm) -->
+				<line x1="137" y1="240" x2="137" y2="104" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3" />
+				<line x1="313" y1="240" x2="313" y2="104" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3" />
+
+				<!-- Llama azul/amarilla limpia arriba -->
+				<polygon points="184,88 225,46 266,88" fill="#0ea5e9" opacity="0.85" />
+				<polygon points="198,88 225,58 252,88" fill="#fde047" />
+				<text x="225" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">
+					Llama de gas limpio (casi cero humo)
+				</text>
+
+				<!-- Etiquetas técnicas a la derecha -->
+				<line x1="286" y1="100" x2="365" y2="95" stroke="#0284c7" stroke-width="1.8" />
+				<text x="374" y="92" font-size="11.5" font-weight="700" fill="#0284c7">1. Corona Aire Secundario (arriba)</text>
+				<text x="374" y="108" font-size="10.5" fill="#475569">16–20 agujeros de Ø 8–10 mm a 2 cm del borde</text>
+
+				<line x1="318" y1="158" x2="365" y2="158" stroke="#334155" stroke-width="1.8" />
+				<text x="374" y="155" font-size="11.5" font-weight="700" fill="#0f172a">2. Cámara entre latas: 2.5–3 cm</text>
+				<text x="374" y="171" font-size="10.5" fill="#475569">Precalienta el aire antes de mezclarse arriba</text>
+
+				<line x1="282" y1="236" x2="365" y2="215" stroke="#92400e" stroke-width="1.8" />
+				<text x="374" y="212" font-size="11.5" font-weight="700" fill="#92400e">3. Aire Primario (fondo lata interior)</text>
+				<text x="374" y="228" font-size="10.5" fill="#475569">20–25 agujeros de Ø 6–8 mm en el fondo</text>
+
+				<line x1="322" y1="256" x2="365" y2="262" stroke="#0f172a" stroke-width="1.8" />
+				<text x="374" y="260" font-size="11.5" font-weight="700" fill="#0f172a">4. Entrada base (lata exterior)</text>
+				<text x="374" y="276" font-size="10.5" fill="#475569">8–10 agujeros de Ø 15–18 mm en borde inferior</text>
+
+				<text x="225" y="294" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">
+					Exterior: lata pintura 4 L · Interior: lata conserva grande (~Ø 11 cm)
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Secreto de la TLUD sin humo:</strong> la tapa superior entre ambas latas debe quedar sellada para forzar al aire caliente a salir únicamente por la corona de orificios secundarios.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>
