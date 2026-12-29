@@ -1,0 +1,35 @@
+name: Investigación Técnica / Research
+description: Proponer o documentar una investigación comparativa sobre tecnologías off-grid para Bolivia.
+title: "[Research]: "
+labels: ["type:research"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Área temática
+      options:
+        - Cocción sin gas (GLP)
+        - Energía solar fotovoltaica
+        - Biogás / biodigestores
+        - Biomasa (estufas cohete / TLUD)
+        - Movilidad sin gasolina
+        - Agua y conservación de alimentos
+        - Contexto / precios Bolivia
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Pregunta principal de investigación
+      description: ¿Qué problema concreto queremos resolver para una casa con patio en el Llano boliviano?
+      placeholder: Ej. ¿Qué tamaño de biodigestor tubular es viable con residuos orgánicos de una familia de 4 personas en Santa Cruz?
+    validations:
+      required: true
+  - type: textarea
+    id: deliverable
+    attributes:
+      label: Entregable esperado
+      description: Archivo Markdown en src/content/docs/research/, tabla comparativa, cálculo de costos en Bs/USD, etc.
+      placeholder: "- Documento técnico en ES\n- Fuentes verificadas agregadas a src/data/compendium.json\n- Conclusiones accionables para Curso 01"
+    validations:
+      required: true

@@ -1,0 +1,233 @@
+---
+import sources from '../data/compendium.json';
+
+interface Props {
+	lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEn = lang === 'en';
+
+const categoryLabels: Record<string, { es: string; en: string }> = {
+	all: { es: 'Todas las categorías', en: 'All categories' },
+	cooking: { es: 'Cocción sin gas', en: 'Gas-free cooking' },
+	biogas: { es: 'Biogás / Biodigestores', en: 'Biogas / Biodigesters' },
+	solar: { es: 'Energía Solar FV', en: 'Solar PV' },
+	bolivia: { es: 'Contexto Bolivia', en: 'Bolivia Context' },
+	resilience: { es: 'Resiliencia / Baja Tech', en: 'Resilience / Low-Tech' },
+};
+---
+
+<div class="compendium-app" data-lang={lang}>
+	<div class="compendium-controls">
+		<input
+			type="search"
+			id="comp-search"
+			class="comp-input"
+			placeholder={isEn
+				? 'Search manuals, topics (e.g. biogas, rocket stove, Bolivia)...'
+				: 'Buscar manuales, temas (ej. biogás, olla bruja, Bolivia)...'}
+			aria-label={isEn ? 'Search compendium' : 'Buscar en el compendio'}
+		/>
+		<select id="comp-category" class="comp-select" aria-label={isEn ? 'Category' : 'Categoría'}>
+			{
+				Object.entries(categoryLabels).map(([key, labels]) => (
+					<option value={key}>{isEn ? labels.en : labels.es}</option>
+				))
+			}
+		</select>
+		<select id="comp-language" class="comp-select" aria-label={isEn ? 'Language' : 'Idioma'}>
+			<option value="all">{isEn ? 'ES + EN' : 'ES + EN'}</option>
+			<option value="es">Español</option>
+			<option value="en">English</option>
+		</select>
+	</div>
+
+	<p class="comp-count" id="comp-count">
+		{isEn ? `Showing ${sources.length} free resources` : `Mostrando ${sources.length} recursos gratuitos`}
+	</p>
+
+	<div class="comp-grid" id="comp-grid">
+		{
+			sources.map((item) => (
+				<article
+					class="comp-card"
+					data-category={item.category}
+					data-languages={item.languages.join(',')}
+					data-search={`${item.title} ${item.organization} ${item.summaryEs} ${item.summaryEn} ${item.subtopics.join(' ')}`.toLowerCase()}
+				>
+					<div class="comp-card-header">
+						<span class="comp-badge comp-badge-cat">
+							{categoryLabels[item.category]?.[lang] ?? item.category}
+						</span>
+						<span class="comp-badge comp-badge-lang">
+							{item.languages.map((l) => l.toUpperCase()).join(' / ')}
+						</span>
+						{item.offlineFriendly && (
+							<span class="comp-badge comp-badge-offline">
+								{isEn ? 'Offline-friendly' : 'Archivable offline'}
+							</span>
+						)}
+					</div>
+					<h3 class="comp-title">
+						<a href={item.url} target="_blank" rel="noopener noreferrer">
+							{item.title} ↗
+						</a>
+					</h3>
+					<p class="comp-meta">
+						<strong>{item.organization}</strong> · {item.format}
+					</p>
+					<p class="comp-summary">{isEn ? item.summaryEn : item.summaryEs}</p>
+					<div class="comp-tags">
+						{item.subtopics.map((tag) => (
+							<span class="comp-tag">#{tag}</span>
+						))}
+					</div>
+				</article>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const searchInput = document.getElementById('comp-search') as HTMLInputElement | null;
+	const catSelect = document.getElementById('comp-category') as HTMLSelectElement | null;
+	const langSelect = document.getElementById('comp-language') as HTMLSelectElement | null;
+	const grid = document.getElementById('comp-grid');
+	const countEl = document.getElementById('comp-count');
+	const app = document.querySelector('.compendium-app');
+	const isEn = app?.getAttribute('data-lang') === 'en';
+
+	function applyFilters() {
+		if (!grid) return;
+		const query = (searchInput?.value || '').trim().toLowerCase();
+		const cat = catSelect?.value || 'all';
+		const lang = langSelect?.value || 'all';
+		const cards = Array.from(grid.querySelectorAll<HTMLElement>('.comp-card'));
+		let visible = 0;
+
+		for (const card of cards) {
+			const cardCat = card.dataset.category || '';
+			const cardLangs = (card.dataset.languages || '').split(',');
+			const cardSearch = card.dataset.search || '';
+
+			const matchesCat = cat === 'all' || cardCat === cat;
+			const matchesLang = lang === 'all' || cardLangs.includes(lang);
+			const matchesQuery = !query || cardSearch.includes(query);
+
+			const show = matchesCat && matchesLang && matchesQuery;
+			card.style.display = show ? '' : 'none';
+			if (show) visible++;
+		}
+
+		if (countEl) {
+			countEl.textContent = isEn
+				? `Showing ${visible} of ${cards.length} free resources`
+				: `Mostrando ${visible} de ${cards.length} recursos gratuitos`;
+		}
+	}
+
+	searchInput?.addEventListener('input', applyFilters);
+	catSelect?.addEventListener('change', applyFilters);
+	langSelect?.addEventListener('change', applyFilters);
+</script>
+
+<style>
+	.compendium-app {
+		margin-top: 1.5rem;
+	}
+	.compendium-controls {
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+	}
+	@media (max-width: 720px) {
+		.compendium-controls {
+			grid-template-columns: 1fr;
+		}
+	}
+	.comp-input,
+	.comp-select {
+		padding: 0.6rem 0.85rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.95rem;
+	}
+	.comp-count {
+		font-size: 0.9rem;
+		color: var(--sl-color-gray-3);
+		margin-bottom: 1rem;
+	}
+	.comp-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+		gap: 1rem;
+	}
+	.comp-card {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		padding: 1rem 1.15rem;
+		background: var(--sl-color-bg-nav);
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+	.comp-card-header {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.comp-badge {
+		font-size: 0.72rem;
+		font-weight: 600;
+		padding: 0.15rem 0.5rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-gray-5);
+	}
+	.comp-badge-cat {
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		border-color: var(--sl-color-accent);
+	}
+	.comp-badge-offline {
+		color: var(--sl-color-green-high);
+		border-color: var(--sl-color-green);
+	}
+	.comp-title {
+		margin: 0.15rem 0 0;
+		font-size: 1.05rem;
+		line-height: 1.35;
+	}
+	.comp-title a {
+		text-decoration: none;
+		color: var(--sl-color-white);
+	}
+	.comp-title a:hover {
+		text-decoration: underline;
+		color: var(--sl-color-text-accent);
+	}
+	.comp-meta {
+		font-size: 0.85rem;
+		color: var(--sl-color-gray-3);
+		margin: 0;
+	}
+	.comp-summary {
+		font-size: 0.9rem;
+		margin: 0;
+		line-height: 1.5;
+	}
+	.comp-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: auto;
+		padding-top: 0.35rem;
+	}
+	.comp-tag {
+		font-size: 0.75rem;
+		color: var(--sl-color-gray-3);
+	}
+</style>

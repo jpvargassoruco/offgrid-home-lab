@@ -1,0 +1,19 @@
+name: Mejora de Plataforma / Platform Enhancement
+description: Mejorar Astro Starlight, calculadoras interactivas, scripts de datos, CI/CD o flujo de trabajo.
+title: "[Platform]: "
+labels: ["type:platform"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Descripción de la mejora
+      placeholder: Ej. Agregar soporte de exportación JSON al progreso de cursos o crear calculadora solar.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      placeholder: "- Funciona offline / estático en GitHub Pages\n- `npm run build` pasa sin errores"
+    validations:
+      required: true

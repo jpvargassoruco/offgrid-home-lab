@@ -1,0 +1,202 @@
+---
+---
+
+<div class="calc-box">
+	<h3>Calculadora de Reducción de GLP — Casa con Patio (Llano Boliviano)</h3>
+	<p class="calc-intro">
+		Estima cuánto puedes reducir tu dependencia mensual de garrafas de GLP combinando métodos
+		apropiados para el clima de Santa Cruz, Beni o Pando.
+	</p>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Garrafas de GLP usadas al mes (actualmente):</span>
+			<input type="number" id="calc-garrafas" min="0.5" max="10" step="0.5" value="2" />
+		</label>
+
+		<label class="calc-field">
+			<span>Temporada / Condición climática:</span>
+			<select id="calc-season">
+				<option value="dry">Época seca (May–Sep, alta radiación solar)</option>
+				<option value="mixed" selected>Promedio anual (mezcla seca + lluvias)</option>
+				<option value="rainy">Época de lluvias (Nov–Mar, nubosidad frecuente)</option>
+			</select>
+		</label>
+	</div>
+
+	<fieldset class="calc-methods">
+		<legend>Tecnologías que planeas combinar en casa:</legend>
+		<label><input type="checkbox" id="m-haybox" checked /> Olla bruja / retención térmica (~35% ahorro inmediato en guisos, arroces y sopas)</label>
+		<label><input type="checkbox" id="m-solar" checked /> Cocina / horno solar en patio (funciona en días soleados)</label>
+		<label><input type="checkbox" id="m-rocket" /> Estufa cohete / TLUD con poda y biomasa seca (respaldo en lluvia)</label>
+		<label><input type="checkbox" id="m-biogas" /> Biodigestor doméstico tropical (aprovecha 25–35 °C del Llano)</label>
+		<label><input type="checkbox" id="m-electric" /> Olla de presión eléctrica / inducción (cuando hay red o solar+batería)</label>
+	</fieldset>
+
+	<div class="calc-result" id="calc-result">
+		<div class="calc-metric">
+			<span class="calc-label">Reducción estimada de GLP</span>
+			<strong class="calc-value" id="res-pct">0%</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Garrafas ahorradas / año</span>
+			<strong class="calc-value" id="res-saved">0</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Resiliencia ante época de lluvias</span>
+			<strong class="calc-value" id="res-rainy">—</strong>
+		</div>
+	</div>
+	<p class="calc-advice" id="res-advice"></p>
+</div>
+
+<script>
+	const garrafasEl = document.getElementById('calc-garrafas') as HTMLInputElement | null;
+	const seasonEl = document.getElementById('calc-season') as HTMLSelectElement | null;
+	const hayboxEl = document.getElementById('m-haybox') as HTMLInputElement | null;
+	const solarEl = document.getElementById('m-solar') as HTMLInputElement | null;
+	const rocketEl = document.getElementById('m-rocket') as HTMLInputElement | null;
+	const biogasEl = document.getElementById('m-biogas') as HTMLInputElement | null;
+	const electricEl = document.getElementById('m-electric') as HTMLInputElement | null;
+
+	const pctEl = document.getElementById('res-pct');
+	const savedEl = document.getElementById('res-saved');
+	const rainyEl = document.getElementById('res-rainy');
+	const adviceEl = document.getElementById('res-advice');
+
+	function updateCalc() {
+		const garrafas = Math.max(0.5, parseFloat(garrafasEl?.value || '2') || 2);
+		const season = seasonEl?.value || 'mixed';
+		const solarFactor = season === 'dry' ? 0.42 : season === 'mixed' ? 0.30 : 0.14;
+
+		// Multiplicative remaining-GLP model so combined reductions never exceed realistic bounds
+		let remaining = 1.0;
+		if (hayboxEl?.checked) remaining *= 1 - 0.35;
+		if (solarEl?.checked) remaining *= 1 - solarFactor;
+		if (rocketEl?.checked) remaining *= 1 - 0.45;
+		if (biogasEl?.checked) remaining *= 1 - 0.55;
+		if (electricEl?.checked) remaining *= 1 - 0.40;
+
+		const reduction = Math.min(0.95, Math.max(0, 1 - remaining));
+		const savedYear = garrafas * 12 * reduction;
+
+		const hasRainBackup = Boolean(rocketEl?.checked || biogasEl?.checked || electricEl?.checked);
+		const rainyLabel = hasRainBackup
+			? rocketEl?.checked && biogasEl?.checked
+				? 'Muy Alta'
+				: 'Alta'
+			: hayboxEl?.checked
+				? 'Media (falta respaldo sin sol)'
+				: 'Baja';
+
+		if (pctEl) pctEl.textContent = `${Math.round(reduction * 100)}%`;
+		if (savedEl) savedEl.textContent = `${savedYear.toFixed(1)} garrafas`;
+		if (rainyEl) rainyEl.textContent = rainyLabel;
+
+		if (adviceEl) {
+			if (!hayboxEl?.checked) {
+				adviceEl.textContent =
+					'Sugerencia: activa la Olla Bruja primero. Es la inversión más barata (< 50 Bs) y multiplica la eficiencia de cualquier otro método.';
+			} else if (solarEl?.checked && !hasRainBackup) {
+				adviceEl.textContent =
+					'En el Llano tendrás semanas nubladas entre noviembre y marzo. Combina la cocina solar con una Estufa Cohete/TLUD o Biodigestor para cubrir días de lluvia sin GLP.';
+			} else if (reduction >= 0.75) {
+				adviceEl.textContent =
+					'Excelente matriz híbrida: tu hogar puede sostener más del 75% de la cocción sin GLP, incluso durante semanas lluviosas.';
+			} else {
+				adviceEl.textContent =
+					'Buen punto de partida. Agrega una segunda fuente independiente del clima (estufa cohete, biogás o respaldo eléctrico) para elevar tu resiliencia.';
+			}
+		}
+	}
+
+	[garrafasEl, seasonEl, hayboxEl, solarEl, rocketEl, biogasEl, electricEl].forEach((el) => {
+		el?.addEventListener('input', updateCalc);
+		el?.addEventListener('change', updateCalc);
+	});
+	updateCalc();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1rem;
+		margin: 1rem 0;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+	}
+	.calc-methods {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.85rem 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin: 1rem 0;
+	}
+	.calc-methods label {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+		font-size: 0.9rem;
+		cursor: pointer;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+		gap: 0.85rem;
+		margin-top: 1rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.75rem 0.9rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.calc-label {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.25rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-advice {
+		margin-top: 0.9rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+	}
+</style>

@@ -1,0 +1,36 @@
+name: Fuente para el Compendio / Compendium Source
+description: Agregar un manual, guía, curso abierto o herramienta gratuita a src/data/compendium.json.
+title: "[Compendium]: "
+labels: ["type:compendium"]
+body:
+  - type: input
+    id: source_name
+    attributes:
+      label: Nombre de la fuente o manual
+      placeholder: Ej. Manual de Biodigestores Familiares — RedBioLAC
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL oficial (gratuita / open-source)
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Idioma
+      options:
+        - Español (es)
+        - English (en)
+        - Bilingüe (es/en)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: ¿Por qué es valiosa para el Llano boliviano?
+      placeholder: Resumen breve de qué aporta y en qué módulo encaja.
+    validations:
+      required: true

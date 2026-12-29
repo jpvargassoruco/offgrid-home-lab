@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ver Hoja de Ruta (Roadmap)
+    url: https://github.com/jpvargassoruco/offgrid-home-lab/blob/main/ROADMAP.md
+    about: Revisa las fases 2026-2028 antes de abrir un nuevo issue.
+  - name: Ver Estado de Sesión Actual
+    url: https://github.com/jpvargassoruco/offgrid-home-lab/blob/main/SESSION_STATE.md
+    about: Consulta en qué punto quedó la última sesión de trabajo.

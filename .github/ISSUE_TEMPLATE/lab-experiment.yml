@@ -1,0 +1,24 @@
+name: Experimento de Laboratorio / Home Lab Experiment
+description: Registrar una prueba práctica realizada en casa o patio (prototipo, medición, validación).
+title: "[Lab]: "
+labels: ["type:lab"]
+body:
+  - type: input
+    id: prototype
+    attributes:
+      label: Prototipo o prueba
+      placeholder: Ej. Construcción y prueba de olla bruja con caja de cartón y fibra textil
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hipótesis y métricas a medir
+      placeholder: "Ej. Mantener >70°C durante 3 horas para cocinar arroz/lentejas usando solo 10 minutos de fuego inicial."
+    validations:
+      required: true
+  - type: textarea
+    id: budget
+    attributes:
+      label: Presupuesto estimado (Bs / USD) y materiales locales
+      placeholder: "Ej. 30–50 Bs con materiales reciclados en casa."

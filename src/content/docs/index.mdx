@@ -1,0 +1,38 @@
+---
+title: Off-Grid Home Lab
+description: Plataforma bilingüe de cursos, compendio gratuito e investigaciones de autosustentabilidad energética para el Llano boliviano (2026–2028).
+template: splash
+hero:
+  tagline: Preparación práctica, abierta y a costo $0 para autonomía energética y cocción sin combustibles fósiles en el Llano boliviano (Santa Cruz · Beni · Pando).
+  actions:
+    - text: Empezar Curso 01 (Cocción sin Gas)
+      link: /offgrid-home-lab/courses/cooking-offgrid/
+      icon: right-arrow
+    - text: Explorar Compendio Gratuito
+      link: /offgrid-home-lab/compendium/
+      icon: open-book
+      variant: secondary
+    - text: Ver Hoja de Ruta 2026–2028
+      link: /offgrid-home-lab/roadmap/
+      icon: document
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Enfoque del Laboratorio (Casa con patio · Llano / Trópico)
+
+<CardGrid stagger>
+	<Card title="1. Cocción sin GLP (Fase 1 activa)" icon="sun">
+		Estrategia híbrida adaptada al clima tropical: **olla bruja**, **cocinas solares**, **estufas cohete/TLUD** y **biodigestores domésticos** aprovechando temperaturas de 25–35 °C.
+	</Card>
+	<Card title="2. Compendio Abierto (ES / EN)" icon="open-book">
+		Base de datos filtrable de manuales, planos open-source, simuladores solares y normativas de Bolivia 100% gratuitos y archivables offline.
+	</Card>
+	<Card title="3. Cursos Progresivos" icon="laptop">
+		Rutas de aprendizaje paso a paso con seguimiento de progreso local, calculadoras interactivas y prácticas medibles en patio.
+	</Card>
+	<Card title="4. Ingeniería con Handoffs e Issues" icon="github">
+		Documentación viva mediante `ROADMAP.md`, `SESSION_STATE.md`, handoffs de sesión y GitHub Issues para avanzar de forma constante hacia 2027–2028.
+	</Card>
+</CardGrid>

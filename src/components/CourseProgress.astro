@@ -1,0 +1,151 @@
+---
+interface LessonItem {
+	id: string;
+	title: string;
+	status: 'available' | 'planned';
+	href?: string;
+}
+
+interface Props {
+	courseId: string;
+	lessons: LessonItem[];
+}
+
+const { courseId, lessons } = Astro.props;
+---
+
+<div class="progress-widget" data-course-id={courseId}>
+	<div class="progress-header">
+		<strong>Tu progreso local en este curso</strong>
+		<span class="progress-summary" id={`summary-${courseId}`}>0 / {lessons.length} completadas</span>
+	</div>
+	<div class="progress-bar-track">
+		<div class="progress-bar-fill" id={`fill-${courseId}`} style="width: 0%"></div>
+	</div>
+	<ul class="progress-list">
+		{
+			lessons.map((lesson) => (
+				<li class="progress-item">
+					<label>
+						<input
+							type="checkbox"
+							data-lesson-id={lesson.id}
+							disabled={lesson.status === 'planned'}
+						/>
+						{lesson.href ? (
+							<a href={lesson.href}>{lesson.title}</a>
+						) : (
+							<span>
+								{lesson.title} <em>(próximamente — ver GitHub Issues)</em>
+							</span>
+						)}
+					</label>
+				</li>
+			))
+		}
+	</ul>
+	<p class="progress-note">
+		Guardado automáticamente en tu navegador (<code>localStorage</code>, 100% offline y gratis).
+	</p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.progress-widget').forEach((widget) => {
+		const courseId = widget.dataset.courseId;
+		if (!courseId) return;
+		const storageKey = `offgrid-progress:${courseId}`;
+		const checkboxes = Array.from(
+			widget.querySelectorAll<HTMLInputElement>('input[type="checkbox"][data-lesson-id]')
+		);
+		const summaryEl = document.getElementById(`summary-${courseId}`);
+		const fillEl = document.getElementById(`fill-${courseId}`);
+
+		let saved: Record<string, boolean> = {};
+		try {
+			saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+		} catch {
+			saved = {};
+		}
+
+		function render() {
+			let done = 0;
+			checkboxes.forEach((cb) => {
+				const id = cb.dataset.lessonId || '';
+				cb.checked = Boolean(saved[id]);
+				if (cb.checked) done++;
+			});
+			const total = checkboxes.length;
+			const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+			if (summaryEl) summaryEl.textContent = `${done} / ${total} completadas (${pct}%)`;
+			if (fillEl) fillEl.style.width = `${pct}%`;
+		}
+
+		checkboxes.forEach((cb) => {
+			cb.addEventListener('change', () => {
+				const id = cb.dataset.lessonId || '';
+				saved[id] = cb.checked;
+				try {
+					localStorage.setItem(storageKey, JSON.stringify(saved));
+				} catch {
+					// Ignore storage errors in private mode
+				}
+				render();
+			});
+		});
+
+		render();
+	});
+</script>
+
+<style>
+	.progress-widget {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		padding: 1rem 1.2rem;
+		background: var(--sl-color-bg-nav);
+		margin: 1.25rem 0;
+	}
+	.progress-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 0.5rem;
+	}
+	.progress-summary {
+		font-size: 0.85rem;
+		color: var(--sl-color-text-accent);
+		font-weight: 600;
+	}
+	.progress-bar-track {
+		height: 8px;
+		background: var(--sl-color-gray-6);
+		border-radius: 999px;
+		overflow: hidden;
+		margin-bottom: 0.9rem;
+	}
+	.progress-bar-fill {
+		height: 100%;
+		background: var(--sl-color-accent);
+		transition: width 0.25s ease;
+	}
+	.progress-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+	.progress-item label {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		cursor: pointer;
+	}
+	.progress-note {
+		margin: 0.85rem 0 0;
+		font-size: 0.8rem;
+		color: var(--sl-color-gray-3);
+	}
+</style>

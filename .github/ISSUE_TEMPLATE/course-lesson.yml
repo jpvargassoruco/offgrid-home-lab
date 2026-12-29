@@ -1,0 +1,24 @@
+name: Curso o Lección / Course Lesson
+description: Crear o mejorar una lección dentro de la plataforma de aprendizaje.
+title: "[Course]: "
+labels: ["type:course"]
+body:
+  - type: input
+    id: course
+    attributes:
+      label: Curso y número de lección
+      placeholder: Ej. Curso 01 — Lección 02: Olla Bruja (Retención Térmica)
+    validations:
+      required: true
+  - type: textarea
+    id: objectives
+    attributes:
+      label: Objetivos de aprendizaje
+      placeholder: "Al terminar esta lección podré:\n- ...\n- ..."
+    validations:
+      required: true
+  - type: textarea
+    id: practice
+    attributes:
+      label: Práctica / ejercicio o componente interactivo
+      placeholder: Ej. Lista de materiales locales, ejercicio de medición de temperatura, checklist interactivo.
