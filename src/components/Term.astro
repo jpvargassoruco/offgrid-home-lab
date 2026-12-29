@@ -76,6 +76,12 @@ const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offg
 		}
 
 		function positionPopup(wrap: HTMLElement, pop: HTMLElement) {
+			// En móviles (<= 640px) el CSS usa fixed bottom-sheet centrado sin reposicionamiento inline
+			if (window.innerWidth <= 640) {
+				pop.style.left = '';
+				pop.style.right = '';
+				return;
+			}
 			pop.style.left = '0px';
 			pop.style.right = 'auto';
 			const rect = pop.getBoundingClientRect();
@@ -182,6 +188,20 @@ const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offg
 	}
 	.term-popup[hidden] {
 		display: none;
+	}
+	@media (max-width: 640px) {
+		.term-popup {
+			position: fixed;
+			top: auto;
+			bottom: 0.85rem;
+			left: 0.75rem;
+			right: 0.75rem;
+			width: auto;
+			max-height: 75vh;
+			overflow-y: auto;
+			z-index: 999;
+			box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.55);
+		}
 	}
 	.term-popup-header {
 		display: flex;
