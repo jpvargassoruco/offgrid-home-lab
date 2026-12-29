@@ -262,5 +262,82 @@
     "boliviaNoteEs": "Obligatorios en Santa Cruz, Beni y Pando por las fuertes tormentas eléctricas y lluvias torrenciales de verano.",
     "simpleEn": "SPDs divert lightning-induced voltage surges safely to ground; IP65 enclosures protect outdoor solar gear from dust and heavy rain.",
     "related": ["lifepo4", "mppt", "off-grid"]
+  },
+  {
+    "id": "conduccion-termica",
+    "termEs": "Conducción Térmica",
+    "termEn": "Thermal Conduction",
+    "category": "cooking",
+    "simpleEs": "Transferencia de calor por contacto directo a través de un material sólido: el calor viaja desde el objeto más caliente (tu olla) hacia cualquier superficie fría que la toque (mesón de granito, metal o piso).",
+    "analogyEs": "Es lo que sientes cuando agarras el mango metálico de una sartén caliente: el fuego está lejos, pero el calor viajó por contacto a través del metal hasta tu mano.",
+    "boliviaNoteEs": "En una olla bruja, nunca apoyes la olla caliente directo sobre el piso, cerámica o una caja sin base aislante: pon siempre 8–10 cm de aislante + un disco de cartón o madera fina debajo.",
+    "simpleEn": "Heat transfer through direct physical contact across a solid material, moving from a hot pot into colder surfaces beneath or around it.",
+    "related": ["conveccion", "radiacion-termica", "aire-atrapado", "olla-bruja"]
+  },
+  {
+    "id": "conveccion",
+    "termEs": "Convección (Pérdida por Corrientes de Aire)",
+    "termEn": "Convection (Air-Current Heat Loss)",
+    "category": "cooking",
+    "simpleEs": "Transferencia de calor mediante el movimiento de un fluido (aire o líquido): el aire frío toca la olla caliente, se calienta, sube y es reemplazado por más aire frío que sigue robando calor.",
+    "analogyEs": "Es la razón por la que soplas una sopa caliente para enfriarla rápido: estás renovando el aire frío alrededor de la superficie caliente.",
+    "boliviaNoteEs": "Si tu caja de olla bruja queda demasiado grande y hay huecos de aire vacíos alrededor de la olla, ese aire circula por dentro (convección) y enfría tu comida mucho antes.",
+    "simpleEn": "Heat loss carried away by moving air currents around a hot pot; large air gaps inside a haybox allow internal air circulation that cools food faster.",
+    "related": ["conduccion-termica", "aire-atrapado", "olla-bruja"]
+  },
+  {
+    "id": "radiacion-termica",
+    "termEs": "Radiación Térmica (Calor Infrarrojo)",
+    "termEn": "Thermal Radiation (Infrared Heat)",
+    "category": "cooking",
+    "simpleEs": "Emisión invisible de energía en forma de ondas infrarrojas que sale de cualquier objeto caliente hacia su entorno, incluso sin tocarlo y sin que haya viento.",
+    "analogyEs": "Es el calor que sientes en la cara al acercarte a unas brasas o a una olla hirviendo sin llegar a tocarlas.",
+    "boliviaNoteEs": "Forrar el interior del nido de tu olla bruja con papel aluminio o una lámina reflectante (lado brillante hacia la olla) rebota parte de esta radiación de vuelta hacia la comida.",
+    "simpleEn": "Invisible infrared heat waves emitted by any hot object into its surroundings, reduced by reflective foil liners facing the pot.",
+    "related": ["conduccion-termica", "conveccion", "mylar", "olla-bruja"]
+  },
+  {
+    "id": "evaporacion-calor-latente",
+    "termEs": "Evaporación y Calor Latente",
+    "termEn": "Evaporation & Latent Heat of Vaporization",
+    "category": "cooking",
+    "simpleEs": "Convertir agua líquida hirviendo en vapor consume una cantidad enorme de energía (calor latente). Cada vez que sale vapor de una olla destapada o floja, ese vapor se lleva consigo una porción gigante del calor que pagaste con gas.",
+    "analogyEs": "Es lo mismo que pasa cuando sales mojado de la ducha y sientes frío instantáneo: al evaporarse las gotas de tu piel, te roban calor corporal muy rápido.",
+    "boliviaNoteEs": "Regla #1 en la olla bruja: tapa bien ajustada y PROHIBIDO abrir para 'espiar'. Destapar 10 segundos deja escapar vapor y tumba la temperatura 10–15 °C de golpe.",
+    "simpleEn": "Turning liquid water into escaping steam consumes huge latent heat energy; a tight lid and never peeking prevent sudden 10–15 °C drops.",
+    "related": ["olla-bruja", "masa-termica", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "masa-termica",
+    "termEs": "Masa Térmica",
+    "termEn": "Thermal Mass",
+    "category": "cooking",
+    "simpleEs": "Capacidad de un cuerpo o volumen de comida/agua para almacenar calor. A mayor volumen de agua y comida caliente dentro de la olla, más energía total acumula y más lento se enfría.",
+    "analogyEs": "Una taza pequeña de té hirviendo se enfría en 10 minutos, mientras que una olla grande de 4 litros de sopa sigue caliente mucho más tiempo aunque ambas empiecen a 100 °C.",
+    "boliviaNoteEs": "Una olla llena al 75–85% conserva el calor horas; una olla gigante con apenas 2 dedos de arroz se enfría rápido y puede caer en la zona de peligro (< 60 °C). Usa siempre la olla más justa para tu receta.",
+    "simpleEn": "The ability of a volume of food and water to store heat energy; fuller pots (75–85%) cool much more slowly than half-empty large pots.",
+    "related": ["olla-bruja", "evaporacion-calor-latente", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "aire-atrapado",
+    "termEs": "Aire Atrapado (Aislamiento Térmico)",
+    "termEn": "Trapped Dead Air (Thermal Insulation)",
+    "category": "cooking",
+    "simpleEs": "El aire quieto (inmovilizado en millones de burbujas o fibras minúsculas) es uno de los peores conductores de calor que existen. Los buenos aislantes (plastoformo, frazadas, espuma, papel arrugado) funcionan porque atrapan aire inmóvil sin dejarlo circular.",
+    "analogyEs": "Es el secreto de una chamarra acolchada de invierno: no te abriga la tela fina por fuera, sino el aire quieto atrapado en el relleno esponjoso de adentro.",
+    "boliviaNoteEs": "Dos enemigos destruyen el aire atrapado: aplastar demasiado el relleno (se va el aire) o mojarlo con derrames (el agua reemplaza el aire y conduce 24 veces más calor). Seca siempre al sol si se humedece.",
+    "simpleEn": "Still air immobilized inside tiny cells or fibers resists heat flow; compressing or wetting insulation ruins its dead-air pockets.",
+    "related": ["conduccion-termica", "conveccion", "olla-bruja"]
+  },
+  {
+    "id": "fitohemaglutinina",
+    "termEs": "Fitohemaglutinina (Toxina de Frijoles Crudos)",
+    "termEn": "Phytohaemagglutinin (Raw Kidney Bean Lectin)",
+    "category": "safety",
+    "simpleEs": "Sustancia natural presente en frijoles/porotos secos (especialmente frijol rojo) que causa dolor estomacal y vómitos si se cocinan solo a bajas temperaturas (70–85 °C) sin haber hervido antes a 100 °C.",
+    "analogyEs": "Es una defensa natural de la semilla cruda que solo se desactiva con un 'golpe' real de agua hirviendo sostenido, no con agua tibia.",
+    "boliviaNoteEs": "Solución 100% segura y fácil: remoja los porotos/frijoles 8–12 horas, bota el agua de remojo, pon agua limpia y hiérvelos con fuerza al menos 15–20 minutos antes de meter la olla a la olla bruja.",
+    "simpleEn": "A natural toxin in raw red/kidney beans deactivated completely by soaking, discarding soak water, and vigorously boiling at 100 °C for at least 10–15 minutes before slow thermal retention.",
+    "related": ["zona-peligro-alimentos", "olla-bruja"]
   }
 ]

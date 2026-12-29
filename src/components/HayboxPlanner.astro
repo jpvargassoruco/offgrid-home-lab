@@ -1,0 +1,354 @@
+---
+---
+
+<div class="calc-box haybox-planner">
+	<h3>Planificador Interactivo de Olla Bruja (Medidas + Tiempos + Seguridad)</h3>
+	<p class="calc-intro">
+		Herramienta 100% offline para calcular la caja exacta según tu olla y simular tiempos y
+		seguridad alimentaria (> 65 °C) en comidas bolivianas.
+	</p>
+
+	<div class="planner-section">
+		<h4>1. Dimensionador de tu caja según TU olla</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Diámetro de tu olla con asas (cm):</span>
+				<input type="number" id="hb-diam" min="14" max="42" step="1" value="24" />
+			</label>
+			<label class="calc-field">
+				<span>Altura de tu olla con tapa (cm):</span>
+				<input type="number" id="hb-height" min="8" max="32" step="1" value="16" />
+			</label>
+			<label class="calc-field">
+				<span>Aislante principal que usarás:</span>
+				<select id="hb-insulation">
+					<option value="plastoformo" selected>Plastoformo 5 cm (doble) + tela en huecos</option>
+					<option value="frazadas">Frazadas / toallas gruesas de algodón</option>
+					<option value="periodico">Papel periódico bien arrugado / cartón</option>
+					<option value="aserrin">Aserrín muy seco / cáscara de arroz / paja</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Espesor recomendado por lado</span>
+				<strong class="calc-value" id="hb-thick">10 cm</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Caja mínima interior (L × A × H)</span>
+				<strong class="calc-value" id="hb-box">44 × 44 × 36 cm</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Protección obligatoria de base</span>
+				<strong class="calc-value" id="hb-base">Cartón / madera 5 mm</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="hb-ins-note"></p>
+	</div>
+
+	<hr class="planner-divider" />
+
+	<div class="planner-section">
+		<h4>2. Simulador de receta y semáforo de seguridad alimentaria</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Plato a preparar:</span>
+				<select id="hb-dish">
+					<option value="arroz" selected>Arroz graneado (típico)</option>
+					<option value="lentejas">Lentejas guisadas</option>
+					<option value="frijol">Frijol / Frejol / Poroto seco</option>
+					<option value="sopa">Sopa de verduras / fideo / maní</option>
+					<option value="estofado">Estofado o guiso de pollo / carne</option>
+					<option value="quinua">Quinua lavada graneada</option>
+					<option value="yuca">Yuca o papa hervida en trozos</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Nivel de llenado de la olla:</span>
+				<select id="hb-fill">
+					<option value="high" selected>Llena al 75–85% (masa térmica óptima)</option>
+					<option value="medium">Medio llena (~50%)</option>
+					<option value="low">Poco llena (&lt; 35% — olla muy grande)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Calidad del aislamiento de tu caja:</span>
+				<select id="hb-quality">
+					<option value="good" selected>Óptima (8–10 cm en 6 lados, sin huecos)</option>
+					<option value="basic">Básica (5 cm o con pequeños huecos)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Hervor previo con tapa</span>
+				<strong class="calc-value" id="hb-boil">4–5 min</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Tiempo en Olla Bruja</span>
+				<strong class="calc-value" id="hb-hold">35 min</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Temp. estimada al abrir</span>
+				<strong class="calc-value" id="hb-temp">88 °C</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Seguridad (&gt; 65 °C)</span>
+				<strong class="calc-value" id="hb-safety">SEGURO</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="hb-dish-note"></p>
+	</div>
+</div>
+
+<script>
+	interface DishSpec {
+		boil: string;
+		holdHours: number;
+		holdLabel: string;
+		waterTip: string;
+		soakTip: string;
+		savings: string;
+		extraSafety?: string;
+	}
+
+	const DISHES: Record<string, DishSpec> = {
+		arroz: {
+			boil: '4–5 min (hervor parejo)',
+			holdHours: 0.6,
+			holdLabel: '30–40 min',
+			waterTip: 'Usa 10–15% menos agua que en olla común (ej. 1,75 tazas por taza de arroz).',
+			soakTip: 'No requiere remojo.',
+			savings: '~70% de GLP',
+		},
+		lentejas: {
+			boil: '10 min',
+			holdHours: 1.75,
+			holdLabel: '1,5 – 2 h',
+			waterTip: 'Cubre con 2 dedos de agua sobre las lentejas; casi no se evapora.',
+			soakTip: 'Remojo opcional de 2 horas para textura aún más pareja.',
+			savings: '~70% de GLP',
+		},
+		frijol: {
+			boil: '15–20 min (hervor vigoroso obligatorio)',
+			holdHours: 3.5,
+			holdLabel: '3 – 4 h',
+			waterTip: 'Descarta el agua de remojo y agrega agua limpia (2,5 dedos sobre el grano).',
+			soakTip: 'Remojo OBLIGATORIO de 8–12 horas.',
+			savings: '~65% de GLP',
+			extraSafety:
+				'Clave sanitaria: el hervor vigoroso de 15–20 min a 100 °C desactiva la toxina natural (fitohemaglutinina) de los porotos/frijoles rojos. Si a las 3 h aún están firmes, vuelve a hervir 5 min y devuelve 1 h.',
+		},
+		sopa: {
+			boil: '5–8 min',
+			holdHours: 1.0,
+			holdLabel: '45–60 min',
+			waterTip: 'Agrega 15% menos líquido de lo habitual porque la tapa cerrada retiene el vapor.',
+			soakTip: 'Corta verduras y papas en trozos parejos (2–3 cm).',
+			savings: '~65% de GLP',
+		},
+		estofado: {
+			boil: '15 min (trozos medianos)',
+			holdHours: 2.5,
+			holdLabel: '2 – 3 h',
+			waterTip: 'Sella y sofríe normal, agrega líquido hirviendo y reduce 15% de agua.',
+			soakTip: 'Usa cortes de 3–4 cm para asegurar cocción uniforme al centro.',
+			savings: '~65% de GLP',
+		},
+		quinua: {
+			boil: '5 min',
+			holdHours: 0.6,
+			holdLabel: '30–40 min',
+			waterTip: '1,6 a 1,8 tazas de agua por taza de quinua bien lavada.',
+			soakTip: 'Lava bien para quitar la saponina antes de hervir.',
+			savings: '~70% de GLP',
+		},
+		yuca: {
+			boil: '8–10 min',
+			holdHours: 1.0,
+			holdLabel: '45–60 min',
+			waterTip: 'Agua justo hasta cubrir los trozos de yuca/papa + sal.',
+			soakTip: 'Corta en trozos uniformes para evitar centros duros.',
+			savings: '~65% de GLP',
+		},
+	};
+
+	const INS_NOTES: Record<string, { thick: number; base: string; note: string }> = {
+		plastoformo: {
+			thick: 10,
+			base: 'Cartón/madera (OBLIGATORIO)',
+			note: 'Excelente aislante económico en Bolivia. El plastoformo se derrite si toca metal a 100 °C: coloca siempre un disco de cartón grueso o madera fina de 3–5 mm debajo de la olla y rellena holguras laterales con una toalla.',
+		},
+		frazadas: {
+			thick: 10,
+			base: 'Cartón grueso recomendado',
+			note: 'Opción 0 Bs y muy fácil de ajustar sin huecos de aire. No aplastes demasiado las frazadas (necesitan aire atrapado). Si se derrama líquido, sécalas completamente al sol antes del próximo uso.',
+		},
+		periodico: {
+			thick: 12,
+			base: 'Cartón doble pared',
+			note: 'Usa hojas arrugadas (no apiladas planas) para crear bolsas de aire inmóvil; agrega 2 cm extra de espesor frente al plastoformo y recubre con una bolsa/tela seca para aislar de derrames.',
+		},
+		aserrin: {
+			thick: 12,
+			base: 'Madera fina o cartón',
+			note: 'Muy barato en carpinterías del Llano, pero debe estar 100% seco y contenido dentro de fundas de tela cosidas para que no entre a la comida ni absorba humedad ambiental.',
+		},
+	};
+
+	function updateHayboxPlanner() {
+		const diam = Math.min(42, Math.max(14, parseFloat((document.getElementById('hb-diam') as HTMLInputElement)?.value || '24') || 24));
+		const height = Math.min(32, Math.max(8, parseFloat((document.getElementById('hb-height') as HTMLInputElement)?.value || '16') || 16));
+		const insKey = (document.getElementById('hb-insulation') as HTMLSelectElement)?.value || 'plastoformo';
+		const ins = INS_NOTES[insKey] || INS_NOTES.plastoformo;
+
+		const boxW = Math.round(diam + ins.thick * 2);
+		const boxH = Math.round(height + ins.thick * 2);
+
+		const thickEl = document.getElementById('hb-thick');
+		const boxEl = document.getElementById('hb-box');
+		const baseEl = document.getElementById('hb-base');
+		const insNoteEl = document.getElementById('hb-ins-note');
+
+		if (thickEl) thickEl.textContent = `${ins.thick} cm`;
+		if (boxEl) boxEl.textContent = `${boxW} × ${boxW} × ${boxH} cm`;
+		if (baseEl) baseEl.textContent = ins.base;
+		if (insNoteEl) insNoteEl.textContent = ins.note;
+
+		const dishKey = (document.getElementById('hb-dish') as HTMLSelectElement)?.value || 'arroz';
+		const fill = (document.getElementById('hb-fill') as HTMLSelectElement)?.value || 'high';
+		const quality = (document.getElementById('hb-quality') as HTMLSelectElement)?.value || 'good';
+		const dish = DISHES[dishKey] || DISHES.arroz;
+
+		// Cooling rate model (°C lost per hour from 98°C post-transfer temp)
+		let lossPerHour = quality === 'good' ? 5.5 : 10.5;
+		if (fill === 'medium') lossPerHour *= 1.35;
+		if (fill === 'low') lossPerHour *= 1.95;
+
+		const startTemp = 97; // typical temperature right after 10-second lid-closed transfer
+		const estEndTemp = Math.max(35, Math.round(startTemp - lossPerHour * dish.holdHours));
+
+		const boilEl = document.getElementById('hb-boil');
+		const holdEl = document.getElementById('hb-hold');
+		const tempEl = document.getElementById('hb-temp');
+		const safetyEl = document.getElementById('hb-safety');
+		const dishNoteEl = document.getElementById('hb-dish-note');
+
+		if (boilEl) boilEl.textContent = dish.boil;
+		if (holdEl) holdEl.textContent = dish.holdLabel;
+		if (tempEl) tempEl.textContent = `~${estEndTemp} °C`;
+
+		let safetyText = 'SEGURO';
+		let safetyColor = '#15803d';
+		let safetyAdvice = `Ahorro estimado: ${dish.savings}. ${dish.soakTip} ${dish.waterTip}`;
+
+		if (estEndTemp < 60) {
+			safetyText = 'RIESGO (< 60 °C)';
+			safetyColor = '#dc2626';
+			safetyAdvice =
+				`ALERTA: Con esta combinación la comida caería por debajo de 60 °C (zona de peligro bacteriano). Solución: usa una olla más pequeña (llena al 75–85%), aumenta el aislante a 10 cm o rehierve 5 min a mitad del tiempo. ${dish.extraSafety || ''}`;
+		} else if (estEndTemp < 68) {
+			safetyText = 'JUSTO (60–67 °C)';
+			safetyColor = '#d97706';
+			safetyAdvice =
+				`Margen ajustado: verifica con termómetro al abrir. Si baja de 65 °C, hierve 5 min antes de servir y mejora el sello superior. ${dish.waterTip} ${dish.extraSafety || ''}`;
+		} else if (dish.extraSafety) {
+			safetyAdvice = `${safetyAdvice} ${dish.extraSafety}`;
+		}
+
+		if (safetyEl) {
+			safetyEl.textContent = safetyText;
+			safetyEl.style.color = safetyColor;
+		}
+		if (dishNoteEl) dishNoteEl.textContent = safetyAdvice;
+	}
+
+	['hb-diam', 'hb-height', 'hb-insulation', 'hb-dish', 'hb-fill', 'hb-quality'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateHayboxPlanner);
+		el?.addEventListener('change', updateHayboxPlanner);
+	});
+	updateHayboxPlanner();
+</script>
+
+<style>
+	.haybox-planner h4 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1rem;
+		color: var(--sl-color-white);
+	}
+	.planner-divider {
+		border: 0;
+		border-top: 1px solid var(--sl-color-gray-5);
+		margin: 1.35rem 0;
+	}
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.08rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.48;
+	}
+</style>

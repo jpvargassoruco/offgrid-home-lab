@@ -1,0 +1,248 @@
+---
+interface Props {
+	diagram: 'heat-loss' | 'cooling-curve';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'heat-loss' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 320" role="img" aria-labelledby="svg-heatloss-title">
+				<title id="svg-heatloss-title">Las 4 formas en que una olla pierde calor y cómo las frena la Olla Bruja</title>
+				<rect x="0" y="0" width="700" height="320" rx="12" fill="#f8fafc" />
+				<text x="350" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Las 4 Fugas de Calor de una Olla — y Cómo las Bloquea la Olla Bruja
+				</text>
+
+				<!-- Divisor central -->
+				<line x1="350" y1="42" x2="350" y2="305" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
+
+				<!-- LADO IZQUIERDO: OLLA EXPUESTA (PIERDE >60% DE CALOR) -->
+				<text x="175" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">
+					A. Olla en hornalla o al aire (fuga constante)
+				</text>
+
+				<!-- Base / mesón frío -->
+				<rect x="75" y="236" width="200" height="16" rx="3" fill="#94a3b8" />
+				<text x="175" y="267" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">
+					1. Conducción hacia abajo (mesón/rejilla)
+				</text>
+
+				<!-- Olla caliente -->
+				<rect x="115" y="148" width="120" height="88" rx="6" fill="#475569" stroke="#0f172a" stroke-width="2" />
+				<rect x="109" y="141" width="132" height="9" rx="3" fill="#334155" />
+				<rect x="163" y="135" width="24" height="6" rx="2" fill="#0f172a" />
+				<rect x="123" y="166" width="104" height="62" rx="4" fill="#ef4444" opacity="0.9" />
+				<text x="175" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">
+					100 °C
+				</text>
+
+				<!-- Flecha 1: Conducción abajo -->
+				<line x1="175" y1="236" x2="175" y2="253" stroke="#dc2626" stroke-width="3" />
+
+				<!-- Flecha 2: Evaporación (vapor escapando arriba) -->
+				<path d="M 148 136 Q 140 116 150 96" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3" />
+				<path d="M 175 134 Q 167 112 178 90" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3" />
+				<path d="M 202 136 Q 194 116 205 96" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="4 3" />
+				<text x="175" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">
+					4. Evaporación (¡la mayor fuga!)
+				</text>
+
+				<!-- Flecha 3: Convección lateral izquierda -->
+				<path d="M 104 222 Q 72 190 92 150" fill="none" stroke="#ea580c" stroke-width="2.5" />
+				<polygon points="92,146 86,156 97,156" fill="#ea580c" />
+				<text x="58" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c2410c">2. Convección</text>
+				<text x="58" y="190" text-anchor="middle" font-size="9.5" fill="#475569">(aire que sube)</text>
+
+				<!-- Flecha 4: Radiación lateral derecha -->
+				<line x1="242" y1="175" x2="278" y2="165" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" />
+				<line x1="242" y1="194" x2="282" y2="194" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" />
+				<line x1="242" y1="213" x2="278" y2="223" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" />
+				<text x="296" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">3. Radiación</text>
+				<text x="296" y="199" text-anchor="middle" font-size="9.5" fill="#475569">(infrarrojo)</text>
+
+				<text x="175" y="294" text-anchor="middle" font-size="10.5" fill="#7f1d1d">
+					El gas que quemas 40 min solo repone estas 4 fugas.
+				</text>
+
+				<!-- LADO DERECHO: DENTRO DE LA OLLA BRUJA (4 BARRERAS) -->
+				<text x="525" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">
+					B. Dentro de la Olla Bruja (4 barreras activas)
+				</text>
+
+				<!-- Caja exterior rígida -->
+				<rect x="382" y="78" width="210" height="186" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="2.2" />
+				<!-- Aislamiento 10 cm (aire atrapado) -->
+				<rect x="394" y="90" width="186" height="162" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 3" />
+				<!-- Forro interior reflectante (aluminio opcional) -->
+				<rect x="428" y="130" width="118" height="92" rx="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+				<!-- Almohadón superior -->
+				<rect x="402" y="95" width="170" height="31" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.3" />
+				<text x="487" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">
+					Almohadón 10 cm (sella vapor)
+				</text>
+
+				<!-- Disco cartón/madera protector -->
+				<rect x="434" y="216" width="106" height="7" rx="2" fill="#92400e" />
+
+				<!-- Olla tapada bien ajustada -->
+				<rect x="438" y="144" width="98" height="72" rx="5" fill="#475569" stroke="#0f172a" stroke-width="1.8" />
+				<rect x="433" y="138" width="108" height="8" rx="2" fill="#0f172a" />
+				<rect x="445" y="156" width="84" height="54" rx="3" fill="#ef4444" opacity="0.88" />
+				<text x="487" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">
+					85–95 °C
+				</text>
+				<text x="487" y="197" text-anchor="middle" font-size="9.5" fill="#fee2e2">
+					Llena 75–85%
+				</text>
+
+				<!-- Barreras explicadas a la derecha -->
+				<text x="602" y="102" font-size="10.5" font-weight="700" fill="#0f766e">✓ Tapa hermética</text>
+				<text x="602" y="115" font-size="9.5" fill="#475569">Frena evaporación</text>
+
+				<text x="602" y="148" font-size="10.5" font-weight="700" fill="#0f766e">✓ Nido sin huecos</text>
+				<text x="602" y="161" font-size="9.5" fill="#475569">Anula convección</text>
+
+				<text x="602" y="194" font-size="10.5" font-weight="700" fill="#0f766e">✓ Aluminio (opc.)</text>
+				<text x="602" y="207" font-size="9.5" fill="#475569">Rebota radiación</text>
+
+				<text x="602" y="240" font-size="10.5" font-weight="700" fill="#0f766e">✓ Base 10 cm</text>
+				<text x="602" y="253" font-size="9.5" fill="#475569">Corta conducción</text>
+
+				<text x="525" y="294" text-anchor="middle" font-size="10.5" fill="#065f46">
+					Baja solo ~4–6 °C por hora: cocina 3–4 h con 0 gas.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Física de la retención térmica:</strong> una buena olla bruja ataca las 4 vías de pérdida de calor al mismo tiempo (conducción, convección, radiación y evaporación).
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'cooling-curve' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 325" role="img" aria-labelledby="svg-cooling-title">
+				<title id="svg-cooling-title">Curva de enfriamiento (0 a 4 horas) y Zona de Peligro Alimentario (5 a 60 °C)</title>
+				<rect x="0" y="0" width="700" height="325" rx="12" fill="#f8fafc" />
+				<text x="350" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Curva de Temperatura (0 a 4 Horas) vs. Zona de Peligro Alimentario
+				</text>
+
+				<!-- Área de gráfico: X = 75..645 (570px => 142.5px por hora), Y = 55..255 (200px => 20°C a 100°C, 2.5px por °C) -->
+				<!-- Banda Zona Segura de Cocción (> 80 °C): Y=55 a Y=105 -->
+				<rect x="75" y="55" width="570" height="50" fill="#dcfce7" opacity="0.65" />
+				<!-- Banda Zona Segura Mantenimiento (65–80 °C): Y=105 a Y=142.5 -->
+				<rect x="75" y="105" width="570" height="37.5" fill="#fef9c3" opacity="0.6" />
+				<!-- Banda Margen Preventivo (60–65 °C): Y=142.5 a Y=155 -->
+				<rect x="75" y="142.5" width="570" height="12.5" fill="#fed7aa" opacity="0.65" />
+				<!-- Banda ZONA DE PELIGRO (< 60 °C): Y=155 a Y=255 -->
+				<rect x="75" y="155" width="570" height="100" fill="#fee2e2" opacity="0.85" />
+
+				<!-- Líneas horizontales de grilla -->
+				<line x1="75" y1="55" x2="645" y2="55" stroke="#cbd5e1" stroke-width="1" />
+				<line x1="75" y1="105" x2="645" y2="105" stroke="#86efac" stroke-width="1" stroke-dasharray="4 3" />
+				<line x1="75" y1="142.5" x2="645" y2="142.5" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 3" />
+				<line x1="75" y1="155" x2="645" y2="155" stroke="#dc2626" stroke-width="2" />
+				<line x1="75" y1="205" x2="645" y2="205" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 3" />
+				<line x1="75" y1="255" x2="645" y2="255" stroke="#334155" stroke-width="1.8" />
+
+				<!-- Eje vertical -->
+				<line x1="75" y1="50" x2="75" y2="255" stroke="#334155" stroke-width="1.8" />
+				<!-- Ticks verticales de hora -->
+				<line x1="217.5" y1="55" x2="217.5" y2="255" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+				<line x1="360" y1="55" x2="360" y2="255" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+				<line x1="502.5" y1="55" x2="502.5" y2="255" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+				<line x1="645" y1="55" x2="645" y2="255" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3" />
+
+				<!-- Etiquetas eje Y -->
+				<text x="66" y="59" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">100 °C</text>
+				<text x="66" y="109" text-anchor="end" font-size="11" fill="#15803d">80 °C</text>
+				<text x="66" y="145" text-anchor="end" font-size="10.5" font-weight="700" fill="#b45309">65 °C</text>
+				<text x="66" y="159" text-anchor="end" font-size="11" font-weight="700" fill="#b91c1c">60 °C</text>
+				<text x="66" y="209" text-anchor="end" font-size="11" fill="#64748b">40 °C</text>
+				<text x="66" y="259" text-anchor="end" font-size="11" fill="#64748b">20 °C</text>
+
+				<!-- Etiquetas eje X -->
+				<text x="75" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">0 h (Hervor)</text>
+				<text x="217.5" y="274" text-anchor="middle" font-size="11" fill="#334155">1 hora</text>
+				<text x="360" y="274" text-anchor="middle" font-size="11" fill="#334155">2 horas</text>
+				<text x="502.5" y="274" text-anchor="middle" font-size="11" fill="#334155">3 horas</text>
+				<text x="645" y="274" text-anchor="middle" font-size="11" fill="#334155">4 horas</text>
+
+				<!-- Etiquetas internas de bandas -->
+				<text x="638" y="70" text-anchor="end" font-size="10" font-weight="700" fill="#166534">
+					Cocción activa (almidón y proteínas: 80–100 °C)
+				</text>
+				<text x="638" y="138" text-anchor="end" font-size="9.5" font-weight="700" fill="#92400e">
+					Límite práctico recomendado: &gt; 65 °C
+				</text>
+				<text x="495" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">
+					ZONA DE PELIGRO BACTERIANO (5 °C – 60 °C)
+				</text>
+				<text x="495" y="247" text-anchor="middle" font-size="10" fill="#7f1d1d">
+					No dejar alimentos aquí más de 2 horas · Si baja de 65 °C, rehervir 5 min
+				</text>
+
+				<!-- CURVA C (Óptima): 100°C -> 92°C (1h) -> 85°C (2h) -> 79°C (3h) -> 74°C (4h) -->
+				<!-- Y = 55 + (100 - T)*2.5 => 100:55, 92:75, 85:92.5, 79:107.5, 74:120 -->
+				<path d="M 75 55 Q 217.5 75 360 92.5 T 645 120" fill="none" stroke="#0f766e" stroke-width="3.5" />
+				<circle cx="75" cy="55" r="4" fill="#0f766e" />
+				<circle cx="217.5" cy="75" r="4" fill="#0f766e" />
+				<circle cx="360" cy="92.5" r="4" fill="#0f766e" />
+				<circle cx="502.5" cy="107.5" r="4" fill="#0f766e" />
+				<circle cx="645" cy="120" r="4" fill="#0f766e" />
+				<text x="515" y="96" font-size="10.5" font-weight="700" fill="#0f766e">
+					Olla Bruja óptima (10 cm, llena 80%)
+				</text>
+
+				<!-- CURVA B (Mediocre / medio vacía): 100°C -> 77°C (1h) -> 62°C (2h) -> 51°C (3h) -> 43°C (4h) -->
+				<!-- Y => 100:55, 77:112.5, 62:150, 51:177.5, 43:197.5 -->
+				<path d="M 75 55 Q 217.5 114 360 150 T 645 197.5" fill="none" stroke="#d97706" stroke-width="2.8" stroke-dasharray="7 4" />
+				<text x="368" y="171" font-size="10.5" font-weight="700" fill="#b45309">
+					Mal aislada o medio vacía (cruza 60 °C en ~2 h)
+				</text>
+
+				<!-- CURVA A (Sin caja / al aire en cocina 30°C): 100°C -> 52°C (1h) -> 37°C (2h) -> 32°C (3h) -->
+				<!-- Y => 100:55, 52:175, 37:212.5, 32:225 -->
+				<path d="M 75 55 Q 145 135 217.5 175 T 430 222" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="3 3" />
+				<text x="155" y="198" font-size="10.5" font-weight="700" fill="#b91c1c">
+					Olla al aire (cae &lt;60 °C en ~45 min)
+				</text>
+
+				<!-- Leyenda inferior -->
+				<text x="350" y="305" text-anchor="middle" font-size="10.5" fill="#475569">
+					Nota para el Llano (ambiente 28–35 °C): el clima cálido ayuda a retener calor, pero también acelera bacterias si la olla baja de 60 °C.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Seguridad alimentaria verificable:</strong> mientras la olla permanezca sobre <strong>65 °C</strong> (y arriba de 80 °C las primeras 2 h), cocina de forma segura y sin proliferación bacteriana.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

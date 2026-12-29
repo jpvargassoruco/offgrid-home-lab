@@ -33,6 +33,6 @@ Vivir en una **casa con patio o terraza** en Santa Cruz, Beni o Pando cambia dr�
 
 ## Próximos pasos inmediatos (Fase 1)
 
-1. Completar **Curso 01 — Lección 01** (ya publicada) y probar la calculadora interactiva.
-2. Ejecutar el primer experimento casero: construir y medir una **olla bruja** (< 50 Bs).
-3. Desarrollar las **Lecciones 02 a 06** siguiendo los GitHub Issues abiertos.
+1. Completar **Curso 01 — Lecciones 01 y 02** (ya publicadas) y probar la calculadora de GLP y el planificador de Olla Bruja.
+2. Ejecutar los primeros experimentos caseros (`LAB-001` y `LAB-002`): auditoría de GLP y prueba de curva térmica de tu **olla bruja** (`< 50 Bs`).
+3. Desarrollar las **Lecciones 03 a 06** y las investigaciones técnicas siguiendo los GitHub Issues abiertos.

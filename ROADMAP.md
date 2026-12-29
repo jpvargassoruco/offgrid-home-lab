@@ -27,7 +27,7 @@
 *Meta práctica:* Reducir la dependencia de garrafas de GLP en **60–85%** mediante una matriz híbrida que funcione tanto en **época seca** (sol intenso) como en **época de lluvias** (días nublados).
 
 - [ ] **Investigación 01 (profundización):** Matriz técnica y de costos locales (Bs/USD) de alternativas al GLP en el Llano.
-- [ ] **Curso 01 — Lección 2:** *Olla bruja / retención térmica* (física del aislamiento, construcción casera < 50 Bs, pruebas de seguridad alimentaria > 65 °C).
+- [x] **Curso 01 — Lección 2:** *Olla bruja / retención térmica* (física del aislamiento, construcción casera < 50 Bs, pruebas de seguridad alimentaria > 65 °C).
 - [ ] **Curso 01 — Lección 3:** *Cocina y horno solar de caja / panel* (geometría solar en latitudes 11°–18° S, materiales locales en ferretería, curva de temperatura).
 - [ ] **Curso 01 — Lección 4:** *Estufas cohete (rocket) y gasificadoras TLUD* (diseño sin humo para patio, uso de podas y biomasa seca local, producción de biocarbón).
 - [ ] **Curso 01 — Lección 5:** *Biodigestor doméstico en clima tropical* (ventaja del Llano: 25–35 °C permiten digestión mesofílica sin calefacción; cálculo real de residuos orgánicos y producción de metano).
