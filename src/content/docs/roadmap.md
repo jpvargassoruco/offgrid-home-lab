@@ -33,6 +33,6 @@ Vivir en una **casa con patio o terraza** en Santa Cruz, Beni o Pando cambia dr�
 
 ## Próximos pasos inmediatos (Fase 1)
 
-1. Completar **Curso 01 — Lecciones 01, 02 y 03** (ya publicadas) y probar las calculadoras interactivas de GLP, Olla Bruja y Geometría Solar.
-2. Ejecutar los primeros experimentos caseros (`LAB-001` y `LAB-002`): auditoría de GLP y prueba de curva térmica de tu **olla bruja** (`< 50 Bs`).
-3. Desarrollar las **Lecciones 03 a 06** y las investigaciones técnicas siguiendo los GitHub Issues abiertos.
+1. Completar **Curso 01 — Lecciones 01 a 04** (ya publicadas) y probar las calculadoras interactivas de GLP, Olla Bruja, Geometría Solar y Biomasa Limpia.
+2. Ejecutar los primeros experimentos caseros (`LAB-001` a `LAB-004`): auditoría de GLP, curva térmica de **olla bruja**, prueba solar y hervido de 2 L en **estufa cohete/TLUD**.
+3. Desarrollar las **Lecciones 05 y 06** (Biogás tropical y Cocción eléctrica + plan anual) y ampliar el Compendio.

@@ -29,7 +29,7 @@
 - [ ] **Investigación 01 (profundización):** Matriz técnica y de costos locales (Bs/USD) de alternativas al GLP en el Llano.
 - [x] **Curso 01 — Lección 2:** *Olla bruja / retención térmica* (física del aislamiento, construcción casera < 50 Bs, pruebas de seguridad alimentaria > 65 °C).
 - [x] **Curso 01 — Lección 3:** *Cocina y horno solar de caja / panel* (geometría solar en latitudes 11°–18° S, materiales locales en ferretería, curva de temperatura).
-- [ ] **Curso 01 — Lección 4:** *Estufas cohete (rocket) y gasificadoras TLUD* (diseño sin humo para patio, uso de podas y biomasa seca local, producción de biocarbón).
+- [x] **Curso 01 — Lección 4:** *Estufas cohete (rocket) y gasificadoras TLUD* (diseño sin humo para patio, uso de podas y biomasa seca local, producción de biocarbón).
 - [ ] **Curso 01 — Lección 5:** *Biodigestor doméstico en clima tropical* (ventaja del Llano: 25–35 °C permiten digestión mesofílica sin calefacción; cálculo real de residuos orgánicos y producción de metano).
 - [ ] **Curso 01 — Lección 6:** *Cocción eléctrica eficiente (inducción / olla de presión eléctrica) + estrategia híbrida anual* (combinación día soleado vs lluvia).
 - [ ] **Laboratorio (Prácticas reales):** Construir y medir al menos 2 prototipos (1. Olla bruja; 2. Cocina solar o estufa cohete) y registrar resultados en `lab/`.

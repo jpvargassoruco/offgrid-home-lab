@@ -1,0 +1,131 @@
+---
+title: "Lección 04: Estufas Cohete y TLUD sin Humo para Época de Lluvias"
+description: Física de la combustión limpia, cómo evitar humo frente a vecinos, gestión de leña seca (< 20%) en el Trópico, asistente interactivo Cohete vs TLUD, cosecha de biocarbón, seguridad CO y práctica LAB-003.
+sidebar:
+  label: "04. Estufas Cohete y TLUD"
+  order: 4
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import BiomassPhysicsDiagrams from '../../../../components/diagrams/BiomassPhysicsDiagrams.astro';
+import BiomassStovePlanner from '../../../../components/BiomassStovePlanner.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 04 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Práctica DIY:** Construir tu Estufa Cohete (`30 min`) o TLUD (`2–3 h`) + Leñero Seco + prueba `LAB-003`.
+
+> **Por qué necesitas la Capa 3 en el Llano boliviano:** Entre **noviembre y marzo**, Santa Cruz, Beni y Pando pueden pasar **4 a 7 días seguidos bajo lluvia o cielo completamente cubierto**, donde ninguna cocina solar supera los 50 °C. Una estufa eficiente de biomasa bajo un alero ventilado en tu patio garantiza comida caliente y agua hervida **sin importar el clima ni los cortes de <Term id="glp">GLP</Term>**.
+
+---
+
+## 1. Por qué un fogón abierto ahuma — y cómo quemar madera casi sin humo
+
+Cuando mucha gente piensa en cocinar con leña en la ciudad, imagina ojos llorosos, ollas negras de hollín y quejas de los vecinos. Eso ocurre porque un **fogón abierto de 3 piedras** sufre de <Term id="combustion-completa">combustión incompleta</Term>: el viento enfría la llama por debajo de 450 °C y **más del 80% del calor y los gases combustibles se escapan en forma de humo**.
+
+<BiomassPhysicsDiagrams diagram="clean-vs-smoky" />
+
+Para lograr **combustión limpia (llama brillante, casi cero humo y 60–80% menos madera)** solo hacen falta tres condiciones simultáneas:
+1. **Cámara pequeña y aislada (`> 650 °C`):** concentra el calor para que los gases de la madera alcancen temperatura de encendido.
+2. **Flujo de oxígeno dirigido:** en la <Term id="estufa-cohete">Estufa Cohete</Term> mediante <Term id="efecto-chimenea">efecto chimenea (tiro natural)</Term>; en la <Term id="tlud">Gasificadora TLUD</Term> separando <Term id="aire-primario-secundario">aire primario y aire secundario</Term> precalentado.
+3. **<Term id="biomasa">Biomasa seca (< 20% humedad)</Term> y delgada (`2–4 cm`):** arde parejo y no desperdicia calor evaporando agua.
+
+---
+
+## 2. El factor olvidado en el Trópico: humedad de la madera (`< 20%`)
+
+En el clima húmedo del Llano, **la calidad de tu combustible importa tanto como el diseño de tu estufa**. Observa cuánto cambia el <Term id="poder-calorifico">poder calorífico</Term> real de 1 kg de ramas según su contenido de agua:
+
+<BiomassPhysicsDiagrams diagram="moisture-impact" />
+
+- **Regla de campo del "¡CRAC!":** Toma una rama del grosor de un dedo (`~1,5–2 cm`) e intenta quebrarla con las manos. Si parte limpia con un **"¡CRAC!" seco**, tiene `< 20%` de humedad y quemará sin humo. Si se dobla flexible, todavía tiene savia o agua: déjala secar **3 a 6 semanas** en un <Term id="lenero-seco">leñero seco ventilado</Term>.
+- **Nunca guardes ramas bajo plástico cerrado:** en el Trópico el plástico atrapa condensación y crea moho. Usa siempre techo con alero (`25 cm`), piso elevado (`20 cm`) y costados abiertos al viento.
+
+---
+
+## 3. Cohete vs. TLUD: elige tu equipo y calcula tu reserva de lluvias
+
+Usa este asistente 100% offline para decidir si empezar por la **Estufa Cohete** o la **Gasificadora TLUD** según tu patio, y calcular exactamente cuántos kilos de leña seca guardar antes de noviembre:
+
+<BiomassStovePlanner />
+
+### Resumen rápido para decidir (profundización y precios Bolivia en Investigación 02)
+
+| Pregunta clave | Estufa Cohete (16 Ladrillos) | Gasificadora TLUD (Doble Lata) |
+| :--- | :--- | :--- |
+| **¿Cuál genera menos humo frente a vecinos?** | Muy bajo con ramas secas. | **Mínimo (llama tipo hornalla de gas).** |
+| **¿Cómo se alimenta?** | **Continua:** vas empujando ramas largas mientras cocinas. | **Por tandas (35–55 min):** llenas 1 vez, prendes **arriba** y no tocas nada. |
+| **¿Qué madera acepta?** | Ramas secas largas (`30–50 cm`, Ø `1,5–3 cm`). | Trozos cortos (`2–3 cm`), astillas duras, cáscaras o pellets. |
+| **¿Deja subproducto útil?** | Ceniza. | **~18% de <Term id="biocarbon">biocarbón</Term> gratis** (para otra comida o abono del patio). |
+| **¿Cómo se combina con la <Term id="olla-bruja">Olla Bruja</Term>?** | Hierves 10 min, sacas las ramas y pasas la olla a la caja. | En 1 sola carga de 45 min hierves 2 ollas seguidas y ambas pasan a la caja. |
+
+> **Análisis técnico completo y tabla de precios locales fechados (Bs / USD):** consulta la **[Investigación 02: Estufa Cohete vs Gasificadora TLUD + Precios en el Llano](/offgrid-home-lab/research/02-estufa-cohete-vs-tlud/)**.
+
+---
+
+## 4. Cosecha de Biocarbón (el bono secreto de la TLUD)
+
+Cuando cocinas en una <Term id="tlud">TLUD</Term>, la zona de <Term id="pirolisis">pirólisis</Term> baja lentamente de arriba hacia abajo convirtiendo la madera en gas combustible. Al llegar al fondo (a los **35–55 minutos**), la llama alta amarilla/azul desaparece y la lata queda llena de **brasas rojas brillantes**:
+
+1. **Opción A — Apagado para cosechar <Term id="biocarbon">biocarbón</Term>:** Vuelca las brasas rojas en un balde metálico con agua (usando guantes y pinzas) o tápalas en una lata metálica hermética sin oxígeno. Cuando se seque al sol tendrás **carbón vegetal puro** que puedes:
+   - Guardar como combustible de emergencia de **cero humo** para un brasero o parrilla.
+   - Mezclar (triturado) con compost o <Term id="biol">biol</Term> para multiplicar la fertilidad y retención de agua de tus macetas o huerto del patio.
+2. **Opción B — Aprovechar la brasa:** Si quieres terminar un guiso a fuego suave 15 minutos extra, deja la olla sobre las brasas rojas (recuerda nunca hacerlo en interior por el CO).
+
+---
+
+## 5. Reglas de seguridad innegociables (CO, fuego y pisos del patio)
+
+Cocinar con biomasa en un patio urbano es seguro si respetas cuatro límites absolutos:
+
+1. **Cero uso en interiores (<Term id="monoxido-carbono">Monóxido de Carbono — CO</Term>):** Jamás metas una estufa Cohete, una TLUD ni brasas encendidas dentro de la cocina, un cuarto o un garaje cerrado. El CO es invisible, no huele y puede ser fatal incluso cuando ya no ves humo. **Usa siempre patio abierto o galería/tinglado con corriente libre de aire.**
+2. **Protección de pisos de cerámica o cemento pintado:** Tanto la base de la Cohete como la lata exterior de la TLUD superan los **250 °C** y pueden rajar cerámicas o quemar mesas de madera. Apoya siempre sobre **tierra, cemento rústico o una cama de 5 cm de arena/2 ladrillos**.
+3. **Nunca uses gasolina ni thinner para encender:** Provocan llamaradas explosivas. Enciende con astillas finas secas, papel/cartón o un chorrito mínimo de alcohol en gel (solo antes de acercar el fósforo).
+4. **Ten agua o arena a 1 metro y vigila vientos de surazo:** Nunca dejes una estufa encendida sin supervisión con niños o mascotas sueltas; separa al menos `1,5 m` de cortinas, plásticos o el propio leñero.
+
+---
+
+## 6. Tus 3 Guías DIY Offline + Práctica de Laboratorio (`LAB-003`)
+
+Todo lo necesario para construir tu respaldo de época de lluvias ya está integrado y listo para imprimir sin internet:
+
+- **[Guía DIY: Estufa Cohete de 16 Ladrillos (Sin Soldadura, `< 150 Bs`)](/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/)** — armado en 30 minutos.
+- **[Guía DIY: Estufa Gasificadora TLUD de Doble Lata (`< 120 Bs`)](/offgrid-home-lab/compendium/diy-estufa-tlud-latas/)** — mínimo humo + biocarbón.
+- **[Guía DIY: Leñero Seco Tropical Compacto (`< 180 Bs`)](/offgrid-home-lab/compendium/diy-lenero-seco-tropical/)** — `~200 kg` de reserva seca en `120 × 60 cm`.
+
+### Práctica de laboratorio (`LAB-003`): Prueba de hervido de 2 L y evaluación de humo
+
+Documenta tu primera prueba real en el patio en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/):
+
+1. **Pesa tu combustible seco** antes de encender (ej. `500 g` de ramas que pasen la prueba del "¡CRAC!").
+2. **Hierve exactamente 2 litros de agua** en olla tapada y cronometra desde el encendido hasta ebullición vigorosa (`~99 °C`).
+3. **Mide 3 indicadores reales:**
+   - **Tiempo de hervido:** meta `≤ 14 minutos`.
+   - **Consumo de madera:** pesa la madera sobrante (meta `≤ 350–500 g` para hervir 2 L).
+   - **Calidad de humo a los 5 minutos:** clasifica como *Invisible / Mínimo* (aprobado para vecinos), *Moderado* (revisar humedad/aire) o *Denso* (corregir antes de uso diario).
+4. **Bono TLUD:** apaga las brasas al terminar la llama de gas y pesa cuántos gramos de biocarbón obtuviste.
+
+> **Próximo paso en el curso:** Ya dominas las **3 capas base** que cubren entre el 70% y 90% de tu cocción todo el año (**Olla Bruja + Sol + Biomasa limpia**). En la **Lección 05** (y el Issue `#4`) haremos los cálculos honestos del **Biodigestor Doméstico en el clima cálido del Llano (25–35 °C)** para saber exactamente cuándo vale la pena invertir en biogás y cuándo no.
+
+---
+
+<LessonGlossary
+	ids={[
+		'estufa-cohete',
+		'tlud',
+		'efecto-chimenea',
+		'combustion-completa',
+		'pirolisis',
+		'aire-primario-secundario',
+		'biocarbon',
+		'biomasa',
+		'poder-calorifico',
+		'lenero-seco',
+		'monoxido-carbono',
+		'ladrillo-refractario',
+		'olla-bruja',
+		'biol',
+		'glp',
+	]}
+/>

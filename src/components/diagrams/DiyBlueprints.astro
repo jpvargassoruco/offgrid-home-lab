@@ -1,6 +1,6 @@
 ---
 interface Props {
-	blueprint: 'solar-box-diy' | 'cookit-panel-diy' | 'rocket-bricks-diy' | 'tlud-holes-diy';
+	blueprint: 'solar-box-diy' | 'cookit-panel-diy' | 'rocket-bricks-diy' | 'tlud-holes-diy' | 'wood-shed-diy';
 }
 
 const { blueprint } = Astro.props;
@@ -184,6 +184,120 @@ const { blueprint } = Astro.props;
 			</svg>
 			<figcaption>
 				<strong>Patrón clásico CooKit (Solar Cookers International, dominio abierto):</strong> toda la cara interior se forra con aluminio liso o Mylar; las solapas frontales se traban con 2 pinzas de ropa o ranuras para inclinar el panel según el sol.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	blueprint === 'wood-shed-diy' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 320" role="img" aria-labelledby="bp-woodshed-title">
+				<title id="bp-woodshed-title">Plano DIY acotado: Leñero Seco Tropical Compacto para Patio (120 por 60 por 140 cm)</title>
+				<rect x="0" y="0" width="700" height="320" rx="12" fill="#f8fafc" />
+				<text x="350" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY: Leñero Seco Tropical para Patio (120 × 60 × 140 cm · ~0,7 m³ útiles)
+				</text>
+
+				<!-- Divisor central -->
+				<line x1="365" y1="42" x2="365" y2="305" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
+
+				<!-- VISTA FRONTAL (IZQUIERDA) -->
+				<text x="182" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">
+					A. Vista Frontal (Alero 25 cm + 2 compartimentos)
+				</text>
+
+				<!-- Techo de calamina con alero sobresaliendo a ambos lados -->
+				<polygon points="48,74 316,74 316,84 48,84" fill="#64748b" stroke="#1e293b" stroke-width="1.8" />
+				<!-- Gotas de lluvia cayendo lejos de la madera -->
+				<line x1="42" y1="88" x2="38" y2="106" stroke="#0284c7" stroke-width="2" />
+				<line x1="322" y1="88" x2="326" y2="106" stroke="#0284c7" stroke-width="2" />
+
+				<!-- Postes verticales (listones 5x5 cm) -->
+				<rect x="78" y="84" width="12" height="176" fill="#92400e" stroke="#451a03" stroke-width="1.4" />
+				<rect x="176" y="84" width="10" height="176" fill="#92400e" stroke="#451a03" stroke-width="1.4" />
+				<rect x="274" y="84" width="12" height="176" fill="#92400e" stroke="#451a03" stroke-width="1.4" />
+
+				<!-- Piso elevado (pallet / listones separados 2 cm) a 20 cm del suelo -->
+				<rect x="74" y="232" width="216" height="12" fill="#b45309" stroke="#451a03" stroke-width="1.5" />
+				<!-- Ladrillos o bloques aislantes de humedad del piso -->
+				<rect x="74" y="244" width="24" height="22" fill="#94a3b8" stroke="#334155" stroke-width="1.4" />
+				<rect x="170" y="244" width="24" height="22" fill="#94a3b8" stroke="#334155" stroke-width="1.4" />
+				<rect x="266" y="244" width="24" height="22" fill="#94a3b8" stroke="#334155" stroke-width="1.4" />
+				<!-- Suelo patio -->
+				<line x1="40" y1="266" x2="330" y2="266" stroke="#334155" stroke-width="2.2" />
+
+				<!-- Compartimento izquierdo: Ramas secas (<20%) listas para Cohete -->
+				<rect x="92" y="132" width="82" height="100" fill="#fde68a" stroke="#b45309" stroke-width="1.2" />
+				<text x="133" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">Lote A (SECO)</text>
+				<text x="133" y="184" text-anchor="middle" font-size="9.5" fill="#92400e">Ramas 2–4 cm</text>
+				<text x="133" y="198" text-anchor="middle" font-size="9.5" fill="#0f766e">Listo p/ usar</text>
+
+				<!-- Compartimento derecho: Secándose + cubos TLUD arriba -->
+				<rect x="188" y="164" width="84" height="68" fill="#fed7aa" stroke="#9a3412" stroke-width="1.2" />
+				<text x="230" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">Lote B</text>
+				<text x="230" y="206" text-anchor="middle" font-size="9.5" fill="#9a3412">En secado</text>
+				<text x="230" y="219" text-anchor="middle" font-size="9" fill="#9a3412">(3–6 semanas)</text>
+
+				<!-- Repisa superior para trozos cortos TLUD + yesca -->
+				<rect x="186" y="148" width="88" height="7" fill="#92400e" />
+				<rect x="192" y="108" width="76" height="40" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
+				<text x="230" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Cajón TLUD</text>
+				<text x="230" y="139" text-anchor="middle" font-size="9" fill="#0284c7">Cubos 2–3 cm</text>
+
+				<!-- Flecha aire bajo el piso -->
+				<text x="182" y="259" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">← Aire 18–20 cm sobre el suelo →</text>
+
+				<!-- Cotas frontales -->
+				<line x1="78" y1="286" x2="286" y2="286" stroke="#0f172a" stroke-width="1.4" />
+				<text x="182" y="302" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">
+					Ancho útil: 120 cm (caben ~180–220 kg de leña seca)
+				</text>
+
+				<!-- VISTA LATERAL (DERECHA) -->
+				<text x="532" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">
+					B. Corte Lateral (Techo inclinado + ventilación cruzada)
+				</text>
+
+				<!-- Techo inclinado hacia atrás (140 cm frente -> 120 cm atrás, alero 25 cm) -->
+				<line x1="425" y1="74" x2="620" y2="108" stroke="#475569" stroke-width="8" stroke-linecap="round" />
+				<text x="532" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">
+					Calamina / teja inclinada (~15°–20°) + alero 25 cm
+				</text>
+
+				<!-- Postes frente (140 cm) y atrás (120 cm) -->
+				<rect x="468" y="84" width="12" height="160" fill="#92400e" stroke="#451a03" stroke-width="1.4" />
+				<rect x="574" y="102" width="12" height="142" fill="#92400e" stroke="#451a03" stroke-width="1.4" />
+				<!-- Base elevada sobre ladrillos -->
+				<rect x="464" y="232" width="126" height="12" fill="#b45309" stroke="#451a03" stroke-width="1.5" />
+				<rect x="466" y="244" width="22" height="22" fill="#94a3b8" stroke="#334155" stroke-width="1.4" />
+				<rect x="566" y="244" width="22" height="22" fill="#94a3b8" stroke="#334155" stroke-width="1.4" />
+				<line x1="415" y1="266" x2="650" y2="266" stroke="#334155" stroke-width="2.2" />
+
+				<!-- Pilas de ramas cortadas a 35-45 cm -->
+				<rect x="484" y="128" width="86" height="104" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3" />
+				<text x="527" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Profundidad</text>
+				<text x="527" y="191" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">50–60 cm</text>
+
+				<!-- Flechas de viento cruzado (SIN plástico sellado) -->
+				<line x1="410" y1="150" x2="462" y2="150" stroke="#0284c7" stroke-width="2.4" />
+				<polygon points="462,145 472,150 462,155" fill="#0284c7" />
+				<line x1="590" y1="150" x2="646" y2="150" stroke="#0284c7" stroke-width="2.4" />
+				<polygon points="646,145 656,150 646,155" fill="#0284c7" />
+				<text x="626" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">Viento</text>
+				<text x="626" y="166" text-anchor="middle" font-size="9" fill="#0369a1">(sin paredes</text>
+				<text x="626" y="178" text-anchor="middle" font-size="9" fill="#0369a1">cerradas)</text>
+
+				<!-- Nota climática derecha -->
+				<text x="532" y="288" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">
+					Orientar frente al Norte/sol · Espalda al Sur (vientos de surazo)
+				</text>
+				<text x="532" y="304" text-anchor="middle" font-size="10" fill="#475569">
+					NUNCA envolver en plástico hermético (genera moho en el Trópico)
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Diseño adaptado al Trópico boliviano:</strong> piso elevado 20 cm (evita capilaridad y termitas), techo con alero de 25 cm contra lluvia de viento, y costados abiertos con malla o listones separados para ventilación continua.
 			</figcaption>
 		</figure>
 	)

@@ -405,5 +405,60 @@
     "boliviaNoteEs": "Si no tienes WAPI comercial, un termómetro digital de cocina (~35 Bs) cumple la misma función verificando que el agua supere 65 °C por al menos 6 minutos.",
     "simpleEn": "A simple battery-free wax tube placed in solar-heated water; once the wax melts at ~65–69 °C, the water is safely pasteurized.",
     "related": ["pasteurizacion-solar", "horno-solar", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "efecto-chimenea",
+    "termEs": "Efecto Chimenea (Tiro Natural)",
+    "termEn": "Stack Effect / Natural Draft",
+    "category": "cooking",
+    "simpleEs": "Fenómeno físico por el cual los gases calientes (más livianos) suben con fuerza por un conducto vertical aislado y, al subir, succionan automáticamente aire fresco rico en oxígeno por la parte inferior de la estufa.",
+    "analogyEs": "Funciona como una aspiradora natural impulsada por calor: cuanto más caliente y bien aislada es la chimenea interna, más fuerte sopla el oxígeno hacia las brasas sin usar ventiladores ni electricidad.",
+    "boliviaNoteEs": "Es el motor de la Estufa Cohete de 16 ladrillos: por eso la chimenea interna debe medir 2,5 a 3 veces el ancho del túnel (~30–35 cm) y mantenerse sin rendijas.",
+    "simpleEn": "Upward buoyant flow of hot gases inside an insulated vertical riser that naturally draws fresh oxygen into the fire below without electric fans.",
+    "related": ["estufa-cohete", "combustion-completa", "conveccion"]
+  },
+  {
+    "id": "combustion-completa",
+    "termEs": "Combustión Completa vs Incompleta (Humo)",
+    "termEn": "Complete vs Incomplete Combustion (Smoke)",
+    "category": "cooking",
+    "simpleEs": "La combustión completa ocurre cuando el gas de la madera se mezcla con suficiente oxígeno a alta temperatura (> 650 °C), convirtiéndose casi totalmente en calor, vapor de agua y CO₂ con mínimo humo. La combustión incompleta (fuego frío o ahogado) deja combustible sin quemar en forma de humo espeso, hollín y monóxido de carbono.",
+    "analogyEs": "El humo negro o blanco espeso NO es un desperdicio inevitable: es combustible a medio quemar escapándose al aire por falta de temperatura o de aire bien mezclado.",
+    "boliviaNoteEs": "En patios urbanos con vecinos cerca, lograr combustión completa (madera seca < 20% + cámara caliente + aire secundario en TLUD o tiro fuerte en Cohete) elimina casi por completo las molestias por humo.",
+    "simpleEn": "High-temperature (> 650 °C) oxygen-rich burning converts wood gas cleanly into heat with minimal smoke; cool or starved fires waste fuel as smoke, soot, and CO.",
+    "related": ["efecto-chimenea", "monoxido-carbono", "aire-primario-secundario", "biomasa"]
+  },
+  {
+    "id": "monoxido-carbono",
+    "termEs": "Monóxido de Carbono (CO)",
+    "termEn": "Carbon Monoxide (CO)",
+    "category": "safety",
+    "simpleEs": "Gas tóxico invisible y SIN olor que se produce en cualquier fuego de leña, carbón o gas cuando falta oxígeno o la ventilación es pobre. Inhalarlo en espacios cerrados causa mareos, sueño y puede ser mortal.",
+    "analogyEs": "Es un enemigo silencioso porque no se ve como el humo ni pica en los ojos; incluso brasas rojas sin humo siguen liberando CO.",
+    "boliviaNoteEs": "Regla de seguridad absoluta: las estufas Cohete, TLUD y cualquier brasero de biocarbón se operan EXCLUSIVAMENTE en patio abierto o bajo alero/galería completamente ventilada, jamás dentro de una habitación cerrada.",
+    "simpleEn": "A colorless, odorless, potentially lethal toxic gas emitted by biomass, charcoal, and gas fires—always operate biomass stoves outdoors or under an open ventilated overhang.",
+    "related": ["combustion-completa", "estufa-cohete", "tlud"]
+  },
+  {
+    "id": "poder-calorifico",
+    "termEs": "Poder Calorífico y Humedad de la Madera",
+    "termEn": "Heating Value & Wood Moisture Content",
+    "category": "cooking",
+    "simpleEs": "El poder calorífico mide cuánta energía térmica entrega cada kilogramo de leña al quemarse. La madera bien seca (12–18% humedad) entrega ~4,2–4,5 kWh/kg; si está húmeda (45–50% agua), casi la mitad del fuego se desperdicia evaporando agua en vez de calentar la olla.",
+    "analogyEs": "Quemar leña húmeda es como intentar acelerar un auto con el freno de mano puesto: gastas el doble de madera, la llama queda fría y llenas el patio de humo blanco.",
+    "boliviaNoteEs": "En la humedad del Trópico (Santa Cruz, Beni, Pando), rajar las ramas a 2–4 cm de grosor y guardarlas bajo techo ventilado 3–6 semanas baja su humedad por debajo del 20% antes de que lleguen las lluvias.",
+    "simpleEn": "Energy delivered per kg of wood fuel (~4.3 kWh/kg when dry at < 20% moisture); wet wood wastes heat boiling off water and generates heavy smoke.",
+    "related": ["biomasa", "lenero-seco", "combustion-completa"]
+  },
+  {
+    "id": "lenero-seco",
+    "termEs": "Leñero Seco Ventilado (Curado Tropical)",
+    "termEn": "Ventilated Dry Wood Shelter (Tropical Seasoning)",
+    "category": "resilience",
+    "simpleEs": "Estructura compacta elevada del suelo (15–20 cm), con techo impermeable de buen alero y paredes abiertas/rejilla que protege la biomasa de la lluvia directa mientras deja correr el viento para secarla por debajo del 20% de humedad.",
+    "analogyEs": "Es la 'despensa seca' de tu combustible de emergencia: sin ella, en la primera semana de lluvia tropical no tendrás leña seca para encender sin humo.",
+    "boliviaNoteEs": "En el Llano nunca envuelvas la leña fresca en lona plástica hermética por los 4 lados: la humedad atrapada genera hongos y pudre la madera. Siempre techo impermeable arriba + piso elevado + costados con corriente de aire.",
+    "simpleEn": "An elevated, roofed, open-sided rack that sheds tropical rain while letting cross-breezes season cut branches below 20% moisture without mold.",
+    "related": ["biomasa", "poder-calorifico", "estufa-cohete", "tlud"]
   }
 ]

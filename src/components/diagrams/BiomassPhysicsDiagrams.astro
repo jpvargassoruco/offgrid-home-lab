@@ -1,0 +1,167 @@
+---
+interface Props {
+	diagram: 'clean-vs-smoky' | 'moisture-impact';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'clean-vs-smoky' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 295" role="img" aria-labelledby="svg-cleanburn-title">
+				<title id="svg-cleanburn-title">Por qué un fogón abierto ahuma frente a la combustión limpia en Estufa Cohete y TLUD</title>
+				<rect x="0" y="0" width="700" height="295" rx="12" fill="#f8fafc" />
+				<text x="350" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Física de la Combustión Limpia: Fogón Abierto vs. Estufa Eficiente
+				</text>
+
+				<line x1="350" y1="42" x2="350" y2="280" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+
+				<!-- IZQUIERDA: FOGÓN ABIERTO -->
+				<text x="175" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">
+					A. Fogón Abierto (3 Piedras) — Eficiencia ~10–15%
+				</text>
+
+				<!-- Nubes de humo gris -->
+				<ellipse cx="140" cy="86" rx="48" ry="16" fill="#94a3b8" opacity="0.6" />
+				<ellipse cx="215" cy="92" rx="52" ry="18" fill="#64748b" opacity="0.55" />
+				<text x="175" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">
+					Humo espeso = gas sin quemar
+				</text>
+
+				<!-- Olla -->
+				<rect x="135" y="128" width="80" height="44" rx="4" fill="#475569" stroke="#0f172a" stroke-width="1.8" />
+				<text x="175" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Olla (hollín)</text>
+
+				<!-- Fuego disperso y frío -->
+				<polygon points="118,225 148,170 175,210 202,168 232,225" fill="#f97316" opacity="0.78" />
+				<!-- Troncos gruesos desordenados -->
+				<rect x="92" y="218" width="166" height="14" rx="4" fill="#78350f" />
+				<!-- Flechas calor desperdiciado a los lados -->
+				<line x1="125" y1="192" x2="66" y2="174" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" />
+				<line x1="225" y1="192" x2="284" y2="174" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" />
+				<text x="54" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">85% calor</text>
+				<text x="54" y="180" text-anchor="middle" font-size="9" fill="#7f1d1d">al aire</text>
+				<text x="294" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Viento</text>
+				<text x="294" y="180" text-anchor="middle" font-size="9" fill="#7f1d1d">enfría llama</text>
+
+				<text x="175" y="255" text-anchor="middle" font-size="10.5" fill="#7f1d1d">
+					Llama fría (&lt; 450 °C) · Consume 3–4× más leña
+				</text>
+				<text x="175" y="272" text-anchor="middle" font-size="10" fill="#475569">
+					Molesta a vecinos · Irrita ojos y pulmones
+				</text>
+
+				<!-- DERECHA: ESTUFA COHETE / TLUD -->
+				<text x="525" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">
+					B. Cámara Aislada (Cohete / TLUD) — Eficiencia ~35–45%
+				</text>
+
+				<!-- Vapor limpio arriba -->
+				<text x="525" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">
+					Gases quemados &gt; 650 °C → Casi cero humo visible
+				</text>
+
+				<!-- Olla limpia -->
+				<rect x="485" y="96" width="80" height="42" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.8" />
+				<text x="525" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Olla (2–4 cm)</text>
+
+				<!-- Cámara aislada caliente -->
+				<rect x="468" y="154" width="114" height="82" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+				<rect x="492" y="156" width="66" height="78" fill="#1e293b" />
+				<!-- Llama intensa concentrada -->
+				<polygon points="498,176 525,134 552,176" fill="#0ea5e9" opacity="0.88" />
+				<polygon points="508,176 525,146 542,176" fill="#fde047" />
+				<text x="525" y="206" text-anchor="middle" font-size="10" font-weight="700" fill="#fbbf24">&gt; 650 °C</text>
+				<text x="525" y="221" text-anchor="middle" font-size="9.5" fill="#e2e8f0">Cámara caliente</text>
+
+				<!-- Flechas aire precalentado -->
+				<line x1="422" y1="224" x2="484" y2="224" stroke="#0284c7" stroke-width="2.5" />
+				<polygon points="484,219 494,224 484,229" fill="#0284c7" />
+				<line x1="628" y1="224" x2="566" y2="224" stroke="#0284c7" stroke-width="2.5" />
+				<polygon points="566,219 556,224 566,229" fill="#0284c7" />
+				<text x="430" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">O₂ dirigido</text>
+				<text x="622" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">O₂ caliente</text>
+
+				<text x="525" y="255" text-anchor="middle" font-size="10.5" fill="#065f46">
+					Ahorra 60–80% de madera · Hierve 2 L en 10–14 min
+				</text>
+				<text x="525" y="272" text-anchor="middle" font-size="10" fill="#475569">
+					Solo requiere ramas secas (&lt; 20% humedad) y 2–4 cm de grosor
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Las 3 reglas de la combustión sin humo:</strong> (1) alta temperatura en cámara aislada, (2) suficiente oxígeno mezclado arriba de las brasas, y (3) biomasa delgada y seca (`&lt; 20%` humedad).
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'moisture-impact' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 265" role="img" aria-labelledby="svg-moisture-title">
+				<title id="svg-moisture-title">Impacto de la humedad de la madera en la energía útil y el humo producido</title>
+				<rect x="0" y="0" width="700" height="265" rx="12" fill="#f8fafc" />
+				<text x="350" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					El Factor #1 en el Llano Húmedo: Humedad de la Leña vs. Energía Útil y Humo
+				</text>
+
+				<!-- Barra 1: Madera Seca (< 18%) -->
+				<text x="32" y="72" font-size="11.5" font-weight="700" fill="#0f766e">1. Leña seca (&lt; 18%)</text>
+				<text x="32" y="88" font-size="10" fill="#475569">Quiebra con "¡CRAC!"</text>
+				<rect x="200" y="56" width="380" height="32" rx="5" fill="#10b981" />
+				<rect x="580" y="56" width="52" height="32" rx="5" fill="#bae6fd" />
+				<text x="390" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">
+					~4,3 kWh/kg útiles · Llama fuerte, casi 0 humo
+				</text>
+
+				<!-- Barra 2: Semi-húmeda (30-35%) -->
+				<text x="32" y="136" font-size="11.5" font-weight="700" fill="#b45309">2. Semi-húmeda (~35%)</text>
+				<text x="32" y="152" font-size="10" fill="#475569">Poda de 1 semana</text>
+				<rect x="200" y="120" width="250" height="32" rx="5" fill="#f59e0b" />
+				<rect x="450" y="120" width="182" height="32" rx="5" fill="#93c5fd" />
+				<text x="325" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">~2,9 kWh/kg útiles</text>
+				<text x="541" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Se gasta en vapor + humo</text>
+
+				<!-- Barra 3: Verde / Mojada (50%) -->
+				<text x="32" y="200" font-size="11.5" font-weight="700" fill="#b91c1c">3. Verde / mojada (50%)</text>
+				<text x="32" y="216" font-size="10" fill="#475569">Se dobla sin partir</text>
+				<rect x="200" y="184" width="150" height="32" rx="5" fill="#ef4444" />
+				<rect x="350" y="184" width="282" height="32" rx="5" fill="#64748b" />
+				<text x="275" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">~1,9 kWh/kg</text>
+				<text x="491" y="205" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">Humo denso · Apaga TLUD</text>
+
+				<text x="350" y="246" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">
+					Conclusión: 1 kg de ramas bien secas en leñero rinde lo mismo que 2,2 kg de madera verde y evita conflictos con vecinos.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Efecto de la humedad en la biomasa:</strong> secar las ramas rajadas a 2–4 cm durante 3–6 semanas en un leñero ventilado duplica la energía útil por kilogramo y habilita la combustión limpia.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

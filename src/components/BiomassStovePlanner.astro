@@ -1,0 +1,266 @@
+---
+---
+
+<div class="calc-box biomass-planner">
+	<h3>Asistente de Biomasa Limpia (Cohete vs TLUD + Reserva de Leñero para Lluvias)</h3>
+	<p class="calc-intro">
+		Herramienta 100% offline para elegir qué estufa construir primero según tu patio y calcular
+		cuántos kilos de ramas secas almacenar antes de la época de lluvias (Nov–Mar).
+	</p>
+
+	<div class="planner-section">
+		<h4>1. ¿Estufa Cohete o Gasificadora TLUD para tu casa?</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Proximidad de vecinos al patio:</span>
+				<select id="bm-neighbors">
+					<option value="close" selected>Muy cerca (patio urbano — prioridad: mínimo humo)</option>
+					<option value="medium">Patio mediano / medianera abierta</option>
+					<option value="open">Terreno amplio / periurbano</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Tipo de cocción que harás más seguido:</span>
+				<select id="bm-cookstyle">
+					<option value="haybox" selected>Hervir 10–25 min y pasar a Olla Bruja</option>
+					<option value="long">Cocciones largas continuas (> 1 hora en fuego)</option>
+					<option value="fast">Frituras rápidas / hervido diario de café y sopas</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Combustible que consigues más fácil:</span>
+				<select id="bm-fuel">
+					<option value="twigs" selected>Ramas secas de poda / palitos largos</option>
+					<option value="chunks">Trozos cortos (2–3 cm), cáscaras duras o pellets</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Recomendación principal</span>
+				<strong class="calc-value" id="bm-rec">Gasificadora TLUD</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Nivel de humo (leña &lt; 20%)</span>
+				<strong class="calc-value" id="bm-smoke">Muy bajo</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Costo DIY estimado</span>
+				<strong class="calc-value" id="bm-cost">20–120 Bs</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="bm-rec-note"></p>
+	</div>
+
+	<hr class="planner-divider" />
+
+	<div class="planner-section">
+		<h4>2. Calculadora de reserva de leña seca para época de lluvias (Nov–Mar)</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Días nublados/lluviosos a cubrir sin GLP:</span>
+				<input type="number" id="bm-days" min="7" max="150" step="1" value="60" />
+			</label>
+			<label class="calc-field">
+				<span>Comidas calientes cocinadas por día:</span>
+				<input type="number" id="bm-meals" min="1" max="4" step="1" value="2" />
+			</label>
+			<label class="calc-field">
+				<span>¿Combinas con Olla Bruja?</span>
+				<select id="bm-haybox">
+					<option value="yes" selected>Sí (ahorra ~60% de biomasa por comida)</option>
+					<option value="no">No (toda la cocción sobre el fuego)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Reserva de ramas secas</span>
+				<strong class="calc-value" id="bm-kg">60 kg</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Volumen de leñero techado</span>
+				<strong class="calc-value" id="bm-vol">0,24 m³</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Biocarbón cosechable (TLUD)</span>
+				<strong class="calc-value" id="bm-char">~11 kg</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="bm-stock-note"></p>
+	</div>
+</div>
+
+<script>
+	function updateBiomassPlanner() {
+		const neighbors = (document.getElementById('bm-neighbors') as HTMLSelectElement)?.value || 'close';
+		const cookstyle = (document.getElementById('bm-cookstyle') as HTMLSelectElement)?.value || 'haybox';
+		const fuel = (document.getElementById('bm-fuel') as HTMLSelectElement)?.value || 'twigs';
+
+		let tludScore = 0;
+		let rocketScore = 0;
+
+		if (neighbors === 'close') tludScore += 3;
+		else if (neighbors === 'medium') {
+			tludScore += 1;
+			rocketScore += 1;
+		} else rocketScore += 2;
+
+		if (cookstyle === 'haybox') tludScore += 2;
+		else if (cookstyle === 'long') rocketScore += 3;
+		else {
+			rocketScore += 1;
+			tludScore += 1;
+		}
+
+		if (fuel === 'chunks') tludScore += 2;
+		else rocketScore += 2;
+
+		const recEl = document.getElementById('bm-rec');
+		const smokeEl = document.getElementById('bm-smoke');
+		const costEl = document.getElementById('bm-cost');
+		const recNoteEl = document.getElementById('bm-rec-note');
+
+		if (tludScore > rocketScore) {
+			if (recEl) recEl.textContent = 'Gasificadora TLUD';
+			if (smokeEl) smokeEl.textContent = 'Mínimo (llama de gas)';
+			if (costEl) costEl.textContent = '20–120 Bs (doble lata)';
+			if (recNoteEl) {
+				recNoteEl.textContent =
+					'La TLUD encaja perfecto contigo: una sola carga seca de 450–600 g te da 40–50 min de llama limpia sin molestar a vecinos (ideal para hervir y pasar a tu Olla Bruja) y al final cosechas ~18% de biocarbón gratis.';
+			}
+		} else if (rocketScore > tludScore) {
+			if (recEl) recEl.textContent = 'Estufa Cohete (16 Ladrillos)';
+			if (smokeEl) smokeEl.textContent = 'Bajo (con ramas < 20%)';
+			if (costEl) costEl.textContent = '40–150 Bs (sin soldar)';
+			if (recNoteEl) {
+				recNoteEl.textContent =
+					'La Estufa Cohete de 16 ladrillos es ideal para tu caso: se arma en 30 min sin herramientas, acepta ramas largas sin cortar en cubitos y permite cocinar por horas empujando ramas a demanda.';
+			}
+		} else {
+			if (recEl) recEl.textContent = 'Combo Cohete + TLUD';
+			if (smokeEl) smokeEl.textContent = 'Muy bajo';
+			if (costEl) costEl.textContent = '100–250 Bs (ambas)';
+			if (recNoteEl) {
+				recNoteEl.textContent =
+					'Empate técnico: arma primero la Cohete de 16 ladrillos en 30 min (respaldo inmediato) y luego construye una TLUD de doble lata para cocciones diarias urbanas sin humo y cosecha de biocarbón.';
+			}
+		}
+
+		// Calculadora de reserva seca
+		const days = Math.min(150, Math.max(7, parseInt((document.getElementById('bm-days') as HTMLInputElement)?.value || '60', 10) || 60));
+		const meals = Math.min(4, Math.max(1, parseInt((document.getElementById('bm-meals') as HTMLInputElement)?.value || '2', 10) || 2));
+		const usesHaybox = (document.getElementById('bm-haybox') as HTMLSelectElement)?.value === 'yes';
+
+		// Consumo realista en estufa eficiente (Cohete/TLUD) con leña seca < 20%:
+		// Sin olla bruja: ~0.95 kg/comida; Con olla bruja: ~0.45 kg/comida
+		const kgPerMeal = usesHaybox ? 0.45 : 0.95;
+		const totalKg = Math.round(days * meals * kgPerMeal);
+		// Ramas cortadas apiladas tienen ~260 kg/m³ (densidad aparente con aire)
+		const volM3 = totalKg / 260;
+		const charKg = Math.round(totalKg * 0.18);
+		const openFireKg = Math.round(totalKg * 3.2);
+
+		const kgEl = document.getElementById('bm-kg');
+		const volEl = document.getElementById('bm-vol');
+		const charEl = document.getElementById('bm-char');
+		const stockNoteEl = document.getElementById('bm-stock-note');
+
+		if (kgEl) kgEl.textContent = `${totalKg} kg`;
+		if (volEl) volEl.textContent = `${volM3.toFixed(2)} m³`;
+		if (charEl) charEl.textContent = `~${charKg} kg`;
+		if (stockNoteEl) {
+			const sheds = volM3 <= 0.7 ? 'Cabe de sobra en 1 solo Leñero Seco Tropical compacto (120 × 60 × 140 cm).' : `Necesitarás ~${Math.ceil(volM3 / 0.7)} módulos del Leñero Seco Tropical (o 1 mueble de ${Math.ceil((volM3 / 0.7) * 120)} cm de ancho).`;
+			stockNoteEl.textContent = `${sheds} Frente a un fogón abierto (~${openFireKg} kg para las mismas comidas), ahorras ${openFireKg - totalKg} kg de madera. ${usesHaybox ? '¡Combinar biomasa + Olla Bruja reduce tu espacio de almacenamiento a menos de la mitad!' : 'Tip: activa la Olla Bruja para bajar esta reserva a la mitad.'}`;
+		}
+	}
+
+	['bm-neighbors', 'bm-cookstyle', 'bm-fuel', 'bm-days', 'bm-meals', 'bm-haybox'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateBiomassPlanner);
+		el?.addEventListener('input', updateBiomassPlanner);
+	});
+	updateBiomassPlanner();
+</script>
+
+<style>
+	.biomass-planner h4 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1rem;
+		color: var(--sl-color-white);
+	}
+	.planner-divider {
+		border: 0;
+		border-top: 1px solid var(--sl-color-gray-5);
+		margin: 1.35rem 0;
+	}
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.08rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.48;
+	}
+</style>
