@@ -1,21 +1,117 @@
 /* ==========================================================================
-   Off-Grid Home Lab — Diseño Responsivo (Desktop amplio + Tablas sin scroll)
+   Off-Grid Home Lab — Diseño Responsivo + Modo Estudio (Laterales Colapsables)
    ========================================================================== */
 
-/* 1. Aprovechar el espacio disponible en tablet, laptop y escritorio
-      (Starlight por defecto limita --sl-content-width a 45rem = 720px) */
+/* 1. Aprovechar mejor el ancho disponible en tablet, laptop y escritorio */
 @media (min-width: 50rem) {
 	:root {
-		--sl-sidebar-width: 15.5rem;
+		--sl-sidebar-width: 15.25rem;
 		--sl-content-width: 64rem;
 		--sl-content-pad-x: 1.25rem;
+	}
+
+	/* Centrar limpiamente el contenido dentro del panel principal */
+	[data-has-sidebar][data-has-toc] .main-pane {
+		--sl-content-margin-inline: auto;
 	}
 }
 
 @media (min-width: 90rem) {
 	:root {
-		--sl-sidebar-width: 16rem;
+		--sl-sidebar-width: 15.75rem;
 		--sl-content-width: 68rem;
+	}
+}
+
+/* 2. Modo Estudio — Colapso a demanda de barras laterales en escritorio (>= 50rem) */
+@media screen and (min-width: 50rem) {
+	html[data-hide-left='true'] {
+		--sl-content-inline-start: 0px !important;
+	}
+
+	html[data-hide-left='true'] nav.sidebar .sidebar-pane {
+		display: none !important;
+	}
+
+	html[data-hide-left='true'] .page > .main-frame {
+		padding-inline-start: 0 !important;
+	}
+
+	html[data-hide-right='true'] aside.right-sidebar-container {
+		display: none !important;
+	}
+
+	html[data-hide-right='true'] .main-pane,
+	html[data-hide-left='true'] .main-pane {
+		width: 100% !important;
+		max-width: 100% !important;
+		--sl-content-margin-inline: auto;
+	}
+
+	html[data-hide-right='true']:not([data-hide-left='true']) {
+		--sl-content-width: min(74rem, 100%);
+	}
+
+	html[data-hide-left='true']:not([data-hide-right='true']) {
+		--sl-content-width: min(74rem, 100%);
+	}
+
+	html[data-hide-left='true'][data-hide-right='true'] {
+		--sl-content-width: min(84rem, calc(100vw - 3rem));
+	}
+
+	html[data-hide-left='true'] .content-panel > .sl-container,
+	html[data-hide-right='true'] .content-panel > .sl-container {
+		max-width: var(--sl-content-width) !important;
+		margin-inline: auto !important;
+	}
+}
+
+/* Barra flotante discreta de Modo Estudio (solo escritorio >= 50rem) */
+.study-toolbar {
+	display: none;
+}
+
+@media screen and (min-width: 50rem) {
+	.study-toolbar {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 80;
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.35rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-gray-5);
+		background: color-mix(in srgb, var(--sl-color-bg-nav) 92%, transparent);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+	}
+
+	.study-btn {
+		appearance: none;
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--sl-color-text);
+		font-size: 0.78rem;
+		font-weight: 600;
+		padding: 0.35rem 0.65rem;
+		border-radius: 999px;
+		cursor: pointer;
+		white-space: nowrap;
+		transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+
+	.study-btn:hover {
+		background: color-mix(in srgb, var(--sl-color-accent) 16%, transparent);
+		color: var(--sl-color-white);
+	}
+
+	.study-btn[aria-pressed='true'] {
+		background: var(--sl-color-accent-low);
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent);
 	}
 }
 
@@ -25,8 +121,7 @@ body {
 	overflow-x: clip;
 }
 
-/* 2. Tablas Markdown en escritorio y tablet horizontal (> 820px):
-      ancho completo 100%, padding equilibrado y ajuste limpio de texto */
+/* 3. Tablas Markdown en escritorio y tablet horizontal (> 820px) */
 @media screen and (min-width: 821px) {
 	.sl-markdown-content table:not(:where(.not-content *)) {
 		display: table;
@@ -36,7 +131,7 @@ body {
 		border-collapse: collapse;
 		border-spacing: 0;
 		font-size: 0.88rem;
-		line-height: 1.46;
+		line-height: 1.45;
 		border: 1px solid var(--sl-color-gray-5);
 		border-radius: 0.6rem;
 		overflow: visible;
@@ -47,11 +142,17 @@ body {
 	}
 
 	.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
-		padding: 0.58rem 0.7rem;
+		padding: 0.55rem 0.68rem;
 		border-bottom: 1px solid var(--sl-color-gray-5);
 		vertical-align: top;
-		overflow-wrap: break-word;
 		word-break: normal;
+		overflow-wrap: break-word;
+	}
+
+	.sl-markdown-content th:not(:where(.not-content *)) {
+		white-space: normal;
+		word-break: keep-all;
+		overflow-wrap: normal;
 	}
 
 	.sl-markdown-content :is(th:first-child, td:first-child):not(:where(.not-content *)) {
@@ -71,8 +172,7 @@ body {
 	}
 }
 
-/* 3. Tablas Markdown en móvil y tablet vertical (<= 820px):
-      Tarjetas apiladas con etiqueta de columna (CERO scroll horizontal) */
+/* 4. Tablas Markdown en móvil y tablet vertical (<= 820px): Tarjetas apiladas (CERO scroll) */
 @media screen and (max-width: 820px) {
 	.sl-markdown-content table[data-responsive-cards='true']:not(:where(.not-content *)) {
 		display: block;
@@ -144,7 +244,6 @@ body {
 		color: var(--sl-color-text-accent);
 	}
 
-	/* Maximizar espacio horizontal en diagramas SVG en móvil */
 	.svg-diagram-card {
 		padding: 0.4rem !important;
 		margin: 1rem 0 !important;

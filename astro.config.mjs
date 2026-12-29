@@ -2,8 +2,44 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-const responsiveTablesScript = `
+const clientEnhancementsScript = `
 (function () {
+  var LS_LEFT = 'offgrid:hide-left';
+  var LS_RIGHT = 'offgrid:hide-right';
+
+  function readFlag(key) {
+    try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+  }
+  function saveFlag(key, val) {
+    try { localStorage.setItem(key, val ? '1' : '0'); } catch (e) {}
+  }
+  function applyLayoutState() {
+    var root = document.documentElement;
+    var hideLeft = readFlag(LS_LEFT);
+    var hideRight = readFlag(LS_RIGHT);
+    if (hideLeft) root.dataset.hideLeft = 'true'; else delete root.dataset.hideLeft;
+    if (hideRight) root.dataset.hideRight = 'true'; else delete root.dataset.hideRight;
+    var btnLeft = document.getElementById('study-toggle-left');
+    var btnRight = document.getElementById('study-toggle-right');
+    var btnAll = document.getElementById('study-toggle-all');
+    if (btnLeft) {
+      btnLeft.setAttribute('aria-pressed', String(hideLeft));
+      btnLeft.textContent = hideLeft ? '◧ Mostrar menú' : '◧ Ocultar menú';
+    }
+    if (btnRight) {
+      btnRight.setAttribute('aria-pressed', String(hideRight));
+      btnRight.textContent = hideRight ? '◨ Mostrar índice' : '◨ Ocultar índice';
+    }
+    if (btnAll) {
+      var both = hideLeft && hideRight;
+      btnAll.setAttribute('aria-pressed', String(both));
+      btnAll.textContent = both ? '⤡ Salir Modo Estudio' : '⤢ Modo Estudio';
+    }
+  }
+
+  // Aplicar estado guardado antes del primer pintado para evitar parpadeo
+  applyLayoutState();
+
   function enhanceTables() {
     var tables = document.querySelectorAll('.sl-markdown-content table');
     tables.forEach(function (table) {
@@ -22,10 +58,78 @@ const responsiveTablesScript = `
       table.dataset.responsiveCards = 'true';
     });
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', enhanceTables);
-  } else {
+
+  function mountStudyToolbar() {
+    if (document.getElementById('study-toolbar')) return;
+    var hasSidebar = document.documentElement.hasAttribute('data-has-sidebar');
+    var hasToc = document.documentElement.hasAttribute('data-has-toc');
+    if (!hasSidebar && !hasToc) return;
+
+    var bar = document.createElement('div');
+    bar.id = 'study-toolbar';
+    bar.className = 'study-toolbar print-hide';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Controles de Modo Estudio');
+
+    if (hasSidebar) {
+      var btnLeft = document.createElement('button');
+      btnLeft.type = 'button';
+      btnLeft.id = 'study-toggle-left';
+      btnLeft.className = 'study-btn';
+      btnLeft.title = 'Colapsar o mostrar menú lateral izquierdo';
+      btnLeft.addEventListener('click', function () {
+        saveFlag(LS_LEFT, !readFlag(LS_LEFT));
+        applyLayoutState();
+      });
+      bar.appendChild(btnLeft);
+    }
+
+    if (hasToc) {
+      var btnRight = document.createElement('button');
+      btnRight.type = 'button';
+      btnRight.id = 'study-toggle-right';
+      btnRight.className = 'study-btn';
+      btnRight.title = 'Colapsar o mostrar índice derecho';
+      btnRight.addEventListener('click', function () {
+        saveFlag(LS_RIGHT, !readFlag(LS_RIGHT));
+        applyLayoutState();
+      });
+      bar.appendChild(btnRight);
+    }
+
+    var btnAll = document.createElement('button');
+    btnAll.type = 'button';
+    btnAll.id = 'study-toggle-all';
+    btnAll.className = 'study-btn';
+    btnAll.title = 'Colapsar o restaurar ambas columnas laterales (Alt+S)';
+    btnAll.addEventListener('click', function () {
+      var next = !(readFlag(LS_LEFT) && readFlag(LS_RIGHT));
+      saveFlag(LS_LEFT, next);
+      saveFlag(LS_RIGHT, next);
+      applyLayoutState();
+    });
+    bar.appendChild(btnAll);
+
+    document.body.appendChild(bar);
+    applyLayoutState();
+
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        btnAll.click();
+      }
+    });
+  }
+
+  function init() {
     enhanceTables();
+    mountStudyToolbar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
 })();
 `;
@@ -46,7 +150,7 @@ export default defineConfig({
 			head: [
 				{
 					tag: 'script',
-					content: responsiveTablesScript,
+					content: clientEnhancementsScript,
 				},
 			],
 			defaultLocale: 'root',
