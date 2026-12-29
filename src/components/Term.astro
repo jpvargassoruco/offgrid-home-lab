@@ -1,0 +1,228 @@
+---
+import glossary from '../data/glossary.json';
+
+interface Props {
+	id: string;
+	lang?: 'es' | 'en';
+}
+
+const { id, lang = 'es' } = Astro.props;
+const entry = glossary.find((item) => item.id === id);
+
+if (!entry) {
+	throw new Error(`[Term] Glossary entry not found for id="${id}". Add it to src/data/glossary.json.`);
+}
+
+const isEn = lang === 'en';
+const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offgrid-home-lab/glossary/#${entry.id}`;
+---
+
+<span class="term-wrap" data-term-id={entry.id}>
+	<button
+		type="button"
+		class="term-trigger"
+		aria-expanded="false"
+		aria-haspopup="dialog"
+		data-term-trigger
+	>
+		<slot>{isEn ? entry.termEn : entry.termEs}</slot>
+	</button>
+	<span class="term-popup" role="dialog" aria-label={isEn ? entry.termEn : entry.termEs} hidden>
+		<span class="term-popup-header">
+			<strong class="term-popup-title">{isEn ? entry.termEn : entry.termEs}</strong>
+			<button type="button" class="term-popup-close" aria-label="Cerrar" data-term-close>✕</button>
+		</span>
+		<span class="term-popup-en">
+			{isEn ? `ES: ${entry.termEs}` : `EN: ${entry.termEn}`}
+		</span>
+		<span class="term-popup-body">
+			<strong>{isEn ? 'In plain words:' : 'En palabras simples:'}</strong>{' '}
+			{isEn ? entry.simpleEn : entry.simpleEs}
+		</span>
+		{
+			!isEn && (
+				<span class="term-popup-analogy">
+					<strong>Analogía:</strong> {entry.analogyEs}
+				</span>
+			)
+		}
+		{
+			!isEn && (
+				<span class="term-popup-bolivia">
+					<strong>En el Llano boliviano:</strong> {entry.boliviaNoteEs}
+				</span>
+			)
+		}
+		<a class="term-popup-link" href={glossaryUrl}>
+			{isEn ? 'Open in A–Z Glossary →' : 'Ver ficha completa en el Glosario A–Z →'}
+		</a>
+	</span>
+</span>
+
+<script>
+	// Inicialización única global para todos los popups <Term /> (100% offline, 0 dependencias)
+	const w = window as unknown as { __offgridTermInit?: boolean };
+	if (!w.__offgridTermInit) {
+		w.__offgridTermInit = true;
+
+		function closeAll(exceptWrap?: Element | null) {
+			document.querySelectorAll('.term-wrap').forEach((wrap) => {
+				if (wrap === exceptWrap) return;
+				const btn = wrap.querySelector<HTMLButtonElement>('[data-term-trigger]');
+				const pop = wrap.querySelector<HTMLElement>('.term-popup');
+				if (btn) btn.setAttribute('aria-expanded', 'false');
+				if (pop) pop.hidden = true;
+			});
+		}
+
+		function positionPopup(wrap: HTMLElement, pop: HTMLElement) {
+			pop.style.left = '0px';
+			pop.style.right = 'auto';
+			const rect = pop.getBoundingClientRect();
+			const vw = window.innerWidth;
+			if (rect.right > vw - 12) {
+				const shift = rect.right - (vw - 12);
+				pop.style.left = `${-shift}px`;
+			}
+			const updated = pop.getBoundingClientRect();
+			if (updated.left < 12) {
+				const currentLeft = parseFloat(pop.style.left || '0');
+				pop.style.left = `${currentLeft + (12 - updated.left)}px`;
+			}
+		}
+
+		document.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement | null;
+			if (!target) return;
+
+			const closeBtn = target.closest('[data-term-close]');
+			if (closeBtn) {
+				closeAll();
+				return;
+			}
+
+			const trigger = target.closest<HTMLButtonElement>('[data-term-trigger]');
+			if (trigger) {
+				const wrap = trigger.closest<HTMLElement>('.term-wrap');
+				const pop = wrap?.querySelector<HTMLElement>('.term-popup');
+				if (!wrap || !pop) return;
+				const wasOpen = !pop.hidden;
+				closeAll(wasOpen ? null : wrap);
+				if (!wasOpen) {
+					pop.hidden = false;
+					trigger.setAttribute('aria-expanded', 'true');
+					positionPopup(wrap, pop);
+				}
+				return;
+			}
+
+			if (!target.closest('.term-popup')) {
+				closeAll();
+			}
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') closeAll();
+		});
+	}
+</script>
+
+<style>
+	.term-wrap {
+		position: relative;
+		display: inline;
+	}
+	.term-trigger {
+		appearance: none;
+		background: color-mix(in srgb, var(--sl-color-accent) 12%, transparent);
+		border: none;
+		border-bottom: 1.5px dashed var(--sl-color-accent);
+		border-radius: 3px;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		padding: 0 0.25rem;
+		cursor: help;
+		transition: background 0.15s ease;
+	}
+	.term-trigger::after {
+		content: '?';
+		display: inline-block;
+		font-size: 0.68em;
+		vertical-align: super;
+		margin-left: 0.18rem;
+		color: var(--sl-color-text-accent);
+		font-weight: 700;
+	}
+	.term-trigger:hover,
+	.term-trigger:focus-visible {
+		background: color-mix(in srgb, var(--sl-color-accent) 24%, transparent);
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 1px;
+	}
+	.term-popup {
+		position: absolute;
+		top: calc(100% + 0.45rem);
+		left: 0;
+		z-index: 90;
+		width: min(360px, 88vw);
+		padding: 0.9rem 1rem;
+		border-radius: 0.65rem;
+		border: 1.5px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		font-size: 0.86rem;
+		line-height: 1.48;
+		font-weight: 400;
+		text-align: left;
+	}
+	.term-popup[hidden] {
+		display: none;
+	}
+	.term-popup-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+	.term-popup-title {
+		font-size: 0.95rem;
+		color: var(--sl-color-white);
+	}
+	.term-popup-close {
+		appearance: none;
+		background: transparent;
+		border: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-2);
+		border-radius: 0.35rem;
+		padding: 0.05rem 0.4rem;
+		font-size: 0.78rem;
+		cursor: pointer;
+	}
+	.term-popup-en {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+		margin-top: -0.25rem;
+	}
+	.term-popup-analogy,
+	.term-popup-bolivia {
+		padding: 0.4rem 0.55rem;
+		border-radius: 0.4rem;
+		background: var(--sl-color-bg-nav);
+		border-left: 3px solid var(--sl-color-accent);
+	}
+	.term-popup-link {
+		margin-top: 0.2rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+	}
+	.term-popup-link:hover {
+		text-decoration: underline;
+	}
+</style>

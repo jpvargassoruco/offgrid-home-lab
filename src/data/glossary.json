@@ -1,0 +1,211 @@
+[
+  {
+    "id": "glp",
+    "termEs": "GLP (Gas Licuado de Petróleo)",
+    "termEn": "LPG (Liquefied Petroleum Gas)",
+    "category": "cooking",
+    "simpleEs": "Es el gas combustible (mezcla de propano y butano) que viene comprimido en líquido dentro de las garrafas domésticas de 10 kg en Bolivia.",
+    "analogyEs": "Es como guardar aire comprimido en un spray: dentro de la garrafa está líquido por la presión, y al abrir la válvula sale como gas inflamable.",
+    "boliviaNoteEs": "En Bolivia el precio está subvencionado, pero depende de importaciones y distribución en camiones; cualquier escasez o corte afecta de inmediato la cocina diaria.",
+    "simpleEn": "Pressurized propane/butane cooking fuel sold in 10 kg domestic cylinders (garrafas) across Bolivia.",
+    "related": ["olla-bruja", "horno-solar", "estufa-cohete"]
+  },
+  {
+    "id": "off-grid",
+    "termEs": "Off-Grid (Fuera de la Red)",
+    "termEn": "Off-Grid",
+    "category": "resilience",
+    "simpleEs": "Sistema doméstico capaz de generar o proveer energía (calor, electricidad o agua) sin depender de las redes públicas ni del suministro continuo de combustibles.",
+    "analogyEs": "Como una cabaña autosuficiente que produce su propia luz con paneles solares y cocina sin necesidad de conectarse a postes ni cañerías externas.",
+    "boliviaNoteEs": "No significa vivir aislado en el monte: puedes vivir en ciudad (Santa Cruz, Trinidad, Cobija) y tener respaldo off-grid en tu patio para seguir funcionando si falla el gas o la luz.",
+    "simpleEn": "Self-reliant household systems that operate independently of municipal power, gas pipelines, or continuous fuel supply.",
+    "related": ["glp", "lifepo4", "mppt"]
+  },
+  {
+    "id": "olla-bruja",
+    "termEs": "Olla Bruja (Cocción por Retención Térmica)",
+    "termEn": "Haybox / Retained-Heat Cooker / Wonderbag",
+    "category": "cooking",
+    "simpleEs": "Caja o bolsa muy bien aislada térmicamente donde metes una olla tapada recién hervida para que la comida termine de cocinarse sola con su propio calor, usando 0 gas adicional.",
+    "analogyEs": "Funciona igual que un termo de café gigante: el termo no calienta el café, pero impide que el calor escape durante horas.",
+    "boliviaNoteEs": "Es la solución #1 para empezar en el Llano: cuesta menos de 50 Bs hacerla en casa, ahorra 50–75% de combustible en arroz/sopas/frijoles y evita calentar la casa en días de 35 °C.",
+    "simpleEn": "An insulated box or bag that traps heat around a boiling pot so food finishes cooking slowly with zero extra fuel.",
+    "related": ["zona-peligro-alimentos", "glp", "horno-solar"]
+  },
+  {
+    "id": "horno-solar",
+    "termEs": "Cocina / Horno Solar (de Caja o Panel)",
+    "termEn": "Solar Box / Panel Cooker",
+    "category": "cooking",
+    "simpleEs": "Dispositivo sin electricidad ni fuego que concentra la luz del sol mediante superficies reflectantes hacia una olla oscura dentro de un espacio cerrado con vidrio (efecto invernadero), alcanzando 95–150 °C.",
+    "analogyEs": "Piensa en lo caliente que se pone el interior de un auto estacionado al sol con las ventanas cerradas: el horno solar aprovecha ese mismo fenómeno, multiplicado con reflectores y aislamiento.",
+    "boliviaNoteEs": "En Santa Cruz, Beni y Pando funciona excelente en época seca (mayo–septiembre) en patio soleado, pero requiere respaldo en días nublados o lluviosos de noviembre a marzo.",
+    "simpleEn": "A fuel-free cooker using reflective panels, insulation, and a dark pot under glass to trap solar heat at 95–150 °C.",
+    "related": ["olla-bruja", "estufa-cohete"]
+  },
+  {
+    "id": "estufa-cohete",
+    "termEs": "Estufa Cohete (Rocket Stove)",
+    "termEn": "Rocket Stove",
+    "category": "cooking",
+    "simpleEs": "Estufa de biomasa con una cámara interna en forma de letra 'L' bien aislada que succiona aire fresco por abajo y genera un tiro fuerte y muy caliente, quemando ramas pequeñas con poquísimo humo.",
+    "analogyEs": "Si un fogón abierto es como quemar leña en medio del viento perdiendo el 80% del calor, una estufa cohete es como un soplete vertical que concentra casi todo el calor justo debajo de la olla.",
+    "boliviaNoteEs": "Ideal para patio techado en el Llano como respaldo para época de lluvias; usa 60–80% menos madera que un fogón tradicional y funciona con ramas secas de poda.",
+    "simpleEn": "An insulated L-shaped biomass stove that creates strong draft and high combustion temperatures using small dry twigs with minimal smoke.",
+    "related": ["tlud", "biomasa", "pirolisis"]
+  },
+  {
+    "id": "tlud",
+    "termEs": "Estufa Gasificadora TLUD",
+    "termEn": "TLUD (Top-Lit UpDraft) Gasifier Stove",
+    "category": "cooking",
+    "simpleEs": "Estufa cilíndrica de doble pared que se enciende por arriba (Top-Lit) mientras el aire entra por abajo (UpDraft): primero convierte la madera seca en gas combustible (pirólisis) y luego quema ese gas en la parte superior con una llama limpia casi sin humo.",
+    "analogyEs": "En vez de quemar la leña de golpe como una fogata, la estufa 'cocina' la leña en una lata interior para extraer su gas invisible y quema ese gas como si fuera una hornalla.",
+    "boliviaNoteEs": "Gran opción para patio urbano/periurbano porque produce casi cero humo frente a los vecinos y al terminar deja biocarbón útil para abonar el patio o reutilizar como brasa.",
+    "simpleEn": "A double-walled top-lit biomass stove that gasifies dry wood into clean-burning wood gas and leaves behind charcoal (biochar).",
+    "related": ["pirolisis", "biocarbon", "estufa-cohete", "biomasa"]
+  },
+  {
+    "id": "pirolisis",
+    "termEs": "Pirólisis",
+    "termEn": "Pyrolysis",
+    "category": "cooking",
+    "simpleEs": "Descomposición química de la madera o biomasa por efecto del calor alto con muy poco oxígeno, liberando gases inflamables (gas de madera) y dejando carbón sólido.",
+    "analogyEs": "Es lo que ocurre cuando ves salir gas brillante alrededor de un leño muy caliente antes de que se vuelva ceniza: la madera 'suda' gas combustible.",
+    "boliviaNoteEs": "Es el principio que permite a las estufas TLUD cocinar limpio en patio usando restos secos de poda, cáscaras duras o pellets.",
+    "simpleEn": "Thermal decomposition of dry biomass under low-oxygen heat, releasing burnable wood gas and leaving solid char.",
+    "related": ["tlud", "biocarbon", "biomasa"]
+  },
+  {
+    "id": "biocarbon",
+    "termEs": "Biocarbón (Biochar)",
+    "termEn": "Biochar",
+    "category": "cooking",
+    "simpleEs": "Carbón vegetal poroso obtenido al detener la pirólisis antes de que la madera se convierta en ceniza. Puede usarse como carbón para cocinar después o mezclarse con compost para enriquecer suelos.",
+    "analogyEs": "Es como una esponja microscópica de carbono que retiene agua y nutrientes en la tierra del huerto.",
+    "boliviaNoteEs": "Si apagas tu estufa TLUD al terminar la llama de gas (sin dejar que se vuelva ceniza), acumulas carbón gratuito para parrilladas, emergencias o para mejorar la tierra del patio.",
+    "simpleEn": "Porous charcoal byproduct of clean pyrolysis, usable either as backup cooking fuel or as a soil amendment.",
+    "related": ["tlud", "pirolisis", "biol"]
+  },
+  {
+    "id": "biomasa",
+    "termEs": "Biomasa Seca (< 20% humedad)",
+    "termEn": "Dry Biomass (< 20% moisture)",
+    "category": "cooking",
+    "simpleEs": "Materia orgánica vegetal usada como combustible: ramas de poda, madera troceada, astillas, cáscaras secas o pellets. Para quemar limpio y sin humo debe estar bien seca (< 20% de agua interna).",
+    "analogyEs": "Intentar quemar leña húmeda es como intentar hervir agua sobre una esponja mojada: la mitad del fuego se gasta evaporando agua y eso genera humo denso.",
+    "boliviaNoteEs": "En el clima húmedo de Santa Cruz, Beni y Pando es clave guardar ramas cortadas (2–4 cm de grosor) bajo techo y con ventilación para que estén listas cuando llueva.",
+    "simpleEn": "Plant-based fuel such as dry twigs, pruning wood, or pellets; keeping moisture below 20% is essential for smokeless combustion.",
+    "related": ["estufa-cohete", "tlud"]
+  },
+  {
+    "id": "biodigestor",
+    "termEs": "Biodigestor Doméstico (Biogás)",
+    "termEn": "Household Biodigester (Biogas)",
+    "category": "biogas",
+    "simpleEs": "Tanque o bolsa tubular hermética (sin oxígeno) donde bacterias naturales descomponen estiércol y residuos orgánicos con agua, produciendo biogás combustible (55–65% metano) que viaja por manguera a una hornalla.",
+    "analogyEs": "Es como un estómago gigante de vaca hecho de plástico resistente: come residuos orgánicos húmedos cada día y produce gas inflamable y abono líquido.",
+    "boliviaNoteEs": "En el Llano funciona mucho más rápido que en el Altiplano gracias al calor natural, pero requiere suficiente carga diaria de materia orgánica (solo sobras de cocina rinden poco tiempo de llama).",
+    "simpleEn": "An airtight chamber where anaerobic bacteria convert organic waste and water into methane-rich biogas for cooking and liquid fertilizer.",
+    "related": ["digestion-mesofilica", "biol", "glp"]
+  },
+  {
+    "id": "digestion-mesofilica",
+    "termEs": "Digestión Anaeróbica Mesofílica",
+    "termEn": "Mesophilic Anaerobic Digestion",
+    "category": "biogas",
+    "simpleEs": "Proceso biológico en el que bacterias descomponen materia orgánica sin oxígeno ('anaeróbica') a temperaturas templadas-cálidas de 25 a 38 °C ('mesofílica'), maximizando la producción estable de biogás.",
+    "analogyEs": "Las bacterias del biogás son como levadura de pan: si hace mucho frío se duermen y trabajan lento; en ambiente tibio (25–35 °C) trabajan a toda máquina.",
+    "boliviaNoteEs": "Es la gran ventaja climática de Santa Cruz, Beni y Pando: no necesitas construir invernaderos ni calefactores caros para que un biodigestor produzca gas todo el año.",
+    "simpleEn": "Oxygen-free bacterial breakdown of organic matter operating optimally at warm ambient temperatures (25–38 °C).",
+    "related": ["biodigestor", "biol"]
+  },
+  {
+    "id": "biol",
+    "termEs": "Biol (Biofertilizante Líquido)",
+    "termEn": "Digestate / Liquid Biofertilizer (Biol)",
+    "category": "biogas",
+    "simpleEs": "Líquido oscuro rico en nutrientes que sale por el extremo de salida de un biodigestor después de producir biogás. Diluido en agua sirve como fertilizante orgánico gratuito.",
+    "analogyEs": "Es el 'compost líquido' listo para absorberse por las raíces de plantas frutales y huertos.",
+    "boliviaNoteEs": "Si tienes jardín, árboles frutales o huerto en el patio, el biol aprovecha el 100% de los residuos sin malos olores.",
+    "simpleEn": "Nutrient-rich liquid effluent produced by a biodigester, used diluted as an organic garden fertilizer.",
+    "related": ["biodigestor", "biocarbon"]
+  },
+  {
+    "id": "cocina-induccion",
+    "termEs": "Cocina de Inducción",
+    "termEn": "Induction Cooktop",
+    "category": "cooking",
+    "simpleEs": "Cocina eléctrica que usa un campo magnético para calentar directamente el fondo metálico de la olla sin calentar el vidrio ni el aire alrededor, logrando ~70–85% de eficiencia (frente a ~40% del gas).",
+    "analogyEs": "En lugar de calentar toda la cocina con fuego para recién calentar la olla, convierte directamente el fondo de la olla en el elemento calefactor.",
+    "boliviaNoteEs": "Excelente cuando hay electricidad de red (CRE/ENDE) y no hay gas; requiere ollas donde se pegue un imán. En sistema 100% solar off-grid exige baterías e inversor grandes por sus picos de 1.500–2.000 W.",
+    "simpleEn": "Electric stove using electromagnetism to heat ferromagnetic cookware directly at ~70–85% thermal efficiency.",
+    "related": ["olla-presion-electrica", "watt-watthora", "lifepo4"]
+  },
+  {
+    "id": "olla-presion-electrica",
+    "termEs": "Olla de Presión Eléctrica",
+    "termEn": "Electric Pressure Cooker (EPC)",
+    "category": "cooking",
+    "simpleEs": "Olla eléctrica sellada y térmicamente aislada que cocina bajo presión (a ~115 °C) y corta la corriente automáticamente al alcanzar presión, consumiendo una fracción de la energía de una hornalla.",
+    "analogyEs": "Combina una olla a presión clásica con una olla bruja automática: calienta rápido al inicio y luego apenas gasta electricidad para terminar.",
+    "boliviaNoteEs": "Mucho más amigable con sistemas solares pequeños que una cocina de inducción (suele consumir 700–1.000 W por pocos minutos y ~0,25–0,40 kWh por comida completa).",
+    "simpleEn": "Insulated, sealed electric cooker that cooks rapidly under pressure and cycles power off, using far less energy than open burners.",
+    "related": ["cocina-induccion", "olla-bruja", "watt-watthora"]
+  },
+  {
+    "id": "zona-peligro-alimentos",
+    "termEs": "Zona de Peligro Alimentario (5 °C – 60 °C)",
+    "termEn": "Food Temperature Danger Zone (5 °C – 60 °C)",
+    "category": "safety",
+    "simpleEs": "Rango de temperatura entre 5 °C y 60 °C donde las bacterias que causan intoxicaciones alimentarias se multiplican rápidamente si la comida permanece ahí por más de 2 horas.",
+    "analogyEs": "Es la 'temperatura cómoda' para las bacterias: por debajo de 5 °C (heladera) casi no crecen, y por encima de 65 °C se mueren o no pueden reproducirse.",
+    "boliviaNoteEs": "Regla de oro al usar olla bruja u horno solar: la comida debe entrar hirviendo (100 °C) y mantenerse sobre 65 °C hasta servir. Un termómetro digital barato (~30–50 Bs) garantiza seguridad total.",
+    "simpleEn": "Temperature band (5–60 °C) where foodborne bacteria multiply rapidly; retained-heat and solar-cooked foods should stay above 65 °C.",
+    "related": ["olla-bruja", "horno-solar"]
+  },
+  {
+    "id": "watt-watthora",
+    "termEs": "Watt (W) vs Watt-hora (Wh)",
+    "termEn": "Watt (W) vs Watt-hour (Wh)",
+    "category": "solar",
+    "simpleEs": "Watt (W) mide cuánta potencia pide un equipo en un instante (velocidad de consumo). Watt-hora (Wh) mide cuánta energía total consume o almacena a lo largo del tiempo (potencia × horas).",
+    "analogyEs": "Piensa en agua llenando un tanque: los Watts (W) son el grosor del chorro de la manguera; los Watt-hora (Wh) son los litros totales de agua que caben en el tanque (tu batería).",
+    "boliviaNoteEs": "Una cocina de 1.500 W encendida 0,5 horas consume 750 Wh. Entender esta diferencia evita comprar baterías o inversores subdimensionados.",
+    "simpleEn": "Watts (W) measure instantaneous power draw, while Watt-hours (Wh) measure total energy consumed or stored over time.",
+    "related": ["lifepo4", "mppt", "cocina-induccion"]
+  },
+  {
+    "id": "lifepo4",
+    "termEs": "Batería LiFePO4 (Litio-Ferrofosfato)",
+    "termEn": "LiFePO4 (Lithium Iron Phosphate) Battery",
+    "category": "solar",
+    "simpleEs": "Tipo de batería recargable de litio muy segura (no se incendia fácilmente), liviana y de larga vida (3.000 a 6.000 ciclos de carga, ~10 años), hoy estándar para sistemas solares domiciliarios.",
+    "analogyEs": "Frente a una batería clásica de auto/plomo (que dura 1–2 años si la descargas mucho), una LiFePO4 es una maratonista que aguanta miles de ciclos profundos.",
+    "boliviaNoteEs": "En el calor del Llano (35–40 °C en verano), instálala siempre en un lugar sombreado y ventilado: el calor excesivo acorta la vida de cualquier batería.",
+    "simpleEn": "Safe, long-life lithium battery chemistry (3,000–6,000 cycles) ideal for daily off-grid solar storage.",
+    "related": ["mppt", "watt-watthora", "spd"]
+  },
+  {
+    "id": "mppt",
+    "termEs": "Regulador / Controlador Solar MPPT",
+    "termEn": "MPPT Solar Charge Controller",
+    "category": "solar",
+    "simpleEs": "Equipo electrónico entre los paneles solares y la batería que ajusta voltaje y corriente automáticamente para exprimir hasta un 25–30% más de energía que un regulador básico (PWM) y proteger la batería de sobrecargas.",
+    "analogyEs": "Funciona como una caja de cambios automática de bicicleta: siempre busca el cambio óptimo según cuánta luz haya para entregar la máxima potencia a la batería.",
+    "boliviaNoteEs": "Muy recomendable en el Llano porque rinde mejor en días parcialmente nublados de época de lluvias y compensa la caída de voltaje de paneles calientes.",
+    "simpleEn": "Smart charge controller (Maximum Power Point Tracking) that harvests up to 25–30% more solar power than basic PWM controllers.",
+    "related": ["lifepo4", "watt-watthora", "spd"]
+  },
+  {
+    "id": "spd",
+    "termEs": "Protector SPD y Grado IP65",
+    "termEn": "Surge Protection Device (SPD) & IP65 Rating",
+    "category": "solar",
+    "simpleEs": "SPD es un dispositivo que desvía a tierra picos eléctricos peligrosos causados por rayos cercanos. IP65 indica que una caja o equipo está sellado contra polvo y chorros de lluvia intensa.",
+    "analogyEs": "El SPD es un pararrayos interno para tus equipos solares; IP65 es un impermeable sellado para la electrónica expuesta en el patio o techo.",
+    "boliviaNoteEs": "Obligatorios en Santa Cruz, Beni y Pando por las fuertes tormentas eléctricas y lluvias torrenciales de verano.",
+    "simpleEn": "SPDs divert lightning-induced voltage surges safely to ground; IP65 enclosures protect outdoor solar gear from dust and heavy rain.",
+    "related": ["lifepo4", "mppt", "off-grid"]
+  }
+]

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   Off-Grid Home Lab — Estilos de Popups Offline + Versión Imprimible (Biblioteca)
+   ========================================================================== */
+
+@media print {
+	@page {
+		margin: 1.6cm;
+	}
+
+	:root,
+	[data-theme='dark'],
+	[data-theme='light'] {
+		--sl-color-bg: #ffffff !important;
+		--sl-color-bg-nav: #f8fafc !important;
+		--sl-color-bg-sidebar: #ffffff !important;
+		--sl-color-text: #111827 !important;
+		--sl-color-white: #000000 !important;
+		--sl-color-gray-1: #111827 !important;
+		--sl-color-gray-2: #1f2937 !important;
+		--sl-color-gray-3: #374151 !important;
+		--sl-color-gray-5: #cbd5e1 !important;
+		--sl-color-gray-6: #e2e8f0 !important;
+		--sl-color-accent: #0f766e !important;
+		--sl-color-text-accent: #0f766e !important;
+		--sl-color-accent-low: #f0fdfa !important;
+	}
+
+	/* Ocultar navegación web y controles interactivos que no aplican en papel */
+	header.header,
+	nav.sidebar,
+	.right-sidebar-container,
+	starlight-toc,
+	mobile-starlight-toc,
+	.pagination-links,
+	footer,
+	.print-hide,
+	.term-popup,
+	.compendium-controls,
+	.glossary-controls,
+	.progress-note {
+		display: none !important;
+	}
+
+	body,
+	.page,
+	.main-frame,
+	.main-pane,
+	.content-panel,
+	.sl-container {
+		background: #ffffff !important;
+		color: #111827 !important;
+		max-width: 100% !important;
+		width: 100% !important;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	/* Forzar expansión del glosario de la lección al imprimir para Biblioteca */
+	details.lesson-glossary {
+		display: block !important;
+		border: 1.5px solid #334155 !important;
+		background: #ffffff !important;
+		page-break-before: auto;
+	}
+
+	details.lesson-glossary > summary {
+		list-style: none !important;
+		font-weight: 700 !important;
+		border-bottom: 1px solid #cbd5e1;
+		padding-bottom: 0.4rem;
+		margin-bottom: 0.75rem;
+	}
+
+	details.lesson-glossary > *:not(summary) {
+		display: block !important;
+	}
+
+	/* Evitar cortes a la mitad de diagramas SVG, tablas o fichas de glosario */
+	.svg-diagram-card,
+	.glossary-entry-card,
+	.lesson-glossary-item,
+	.calc-box,
+	table,
+	blockquote {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	/* Términos inline se ven limpios y legibles en papel */
+	button.term-trigger {
+		border-bottom: 1px dotted #0f766e !important;
+		color: #111827 !important;
+		font-weight: 600 !important;
+		background: transparent !important;
+		padding: 0 !important;
+	}
+
+	button.term-trigger::after {
+		display: none !important;
+	}
+}

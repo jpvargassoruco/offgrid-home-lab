@@ -1,0 +1,224 @@
+---
+import glossary from '../data/glossary.json';
+
+interface Props {
+	lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEn = lang === 'en';
+
+const sorted = [...glossary].sort((a, b) =>
+	(isEn ? a.termEn : a.termEs).localeCompare(isEn ? b.termEn : b.termEs, isEn ? 'en' : 'es')
+);
+
+const categoryLabels: Record<string, { es: string; en: string }> = {
+	all: { es: 'Todas las áreas', en: 'All categories' },
+	cooking: { es: 'Cocción sin gas', en: 'Gas-free cooking' },
+	biogas: { es: 'Biogás / Biodigestores', en: 'Biogas / Biodigesters' },
+	solar: { es: 'Electricidad Solar', en: 'Solar Power' },
+	safety: { es: 'Seguridad Alimentaria', en: 'Food Safety' },
+	resilience: { es: 'Resiliencia Off-Grid', en: 'Off-Grid Resilience' },
+};
+---
+
+<div class="glossary-app" data-lang={lang}>
+	<div class="glossary-controls print-hide">
+		<input
+			type="search"
+			id="gloss-search"
+			class="gloss-input"
+			placeholder={isEn
+				? 'Search terms (e.g. TLUD, biogas, haybox, LiFePO4)...'
+				: 'Buscar término (ej. TLUD, olla bruja, biogás, LiFePO4)...'}
+		/>
+		<select id="gloss-cat" class="gloss-select" aria-label={isEn ? 'Category' : 'Categoría'}>
+			{
+				Object.entries(categoryLabels).map(([key, labels]) => (
+					<option value={key}>{isEn ? labels.en : labels.es}</option>
+				))
+			}
+		</select>
+		<button type="button" class="gloss-print-btn" id="gloss-print-btn">
+			🖨️ {isEn ? 'Print / Save Library PDF' : 'Imprimir / Guardar PDF (Biblioteca)'}
+		</button>
+	</div>
+
+	<p class="gloss-count print-hide" id="gloss-count">
+		{isEn ? `Showing ${sorted.length} terms` : `Mostrando ${sorted.length} términos autocontenidos`}
+	</p>
+
+	<div class="glossary-list" id="gloss-list">
+		{
+			sorted.map((item) => (
+				<article
+					id={item.id}
+					class="glossary-entry-card"
+					data-category={item.category}
+					data-search={`${item.termEs} ${item.termEn} ${item.simpleEs} ${item.analogyEs} ${item.boliviaNoteEs} ${item.simpleEn}`.toLowerCase()}
+				>
+					<div class="gloss-card-top">
+						<h3>{isEn ? item.termEn : item.termEs}</h3>
+						<span class="gloss-badge">{categoryLabels[item.category]?.[lang] ?? item.category}</span>
+					</div>
+					<p class="gloss-alt">{isEn ? `Español: ${item.termEs}` : `English: ${item.termEn}`}</p>
+					<p>
+						<strong>{isEn ? 'In plain words:' : 'En palabras simples:'}</strong>{' '}
+						{isEn ? item.simpleEn : item.simpleEs}
+					</p>
+					{!isEn && (
+						<p class="gloss-box">
+							<strong>Analogía cotidiana:</strong> {item.analogyEs}
+						</p>
+					)}
+					{!isEn && (
+						<p class="gloss-box gloss-bolivia">
+							<strong>Nota práctica (Llano boliviano):</strong> {item.boliviaNoteEs}
+						</p>
+					)}
+					{item.related.length > 0 && (
+						<p class="gloss-related">
+							<strong>{isEn ? 'Related:' : 'Relacionado:'}</strong>{' '}
+							{item.related.map((relId, idx) => {
+								const rel = glossary.find((g) => g.id === relId);
+								return rel ? (
+									<>
+										{idx > 0 && ' · '}
+										<a href={`#${rel.id}`}>{isEn ? rel.termEn : rel.termEs}</a>
+									</>
+								) : null;
+							})}
+						</p>
+					)}
+				</article>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const search = document.getElementById('gloss-search') as HTMLInputElement | null;
+	const cat = document.getElementById('gloss-cat') as HTMLSelectElement | null;
+	const list = document.getElementById('gloss-list');
+	const count = document.getElementById('gloss-count');
+	const printBtn = document.getElementById('gloss-print-btn');
+	const app = document.querySelector('.glossary-app');
+	const isEn = app?.getAttribute('data-lang') === 'en';
+
+	function filterGlossary() {
+		if (!list) return;
+		const q = (search?.value || '').trim().toLowerCase();
+		const c = cat?.value || 'all';
+		const cards = Array.from(list.querySelectorAll<HTMLElement>('.glossary-entry-card'));
+		let visible = 0;
+
+		for (const card of cards) {
+			const matchCat = c === 'all' || card.dataset.category === c;
+			const matchQ = !q || (card.dataset.search || '').includes(q);
+			const show = matchCat && matchQ;
+			card.style.display = show ? '' : 'none';
+			if (show) visible++;
+		}
+		if (count) {
+			count.textContent = isEn
+				? `Showing ${visible} of ${cards.length} terms`
+				: `Mostrando ${visible} de ${cards.length} términos autocontenidos`;
+		}
+	}
+
+	search?.addEventListener('input', filterGlossary);
+	cat?.addEventListener('change', filterGlossary);
+	printBtn?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+	.glossary-controls {
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		gap: 0.75rem;
+		margin: 1rem 0;
+	}
+	@media (max-width: 780px) {
+		.glossary-controls {
+			grid-template-columns: 1fr;
+		}
+	}
+	.gloss-input,
+	.gloss-select {
+		padding: 0.55rem 0.85rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.92rem;
+	}
+	.gloss-print-btn {
+		padding: 0.55rem 0.95rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		font-weight: 700;
+		cursor: pointer;
+	}
+	.gloss-print-btn:hover {
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+	}
+	.gloss-count {
+		font-size: 0.88rem;
+		color: var(--sl-color-gray-3);
+	}
+	.glossary-list {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+	.glossary-entry-card {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		padding: 1rem 1.2rem;
+		background: var(--sl-color-bg-nav);
+		scroll-margin-top: 5rem;
+	}
+	.gloss-card-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+	.gloss-card-top h3 {
+		margin: 0;
+		font-size: 1.12rem;
+		color: var(--sl-color-white);
+	}
+	.gloss-badge {
+		font-size: 0.75rem;
+		font-weight: 600;
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		border: 1px solid var(--sl-color-accent);
+	}
+	.gloss-alt {
+		font-size: 0.84rem;
+		color: var(--sl-color-gray-3);
+		margin: 0.2rem 0 0.65rem;
+	}
+	.gloss-box {
+		padding: 0.5rem 0.75rem;
+		border-radius: 0.45rem;
+		background: var(--sl-color-bg);
+		border-left: 3px solid var(--sl-color-accent);
+		margin: 0.5rem 0;
+		font-size: 0.92rem;
+	}
+	.gloss-related {
+		margin: 0.65rem 0 0;
+		font-size: 0.84rem;
+		color: var(--sl-color-gray-2);
+	}
+</style>

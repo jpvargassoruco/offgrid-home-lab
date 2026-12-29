@@ -1,0 +1,82 @@
+---
+import glossary from '../data/glossary.json';
+
+interface Props {
+	ids: string[];
+	title?: string;
+}
+
+const { ids, title = 'Glosario autocontenido de esta lección (se expande automáticamente al imprimir)' } = Astro.props;
+const items = ids
+	.map((id) => glossary.find((g) => g.id === id))
+	.filter((item): item is (typeof glossary)[number] => Boolean(item));
+---
+
+<details class="lesson-glossary">
+	<summary>
+		📖 {title} ({items.length} términos)
+	</summary>
+	<div class="lesson-glossary-grid">
+		{
+			items.map((item) => (
+				<article class="lesson-glossary-item">
+					<h4>
+						{item.termEs} <span class="lg-en">({item.termEn})</span>
+					</h4>
+					<p>
+						<strong>En palabras simples:</strong> {item.simpleEs}
+					</p>
+					<p>
+						<strong>Analogía:</strong> {item.analogyEs}
+					</p>
+					<p>
+						<strong>En el Llano boliviano:</strong> {item.boliviaNoteEs}
+					</p>
+				</article>
+			))
+		}
+	</div>
+</details>
+
+<style>
+	.lesson-glossary {
+		margin: 1.75rem 0;
+		padding: 1rem 1.2rem;
+		border-radius: 0.75rem;
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-bg-nav);
+	}
+	.lesson-glossary summary {
+		cursor: pointer;
+		font-weight: 700;
+		font-size: 1rem;
+		color: var(--sl-color-white);
+	}
+	.lesson-glossary-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 0.85rem;
+		margin-top: 1rem;
+	}
+	.lesson-glossary-item {
+		padding: 0.85rem 0.95rem;
+		border-radius: 0.55rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		font-size: 0.88rem;
+		line-height: 1.48;
+	}
+	.lesson-glossary-item h4 {
+		margin: 0 0 0.45rem;
+		font-size: 0.96rem;
+		color: var(--sl-color-text-accent);
+	}
+	.lg-en {
+		font-size: 0.8rem;
+		font-weight: 400;
+		color: var(--sl-color-gray-3);
+	}
+	.lesson-glossary-item p {
+		margin: 0.35rem 0;
+	}
+</style>

@@ -1,0 +1,58 @@
+---
+interface Props {
+	label?: string;
+}
+
+const { label = 'Imprimir / Guardar PDF (Biblioteca)' } = Astro.props;
+---
+
+<div class="print-bar print-hide">
+	<button type="button" class="print-btn" data-print-trigger>
+		🖨️ {label}
+	</button>
+	<span class="print-hint">
+		El modo impresión oculta los menús y expande automáticamente el glosario de la página.
+	</span>
+</div>
+
+<script>
+	document.querySelectorAll('[data-print-trigger]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			document.querySelectorAll('details.lesson-glossary').forEach((d) => d.setAttribute('open', 'true'));
+			window.print();
+		});
+	});
+</script>
+
+<style>
+	.print-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0.75rem 0 1.25rem;
+		padding: 0.65rem 0.9rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+	}
+	.print-btn {
+		appearance: none;
+		padding: 0.45rem 0.9rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		font-weight: 700;
+		font-size: 0.88rem;
+		cursor: pointer;
+	}
+	.print-btn:hover {
+		background: var(--sl-color-accent);
+		color: var(--sl-color-black);
+	}
+	.print-hint {
+		font-size: 0.82rem;
+		color: var(--sl-color-gray-3);
+	}
+</style>

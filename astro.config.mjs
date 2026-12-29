@@ -14,6 +14,7 @@ export default defineConfig({
 			},
 			description:
 				'Compendio bilingüe, laboratorio de investigación y cursos de energía renovable y autosustentabilidad domiciliaria para el Llano boliviano (2026–2028).',
+			customCss: ['./src/styles/print.css'],
 			defaultLocale: 'root',
 			locales: {
 				root: {
@@ -62,6 +63,11 @@ export default defineConfig({
 							items: [{ autogenerate: { directory: 'courses/cooking-offgrid' } }],
 						},
 					],
+				},
+				{
+					label: 'Glosario A–Z (Biblioteca)',
+					translations: { en: 'A–Z Glossary (Library)' },
+					items: [{ autogenerate: { directory: 'glossary' } }],
 				},
 				{
 					label: 'Compendio (Base de Datos)',

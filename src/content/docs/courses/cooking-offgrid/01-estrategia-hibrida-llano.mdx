@@ -1,68 +1,102 @@
 ---
 title: "Lección 01: Estrategia Híbrida de Cocción en el Llano"
-description: Fundamentos térmicos, ventajas y límites del clima tropical boliviano y calculadora interactiva para diseñar tu matriz sin GLP.
+description: Lección 100% autocontenida con glosario interactivo, diagramas técnicos SVG, calculadora de GLP y versión imprimible para Biblioteca.
 sidebar:
   label: "01. Estrategia Híbrida (Llano)"
   order: 1
 ---
 
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
 import CookingCalculator from '../../../../components/CookingCalculator.astro';
+import CookingTechDiagrams from '../../../../components/diagrams/CookingTechDiagrams.astro';
 
-**Tiempo estimado:** 25 minutos · **Práctica:** Auditoría de 3 días de uso de cocina en casa.
+<PrintButton label="Imprimir / Guardar Lección 01 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 25–30 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Práctica:** Auditoría de 3 días de tu cocina.
+
+> **Cómo leer esta lección:** Haz clic o toca cualquier término subrayado con `?` (por ejemplo <Term id="glp">GLP</Term> o <Term id="off-grid">off-grid</Term>) para abrir su explicación simple con analogía cotidiana sin salir de la página. Si imprimes esta lección para tu Biblioteca, todas las definiciones se expandirán automáticamente al final.
 
 ---
 
 ## 1. El error más común al buscar "reemplazar la garrafa"
 
-Muchas personas buscan **una sola tecnología mágica** que haga exactamente lo mismo que una cocina a GLP a cualquier hora y con cualquier clima. En la práctica, depender de una sola alternativa falla por tres razones:
+Cuando se teme un corte o encarecimiento del <Term id="glp">GLP (garrafa de gas)</Term>, muchas personas buscan **una sola solución mágica** que haga exactamente lo mismo que una cocina a gas a cualquier hora y con cualquier clima. En la realidad, depender de una sola tecnología falla por tres motivos concretos:
 
-1. **Solo cocina solar:** brilla en época seca (mayo–septiembre), pero falla en noches, madrugadas y semanas lluviosas de noviembre a marzo en Santa Cruz, Beni o Pando.
-2. **Solo electricidad solar off-grid (inducción/resistencia):** cocinar requiere picos de **1.200 a 2.000 W**. Dimensionar paneles, inversor y baterías LiFePO4 solo para cocinar puede multiplicar por 3x–4x el costo de un sistema solar domiciliario.
-3. **Solo leña tradicional (fogón abierto):** desperdicia >80% del calor, genera humo tóxico y demanda demasiada madera.
+1. **Solo <Term id="horno-solar">cocina/horno solar</Term>:** funciona excelente en época seca (mayo–septiembre), pero falla en noches, madrugadas y semanas lluviosas de noviembre a marzo en Santa Cruz, Beni o Pando.
+2. **Solo electricidad solar <Term id="off-grid">off-grid</Term> (<Term id="cocina-induccion">inducción</Term> o resistencia):** cocinar con electricidad exige picos muy altos de potencia (**1.200 a 2.000 <Term id="watt-watthora">Watts</Term>**). Comprar paneles, inversor y <Term id="lifepo4">baterías LiFePO4</Term> solo para cocinar puede multiplicar por 3x–4x el costo de todo tu sistema solar.
+3. **Solo fogón abierto con leña:** desperdicia más del 80% del calor hacia el aire, produce humo irritante para los ojos/pulmones y consume demasiada madera.
 
-> **Principio clave de ingeniería off-grid:** separa la **generación de calor** de la **electricidad**, y combina **eficiencia pasiva (retención térmica)** + **sol directo** + **un respaldo independiente del clima** (biomasa eficiente o biogás).
-
----
-
-## 2. El mapa energético de tu cocina (por qué el 70% se desperdicia)
-
-Cuando cocinas arroz, frijoles, lentejas, sopas o guisos —base diaria de la dieta boliviana—, el proceso tiene **dos fases térmicas** distintas:
-
-1. **Fase de calentamiento (llevar a ebullición — 100 °C):** requiere alta potencia por **5 a 15 minutos**.
-2. **Fase de cocción sostenida (mantener > 80–90 °C):** requiere poquísima energía; casi todo el gas que quemamos durante los siguientes 30–90 minutos solo sirve para compensar el calor que se escapa por las paredes y la tapa de la olla.
-
-Si transfieres la olla hirviendo a una **caja aislada (olla bruja / *haybox*)**, la comida termina de cocinarse sola **con 0 combustible adicional** y además evitas calentar innecesariamente el interior de tu casa (un enorme beneficio extra en el calor del Llano).
+> **Regla de oro de la ingeniería off-grid:** separa la **generación de calor** de la **electricidad**, y combina **retención pasiva de calor** + **sol directo** + **un respaldo independiente del clima** (biomasa limpia o biogás).
 
 ---
 
-## 3. Ventajas y desafíos del Llano boliviano (Casa con patio)
+## 2. Por qué hoy desperdicias más del 60% de tu garrafa
 
-| Factor del Llano | Oportunidad | Riesgo a mitigar |
-| :--- | :--- | :--- |
-| **Temperatura cálida (25–35 °C)** | Excelente para **biodigestores domésticos** (digestión mesofílica natural sin calefacción) y reduce pérdidas térmicas de hornos solares. | Cocinar con fuego dentro de casa genera incomodidad térmica → trasladar cocción pesada al patio techado/ventilado. |
-| **Patio o terraza disponible** | Permite instalar cocina solar al sol directo, estufa cohete/TLUD al aire libre sin humo interior y almacenamiento seco de biomasa. | Exposición a lluvias súbitas → prever un techo liviano (tinglado) o equipo portátil fácil de resguardar. |
-| **Época seca vs época de lluvias** | 5–6 meses con alta insolación para hornos solares. | 4–5 meses con nubosidad frecuente → el respaldo (cohete/TLUD, biogás o eléctrico) es obligatorio. |
+Cuando cocinas arroz, frijoles, lentejas, sopas o guisos —la base diaria de la dieta boliviana—, tu cocina realiza **dos trabajos muy diferentes**:
+
+1. **Subir la temperatura (llevar a ebullición — 100 °C):** necesita fuego fuerte solo durante **5 a 15 minutos**.
+2. **Mantener la cocción (conservar > 80–90 °C):** casi no necesita energía nueva; todo el gas que quemas durante los siguientes 30 a 90 minutos sirve únicamente para reponer el calor que se escapa por las paredes y la tapa de la olla.
+
+Si tomas esa misma olla hirviendo, bien tapada, y la colocas dentro de una <Term id="olla-bruja">olla bruja (caja aislada de retención térmica)</Term>, la comida termina de cocinarse sola **con 0 gas adicional**. Y en el calor del Llano (30–38 °C) tiene un bono enorme: **deja de calentar tu cocina**.
+
+<CookingTechDiagrams diagram="haybox" />
 
 ---
 
-## 4. Simulador interactivo: diseña tu matriz de cocción
+## 3. Anatomía visual de las otras 3 tecnologías clave para patio en el Llano
 
-Prueba distintas combinaciones para tu hogar y observa cómo cambia la resiliencia entre época seca y época de lluvias:
+Para no depender de videos ni búsquedas en internet, aquí tienes cómo funciona cada tecnología paso a paso:
+
+### A. <Term id="horno-solar">Horno Solar de Caja</Term> (ideal en época seca: May–Sep)
+
+Atrapa la luz del sol mediante una tapa reflectora y un vidrio doble (efecto invernadero) para calentar una olla **negra mate** hasta 95–150 °C sin gastar nada de combustible ni electricidad.
+
+<CookingTechDiagrams diagram="solar-box" />
+
+### B. <Term id="estufa-cohete">Estufa Cohete</Term> vs <Term id="tlud">Gasificadora TLUD</Term> (respaldo clave para época de lluvias)
+
+Cuando llueve varios días seguidos, necesitas un respaldo que funcione bajo un alero en el patio usando ramas secas de poda (<Term id="biomasa">biomasa seca con menos de 20% de humedad</Term>). Ambas tecnologías concentran el fuego y queman mucho más limpio que un fogón tradicional:
+- La **Estufa Cohete** tiene un túnel aislado en forma de "L" que succiona aire fresco y genera una llama muy concentrada; puedes ir metiendo ramas mientras cocinas.
+- La **Gasificadora TLUD** usa doble pared y <Term id="pirolisis">pirólisis</Term> (enciende desde arriba): convierte la madera seca en gas combustible, quema con **mínimo humo frente a los vecinos** y al final deja <Term id="biocarbon">biocarbón</Term> aprovechable.
+
+<CookingTechDiagrams diagram="rocket-vs-tlud" />
+
+### C. <Term id="biodigestor">Biodigestor Tubular Doméstico</Term> (aprovechando el calor del Llano)
+
+El Llano boliviano tiene una ventaja que el Altiplano no posee: temperaturas de 25 a 35 °C casi todo el año, ideales para la <Term id="digestion-mesofilica">digestión anaeróbica mesofílica</Term> sin necesidad de calefacción. Produce gas limpio y <Term id="biol">biol (abono líquido)</Term>, aunque requiere suficiente carga diaria de materia orgánica (en la Investigación 01 y el issue `#4` analizamos exactamente cuántos kilos diarios se necesitan).
+
+<CookingTechDiagrams diagram="biodigester" />
+
+---
+
+## 4. ¿Y qué pasa con la cocción eléctrica?
+
+Si durante una escasez de gas **sí hay electricidad de red** (o en el futuro instalas paneles solares), dos equipos destacan por su altísima eficiencia:
+- **<Term id="olla-presion-electrica">Olla de presión eléctrica</Term>:** consume poca potencia (700–1.000 W) y corta la electricidad al alcanzar presión; es la opción eléctrica más amigable con un sistema solar modesto.
+- **<Term id="cocina-induccion">Cocina de inducción</Term>:** calienta el fondo de la olla directamente (~70–85% de eficiencia vs ~40% del gas), excelente con electricidad de red, aunque exigente para baterías si estás 100% off-grid.
+
+---
+
+## 5. Simulador interactivo: diseña tu matriz híbrida
+
+Prueba distintas combinaciones para tu casa con patio y observa cómo cambia el ahorro de garrafas entre época seca y época de lluvias:
 
 <CookingCalculator />
 
 ---
 
-## 5. Escalera recomendada de implementación (de menor a mayor costo)
+## 6. Escalera recomendada de implementación (de menor a mayor costo)
 
-1. **Nivel 1 — Inmediato (< 50 Bs | 1 tarde):** Construir una **olla bruja** + adoptar tapa hermética y olla de presión convencional (recorta ~35–50% el consumo de GLP de inmediato).
-2. **Nivel 2 — Bajo costo (80–350 Bs | 1 fin de semana):** Construir una **estufa cohete / TLUD portátil** para el patio (cubre lluvias y emergencias con ramas secas/podas) + un **horno solar de caja o panel** para almuerzos en días despejados.
-3. **Nivel 3 — Eficiencia eléctrica (300–900 Bs):** Incorporar **olla de presión eléctrica** (700–1000 W, muy eficiente por su cámara sellada y aislada) para usar cuando hay red eléctrica o solar sobrante al mediodía.
-4. **Nivel 4 — Autonomía avanzada (proyecto de patio):** Evaluar un **biodigestor tubular** si cuentas con suficiente materia orgánica constante (o animales pequeños/restos de cocina + poda compostable) y espacio soleado en el patio.
+1. **Nivel 1 — Inmediato (< 50 Bs | 1 tarde):** Construir una <Term id="olla-bruja">olla bruja</Term> y respetar la regla de <Term id="zona-peligro-alimentos">seguridad alimentaria (> 65 °C)</Term> usando un termómetro digital económico.
+2. **Nivel 2 — Bajo costo (80–350 Bs | 1 fin de semana):** Armar una <Term id="estufa-cohete">estufa cohete</Term> o <Term id="tlud">TLUD</Term> portátil para el patio (respaldo de lluvias) + un <Term id="horno-solar">horno solar de caja</Term> para días despejados.
+3. **Nivel 3 — Eficiencia eléctrica (350–900 Bs):** Incorporar una <Term id="olla-presion-electrica">olla de presión eléctrica</Term> para aprovechar electricidad de red o excedentes solares del mediodía.
+4. **Nivel 4 — Autonomía avanzada:** Evaluar un <Term id="biodigestor">biodigestor doméstico</Term> solo si confirmas suficiente materia orgánica diaria y espacio soleado en patio.
 
 ---
 
-## 6. Ejercicio práctico de esta lección (Auditoría de 3 días)
+## 7. Ejercicio práctico de esta lección (Auditoría de 3 días)
 
 Antes de pasar a la Lección 02, registra durante **3 días normales** en tu casa:
 
@@ -70,6 +104,28 @@ Antes de pasar a la Lección 02, registra durante **3 días normales** en tu cas
 2. Clasifica cada comida en:
    - **Rápida (< 10 min):** café, huevos, salteado.
    - **Cocción lenta (> 25 min):** arroz, sopas, guisos, menestras, carnes blandas.
-3. Anota cuántas semanas te dura actualmente una garrafa de 10 kg de GLP y cuánto cuesta reponerla hoy (fecha + ciudad).
+3. Anota cuántas semanas dura actualmente una garrafa de 10 kg de GLP y cuánto cuesta reponerla hoy (fecha + ciudad).
 
-> **Siguiente paso:** Guarda tus notas en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/) y revisa la [Investigación 01: Comparativa de alternativas al GLP](/offgrid-home-lab/research/01-alternativas-glp-llano/).
+---
+
+<LessonGlossary
+	ids={[
+		'glp',
+		'off-grid',
+		'olla-bruja',
+		'horno-solar',
+		'estufa-cohete',
+		'tlud',
+		'pirolisis',
+		'biocarbon',
+		'biomasa',
+		'biodigestor',
+		'digestion-mesofilica',
+		'biol',
+		'cocina-induccion',
+		'olla-presion-electrica',
+		'zona-peligro-alimentos',
+		'watt-watthora',
+		'lifepo4',
+	]}
+/>
