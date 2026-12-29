@@ -1,0 +1,168 @@
+---
+import recipes from '../data/haybox-recipes.json';
+
+interface Recipe {
+	id: number;
+	category: string;
+	dish: string;
+	soak: string;
+	water: string;
+	boil: string;
+	hold: string;
+	savings: string;
+	note: string;
+}
+
+const CATEGORIES: Record<string, string> = {
+	all: 'Todas las categorías',
+	'arroces-granos': 'Arroces, Granos y Pastas',
+	legumbres: 'Legumbres y Menestras',
+	sopas: 'Sopas y Caldos',
+	'carnes-guisos': 'Carnes, Pollo y Guisos',
+	'tuberculos-verduras': 'Tubérculos, Verduras y Huevos',
+	'desayunos-postres': 'Desayunos, Bebidas y Postres',
+};
+
+const list = recipes as Recipe[];
+const counts: Record<string, number> = { all: list.length };
+for (const r of list) {
+	counts[r.category] = (counts[r.category] || 0) + 1;
+}
+---
+
+<div class="recipe-book" id="haybox-recipe-book">
+	<div class="recipe-book-controls print-hide">
+		<div class="recipe-search-row">
+			<input
+				type="search"
+				id="rb-search"
+				placeholder="Buscar plato o ingrediente (ej. majadito, locro, frijol, yuca, api, pescado...)"
+				aria-label="Buscar plato en el recetario de Olla Bruja"
+			/>
+			<select id="rb-cat" aria-label="Filtrar por categoría de plato">
+				{
+					Object.entries(CATEGORIES).map(([key, label]) => (
+						<option value={key}>
+							{label} ({counts[key] || 0})
+						</option>
+					))
+				}
+			</select>
+		</div>
+		<p class="recipe-count" id="rb-count">
+			Mostrando <strong>{list.length}</strong> de {list.length} platos bolivianos (100% offline · al imprimir PDF se incluyen los 50 platos completos).
+		</p>
+	</div>
+
+	<table class="haybox-recipe-table" data-responsive-cards="true">
+		<thead>
+			<tr>
+				<th>Plato / Alimento</th>
+				<th>Remojo previo</th>
+				<th>Ajuste de agua</th>
+				<th>Hervor (tapado)</th>
+				<th>Olla Bruja y ahorro</th>
+				<th>Nota práctica / seguridad</th>
+			</tr>
+		</thead>
+		<tbody id="rb-tbody">
+			{
+				list.map((r) => (
+					<tr
+						data-cat={r.category}
+						data-search={`${r.id} ${r.dish} ${r.soak} ${r.water} ${r.note} ${CATEGORIES[r.category] || ''}`.toLowerCase()}
+					>
+						<td data-label="Plato / Alimento">
+							<strong>{r.id}. {r.dish}</strong>
+							<span class="rb-cat-tag">{CATEGORIES[r.category]}</span>
+						</td>
+						<td data-label="Remojo previo">{r.soak}</td>
+						<td data-label="Ajuste de agua">{r.water}</td>
+						<td data-label="Hervor (tapado)">{r.boil}</td>
+						<td data-label="Olla Bruja y ahorro">
+							<strong>{r.hold}</strong>
+							<span class="rb-cat-tag">Ahorro {r.savings} GLP</span>
+						</td>
+						<td data-label="Nota práctica / seguridad">{r.note}</td>
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+
+<script>
+	const searchEl = document.getElementById('rb-search') as HTMLInputElement | null;
+	const catEl = document.getElementById('rb-cat') as HTMLSelectElement | null;
+	const countEl = document.getElementById('rb-count');
+	const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#rb-tbody tr'));
+	const total = rows.length;
+
+	function filterRecipes() {
+		const q = (searchEl?.value || '').trim().toLowerCase();
+		const cat = catEl?.value || 'all';
+		let shown = 0;
+
+		rows.forEach((row) => {
+			const rowCat = row.dataset.cat || '';
+			const hay = row.dataset.search || '';
+			const okCat = cat === 'all' || rowCat === cat;
+			const okSearch = !q || hay.includes(q);
+			const visible = okCat && okSearch;
+			row.style.display = visible ? '' : 'none';
+			if (visible) shown++;
+		});
+
+		if (countEl) {
+			countEl.innerHTML = `Mostrando <strong>${shown}</strong> de ${total} platos bolivianos (100% offline · al imprimir PDF se incluyen los ${total} platos completos).`;
+		}
+	}
+
+	searchEl?.addEventListener('input', filterRecipes);
+	catEl?.addEventListener('change', filterRecipes);
+</script>
+
+<style>
+	.recipe-book {
+		margin: 1.25rem 0 1.75rem;
+	}
+	.recipe-book-controls {
+		background: var(--sl-color-bg-nav);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		padding: 0.9rem 1rem;
+		margin-bottom: 1rem;
+	}
+	.recipe-search-row {
+		display: grid;
+		grid-template-columns: minmax(min(240px, 100%), 1.4fr) minmax(min(210px, 100%), 1fr);
+		gap: 0.75rem;
+	}
+	.recipe-search-row input,
+	.recipe-search-row select {
+		width: 100%;
+		padding: 0.55rem 0.75rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.9rem;
+	}
+	.recipe-count {
+		margin: 0.65rem 0 0;
+		font-size: 0.84rem;
+		color: var(--sl-color-gray-2);
+	}
+	.rb-cat-tag {
+		display: block;
+		font-size: 0.75rem;
+		color: var(--sl-color-gray-3);
+		font-weight: 400;
+		margin-top: 0.12rem;
+	}
+	@media (max-width: 640px) {
+		.recipe-search-row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

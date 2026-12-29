@@ -1,6 +1,6 @@
 # SESSION_STATE.md — Estado Vivo del Proyecto
 
-> **Última actualización:** 2026-12-29 · **Último handoff:** [`docs/handoffs/009-investigacion-02-y-leccion-04-biomasa.md`](./docs/handoffs/009-investigacion-02-y-leccion-04-biomasa.md)
+> **Última actualización:** 2026-12-29 · **Último handoff:** [`docs/handoffs/010-recetario-50-platos-olla-bruja.md`](./docs/handoffs/010-recetario-50-platos-olla-bruja.md)
 
 ## 1. Identidad y contexto fijado
 
@@ -17,7 +17,7 @@
 
 - **Curso 01: Cocción sin Gas en el Llano Boliviano (4 de 6 lecciones publicadas):**
   - **Lección 01:** [Estrategia Híbrida de Cocción en el Llano](./src/content/docs/courses/cooking-offgrid/01-estrategia-hibrida-llano.mdx) (4 SVG + Calculadora de GLP + Mapa DIY).
-  - **Lección 02:** [Olla Bruja (Retención Térmica) y Seguridad Alimentaria](./src/content/docs/courses/cooking-offgrid/02-olla-bruja-retencion-termica.mdx) (2 SVG térmicos + `HayboxPlanner` + 8 platos + protocolo `> 65 °C` y `LAB-002`).
+  - **Lección 02:** [Olla Bruja (Retención Térmica) y Seguridad Alimentaria](./src/content/docs/courses/cooking-offgrid/02-olla-bruja-retencion-termica.mdx) (2 SVG térmicos + `HayboxPlanner` + **recetario interactivo/imprimible de 50 platos bolivianos** + protocolo `> 65 °C` y `LAB-002`).
   - **Lección 03:** [Cocinas y Hornos Solares para el Llano Boliviano](./src/content/docs/courses/cooking-offgrid/03-cocinas-hornos-solares-llano.mdx) (2 SVG geometría `11°–18° S` + `SolarCookerPlanner` + combo Solar+Olla Bruja + `LAB-004`).
   - **Lección 04:** [Estufas Cohete y TLUD sin Humo para Época de Lluvias](./src/content/docs/courses/cooking-offgrid/04-estufas-cohete-tlud-lluvias.mdx) (2 SVG combustión/humedad + `BiomassStovePlanner` + biocarbón + protocolo CO + `LAB-003`).
 - **Investigaciones Técnicas (2 publicadas):**

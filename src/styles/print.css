@@ -98,6 +98,16 @@
 		color: #0f172a !important;
 	}
 
+	/* Asegurar que el recetario de 50 platos imprima siempre todas sus filas aunque haya filtro activo */
+	.haybox-recipe-table tbody tr {
+		display: table-row !important;
+	}
+
+	.rb-cat-tag {
+		font-size: 7.2pt !important;
+		color: #475569 !important;
+	}
+
 	/* Solo permitir quiebre en URLs muy largas dentro de enlaces */
 	.sl-markdown-content td a:not(:where(.not-content *)) {
 		overflow-wrap: break-word !important;
