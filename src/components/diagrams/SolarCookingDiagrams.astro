@@ -1,0 +1,147 @@
+---
+interface Props {
+	diagram: 'bolivia-sun-angles' | 'solar-types-compare';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'bolivia-sun-angles' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 325" role="img" aria-labelledby="svg-sunangles-title">
+				<title id="svg-sunangles-title">Geometría solar en el Llano boliviano (Latitudes 11 a 18 grados Sur) según época del año</title>
+				<rect x="0" y="0" width="700" height="325" rx="12" fill="#f8fafc" />
+				<text x="350" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Geometría Solar en el Llano Boliviano (Latitudes 11°–18° S) al Mediodía
+				</text>
+
+				<!-- Horizonte / suelo -->
+				<line x1="55" y1="262" x2="645" y2="262" stroke="#334155" stroke-width="2.5" />
+				<text x="72" y="282" font-size="12" font-weight="700" fill="#0284c7">← NORTE</text>
+				<text x="628" y="282" text-anchor="end" font-size="12" font-weight="700" fill="#0f766e">SUR →</text>
+
+				<!-- Arco del cielo -->
+				<path d="M 110 262 A 240 190 0 0 1 590 262" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+				<!-- Línea cenital (90 grados) -->
+				<line x1="350" y1="62" x2="350" y2="262" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 4" />
+				<text x="350" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">Cenit (90°)</text>
+
+				<!-- Cocina solar en el centro del patio -->
+				<rect x="322" y="238" width="56" height="24" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2" />
+				<line x1="324" y1="238" x2="376" y2="238" stroke="#0284c7" stroke-width="3.5" />
+				<text x="350" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Tu patio (Llano)</text>
+
+				<!-- SOL 1: ÉPOCA SECA / INVIERNO (Junio: ~49° a 56° al NORTE) -->
+				<circle cx="178" cy="116" r="20" fill="#f59e0b" />
+				<text x="178" y="120" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">JUN</text>
+				<line x1="194" y1="128" x2="338" y2="238" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6 3" />
+				<rect x="44" y="54" width="184" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+				<text x="136" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Época Seca (May–Sep)</text>
+				<text x="136" y="88" text-anchor="middle" font-size="10" fill="#78350f">Sol al NORTE · 49°–56° alto</text>
+
+				<!-- SOL 2: EQUINOCCIOS (Marzo / Septiembre: ~72° a 79° al NORTE) -->
+				<circle cx="288" cy="82" r="17" fill="#fbbf24" stroke="#d97706" stroke-width="1.5" />
+				<text x="288" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">MAR/SEP</text>
+				<line x1="294" y1="99" x2="346" y2="236" stroke="#eab308" stroke-width="2" stroke-dasharray="5 3" />
+
+				<!-- SOL 3: VERANO (Diciembre: ~84° en Santa Cruz / ~78° Sur en Cobija — casi vertical / al SUR) -->
+				<circle cx="404" cy="82" r="19" fill="#ea580c" />
+				<text x="404" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">DIC</text>
+				<line x1="398" y1="100" x2="356" y2="236" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="6 3" />
+				<rect x="466" y="54" width="194" height="44" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+				<text x="563" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">Verano / Lluvias (Nov–Ene)</text>
+				<text x="563" y="88" text-anchor="middle" font-size="10" fill="#7c2d12">Casi vertical / leve al SUR (78°–85°)</text>
+
+				<!-- Cajas de guía rápida abajo -->
+				<text x="350" y="308" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">
+					Regla de oro: en May–Sep apunta el horno/CooKit al NORTE (reflector ~70°); en Nov–Ene abre más el reflector (~95°–105°).
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Particularidad tropical de Bolivia (11°–18° S):</strong> el sol cruza justo por encima del patio dos veces al año (octubre–noviembre y enero–febrero), por lo que la orientación cambia entre el Norte (época seca) y el cenit/Sur (verano).
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'solar-types-compare' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 285" role="img" aria-labelledby="svg-solartypes-title">
+				<title id="svg-solartypes-title">Comparativa visual de los 3 tipos de cocina solar: Panel CooKit, Horno de Caja y Parabólica</title>
+				<rect x="0" y="0" width="700" height="285" rx="12" fill="#f8fafc" />
+				<text x="350" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Los 3 Tipos de Cocina Solar: Temperatura, Costo DIY y Comodidad
+				</text>
+
+				<!-- Divisores -->
+				<line x1="234" y1="45" x2="234" y2="270" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+				<line x1="466" y1="45" x2="466" y2="270" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4" />
+
+				<!-- 1. PANEL COOKIT -->
+				<text x="117" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">1. Panel (CooKit)</text>
+				<polygon points="52,102 88,118 146,118 182,102 164,174 70,174" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<ellipse cx="117" cy="148" rx="34" ry="24" fill="#bae6fd" fill-opacity="0.5" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4 2" />
+				<rect x="97" y="136" width="40" height="28" rx="3" fill="#0f172a" />
+				<text x="117" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">95 – 125 °C</text>
+				<text x="117" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Costo DIY: 10–30 Bs</text>
+				<text x="117" y="234" text-anchor="middle" font-size="10" fill="#475569">Plegable · 1 hora de armado</text>
+				<text x="117" y="250" text-anchor="middle" font-size="10" fill="#475569">No quema · Girar c/ 1–2 h</text>
+				<text x="117" y="266" text-anchor="middle" font-size="10" fill="#0f766e">Ideal para empezar hoy</text>
+
+				<!-- 2. HORNO DE DOBLE CAJA -->
+				<text x="350" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">2. Horno de Caja</text>
+				<line x1="398" y1="112" x2="432" y2="78" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+				<rect x="292" y="112" width="108" height="62" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2" />
+				<rect x="304" y="118" width="84" height="46" rx="2" fill="#1e293b" />
+				<line x1="294" y1="112" x2="398" y2="112" stroke="#0284c7" stroke-width="4" />
+				<rect x="326" y="132" width="40" height="28" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2" />
+				<text x="350" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">110 – 150 °C</text>
+				<text x="350" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Costo DIY: 100–250 Bs</text>
+				<text x="350" y="234" text-anchor="middle" font-size="10" fill="#475569">Hornea pan/tortas · Resiste viento</text>
+				<text x="350" y="250" text-anchor="middle" font-size="10" fill="#475569">Mantiene calor en nubes breves</text>
+				<text x="350" y="266" text-anchor="middle" font-size="10" fill="#b45309">El caballo de batalla diario</text>
+
+				<!-- 3. PARABÓLICA -->
+				<text x="583" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">3. Parabólica</text>
+				<path d="M 526 116 Q 583 186 640 116" fill="none" stroke="#475569" stroke-width="5" />
+				<path d="M 530 116 Q 583 180 636 116" fill="none" stroke="#e2e8f0" stroke-width="2" />
+				<line x1="583" y1="152" x2="583" y2="174" stroke="#334155" stroke-width="3" />
+				<line x1="556" y1="174" x2="610" y2="174" stroke="#334155" stroke-width="3" />
+				<rect x="565" y="106" width="36" height="24" rx="3" fill="#0f172a" />
+				<circle cx="583" cy="133" r="6" fill="#f97316" />
+				<text x="583" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">180 – 260 °C</text>
+				<text x="583" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Costo: 400–900 Bs</text>
+				<text x="583" y="234" text-anchor="middle" font-size="10" fill="#475569">Fríe y hierve muy rápido</text>
+				<text x="583" y="250" text-anchor="middle" font-size="10" fill="#475569">Girar c/ 15 min · Usar gafas UV</text>
+				<text x="583" y="266" text-anchor="middle" font-size="10" fill="#b91c1c">Requiere supervisión constante</text>
+			</svg>
+			<figcaption>
+				<strong>Recomendación práctica para casa en el Llano:</strong> empieza con una <strong>CooKit (&lt; 30 Bs)</strong> para probar tu patio en 1 tarde y luego construye un <strong>Horno de Doble Caja</strong> para uso diario y horneado.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

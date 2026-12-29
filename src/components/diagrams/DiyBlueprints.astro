@@ -1,6 +1,6 @@
 ---
 interface Props {
-	blueprint: 'solar-box-diy' | 'rocket-bricks-diy' | 'tlud-holes-diy';
+	blueprint: 'solar-box-diy' | 'cookit-panel-diy' | 'rocket-bricks-diy' | 'tlud-holes-diy';
 }
 
 const { blueprint } = Astro.props;
@@ -66,6 +66,124 @@ const { blueprint } = Astro.props;
 			</svg>
 			<figcaption>
 				<strong>Dimensiones DIY probadas:</strong> 6–7 cm de aislante sin derretimiento (papel arrugado o cartón corrugado), vidrio de 4 mm y bandeja negra mate.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	blueprint === 'cookit-panel-diy' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 700 325" role="img" aria-labelledby="bp-cookit-title">
+				<title id="bp-cookit-title">Plano DIY acotado: Cocina Solar de Panel tipo CooKit en cartón 90 por 120 cm</title>
+				<rect x="0" y="0" width="700" height="325" rx="12" fill="#f8fafc" />
+				<text x="350" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY: Cocina Solar de Panel CooKit (1 Cartón de 90 × 120 cm · &lt; 30 Bs)
+				</text>
+
+				<!-- Divisor central -->
+				<line x1="405" y1="42" x2="405" y2="305" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 5" />
+
+				<!-- LADO IZQUIERDO: PATRÓN PLANO DE CORTE Y DOBLEZ (Escala: 120cm = 324px -> 2.7px/cm; 90cm = 243px) -->
+				<text x="202" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e">
+					A. Patrón plano de corte (línea sólida = cortar · punteada = doblar)
+				</text>
+
+				<!-- Rectángulo base 120 x 90 cm -> x=40..364 (324px), y=68..266 (198px aprox escalado vertical) -->
+				<!-- Panel trasero (3 secciones de 40 cm ancho: x=40..148, 148..256, 256..364; alto 45cm: y=68..167) -->
+				<!-- Panel delantero (3 secciones: x=40..148, 148..256, 256..364; alto 45cm: y=167..266) -->
+				<rect x="40" y="68" width="324" height="198" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+
+				<!-- Zonas que se descartan (triángulos esquina superior o ranuras de encaje) -->
+				<!-- Base central de la olla (30x30 aprox en el centro frontal) -->
+				<rect x="148" y="167" width="108" height="62" fill="#cbd5e1" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 3" />
+				<text x="202" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Base olla</text>
+				<text x="202" y="210" text-anchor="middle" font-size="9.5" fill="#334155">(40 × 30 cm)</text>
+
+				<!-- Solapa delantera regulable (15 cm abajo) -->
+				<rect x="148" y="229" width="108" height="37" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 3" />
+				<text x="202" y="251" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Solapa frontal (15 cm)</text>
+
+				<!-- Líneas de DOBLEZ (punteadas azules) -->
+				<!-- Doblez horizontal central (separa panel trasero 45cm y base/alas frontales 45cm) -->
+				<line x1="148" y1="167" x2="256" y2="167" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 4" />
+				<!-- Dobleces verticales laterales superiores -->
+				<line x1="148" y1="68" x2="148" y2="167" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 4" />
+				<line x1="256" y1="68" x2="256" y2="167" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="6 4" />
+				<!-- Dobleces diagonales alas inferiores -->
+				<line x1="148" y1="167" x2="115" y2="266" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" />
+				<line x1="256" y1="167" x2="289" y2="266" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" />
+
+				<!-- Líneas de CORTE (rojas sólidas) -->
+				<!-- Cortes horizontales laterales para separar alas superiores de alas delanteras -->
+				<line x1="40" y1="167" x2="148" y2="167" stroke="#dc2626" stroke-width="3" />
+				<line x1="256" y1="167" x2="364" y2="167" stroke="#dc2626" stroke-width="3" />
+				<!-- Ranuras de traba en alas inferiores -->
+				<line x1="148" y1="229" x2="148" y2="266" stroke="#dc2626" stroke-width="2.6" />
+				<line x1="256" y1="229" x2="256" y2="266" stroke="#dc2626" stroke-width="2.6" />
+
+				<!-- Etiquetas paneles -->
+				<text x="94" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Ala Izq.</text>
+				<text x="94" y="129" text-anchor="middle" font-size="9.5" fill="#475569">40 × 45 cm</text>
+				<text x="202" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Panel Trasero</text>
+				<text x="202" y="129" text-anchor="middle" font-size="9.5" fill="#475569">40 × 45 cm</text>
+				<text x="310" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Ala Der.</text>
+				<text x="310" y="129" text-anchor="middle" font-size="9.5" fill="#475569">40 × 45 cm</text>
+
+				<text x="80" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Pata / ala</text>
+				<text x="80" y="233" text-anchor="middle" font-size="9" fill="#475569">frontal izq.</text>
+				<text x="324" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Pata / ala</text>
+				<text x="324" y="233" text-anchor="middle" font-size="9" fill="#475569">frontal der.</text>
+
+				<!-- Cotas exteriores -->
+				<line x1="40" y1="283" x2="364" y2="283" stroke="#0f172a" stroke-width="1.5" />
+				<text x="202" y="299" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">
+					Ancho total: 120 cm (3 módulos de 40 cm) · Alto total: 90 cm
+				</text>
+
+				<!-- LADO DERECHO: VISTA ARMADA EN 3D SIMPLIFICADA -->
+				<text x="552" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">
+					B. Armada en el patio (cierra con 2 pinzas)
+				</text>
+
+				<!-- Alas reflectantes abiertas tipo abanico -->
+				<polygon points="440,120 492,140 492,230 458,210" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<polygon points="492,140 612,140 612,230 492,230" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" />
+				<polygon points="612,140 664,120 646,210 612,230" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<!-- Base + solapa delantera levantada -->
+				<polygon points="458,210 646,210 622,256 482,256" fill="#fde68a" stroke="#b45309" stroke-width="1.8" />
+
+				<!-- Bolsa transparente de hornear alrededor de la olla -->
+				<ellipse cx="552" cy="204" rx="52" ry="38" fill="#bae6fd" fill-opacity="0.45" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" />
+				<!-- 3 piedritas o rejilla elevando olla 2 cm -->
+				<circle cx="534" cy="231" r="4" fill="#64748b" />
+				<circle cx="552" cy="232" r="4" fill="#64748b" />
+				<circle cx="570" cy="231" r="4" fill="#64748b" />
+				<!-- Olla negra mate -->
+				<rect x="520" y="184" width="64" height="44" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+				<rect x="516" y="179" width="72" height="6" rx="2" fill="#1e293b" />
+				<text x="552" y="210" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fbbf24">95–125 °C</text>
+
+				<!-- Rayos solares rebotando -->
+				<line x1="468" y1="74" x2="472" y2="165" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
+				<line x1="472" y1="165" x2="520" y2="195" stroke="#ea580c" stroke-width="2" />
+				<line x1="552" y1="68" x2="552" y2="177" stroke="#f59e0b" stroke-width="2.2" />
+				<line x1="636" y1="74" x2="632" y2="165" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
+				<line x1="632" y1="165" x2="584" y2="195" stroke="#ea580c" stroke-width="2" />
+
+				<!-- Anotaciones derecha -->
+				<text x="552" y="276" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0284c7">
+					Bolsa de hornear (o bol Pyrex invertido)
+				</text>
+				<text x="552" y="292" text-anchor="middle" font-size="10" fill="#334155">
+					Olla negra elevada 2 cm sobre 3 piedritas o rejilla
+				</text>
+				<text x="552" y="307" text-anchor="middle" font-size="10" fill="#0f766e">
+					Se pliega plana en 10 seg para guardar bajo techo
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Patrón clásico CooKit (Solar Cookers International, dominio abierto):</strong> toda la cara interior se forra con aluminio liso o Mylar; las solapas frontales se traban con 2 pinzas de ropa o ranuras para inclinar el panel según el sol.
 			</figcaption>
 		</figure>
 	)

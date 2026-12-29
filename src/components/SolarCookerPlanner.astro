@@ -1,0 +1,354 @@
+---
+---
+
+<div class="calc-box solar-planner">
+	<h3>Simulador Solar para el Llano Boliviano (Ángulos + Planificador de Almuerzo)</h3>
+	<p class="calc-intro">
+		Calcula la orientación exacta del sol al mediodía en tu ciudad de Bolivia (11°–18° S), el ángulo
+		óptimo del reflector y los tiempos estimados de cocción 100% offline.
+	</p>
+
+	<div class="planner-section">
+		<h4>1. Geometría solar y ángulo de reflector según tu ciudad y mes</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Ciudad / zona del Llano:</span>
+				<select id="sp-city">
+					<option value="-17.78" selected>Santa Cruz de la Sierra (17,8° S)</option>
+					<option value="-17.34">Montero / Norte Integrado (17,3° S)</option>
+					<option value="-14.83">Trinidad / Beni (14,8° S)</option>
+					<option value="-11.03">Cobija / Pando (11,0° S)</option>
+					<option value="-21.53">Tarija / Chaco Sur (21,5° S)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Mes del año:</span>
+				<select id="sp-month">
+					<option value="1">Enero (verano / lluvias)</option>
+					<option value="2">Febrero (verano / lluvias)</option>
+					<option value="3">Marzo (transición lluvias)</option>
+					<option value="4">Abril (inicio época seca)</option>
+					<option value="5">Mayo (época seca)</option>
+					<option value="6" selected>Junio (invierno seco — sol más bajo)</option>
+					<option value="7">Julio (época seca)</option>
+					<option value="8">Agosto (época seca — mucho sol)</option>
+					<option value="9">Septiembre (equinoccio seco)</option>
+					<option value="10">Octubre (calor / transición)</option>
+					<option value="11">Noviembre (inicio lluvias)</option>
+					<option value="12">Diciembre (solsticio verano)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Tu cocina solar:</span>
+				<select id="sp-cooker">
+					<option value="box" selected>Horno Solar de Doble Caja (110–150 °C)</option>
+					<option value="cookit">Cocina de Panel CooKit (95–125 °C)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Altura solar al mediodía</span>
+				<strong class="calc-value" id="sp-elev">49°</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Orientación principal</span>
+				<strong class="calc-value" id="sp-dir">Hacia el NORTE</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Ángulo del reflector</span>
+				<strong class="calc-value" id="sp-angle">~70° (abierto)</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="sp-geo-note"></p>
+	</div>
+
+	<hr class="planner-divider" />
+
+	<div class="planner-section">
+		<h4>2. Planificador de receta solar y estrategia anti-nubes</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Plato / tarea:</span>
+				<select id="sp-dish">
+					<option value="arroz" selected>Arroz graneado (olla negra tapada)</option>
+					<option value="pollo">Pollo / carne en trozos con verduras</option>
+					<option value="lentejas">Lentejas o frijoles remojados (12 h)</option>
+					<option value="pan">Pan casero / queque / torta</option>
+					<option value="agua">Pasteurización solar de agua (3 litros)</option>
+					<option value="verduras">Papa / yuca / camote asado</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Estado del cielo en tu patio:</span>
+				<select id="sp-sky">
+					<option value="clear" selected>Despejado (sombra nítida en el suelo)</option>
+					<option value="partly">Nubes pasajeras (sol intermitente)</option>
+					<option value="cloudy">Nublado / lluvia (sin sombra nítida)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Hora ideal para sacar al patio</span>
+				<strong class="calc-value" id="sp-start">10:00</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Tiempo estimado</span>
+				<strong class="calc-value" id="sp-time">1,5 – 2 h</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Viabilidad hoy</span>
+				<strong class="calc-value" id="sp-status">ÓPTIMA</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="sp-dish-note"></p>
+	</div>
+</div>
+
+<script>
+	const MONTH_MID_DOY = [15, 46, 75, 105, 135, 166, 196, 227, 258, 288, 319, 349];
+
+	interface SolarDish {
+		start: string;
+		boxTime: string;
+		cookitTime: string;
+		cookitOk: boolean;
+		tip: string;
+	}
+
+	const SOLAR_DISHES: Record<string, SolarDish> = {
+		arroz: {
+			start: '10:30',
+			boxTime: '1,5 – 2 h',
+			cookitTime: '2 – 2,5 h',
+			cookitOk: true,
+			tip: 'Usa 1,75 tazas de agua por taza de arroz en olla negra mate con tapa. No hace falta revolver y no se pega.',
+		},
+		pollo: {
+			start: '09:30 – 10:00',
+			boxTime: '2,5 – 3 h',
+			cookitTime: '3 – 3,5 h',
+			cookitOk: true,
+			tip: 'Corta en presas medianas; casi NO agregues agua (se cocina en su propio jugo). Excelente para dejar listo para el mediodía.',
+		},
+		lentejas: {
+			start: '09:00 – 09:30',
+			boxTime: '3 – 4 h',
+			cookitTime: '3,5 – 4,5 h',
+			cookitOk: true,
+			tip: 'Remoja 8–12 h antes. Para frijoles rojos secos, dales primero 15 min de hervor fuerte (desactiva fitohemaglutinina) y luego al horno solar.',
+		},
+		pan: {
+			start: '10:30 (precalentar 20 min)',
+			boxTime: '1 – 1,5 h',
+			cookitTime: 'No ideal (< 120 °C)',
+			cookitOk: false,
+			tip: 'El horneado requiere 125–150 °C estables: el Horno de Doble Caja con molde oscuro liviano da resultados excelentes; la CooKit suele quedarse justa de temperatura.',
+		},
+		agua: {
+			start: '10:00 – 14:00',
+			boxTime: '1 – 1,5 h',
+			cookitTime: '1,5 – 2 h',
+			cookitOk: true,
+			tip: 'No hace falta hervir a 100 °C: basta superar 65 °C por 6 minutos (verificado con termómetro o WAPI) para eliminar bacterias, virus y parásitos.',
+		},
+		verduras: {
+			start: '10:00',
+			boxTime: '2 – 2,5 h',
+			cookitTime: '2,5 – 3 h',
+			cookitOk: true,
+			tip: 'Trozos uniformes con apenas 2–3 cucharadas de agua (o aceite/sal en el horno de caja para asar).',
+		},
+	};
+
+	function updateSolarPlanner() {
+		const lat = parseFloat((document.getElementById('sp-city') as HTMLSelectElement)?.value || '-17.78');
+		const month = parseInt((document.getElementById('sp-month') as HTMLSelectElement)?.value || '6', 10);
+		const cooker = (document.getElementById('sp-cooker') as HTMLSelectElement)?.value || 'box';
+		const dishKey = (document.getElementById('sp-dish') as HTMLSelectElement)?.value || 'arroz';
+		const sky = (document.getElementById('sp-sky') as HTMLSelectElement)?.value || 'clear';
+
+		const doy = MONTH_MID_DOY[Math.max(0, Math.min(11, month - 1))];
+		// Declinación solar aproximada (grados, + Norte, - Sur)
+		const decl = 23.44 * Math.sin(((2 * Math.PI) / 365) * (doy - 81));
+		// Altura solar al mediodía
+		const diff = decl - lat; // >0: sol al Norte; <0: sol al Sur; ~0: cenit
+		const elev = Math.max(20, Math.min(90, Math.round(90 - Math.abs(diff))));
+
+		let dirLabel = 'Casi vertical (Cenit)';
+		if (diff > 5) dirLabel = 'Hacia el NORTE';
+		else if (diff < -5) dirLabel = 'Hacia el SUR';
+
+		// Ángulo óptimo de tapa reflectora abierta respecto a la horizontal del vidrio:
+		// Para reflejar rayo de elevación `elev` verticalmente hacia abajo en la caja: apertura desde horizontal ≈ 90° - (90° - elev)/2 = 45° + elev/2
+		// Con respecto al plano horizontal de la caja (90° = vertical, >90° = abierta hacia atrás):
+		const reflectorFromVert = Math.round((90 - elev) / 2);
+		const boxOpenAngle = Math.min(115, Math.max(65, 90 + (elev > 70 ? 12 : -reflectorFromVert)));
+		const angleLabel =
+			cooker === 'box'
+				? elev >= 78
+					? `~100°–110° (muy abierta)`
+					: `~${Math.round(45 + elev / 2)}°–${Math.min(95, Math.round(55 + elev / 2))}° (incl. al sol)`
+				: elev >= 75
+					? 'Solapa baja (posición verano)'
+					: 'Solapa alta (posición seca)';
+
+		const isDrySeason = month >= 5 && month <= 9;
+		const geoNote =
+			cooker === 'box'
+				? `${isDrySeason ? 'Época seca ideal en el Llano (alta radiación directa).' : 'Época húmeda/calurosa: aprovecha ventanas despejadas de 10:00–14:00.'} Regla visual infalible: mueve la varilla del reflector hasta que la luz reflejada ilumine justo el centro de tu olla negra. ${Math.abs(diff) <= 5 ? '¡Sol casi sobre tu cabeza! Incluso sin reflector la caja calienta muy fuerte.' : ''}`
+				: `${isDrySeason ? 'Época seca excelente para la CooKit.' : 'En meses de sol alto, baja la solapa delantera de la CooKit para que no haga sombra sobre la olla.'} Gira el panel cada 60–90 min para mantener la sombra centrada detrás del cartón.`;
+
+		const elevEl = document.getElementById('sp-elev');
+		const dirEl = document.getElementById('sp-dir');
+		const angleEl = document.getElementById('sp-angle');
+		const geoNoteEl = document.getElementById('sp-geo-note');
+
+		if (elevEl) elevEl.textContent = `${elev}°`;
+		if (dirEl) dirEl.textContent = dirLabel;
+		if (angleEl) angleEl.textContent = angleLabel;
+		if (geoNoteEl) geoNoteEl.textContent = geoNote;
+
+		const dish = SOLAR_DISHES[dishKey] || SOLAR_DISHES.arroz;
+		const startEl = document.getElementById('sp-start');
+		const timeEl = document.getElementById('sp-time');
+		const statusEl = document.getElementById('sp-status');
+		const dishNoteEl = document.getElementById('sp-dish-note');
+
+		if (startEl) startEl.textContent = dish.start;
+
+		if (sky === 'cloudy') {
+			if (timeEl) timeEl.textContent = 'No recomendado';
+			if (statusEl) {
+				statusEl.textContent = 'USAR RESPALDO';
+				statusEl.style.color = '#dc2626';
+			}
+			if (dishNoteEl) {
+				dishNoteEl.textContent =
+					'Sin sombra nítida (radiación difusa) la cocina solar no superará los 65 °C de forma segura. Activa tu Plan B para días de lluvia: hierve 5–15 min en Estufa Cohete / TLUD y termina en tu Olla Bruja.';
+			}
+			return;
+		}
+
+		if (cooker === 'cookit' && !dish.cookitOk) {
+			if (timeEl) timeEl.textContent = dish.cookitTime;
+			if (statusEl) {
+				statusEl.textContent = 'MEJOR HORNO CAJA';
+				statusEl.style.color = '#d97706';
+			}
+			if (dishNoteEl) dishNoteEl.textContent = dish.tip;
+			return;
+		}
+
+		const baseTime = cooker === 'box' ? dish.boxTime : dish.cookitTime;
+		if (sky === 'partly') {
+			if (timeEl) timeEl.textContent = `${baseTime} (+45 min)`;
+			if (statusEl) {
+				statusEl.textContent = cooker === 'box' ? 'MEDIA (VIGILAR)' : 'JUSTA';
+				statusEl.style.color = '#d97706';
+			}
+			if (dishNoteEl) {
+				dishNoteEl.textContent =
+					`${dish.tip} Con nubes pasajeras, el Horno de Caja retiene mucho mejor el calor que la CooKit. Si se nubla fuerte después de hervir, pasa la olla de inmediato a tu Olla Bruja para terminar sin perder temperatura.`;
+			}
+		} else {
+			if (timeEl) timeEl.textContent = baseTime;
+			if (statusEl) {
+				statusEl.textContent = 'ÓPTIMA (0 GAS)';
+				statusEl.style.color = '#15803d';
+			}
+			if (dishNoteEl) {
+				dishNoteEl.textContent = `${dish.tip} Bono híbrido: si terminas a las 13:00 y pasas la olla tapada a tu Olla Bruja, tendrás comida caliente hasta las 17:00–19:00 con 0 gas.`;
+			}
+		}
+	}
+
+	['sp-city', 'sp-month', 'sp-cooker', 'sp-dish', 'sp-sky'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateSolarPlanner);
+		el?.addEventListener('input', updateSolarPlanner);
+	});
+	updateSolarPlanner();
+</script>
+
+<style>
+	.solar-planner h4 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1rem;
+		color: var(--sl-color-white);
+	}
+	.planner-divider {
+		border: 0;
+		border-top: 1px solid var(--sl-color-gray-5);
+		margin: 1.35rem 0;
+	}
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.08rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.48;
+	}
+</style>

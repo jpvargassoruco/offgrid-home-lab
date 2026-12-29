@@ -339,5 +339,71 @@
     "boliviaNoteEs": "Solución 100% segura y fácil: remoja los porotos/frijoles 8–12 horas, bota el agua de remojo, pon agua limpia y hiérvelos con fuerza al menos 15–20 minutos antes de meter la olla a la olla bruja.",
     "simpleEn": "A natural toxin in raw red/kidney beans deactivated completely by soaking, discarding soak water, and vigorously boiling at 100 °C for at least 10–15 minutes before slow thermal retention.",
     "related": ["zona-peligro-alimentos", "olla-bruja"]
+  },
+  {
+    "id": "cocina-solar-panel",
+    "termEs": "Cocina Solar de Panel (Tipo CooKit)",
+    "termEn": "Panel Solar Cooker (CooKit)",
+    "category": "cooking",
+    "simpleEs": "Cocina solar plegable hecha de un solo cartón forrado con aluminio o Mylar que se dobla en forma de flor/abanico para reflejar luz solar hacia una olla negra metida dentro de una bolsa transparente de hornear.",
+    "analogyEs": "Es como un parasol reflectante de parabrisas de auto doblado alrededor de tu olla para concentrar varios soles a la vez.",
+    "boliviaNoteEs": "Cuesta menos de 30 Bs hacerla en 1 hora con cartón reciclado y alcanza 95–125 °C: ideal para arroz, sopas, pollo y pasteurizar agua en días despejados de Santa Cruz, Beni y Pando.",
+    "simpleEn": "A low-cost foldable cardboard-and-foil reflector panel that concentrates sunlight onto a dark pot inside a clear oven bag (95–125 °C).",
+    "related": ["horno-solar", "bolsa-hornear-pead", "mylar", "pasteurizacion-solar"]
+  },
+  {
+    "id": "cocina-solar-parabolica",
+    "termEs": "Cocina Solar Parabólica",
+    "termEn": "Parabolic Solar Cooker",
+    "category": "cooking",
+    "simpleEs": "Antena curva metálica altamente reflectante que concentra toda la luz solar en un solo punto focal muy pequeño, alcanzando 180–260 °C (capaz de freír y hervir agua muy rápido).",
+    "analogyEs": "Es como una lupa gigante hecha de espejos: concentra muchísima energía en un punto, por eso calienta tan rápido como una hornalla fuerte.",
+    "boliviaNoteEs": "Aunque es muy rápida, exige girarla cada 15–20 min, usar gafas oscuras para no dañar la vista con el brillo y cuidar niños/mascotas. Para empezar en casa suele convenir antes una CooKit o un Horno de Caja.",
+    "simpleEn": "A curved mirrored dish that focuses sunlight into a tight focal point (180–260 °C) for rapid boiling and frying, requiring frequent tracking and eye protection.",
+    "related": ["horno-solar", "cocina-solar-panel", "radiacion-directa-difusa"]
+  },
+  {
+    "id": "latitud-altura-solar",
+    "termEs": "Altura Solar y Latitud (11°–18° S en el Llano)",
+    "termEn": "Solar Altitude & Latitude (11°–18° S Bolivia Lowlands)",
+    "category": "solar",
+    "simpleEs": "La altura solar es el ángulo con que el sol se eleva sobre el horizonte al mediodía. Como el Llano boliviano está en zona tropical del hemisferio sur (entre 11° S en Cobija y 17,8° S en Santa Cruz), el sol pasa hacia el Norte de abril a septiembre y casi vertical (o ligeramente al Sur) en noviembre–enero.",
+    "analogyEs": "El sol no cruza el cielo siempre por el mismo camino: en invierno se inclina hacia el Norte como un foco bajo; en verano sube justo encima de tu cabeza.",
+    "boliviaNoteEs": "Por eso en época seca (May–Sep) debes apuntar tu cocina solar al Norte e inclinar el reflector; en verano (Nov–Ene) el sol entra casi vertical y la tapa reflectora se abre más.",
+    "simpleEn": "The sun's elevation angle above the horizon; across Bolivia's tropical lowlands (11°–18° S), noon sun sits to the North in May–Sep and nearly overhead/South in Nov–Jan.",
+    "related": ["horno-solar", "cocina-solar-panel", "radiacion-directa-difusa"]
+  },
+  {
+    "id": "radiacion-directa-difusa",
+    "termEs": "Radiación Solar Directa vs Difusa",
+    "termEn": "Direct vs Diffuse Solar Radiation",
+    "category": "solar",
+    "simpleEs": "La radiación directa llega en línea recta desde el sol sin chocar con nubes (proyecta sombras nítidas en el suelo); la radiación difusa es la luz dispersada por nubes o humo que llega desde todo el cielo sin formar sombra clara.",
+    "analogyEs": "La radiación directa es como una linterna enfocada; la difusa es como la luz suave de una pantalla blanca nublada.",
+    "boliviaNoteEs": "Las cocinas solares necesitan radiación directa (regla rápida: si tu mano sobre el suelo NO hace sombra nítida, el horno solar no alcanzará temperatura de cocción y conviene usar tu estufa cohete/TLUD).",
+    "simpleEn": "Direct sunlight casts crisp shadows and powers solar cookers effectively; diffuse light through clouds or smoke scatters energy and prevents reflectors from focusing heat.",
+    "related": ["horno-solar", "cocina-solar-panel", "latitud-altura-solar"]
+  },
+  {
+    "id": "bolsa-hornear-pead",
+    "termEs": "Bolsa de Hornear / Campana Transparente (en CooKit)",
+    "termEn": "Oven Bag / Transparent Enclosure (Panel Cooker)",
+    "category": "cooking",
+    "simpleEs": "Bolsa transparente resistente al calor (bolsa de hornear para pollo de supermercado o polipropileno/polietileno de alta densidad) que envuelve la olla negra en una cocina de panel para crear un mini efecto invernadero y bloquear el viento.",
+    "analogyEs": "Es la 'ventana de vidrio' liviana de la cocina CooKit: sin ella, cualquier brisa del patio enfría la olla más rápido de lo que el sol la calienta.",
+    "boliviaNoteEs": "Las bolsas para hornear pavo/pollo (resisten hasta 200 °C) se consiguen en supermercados por 5–15 Bs y duran 15–30 usos; alternativa permanente sin plástico: un bol o fuente grande de vidrio Pyrex transparente invertido sobre la olla.",
+    "simpleEn": "A heat-resistant clear oven bag (or inverted glass bowl) surrounding the dark pot in a panel cooker to trap infrared heat and block wind.",
+    "related": ["cocina-solar-panel", "efecto-invernadero", "conveccion"]
+  },
+  {
+    "id": "wapi",
+    "termEs": "WAPI (Indicador de Pasteurización de Agua)",
+    "termEn": "WAPI (Water Pasteurization Indicator)",
+    "category": "safety",
+    "simpleEs": "Pequeño tubito transparente reutilizable que contiene una cera especial con punto de fusión a 65–69 °C. Se cuelga dentro del recipiente de agua al sol: cuando la cera se derrite y cae al fondo, confirma que el agua ya fue pasteurizada con seguridad.",
+    "analogyEs": "Es un 'termómetro mecánico sin pilas' que nunca se descalibra: si la cera bajó, el agua ya está libre de patógenos.",
+    "boliviaNoteEs": "Si no tienes WAPI comercial, un termómetro digital de cocina (~35 Bs) cumple la misma función verificando que el agua supere 65 °C por al menos 6 minutos.",
+    "simpleEn": "A simple battery-free wax tube placed in solar-heated water; once the wax melts at ~65–69 °C, the water is safely pasteurized.",
+    "related": ["pasteurizacion-solar", "horno-solar", "zona-peligro-alimentos"]
   }
 ]

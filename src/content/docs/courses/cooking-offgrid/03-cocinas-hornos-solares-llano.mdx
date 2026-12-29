@@ -1,0 +1,150 @@
+---
+title: "Lección 03: Cocinas y Hornos Solares para el Llano Boliviano"
+description: Geometría solar para latitudes 11°–18° S, comparativa CooKit vs Horno de Caja vs Parabólica, materiales de ferretería en Bolivia, simulador interactivo, recetas sin quemar y pasteurización de agua.
+sidebar:
+  label: "03. Cocinas y Hornos Solares"
+  order: 3
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import SolarCookingDiagrams from '../../../../components/diagrams/SolarCookingDiagrams.astro';
+import SolarCookerPlanner from '../../../../components/SolarCookerPlanner.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 03 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Práctica DIY:** Armar una CooKit (`< 30 Bs`) o Horno de Doble Caja (`< 250 Bs`) + prueba `LAB-004`.
+
+> **Por qué la Capa 2 de tu matriz es el Sol:** Entre **mayo y septiembre (época seca)**, Santa Cruz, Beni y Pando disfrutan de cientos de horas de sol directo intenso justo al mediodía. Una cocina solar convierte ese sol en **almuerzos completos y agua pasteurizada a costo 0 Bs de combustible** y —igual que la olla bruja— **saca el calor afuera al patio** en lugar de calentar tu casa.
+
+---
+
+## 1. Los 3 tipos de cocina solar: cuál conviene para una casa en el Llano
+
+No todas las cocinas solares sirven para lo mismo. Antes de gastar tiempo o dinero, compara las tres familias principales:
+
+<SolarCookingDiagrams diagram="solar-types-compare" />
+
+| Tipo de cocina solar | Rango térmico | Costo DIY (Bolivia) | ¿Quema la comida? | Frecuencia de giro | Mejor uso en casa con patio |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **1. <Term id="cocina-solar-panel">Panel (CooKit)</Term>** | 95 – 125 °C | **10 – 30 Bs** | No | Cada 1 – 1,5 h | Primer prototipo inmediato, arroz, pollo, sopas y pasteurizar agua. |
+| **2. <Term id="horno-solar">Horno de Doble Caja</Term>** | 110 – 150 °C | **100 – 250 Bs** | No | Cada 45 – 60 min *(opcional)* | **Uso diario principal**, guisos, legumbres, verduras asadas y hornear pan/queques. |
+| **3. <Term id="cocina-solar-parabolica">Parabólica</Term>** | 180 – 260 °C | 400 – 900 Bs *(comercial/taller)* | **Sí** (como fuego alto) | Cada 15 – 20 min | Hervir muy rápido y freír (exige gafas oscuras UV y vigilancia constante). |
+
+> **Recomendación para empezar sin frustración:** construye primero una **CooKit de cartón (`< 30 Bs`, 1 hora)** para medir cuántas horas de sol limpio tiene tu patio; luego arma el **Horno de Doble Caja (`100–250 Bs`)** como equipo durable de uso diario.
+
+---
+
+## 2. Geometría solar en Bolivia (Latitudes 11°–18° S): por qué cambia el ángulo
+
+Muchos tutoriales de internet están pensados para Europa o Estados Unidos, donde el sol **siempre** está al Sur. En el Llano boliviano estamos dentro del **Trópico (11° S en Cobija, 14,8° S en Trinidad, 17,8° S en Santa Cruz)**, y eso cambia el comportamiento del sol dos veces al año:
+
+<SolarCookingDiagrams diagram="bolivia-sun-angles" />
+
+1. **Época seca / Invierno (Mayo – Septiembre):** el sol cruza inclinado hacia el **NORTE** (altura de **49° a 56°** al mediodía). Es la **mejor temporada** del año en el Llano porque el cielo está despejado y el reflector atrapa mucha luz adicional apuntando al Norte.
+2. **Equinoccios (Marzo y Septiembre):** el sol pasa alto hacia el **NORTE** (**72° a 79°**).
+3. **Verano / Lluvias (Noviembre – Enero):** el sol pasa **casi vertical sobre tu cabeza (80°–90°)** e incluso ligeramente hacia el **SUR** en Beni y Pando. En los días despejados de verano el reflector del horno de caja debe abrirse más (`~100°–110°`), y en la CooKit la solapa frontal se baja para no hacer sombra sobre la olla.
+
+### La regla infalible de los 3 segundos (sin brújula ni transportador)
+
+- **Regla de la sombra (¿sirve hoy el sol?):** Pon tu mano abierta a 20 cm del suelo. Si proyecta una **sombra nítida de bordes definidos**, hay buena <Term id="radiacion-directa-difusa">radiación directa</Term> y tu cocina solar funcionará perfecto. Si la sombra es borrosa o invisible (cielo cubierto o humo denso de chaqueo), la luz es difusa: usa tu respaldo de biomasa + <Term id="olla-bruja">olla bruja</Term>.
+- **Regla del brillo (ajuste del reflector):** Mueve la tapa reflectora arriba o abajo hasta ver que la mancha de luz reflejada cae **justo en el centro de tu olla negra**. No necesitas medir grados exactos.
+
+---
+
+## 3. Simulador interactivo: ángulos de tu ciudad y planificador de almuerzo
+
+Selecciona tu ciudad del Llano, el mes y tu equipo para ver la altura solar exacta, la orientación y los tiempos estimados (100% offline):
+
+<SolarCookerPlanner />
+
+---
+
+## 4. Ciencia de materiales locales (Ferretería y Vidriería en Bolivia)
+
+El 80% de los fallos en hornos solares caseros ocurre por elegir mal uno de estos cuatro materiales:
+
+| Componente | Lo que SÍ funciona (Bolivia) | Error común que arruina el horno |
+| :--- | :--- | :--- |
+| **Olla de cocción** | **Olla negra mate delgada** (enlozado negro, hierro fino o aluminio pintado **solo por fuera** con pintura negra mate de alta temperatura). | Olla de acero inoxidable brillante o aluminio pulido: refleja más del 60% de la luz solar en vez de absorberla. |
+| **Barrera transparente (<Term id="efecto-invernadero">efecto invernadero</Term>)** | **Horno de caja:** vidrio común de ventana de **4 mm** (~35–50 Bs en vidriería). **CooKit:** <Term id="bolsa-hornear-pead">bolsa de hornear pollo</Term> (200 °C) o bol Pyrex invertido. | Plástico fino de mercado o film de cocina: se derrite, se nubla con el vapor o deja escapar el calor infrarrojo. |
+| **Aislamiento (solo Horno de Caja)** | **Cartón corrugado en capas**, papel periódico bien arrugado, fibra de algodón o paja muy seca (`6–7 cm`). | **Plastoformo (EPS) tocando la cámara caliente:** a 120–145 °C se derrite, se encoge y libera gases tóxicos hacia la comida. |
+| **Reflector** | Papel aluminio grueso pegado **muy liso** (lado brillante afuera) o lámina de <Term id="mylar">Mylar</Term> (manta de emergencia). | Aluminio arrugado (dispersa la luz en todas direcciones) o espejos de vidrio pesados que se quiebran y sobrepesan la tapa. |
+
+> **Curado seguro de pintura negra:** Si pintas el exterior de una olla o la bandeja del horno con pintura en aerosol negra mate de alta temperatura (fácil de hallar en ferreterías para escapes/parrillas), **déjala secar al sol y caliéntala vacía 2 horas en el horno solar** antes del primer uso para que se evapore todo olor a solvente.
+
+---
+
+## 5. Recetas sin quemar, pasteurización de agua y el "Combo Ganador"
+
+Como una cocina solar de panel o caja trabaja entre **95 °C y 145 °C** (nunca a 400 °C como una llama de <Term id="glp">GLP</Term>), ocurre algo extraordinario: **la comida no se pega ni se quema** aunque la dejes 30 minutos de más, y conserva mejor las vitaminas.
+
+### Reglas de cocina solar
+
+- **Reduce el agua un 20–30%:** en carnes, pollo y verduras prácticamente no agregues líquido (se cocinan en su propio jugo). En arroz usa `1,75` tazas de agua por taza de arroz.
+- **Trozos uniformes y medianos:** corta papas, yucas y carnes en cubos de 3–4 cm para que todo termine a la vez.
+- **Saca la comida temprano:** pon la olla al sol entre **09:30 y 10:30** para almorzar puntual a las **12:30–13:30**.
+- **Nunca abras para revolver:** mira a través del vidrio o la bolsa transparente.
+
+### Tabla de tiempos (Sol despejado en el Llano)
+
+| Preparación | CooKit Panel (`95–125 °C`) | Horno de Caja (`110–150 °C`) | Nota técnica / seguridad |
+| :--- | :--- | :--- | :--- |
+| **Arroz graneado** | 2 – 2,5 h | 1,5 – 2 h | Olla negra tapada; 1,75 tazas agua/taza arroz. |
+| **Pollo / carne con verduras** | 3 – 3,5 h | 2,5 – 3 h | Sin agua extra; verificar `> 75 °C` al centro. |
+| **Lentejas remojadas (2 h)** | 3 – 3,5 h | 2,5 – 3 h | Cubrir apenas 1,5 dedos con agua. |
+| **Frijoles / porotos (remojados 12 h)** | 4 h *(hervir 15 min antes)* | 3 – 4 h *(hervir 15 min antes)* | Hervor previo obligatorio para desactivar <Term id="fitohemaglutinina">fitohemaglutinina</Term>. |
+| **Pan casero / queque / torta** | No ideal | **1 – 1,5 h** | Precalentar el horno 20 min; usar molde oscuro liviano. |
+| **<Term id="pasteurizacion-solar">Pasteurización de agua (3 L)</Term>** | 1,5 – 2 h | 1 – 1,5 h | Basta superar **65 °C por 6 min** (verificar con termómetro o <Term id="wapi">WAPI</Term>). |
+
+### El Combo Ganador del Llano: Horno Solar + Olla Bruja (Cena caliente a 0 Bs)
+
+La gran debilidad de cocinar con sol es: *"¿y cómo ceno de noche?"*. La solución híbrida es inmediata:
+
+1. Almuerzas con comida cocinada al sol entre las **10:00 y 12:30** — prepara el **doble de porción** (o mete una segunda olla de sopa/guiso de **12:30 a 15:00** mientras el sol sigue fuerte).
+2. A las **15:00**, saca la olla hirviendo (`~95–99 °C`) del horno solar con guantes y **pásala sin destapar directamente a tu <Term id="olla-bruja">Olla Bruja</Term>** (Lección 02).
+3. A las **19:00–20:00** tendrás la cena lista y sobre **70 °C** sin haber encendido ni un fósforo en todo el día.
+
+---
+
+## 6. Tus 2 Guías DIY Offline + Práctica de Laboratorio (`LAB-004`)
+
+Elige con cuál empezar esta misma semana usando las guías paso a paso integradas en tu Compendio:
+
+- **Opción 1 (Inicio inmediato, 1 hora, `< 30 Bs`):** **[Guía DIY: Cocina Solar de Panel CooKit (100% Offline)](/offgrid-home-lab/compendium/diy-cocina-solar-cookit/)**
+- **Opción 2 (Equipo diario + horneado, 1 tarde, `100–250 Bs`):** **[Guía DIY: Horno Solar de Doble Caja (100% Offline)](/offgrid-home-lab/compendium/diy-horno-solar-caja/)**
+
+### Práctica de laboratorio (`LAB-004`): curva solar en tu patio
+
+Registra tu primera prueba en un día despejado en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/):
+
+1. Anota **fecha, ciudad, hora de inicio y temperatura ambiente** del patio.
+2. Mide la temperatura en vacío (en Horno de Caja) o de **1 litro de agua en olla negra tapada** cada **30 minutos** (`0 min`, `30 min`, `60 min`, `90 min`, `120 min`).
+3. **Umbral de éxito:**
+   - **CooKit:** 1 L de agua `≥ 85 °C` en 60–90 min (y `≥ 65 °C` para pasteurización en `< 45 min`).
+   - **Horno de Doble Caja:** temperatura interior en vacío `≥ 115 °C` en 45 min (y 1 L de agua hirviendo en 60–90 min).
+4. **Seguridad alimentaria:** si se nubla fuerte a mitad de una carne/guiso y la olla no supera los **65 °C** dentro de las primeras 2 horas (<Term id="zona-peligro-alimentos">zona de peligro 5–60 °C</Term>), pásala de inmediato a tu respaldo de biomasa o cocina.
+
+> **Próximo paso en el curso:** Con la **Olla Bruja (Lección 02)** y la **Cocción Solar (Lección 03)** ya cubres gran parte del año seco con cero combustible. En la **Lección 04** abordaremos la **Capa 3 indispensable para las semanas de lluvia del Llano (Nov–Mar)**: **Estufas Cohete (Rocket) y Gasificadoras TLUD sin humo para patio**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'horno-solar',
+		'cocina-solar-panel',
+		'cocina-solar-parabolica',
+		'efecto-invernadero',
+		'mylar',
+		'bolsa-hornear-pead',
+		'latitud-altura-solar',
+		'radiacion-directa-difusa',
+		'pasteurizacion-solar',
+		'wapi',
+		'olla-bruja',
+		'glp',
+		'zona-peligro-alimentos',
+		'fitohemaglutinina',
+	]}
+/>

@@ -36,6 +36,24 @@
     "summaryEn": "Dimensioned DIY blueprint (52×52×30 cm), local hardware materials, 6 build steps, 110–145 °C test, solar orientation for Bolivia, and solar water pasteurization. 100% offline."
   },
   {
+    "id": "local-diy-cocina-solar-cookit",
+    "title": "Guía DIY: Cocina Solar de Panel CooKit (< 30 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-cocina-solar-cookit/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": ["es"],
+    "category": "cooking",
+    "subtopics": ["diy", "cookit", "cocina-solar", "panel", "pasteurizacion", "imprimible"],
+    "format": "Guía DIY + Patrón SVG 90×120 cm + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Patrón de corte en 1 solo cartón (90×120 cm), materiales reciclados (< 30 Bs), armado en 1 hora con bolsa de hornear o bol Pyrex y prueba de 95–125 °C en el Llano. 100% offline.",
+    "summaryEn": "Single-cardboard cutting pattern (90×120 cm), < 30 Bs recycled materials, 1-hour build using an oven bag or inverted Pyrex bowl, and 95–125 °C patio test. 100% offline."
+  },
+  {
     "id": "local-diy-estufa-cohete-ladrillo",
     "title": "Guía DIY: Estufa Cohete de 16 Ladrillos (Sin Soldadura, < 150 Bs)",
     "organization": "Off-Grid Home Lab (Guía Local)",
