@@ -1,6 +1,6 @@
 ---
 title: Compendio y Base de Datos de Recursos Gratuitos
-description: Catálogo filtrable de manuales open-source, wikis técnicas, simuladores solares y normativa boliviana en Español e Inglés.
+description: Guías DIY autocontenidas disponibles 100% offline y directorio de enlaces profundos verificados (ES/EN) para profundizar con internet.
 sidebar:
   label: Catálogo Interactivo (ES/EN)
   order: 1
@@ -8,20 +8,23 @@ sidebar:
 
 import CompendiumCatalog from '../../../components/CompendiumCatalog.astro';
 
-Esta base de datos se alimenta directamente de `src/data/compendium.json` en el repositorio. Todos los recursos listados son **100% gratuitos**, abiertos o de acceso público, seleccionados por su valor técnico real para **autosustentabilidad en el Llano boliviano**.
+El Compendio funciona en **dos capas claramente diferenciadas** para evitar confusiones cuando no hay internet:
+
+1. **`✅ Disponible Offline (Local)`:** Guías DIY paso a paso, investigaciones y glosario integrados **directamente dentro de este repositorio**. Funcionan sin internet y puedes imprimirlos a PDF para tu Biblioteca física.
+2. **`🌐 Enlace externo (Internet)`:** Enlaces **profundos verificados (HTTP 200)** que llevan directo al artículo, manual o PDF específico (nunca a portadas genéricas). Sirven para profundizar mientras tengas internet y para ir sintetizando el mejor conocimiento técnico hacia nuestras guías locales offline.
 
 <CompendiumCatalog lang="es" />
 
 ---
 
-## Cómo agregar nuevas fuentes al Compendio
+## Cómo mantener los enlaces siempre sanos
 
-1. Abre un GitHub Issue con la plantilla **Fuente para el Compendio** (`[Compendium]: ...`).
-2. Agrega la entrada siguiendo el esquema de `src/data/compendium.json`:
-   - `id`, `title`, `organization`, `url`
-   - `languages`: `["es"]`, `["en"]` o `["en", "es"]`
-   - `category`: `cooking` | `biogas` | `solar` | `bolivia` | `resilience`
-   - `llanoRelevance`: `high` | `medium` | `low`
-   - `offlineFriendly`: `true` | `false`
-   - `summaryEs` y `summaryEn`
-3. Verifica con `npm run build` y haz push; la página se actualiza automáticamente en GitHub Pages.
+Antes de publicar nuevas fuentes en `src/data/compendium.json`, ejecuta el validador automático incluido en el proyecto:
+
+```bash
+# Validar esquema JSON y rutas internas
+npm run check:compendium
+
+# Verificar además que todos los enlaces externos respondan HTTP 200
+npm run check:links
+```

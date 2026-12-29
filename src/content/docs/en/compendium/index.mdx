@@ -1,6 +1,6 @@
 ---
 title: Open Compendium & Free Resource Database
-description: Filterable catalog of open-source manuals, solar tools, and clean-cooking blueprints in English and Spanish.
+description: Self-contained offline DIY guides plus verified HTTP-200 deep links to open manuals and solar tools in English and Spanish.
 sidebar:
   label: Interactive Catalog (ES/EN)
   order: 1
@@ -8,6 +8,9 @@ sidebar:
 
 import CompendiumCatalog from '../../../../components/CompendiumCatalog.astro';
 
-Powered directly by `src/data/compendium.json`. Every listed source is **100% free** and selected for practical household resilience in Bolivia's tropical lowlands.
+This Compendium separates resources honestly into **two layers**:
+
+1. **`✅ Available Offline (Local)`:** DIY build guides, research notes, and glossary living directly inside this repository (100% usable without internet and printable to PDF).
+2. **`🌐 External Link (Internet)`:** Verified HTTP-200 deep links pointing directly to specific manuals, blueprints, or calculators (never generic homepages) for deeper online study.
 
 <CompendiumCatalog lang="en" />

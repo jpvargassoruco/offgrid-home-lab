@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Validate compendium schema
+        run: npm run check:compendium
+
       - name: Build Astro Starlight site
         run: npm run build
 

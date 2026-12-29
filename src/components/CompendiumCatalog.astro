@@ -16,19 +16,36 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 	bolivia: { es: 'Contexto Bolivia', en: 'Bolivia Context' },
 	resilience: { es: 'Resiliencia / Baja Tech', en: 'Resilience / Low-Tech' },
 };
+
+const offlineCount = sources.filter((s) => s.availability === 'offline-local').length;
+const onlineCount = sources.filter((s) => s.availability === 'online-external').length;
 ---
 
 <div class="compendium-app" data-lang={lang}>
+	<div class="compendium-legend">
+		<span class="legend-item legend-offline">
+			✅ <strong>{offlineCount}</strong> {isEn ? 'Available Offline (built into this site)' : 'Disponibles Offline (integrados aquí)'}
+		</span>
+		<span class="legend-item legend-online">
+			🌐 <strong>{onlineCount}</strong> {isEn ? 'Verified external deep links (requires internet)' : 'Enlaces externos verificados (requieren internet)'}
+		</span>
+	</div>
+
 	<div class="compendium-controls">
 		<input
 			type="search"
 			id="comp-search"
 			class="comp-input"
 			placeholder={isEn
-				? 'Search manuals, topics (e.g. biogas, rocket stove, Bolivia)...'
-				: 'Buscar manuales, temas (ej. biogás, olla bruja, Bolivia)...'}
+				? 'Search DIY guides, manuals (e.g. haybox, TLUD, biogas)...'
+				: 'Buscar guías DIY, manuales (ej. olla bruja, TLUD, biogás)...'}
 			aria-label={isEn ? 'Search compendium' : 'Buscar en el compendio'}
 		/>
+		<select id="comp-availability" class="comp-select" aria-label={isEn ? 'Availability' : 'Disponibilidad'}>
+			<option value="all">{isEn ? 'Offline + External' : 'Offline + Externos'}</option>
+			<option value="offline-local">{isEn ? '✅ Offline Only (Local)' : '✅ Solo Offline (Local)'}</option>
+			<option value="online-external">{isEn ? '🌐 External Only (Internet)' : '🌐 Solo Externos (Internet)'}</option>
+		</select>
 		<select id="comp-category" class="comp-select" aria-label={isEn ? 'Category' : 'Categoría'}>
 			{
 				Object.entries(categoryLabels).map(([key, labels]) => (
@@ -37,7 +54,7 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 			}
 		</select>
 		<select id="comp-language" class="comp-select" aria-label={isEn ? 'Language' : 'Idioma'}>
-			<option value="all">{isEn ? 'ES + EN' : 'ES + EN'}</option>
+			<option value="all">ES + EN</option>
 			<option value="es">Español</option>
 			<option value="en">English</option>
 		</select>
@@ -49,48 +66,73 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 
 	<div class="comp-grid" id="comp-grid">
 		{
-			sources.map((item) => (
-				<article
-					class="comp-card"
-					data-category={item.category}
-					data-languages={item.languages.join(',')}
-					data-search={`${item.title} ${item.organization} ${item.summaryEs} ${item.summaryEn} ${item.subtopics.join(' ')}`.toLowerCase()}
-				>
-					<div class="comp-card-header">
-						<span class="comp-badge comp-badge-cat">
-							{categoryLabels[item.category]?.[lang] ?? item.category}
-						</span>
-						<span class="comp-badge comp-badge-lang">
-							{item.languages.map((l) => l.toUpperCase()).join(' / ')}
-						</span>
-						{item.offlineFriendly && (
-							<span class="comp-badge comp-badge-offline">
-								{isEn ? 'Offline-friendly' : 'Archivable offline'}
+			sources.map((item) => {
+				const isLocal = item.availability === 'offline-local';
+				return (
+					<article
+						class={`comp-card ${isLocal ? 'comp-card-local' : ''}`}
+						data-category={item.category}
+						data-availability={item.availability}
+						data-languages={item.languages.join(',')}
+						data-search={`${item.title} ${item.organization} ${item.summaryEs} ${item.summaryEn} ${item.subtopics.join(' ')}`.toLowerCase()}
+					>
+						<div class="comp-card-header">
+							{isLocal ? (
+								<span class="comp-badge comp-badge-offline">
+									✅ {isEn ? 'Available Offline (Local)' : 'Disponible Offline (Local)'}
+								</span>
+							) : (
+								<span class="comp-badge comp-badge-online">
+									🌐 {isEn ? 'External Link (Internet)' : 'Enlace externo (Internet)'}
+								</span>
+							)}
+							<span class="comp-badge comp-badge-cat">
+								{categoryLabels[item.category]?.[lang] ?? item.category}
 							</span>
-						)}
-					</div>
-					<h3 class="comp-title">
-						<a href={item.url} target="_blank" rel="noopener noreferrer">
-							{item.title} ↗
-						</a>
-					</h3>
-					<p class="comp-meta">
-						<strong>{item.organization}</strong> · {item.format}
-					</p>
-					<p class="comp-summary">{isEn ? item.summaryEn : item.summaryEs}</p>
-					<div class="comp-tags">
-						{item.subtopics.map((tag) => (
-							<span class="comp-tag">#{tag}</span>
-						))}
-					</div>
-				</article>
-			))
+							<span class="comp-badge comp-badge-lang">
+								{item.languages.map((l) => l.toUpperCase()).join(' / ')}
+							</span>
+							{item.downloadablePdf && (
+								<span class="comp-badge comp-badge-pdf">
+									📥 {isEn ? 'PDF Download' : 'PDF descargable'}
+								</span>
+							)}
+						</div>
+						<h3 class="comp-title">
+							{item.isInternal ? (
+								<a href={item.url}>{item.title} →</a>
+							) : (
+								<a href={item.url} target="_blank" rel="noopener noreferrer">
+									{item.title} ↗
+								</a>
+							)}
+						</h3>
+						<p class="comp-meta">
+							<strong>{item.organization}</strong> · {item.format}
+						</p>
+						<p class="comp-summary">{isEn ? item.summaryEn : item.summaryEs}</p>
+						<div class="comp-footer">
+							<div class="comp-tags">
+								{item.subtopics.map((tag) => (
+									<span class="comp-tag">#{tag}</span>
+								))}
+							</div>
+							{!item.isInternal && (
+								<span class="comp-verified">
+									{isEn ? `Verified HTTP 200: ${item.verifiedAt}` : `Link verificado: ${item.verifiedAt}`}
+								</span>
+							)}
+						</div>
+					</article>
+				);
+			})
 		}
 	</div>
 </div>
 
 <script>
 	const searchInput = document.getElementById('comp-search') as HTMLInputElement | null;
+	const availSelect = document.getElementById('comp-availability') as HTMLSelectElement | null;
 	const catSelect = document.getElementById('comp-category') as HTMLSelectElement | null;
 	const langSelect = document.getElementById('comp-language') as HTMLSelectElement | null;
 	const grid = document.getElementById('comp-grid');
@@ -101,21 +143,24 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 	function applyFilters() {
 		if (!grid) return;
 		const query = (searchInput?.value || '').trim().toLowerCase();
+		const avail = availSelect?.value || 'all';
 		const cat = catSelect?.value || 'all';
 		const lang = langSelect?.value || 'all';
 		const cards = Array.from(grid.querySelectorAll<HTMLElement>('.comp-card'));
 		let visible = 0;
 
 		for (const card of cards) {
+			const cardAvail = card.dataset.availability || '';
 			const cardCat = card.dataset.category || '';
 			const cardLangs = (card.dataset.languages || '').split(',');
 			const cardSearch = card.dataset.search || '';
 
+			const matchesAvail = avail === 'all' || cardAvail === avail;
 			const matchesCat = cat === 'all' || cardCat === cat;
 			const matchesLang = lang === 'all' || cardLangs.includes(lang);
 			const matchesQuery = !query || cardSearch.includes(query);
 
-			const show = matchesCat && matchesLang && matchesQuery;
+			const show = matchesAvail && matchesCat && matchesLang && matchesQuery;
 			card.style.display = show ? '' : 'none';
 			if (show) visible++;
 		}
@@ -128,42 +173,59 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 	}
 
 	searchInput?.addEventListener('input', applyFilters);
+	availSelect?.addEventListener('change', applyFilters);
 	catSelect?.addEventListener('change', applyFilters);
 	langSelect?.addEventListener('change', applyFilters);
 </script>
 
 <style>
 	.compendium-app {
-		margin-top: 1.5rem;
+		margin-top: 1.25rem;
+	}
+	.compendium-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-bottom: 1rem;
+		font-size: 0.86rem;
+	}
+	.legend-item {
+		padding: 0.35rem 0.7rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+	}
+	.legend-offline {
+		border-color: var(--sl-color-green);
 	}
 	.compendium-controls {
 		display: grid;
-		grid-template-columns: 1fr auto auto;
-		gap: 0.75rem;
+		grid-template-columns: 1fr auto auto auto;
+		gap: 0.65rem;
 		margin-bottom: 1rem;
 	}
-	@media (max-width: 720px) {
+	@media (max-width: 860px) {
 		.compendium-controls {
 			grid-template-columns: 1fr;
 		}
 	}
 	.comp-input,
 	.comp-select {
-		padding: 0.6rem 0.85rem;
+		padding: 0.55rem 0.8rem;
 		border-radius: 0.5rem;
 		border: 1px solid var(--sl-color-gray-5);
 		background: var(--sl-color-bg);
 		color: var(--sl-color-text);
-		font-size: 0.95rem;
+		font-size: 0.92rem;
 	}
 	.comp-count {
-		font-size: 0.9rem;
+		font-size: 0.88rem;
 		color: var(--sl-color-gray-3);
 		margin-bottom: 1rem;
 	}
 	.comp-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
 		gap: 1rem;
 	}
 	.comp-card {
@@ -174,6 +236,9 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 		display: flex;
 		flex-direction: column;
 		gap: 0.55rem;
+	}
+	.comp-card-local {
+		border-color: var(--sl-color-green);
 	}
 	.comp-card-header {
 		display: flex;
@@ -187,18 +252,28 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 		border-radius: 999px;
 		border: 1px solid var(--sl-color-gray-5);
 	}
+	.comp-badge-offline {
+		background: color-mix(in srgb, var(--sl-color-green) 16%, transparent);
+		color: var(--sl-color-green-high);
+		border-color: var(--sl-color-green);
+	}
+	.comp-badge-online {
+		background: color-mix(in srgb, var(--sl-color-gray-4) 14%, transparent);
+		color: var(--sl-color-gray-2);
+		border-color: var(--sl-color-gray-4);
+	}
 	.comp-badge-cat {
 		background: var(--sl-color-accent-low);
 		color: var(--sl-color-text-accent);
 		border-color: var(--sl-color-accent);
 	}
-	.comp-badge-offline {
-		color: var(--sl-color-green-high);
-		border-color: var(--sl-color-green);
+	.comp-badge-pdf {
+		color: var(--sl-color-orange-high);
+		border-color: var(--sl-color-orange);
 	}
 	.comp-title {
 		margin: 0.15rem 0 0;
-		font-size: 1.05rem;
+		font-size: 1.03rem;
 		line-height: 1.35;
 	}
 	.comp-title a {
@@ -210,7 +285,7 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 		color: var(--sl-color-text-accent);
 	}
 	.comp-meta {
-		font-size: 0.85rem;
+		font-size: 0.84rem;
 		color: var(--sl-color-gray-3);
 		margin: 0;
 	}
@@ -219,15 +294,24 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 		margin: 0;
 		line-height: 1.5;
 	}
+	.comp-footer {
+		margin-top: auto;
+		padding-top: 0.45rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
 	.comp-tags {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem;
-		margin-top: auto;
-		padding-top: 0.35rem;
 	}
 	.comp-tag {
-		font-size: 0.75rem;
+		font-size: 0.74rem;
+		color: var(--sl-color-gray-3);
+	}
+	.comp-verified {
+		font-size: 0.72rem;
 		color: var(--sl-color-gray-3);
 	}
 </style>
