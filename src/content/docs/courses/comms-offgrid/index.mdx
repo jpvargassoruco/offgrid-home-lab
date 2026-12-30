@@ -1,0 +1,85 @@
+---
+title: "Curso 07: Comunicaciones, Navegación y Conocimiento sin Torres"
+description: "Ruta práctica de 6 lecciones 100% autocontenidas offline para orientarte sin internet con GPS y mapas vectoriales de Bolivia, llevar enciclopedias Kiwix en el bolsillo, desplegar redes malla LoRa Meshtastic 915 MHz con energía solar, operar radios VHF/UHF respetando el marco ATT, comprender HF NVIS y ejecutar un simulacro familiar sin torres (Escala A Urbana + Escala B Campo)."
+sidebar:
+  label: "Introducción y Sílabo"
+  order: 0
+---
+
+import CourseProgress from '../../../../components/CourseProgress.astro';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+
+<PrintButton label="Imprimir Sílabo del Curso 07 (Biblioteca)" />
+
+**Objetivo del curso:** Diseñar, armar y probar un ecosistema doméstico <Term id="off-grid">Off-Grid</Term> de **navegación sin señal, conocimiento offline y comunicaciones de emergencia sin torres celulares** adaptado a **Bolivia (Santa Cruz, Beni, Pando, valles y zonas remotas)**, donde un apagón prolongado (`> 4–8 horas`), una tormenta tropical o un bloqueo vial dejan fuera de servicio las antenas 4G/5G y la fibra óptica exactamente cuando tu familia más necesita coordinarse.
+
+Este curso cubre dos escalas complementarias desde cero:
+- **Escala A (Casa Urbana / Familia en Ciudad):** kit inmediato de bolsillo con <Term id="mapas-vectoriales-offline">mapas vectoriales offline</Term> (Organic Maps / OsmAnd), biblioteca <Term id="kiwix-zim">Kiwix (.zim)</Term> + FlashDrive local, receptor económico AM/FM/Onda Corta, pares de nodos <Term id="lora-meshtastic">LoRa / Meshtastic (`915 MHz`)</Term> en techo y protocolo familiar impreso PACE con puntos de encuentro físicos.
+- **Escala B (Quinta / Finca / Campo Remoto):** nodo repetidor solar Meshtastic `IP65` sobre mástil elevado (`8–12 m`) despejando la <Term id="linea-de-vista-fresnel">Zona de Fresnel</Term> sobre la arboleda del Llano, estación base <Term id="radio-vhf-uhf">VHF (`2 m`)</Term> con antena externa y descargador a tierra, fundamentos de salto regional <Term id="radio-hf-nvis">HF NVIS (`3–10 MHz`)</Term> y evaluación honesta de <Term id="mensajero-satelital-sos">mensajeros satelitales SOS</Term> para vida o muerte.
+
+### ¿Qué lograrás al completar este curso?
+
+- Convertir cualquier celular (incluso un teléfono antiguo sin chip SIM) en un **navegador GPS y enciclopedia completa sin internet** con **Organic Maps / OsmAnd**, mapas vectoriales de toda Bolivia (`~200 MB`), curvas de nivel, waypoints críticos y **<Term id="kiwix-zim">Kiwix `.zim`</Term>**, respaldados con brújula física y mapa impreso (`LAB-016`).
+- Estructurar el **Plan PACE** (Primario, Alterno, Contingencia, Emergencia) de tu hogar y dominar la física práctica de las ondas de radio: <Term id="linea-de-vista-fresnel">línea de vista y Zona de Fresnel</Term>, ganancia de antena (`dBi`) y pérdidas en cables coaxiales.
+- Desplegar tu propia **<Term id="lora-meshtastic">red malla LoRa / Meshtastic en `915 MHz`</Term>** (`US_915`, banda libre en Bolivia) con cifrado familiar AES-256, placas ultra-eficientes **`nRF52840`** (`6×` menor consumo que ESP32), roles correctos (`CLIENT` vs. `CLIENT_MUTE`) y autonomía solar verificada en nuestro **Simulador Offline**.
+- Programar y operar **<Term id="radio-vhf-uhf">radios de dos vías VHF/UHF</Term>** con software libre **CHIRP**, aplicando un marco regulatorio honesto de la **ATT en Bolivia** (recepción libre, licencias de radioaficionado RCE y regla universal de emergencia real) junto a protocolos de voz claros y la regla **3-3-3**.
+- Aprovechar la recepción gratuita de **Onda Corta (SW)**, entender cómo el rebote ionosférico **<Term id="radio-hf-nvis">HF NVIS</Term>** enlaza fincas de Beni, Pando o Chiquitanía con Santa Cruz (`50–500 km`), y evaluar costos reales de **<Term id="mensajero-satelital-sos">mensajeros satelitales SOS</Term>**.
+- Proteger tus antenas exteriores contra rayos tropicales (<Term id="spd">descargador coaxial</Term> y <Term id="puesta-a-tierra">puesta a tierra</Term>), plastificar tu tarjeta familiar PACE y ejecutar la prueba real de campo **`LAB-017`**.
+
+---
+
+## Progreso y Sílabo
+
+<CourseProgress
+	courseId="comms-offgrid"
+	lessons={[
+		{
+			id: 'l01',
+			title: 'Lección 01: Mapas offline, navegación GPS sin chip, brújula física y conocimiento Kiwix (.zim) — incluye LAB-016',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/comms-offgrid/01-mapas-offline-gps-y-kiwix/',
+		},
+		{
+			id: 'l02',
+			title: 'Lección 02: Plan PACE familiar y física práctica de ondas de radio (Línea de Vista, Zona de Fresnel, dBi y coaxial)',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/comms-offgrid/02-plan-pace-y-fisica-ondas-radio/',
+		},
+		{
+			id: 'l03',
+			title: 'Lección 03: Red Malla LoRa / Meshtastic 915 MHz en Bolivia — nRF52, cifrado AES-256, roles y simulador solar/RF offline',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/comms-offgrid/03-red-malla-lora-meshtastic-915mhz/',
+		},
+		{
+			id: 'l04',
+			title: 'Lección 04: Radios de dos vías VHF / UHF, programación CHIRP, marco regulatorio ATT Bolivia y protocolos 3-3-3',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/comms-offgrid/04-radios-dos-vias-vhf-uhf-y-att-bolivia/',
+		},
+		{
+			id: 'l05',
+			title: 'Lección 05: Onda Corta gratuita, propagación HF NVIS regional (50–500 km) y Mensajeros Satelitales SOS',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/comms-offgrid/05-radio-hf-nvis-onda-corta-y-satelital-sos/',
+		},
+		{
+			id: 'l06',
+			title: 'Lección 06: Tarjeta familiar PACE, protección contra rayos en antenas, presupuesto modular y simulacro práctico LAB-017',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/comms-offgrid/06-protocolo-familiar-y-simulacro-sin-torres/',
+		},
+	]}
+/>
+
+---
+
+## Recursos autocontenidos de apoyo
+
+- [Guía DIY (Offline): Nodo Repetidor Solar Meshtastic 915 MHz IP65 (~450–680 Bs)](/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/)
+- [Guía DIY (Offline): Kit de Navegación y Conocimiento Offline de Bolivia (< 200 Bs en accesorios)](/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/)
+- [Biblioteca PDF Open-Source (incluye Manuales CISA AUXFOG v1.1 y NIFOG v2.02 de comunicaciones de emergencia)](/offgrid-home-lab/compendium/biblioteca-pdf/)
+- [Guía de Archivo Offline, Kiwix (.zim) y Respaldo 3-2-1](/offgrid-home-lab/compendium/guia-archivo-offline/)
+- [Glosario Técnico A–Z Imprimible (Biblioteca)](/offgrid-home-lab/glossary/)
+- [Compendio de Recursos Gratuitos Verificados (ES/EN)](/offgrid-home-lab/compendium/)

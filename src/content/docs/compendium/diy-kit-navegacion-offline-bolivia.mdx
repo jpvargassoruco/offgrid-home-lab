@@ -1,0 +1,119 @@
+---
+title: "Guía DIY (Offline): Kit de Navegación y Conocimiento Offline de Bolivia (< 200 Bs en accesorios)"
+description: "Guía práctica 100% offline e imprimible para transformar un celular antiguo sin chip SIM + microSD de 64 GB en tu estación portátil de navegación GPS (Organic Maps / OsmAnd), biblioteca Kiwix (.zim), copia del FlashDrive offgrid-home-lab, mapa físico plastificado con brújula, radio AM/FM/SW a pilas y ficha PACE."
+sidebar:
+  label: "DIY: Kit Navegación Offline"
+  order: 22
+---
+
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+import CommsOffgridDiagrams from '../../../components/diagrams/CommsOffgridDiagrams.astro';
+
+<PrintButton label="Imprimir Guía DIY del Kit de Navegación y Conocimiento Offline" />
+
+**Disponibilidad:** ✅ **100% Offline (integrada en el Compendio)** · **Costo estimado en accesorios:** `160 – 200 Bs` (`~23 – 29 USD` reusando un celular antiguo, + `~150 Bs` si agregas radio AM/FM/SW; ref. Dic 2026) · **Tiempo de armado:** `1–2 horas` · **Requiere saldo o internet tras armarlo:** **`0 Bs` / `0 MB`**.
+
+---
+
+## 1. Por qué armar este kit ANTES de cualquier otra compra
+
+Antes de gastar miles de bolivianos en equipos de radio complejos, este kit compacto resuelve tres necesidades críticas de supervivencia en Bolivia (tanto en **Escala A Urbana** como en **Escala B Campo**):
+
+1. **Navegación satelital sin torres:** ubica tu posición exacta y traza rutas en toda Bolivia con GPS pasivo + **<Term id="mapas-vectoriales-offline">mapas vectoriales offline</Term>**, sin tarjeta SIM ni Wi-Fi.
+2. **Conocimiento técnico y médico sin internet:** lleva en una sola memoria `microSD` la enciclopedia médica **WikiMed**, **Appropedia**, **Wikipedia en español**, los 16 manuales de nuestra **[Biblioteca PDF Open-Source](/offgrid-home-lab/compendium/biblioteca-pdf/)** (incluyendo **CISA AUXFOG / NIFOG**) y la copia completa de **`offgrid-home-lab`**.
+3. **Redundancia cero electricidad:** mapa impreso plastificado, brújula de placa base, ficha familiar PACE y radio **AM/FM/Onda Corta** para seguir orientado e informado incluso si se agotan todas las baterías.
+
+<CommsOffgridDiagrams diagram="comms-layers-pace" />
+
+---
+
+## 2. Lista de componentes y costos en Bolivia (Dic 2026)
+
+| Componente | Especificación recomendada | Precio ref. (Bs) | Nota práctica |
+| :--- | :--- | :---: | :--- |
+| **Celular Android antiguo de respaldo** | Cualquier equipo en desuso con GPS funcional y ranura microSD (`Android 8+`) | `0 Bs` (reutilizado) | Sin chip SIM, sin redes sociales ni apps pesadas; batería carga en `1,5 h` |
+| **Tarjeta microSD `64 GB` (Clase 10 / A1)** | Marca original (SanDisk / Kingston) formateada en `exFAT` | `55 – 80 Bs` | Capacidad de sobra para toda Bolivia + Kiwix + Biblioteca PDF completa |
+| **Brújula magnética de placa base** | Base acrílica transparente con regla y flecha de rumbo (no de llavero) | `45 – 75 Bs` | Funciona `100 años` sin pilas; recuerda declinación `~8°–12° O` en Bolivia |
+| **Impresión + plastificado de mapas y ficha PACE** | `2` mapas (ciudad + departamento) en hoja A3/A4 + `2` tarjetas PACE tamaño billetera | `20 – 35 Bs` | Doblar en acordeón dentro de bolsa tipo *Ziploc* doble cierre |
+| **Bolsa seca / estuche impermeable + cable OTG** | Bolsa hermética `IPX6` + adaptador USB-C/Micro-USB OTG (`15 Bs`) | `25 – 40 Bs` | Protege el kit contra aguaceros tropicales y permite leer pendrives USB |
+| **Subtotal Kit Base (Accesorios)** | — | **`145 – 230 Bs`** | **`< 200 Bs`** promedio comprando en ferretería/librería local |
+| **Complemento recomendado: Radio AM/FM/SW** | Receptor portátil multibanda a pilas `AA` (ej. XHDATA D-219 / Tecsun R-9012) + `4` pilas `AA` recargables | `140 – 210 Bs` | Noticias locales, departamentales (AM noche) e internacionales (Onda Corta) |
+
+---
+
+## 3. Preparación paso a paso (6 pasos)
+
+### Paso 1: Limpiar y optimizar el celular antiguo para autonomía extrema
+1. Restablece de fábrica el teléfono de respaldo (sin iniciar sesión en redes sociales, correo ni apps que gasten batería buscando internet).
+2. Activa **Modo Avión permanente** (solo enciende Wi-Fi durante esta preparación; al terminar vuelve a dejar Wi-Fi y Bluetooth en `OFF`).
+3. Baja el brillo al `35%`, activa **Tema Oscuro**, desactiva actualizaciones automáticas y guarda el teléfono apagado al **`~75–80%` de carga** (la batería Li-ion dura mucho más guardada así que al `100%` o al `0%`).
+
+### Paso 2: Instalar Navegación GPS Offline (**Organic Maps** + **OsmAnd**)
+1. Instala **Organic Maps** (y opcionalmente **OsmAnd** desde F-Droid o tienda oficial) y guarda también sus archivos `.apk` de instalación en la carpeta `/APKS/` de tu tarjeta microSD (así puedes instalarlos en el teléfono de cualquier familiar sin internet).
+2. Descarga los **mapas vectoriales de toda Bolivia** (`~200 MB`) más departamentos limítrofes si viajas hacia fronteras, y activa las **curvas de nivel**.
+3. Crea la lista de marcadores **`EMERGENCIA`** con tus waypoints críticos: casa, finca, **Punto de Encuentro #1 y #2**, hospitales/postas, pozos de agua seguros, puentes alternos y zonas altas no inundables.
+4. Exporta esos marcadores a `/MAPAS/waypoints_familia.kml` y cópialos a todos los teléfonos del hogar.
+
+### Paso 3: Cargar tu Enciclopedia Offline **<Term id="kiwix-zim">Kiwix (`.zim`)</Term>** en la microSD
+1. Instala la app **Kiwix** (gratuita) y guarda también su `.apk` en `/APKS/`.
+2. Descarga desde la biblioteca oficial de Kiwix (mientras tengas Wi-Fi en casa) y guarda en `/KIWIX/` dentro de la microSD `64 GB`:
+   - **WikiMed Español** (`~250 MB`) — medicina, primeros auxilios y enfermedades tropicales.
+   - **Appropedia** (`~2–3 GB`) — tecnología apropiada y guías DIY.
+   - **Wikipedia Español sin imágenes** (`~6–8 GB`) — referencia general completa.
+3. Abre Kiwix en **Modo Avión** y verifica que los 3 archivos `.zim` indexan y responden búsquedas en menos de `2 segundos`.
+
+### Paso 4: Copiar el FlashDrive completo de `offgrid-home-lab` + Biblioteca PDF
+1. Genera tu paquete autocontenido siguiendo la **[Biblioteca PDF Open-Source](/offgrid-home-lab/compendium/biblioteca-pdf/)** (`node scripts/build-flashdrive.mjs --pack all`), o copia manualmente los 16 manuales PDF (incluyendo **CISA AUXFOG**, **NIFOG**, **Manual UDDT INTI**, **USDA Canning** y **FAO Agua de Lluvia**) a `/OFFGRID_LAB/` en la microSD.
+2. Verifica que puedes abrir `ABRIR_OFFLINE.html` y los archivos PDF directamente desde el celular en **Modo Avión** con un lector PDF liviano (ej. MuPDF / Librera sin internet).
+3. Aplica la regla **<Term id="respaldo-3-2-1">Respaldo 3-2-1</Term>**: copia exactamente la misma carpeta `/OFFGRID_LAB/` en un pendrive USB (`16–32 GB`) guardado en otro cuarto o en casa de un familiar.
+
+### Paso 5: Preparar el paquete físico 0 Electricidad (Mapa + Brújula + Ficha PACE)
+1. Imprime un mapa claro de tu ciudad/barrio (con los Puntos de Encuentro marcados a mano) y un mapa carretero de tu departamento (Santa Cruz, Beni o Pando) con ríos y caminos vecinales.
+2. Plastifica ambos mapas y tu **Tarjeta Familiar PACE** (plantilla en la **[Lección 06 del Curso 07](/offgrid-home-lab/courses/comms-offgrid/06-protocolo-familiar-y-simulacro-sin-torres/)**): incluye frecuencias/canales, horarios **3-3-3**, canal privado Meshtastic, puntos de encuentro codificados y palabra clave familiar.
+3. Guarda junto a ellos tu **brújula de placa base**, un lápiz de grafito (escribe incluso húmedo o con calor, a diferencia del bolígrafo) y un pequeño cuaderno de notas.
+
+### Paso 6: Integrar el Radio AM/FM/SW + Prueba Real en Modo Avión (`LAB-016`)
+1. Si añadiste tu receptor portátil **AM/FM/Onda Corta**, guarda las pilas `AA` recargables (tipo NiMH baja autodescarga / Eneloop) **fuera del radio** dentro de una cajita plástica (evita fugas de ácido si pasan meses sin usarse) o coloca una tirita de papel aislante en un polo.
+2. **Prueba obligatoria de validación:** pon el celular de respaldo en **Modo Avión**, sal al patio bajo cielo abierto y confirma en un solo ensayo que:
+   - El GPS fija tu posición exacta en **Organic Maps** (`45 s – 3 min` en arranque en frío) y calcula una ruta hacia tu Punto de Encuentro #2.
+   - **Kiwix** abre artículos médicos sin internet.
+   - Los manuales PDF (incluidos **AUXFOG/NIFOG**) abren sin errores.
+   - El radio **AM/FM/SW** sintoniza al menos 2 emisoras claras.
+
+---
+
+## 4. Organización recomendada dentro de la microSD `64 GB`
+
+```text
+MICROSD_64GB/
+├── APKS/               (Instaladores offline: OrganicMaps.apk, OsmAnd.apk, Kiwix.apk, Meshtastic.apk)
+├── MAPAS/              (waypoints_familia.kml + mapas PDF imprimibles de Santa Cruz/Beni/Pando)
+├── KIWIX/              (wikimed_es.zim, appropedia.zim, wikipedia_es_nopic.zim)
+├── OFFGRID_LAB/        (Copia completa del FlashDrive: sitio web + 16 manuales PDF + SHA256SUMS.txt)
+└── DOCUMENTOS_CIFR/    (Copias cifradas de cédulas, títulos de propiedad, recetas médicas y contactos)
+```
+
+---
+
+## 5. Checklist de mantenimiento semestral (Cada 6 meses, `10 minutos`)
+
+- [ ] Enciende el celular de respaldo, verifica carga de batería y recárgalo hasta `~80%` (evita dejarlo descargado a `0%` por meses).
+- [ ] Conéctalo brevemente a Wi-Fi para actualizar los mapas vectoriales de Bolivia en **Organic Maps** y verificar si cambiaron tus rutas o waypoints.
+- [ ] Prueba `1 minuto` el radio **AM/FM/SW** y recarga las pilas `AA` recargables.
+- [ ] Confirma que las tarjetas PACE plastificadas de toda la familia siguen actualizadas y legibles.
+
+---
+
+<LessonGlossary
+	ids={[
+		'mapas-vectoriales-offline',
+		'kiwix-zim',
+		'respaldo-3-2-1',
+		'lora-meshtastic',
+		'radio-vhf-uhf',
+		'radio-hf-nvis',
+		'off-grid',
+	]}
+/>

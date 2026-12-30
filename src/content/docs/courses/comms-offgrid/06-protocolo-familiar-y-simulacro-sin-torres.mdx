@@ -1,0 +1,112 @@
+---
+title: "Lección 06: Protocolo Familiar PACE, Protección contra Rayos y Simulacro LAB-017"
+description: "Cierre operativo del Curso 07: plantilla imprimible de Tarjeta Familiar de Comunicaciones PACE, protección obligatoria de antenas exteriores contra rayos tropicales en Bolivia (desconexión física o descargador coaxial a tierra), presupuesto modular Dic 2026 y protocolo práctico LAB-017."
+sidebar:
+  label: "06. Protocolo Familiar y LAB-017"
+  order: 6
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 06 y Tarjeta PACE en PDF" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Cierre del Curso 07:** Una radio guardada en un cajón sin plan escrito ni entrenamiento familiar no sirve cuando se corta la luz a las 22:00 h en medio de un aguacero. Aquí consolidas tu **Tarjeta Familiar PACE**, proteges tus antenas contra rayos del Llano y ejecutas la prueba real **`LAB-017`**.
+
+---
+
+## 1. Tarjeta Impresa de Plan Familiar de Comunicaciones (Plastificar en Tamaño Billetera)
+
+Imprime **una copia por cada miembro adulto/joven de tu familia**, llénala a mano con marcador fino indeleble, plastifícala y guárdala en la billetera, la mochila y pegada dentro de la puerta del botiquín de casa. **No uses nombres de calles exactos en la columna de códigos de radio** si la frecuencia es abierta:
+
+| Campo del Plan Familiar PACE | Valor acordado (completar a mano en tu hogar) | Nota operativa |
+| :--- | :--- | :--- |
+| **Contacto fuera de la ciudad (puente)** | Nombre + Teléfono fijo/móvil de familiar en otro departamento | Cuando colapsa la red local, a veces un SMS hacia otra ciudad sí sale |
+| **Capa A — Meshtastic (`US_915`)** | Canal Privado: `___________` · Módem: `LongFast` · QR guardado en casa | Cifrado `AES-256`; revisar mensajes cada hora en punto |
+| **Capa C — Radio VHF/UHF (Regla 3-3-3)** | Canal Primario: `___` · Canal Alterno: `___` · Horario: `:00` a `:03` cada `3 h` | Encender a `06:00`, `09:00`, `12:00`, `15:00`, `18:00`, `21:00` |
+| **Punto de Encuentro #1 (Cercano)** | Código: `"Punto Alfa"` → Lugar a pie (`< 15 min` de casa) | Si no podemos entrar a casa (incendio, inundación local, caída de árboles) |
+| **Punto de Encuentro #2 (Distante)** | Código: `"Punto Beta"` → Casa de familiar / zona alta fuera del barrio | Si hay evacuación de zona o bloqueo que impide volver a casa |
+| **Palabra Clave de Seguridad** | Pregunta inocente + Respuesta acordada (solo familia) | Confirma identidad real al aire o ante un mensajero desconocido |
+
+> **Regla de oro ante corte total sin aviso:** Si cae toda señal celular y pasan `2 horas` sin contacto, cada miembro revisa **Meshtastic** primero; si no hay acuse de recibo, enciende su radio en la siguiente ventana **3-3-3** (en punto cada 3 horas); y si falla toda comunicación por `24 horas` (o ante peligro inmediato), acude al **Punto de Encuentro #1** o **#2** dejando una nota discreta con fecha y hora.
+
+---
+
+## 2. Protección Obligatoria contra Tormentas Eléctricas (Antenas Exteriores en el Llano)
+
+Santa Cruz, Beni y Pando registran una de las mayores densidades de rayos de Sudamérica entre **noviembre y marzo**. Un mástil metálico sobre el techo conectado por cable coaxial hasta tu escritorio es un **camino directo para meter miles de voltios dentro de tu casa**:
+
+### Escenario 1 — Estación base VHF / UHF / HF con cable coaxial entrando a la casa
+1. **Regla barata e infalible ante tormenta (desconexión física):** Si escuchas truenos acercándose y no tienes protección fija de torre, **desenrosca el cable coaxial del radio** y deja la punta del conector **fuera de la ventana** o metida dentro de un frasco de vidrio seco alejada de personas, muebles y equipos eléctricos.
+2. **Protección permanente obligatoria para instalaciones fijas:**
+   - Instala un **<Term id="spd">descargador coaxial con tubo de descarga de gas (GDT)</Term>** (ej. tipo PolyPhaser / conectores `N` o `SO-239`, `~140–280 Bs`) **justo en el punto de entrada exterior** antes de que el cable entre a la vivienda.
+   - Conecta el tornillo de tierra del descargador y la base del mástil metálico a una **<Term id="puesta-a-tierra">jabalina de puesta a tierra</Term>** exterior con cable de cobre grueso (<Term id="calibre-cable-awg">`10–16 mm²` / `AWG 8–6`</Term>) en línea lo más recta posible, **unida equipotencialmente** con la tierra eléctrica de la casa (ver nuestra **[Guía DIY Tablero Solar IP65 y Jabalina](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/)**).
+
+### Escenario 2 — Nodo Solar Meshtastic IP65 autónomo en techo
+- Una gran ventaja de montar el **nodo solar Meshtastic `IP65`** arriba en el techo **sin ningún cable bajando hacia adentro de tu casa** es que **aislas galvánicamente tu vivienda**: aunque un rayo cercano induzca un pico que queme la placa de `200 Bs` en el mástil, no entra ningún cable hacia tu hogar ni hacia tu banco solar principal.
+- Si montas el nodo en una torre metálica alta (`> 10 m` en finca rural), aterriza siempre el mástil metálico a una jabalina exterior dedicada y agrega un descargador coaxial tipo `N` (`0–3 GHz`) entre la antena y la caja `IP65`.
+
+---
+
+## 3. Presupuesto Modular de Comunicaciones Off-Grid en Bolivia (Dic 2026)
+
+Construye tus capas PACE paso a paso sin gastar de golpe ni comprar equipos redundantes:
+
+| Fase y Escala | Qué implementas exactamente | Capacidad ganada sin torres | Inversión ref. Bolivia (Dic 2026) | Referencia offline |
+| :--- | :--- | :--- | :--- | :--- |
+| **Fase 1: Base Cero Torres (Obligatorio Escala A y B)** | Celular antiguo de respaldo + microSD `64 GB` (`70 Bs`) + Organic Maps + Kiwix + brújula placa base (`60 Bs`) + mapa plastificado (`25 Bs`) + radio **AM/FM/SW** (`150 Bs`) | Navegación GPS offline, medicina/enciclopedia en bolsillo y noticias regionales/mundiales sin internet | **`280 – 380 Bs`** (`~40 – 55 USD`) | [Guía DIY Kit Navegación Offline](/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/) |
+| **Fase 2: Red Familiar Privada (Escala A Urbana)** | `2` nodos portátiles Meshtastic `nRF52` (`~550 Bs` total) + `1` **Nodo Solar Meshtastic IP65** en techo (`~550 Bs`) | Mensajería texto cifrada `AES-256` + ubicación GPS en `5–20+ km` con **`0 Bs/mes`** y respaldo solar `7+ días` | **`1.050 – 1.350 Bs`** (`~150 – 195 USD`) | [Guía DIY Nodo Solar Meshtastic IP65](/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/) |
+| **Fase 3: Contingencia Voz (Escala A+ / B Campo)** | `2` handies doble banda VHF/UHF + cable CHIRP (`~550–800 Bs`) + antena externa `Slim Jim / J-Pole` (`150 Bs`) + trámite licencia radioaficionado RCE | Voz instantánea punto a punto `5–25 km`, escucha libre de emergencia y práctica legal | **`750 – 1.150 Bs`** (`~110 – 165 USD`) | Manuales **CISA AUXFOG / NIFOG** en [Biblioteca PDF](/offgrid-home-lab/compendium/biblioteca-pdf/) |
+| **Fase 4: Largo Alcance Remoto (Solo Escala B aislada)** | Estación **HF NVIS** (`40 m / 80 m`, licencia RCE) **o** **Mensajero Satelital SOS** (`inReach / ZOLEO`) | Salto regional `50–500 km` sobre selva o botón de rescate orbital 24/7 en Beni/Pando/Chiquitanía | **`1.600 – 3.200 Bs`** (Satelital + plan) / **`4.000+ Bs`** (HF) | Lección 05 y [Biblioteca PDF](/offgrid-home-lab/compendium/biblioteca-pdf/) |
+
+---
+
+## 4. Protocolo Práctico **`LAB-017`**: Prueba de Enlace Real Meshtastic / VHF y Simulacro Familiar sin Celular
+
+Un plan de comunicaciones solo existe de verdad después de probarlo en campo. Dedica **una mañana de fin de semana (`2–3 horas`)** a ejecutar **`LAB-017`** con tu familia y documenta los resultados en tu **[Bitácora de Laboratorio](/offgrid-home-lab/lab/)**:
+
+### Parte A — Prueba de Enlace Real (`Range Test` en tu barrio o finca)
+1. **Estación Base fija en casa:** deja un nodo Meshtastic (idealmente en techo o ventana alta en rol `CLIENT`) y/o un handy VHF en escucha con un familiar anotando resultados.
+2. **Estación Móvil caminando o en bicicleta/auto:** aléjate en dirección a tu ruta de trabajo o **Punto de Encuentro #2** y envía un mensaje numerado en **Meshtastic** (o prueba de voz legal si tienes licencia / en canal permitido) a las siguientes distancias: **`500 m`**, **`1,5 km`**, **`3 km`**, **`5 km`** y **`10 km`**.
+3. **Registra la telemetría real:** anota en cada punto si el mensaje llegó directo (`0 saltos`) o por rebote (`1–2 saltos`), el valor **`SNR` (dB)** y **`RSSI` (dBm)** que muestra Meshtastic, y qué obstáculos (arboleda, edificios, techo bajo) cortaron la señal.
+4. **Compara con el Simulador Offline (Lección 03):** verifica cómo cambia el alcance al subir el nodo de `1,5 m` (patio) a `7–10 m` (techo).
+
+### Parte B — Simulacro Familiar sin Celular (`4 horas` en Modo Avión)
+1. **Inicio del simulacro (ej. Sábado `08:00`):** toda la familia activa **Modo Avión** en sus teléfonos (sin WhatsApp, sin llamadas, sin Google Maps).
+2. **Misión 1 — Noticia y clima:** sintoniza tu radio portátil **AM/FM/SW** en 2 emisoras locales y 1 estación de Onda Corta/AM lejana; verifica que tienes pilas `AA` de repuesto cargadas.
+3. **Misión 2 — Coordinación PACE:** un miembro sale hacia el **Punto de Encuentro #1** usando únicamente **Organic Maps offline** (o mapa impreso + brújula). Envía su estado usando el canal privado cifrado de **Meshtastic** y confirma la ventana programada **3-3-3** a las `09:00` en punto.
+4. **Misión 3 — Consulta offline de emergencia:** sin quitar el Modo Avión, abre **Kiwix** y busca un procedimiento médico básico + abre la copia local de este sitio en el celular de respaldo o FlashDrive.
+5. **Revisión familiar (`15 min` al volver):** anota qué falló (ej. *"la batería del handy estaba al 30%"*, *"mamá no recordaba cómo abrir el canal privado"*, *"en la esquina norte los árboles taparon la señal"*) y corrígelo esa misma tarde.
+
+### Checklist de aprobación de `LAB-017`
+- ¿Plastificaste y entregaste la **Tarjeta Familiar PACE** a cada integrante de la casa?
+- ¿Mediste tu alcance real en campo (`500 m` a `5+ km`) y documentaste zonas ciegas en tu Bitácora?
+- ¿Verificaste que tus antenas exteriores tienen protocolo de desconexión ante tormentas o descargador coaxial a tierra?
+- ¿Confirmaste que tu **<Term id="respaldo-3-2-1">Respaldo Offline 3-2-1</Term>** incluye los manuales **CISA AUXFOG** y **NIFOG** de la Biblioteca PDF junto a las 2 Guías DIY de este curso?
+
+---
+
+### Guías DIY Offline del Curso 07 para imprimir y guardar
+
+- **[Guía DIY (Offline): Nodo Repetidor Solar Meshtastic 915 MHz IP65 (`~450–680 Bs`)](/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/)**
+- **[Guía DIY (Offline): Kit de Navegación y Conocimiento Offline de Bolivia (`< 200 Bs` en accesorios)](/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/)**
+- **[Biblioteca PDF Open-Source (Manuales CISA AUXFOG v1.1 y NIFOG v2.02)](/offgrid-home-lab/compendium/biblioteca-pdf/)**
+
+---
+
+<LessonGlossary
+	ids={[
+		'lora-meshtastic',
+		'linea-de-vista-fresnel',
+		'radio-vhf-uhf',
+		'radio-hf-nvis',
+		'mensajero-satelital-sos',
+		'mapas-vectoriales-offline',
+		'kiwix-zim',
+		'spd',
+		'puesta-a-tierra',
+		'calibre-cable-awg',
+		'respaldo-3-2-1',
+	]}
+/>

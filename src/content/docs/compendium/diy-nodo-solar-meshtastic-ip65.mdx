@@ -1,0 +1,114 @@
+---
+title: "Guía DIY (Offline): Nodo Repetidor Solar Meshtastic 915 MHz IP65 (~450–680 Bs)"
+description: "Plano paso a paso 100% offline e imprimible para armar un Nodo Repetidor Solar Meshtastic 915 MHz (US_915) estanco IP65 resistente al calor y lluvias de Bolivia (38 °C): placa nRF52840 ultra-bajo consumo, batería protegida con BMS, panel solar 5–6 W dando sombra a la caja, sellado con cinta auto-vulcanizante, firmware y prueba de alcance."
+sidebar:
+  label: "DIY: Nodo Solar Meshtastic IP65"
+  order: 21
+---
+
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+import CommsOffgridDiagrams from '../../../components/diagrams/CommsOffgridDiagrams.astro';
+
+<PrintButton label="Imprimir Guía DIY de Nodo Solar Meshtastic IP65 (Biblioteca)" />
+
+**Disponibilidad:** ✅ **100% Offline (integrada en el Compendio)** · **Costo estimado:** `450 – 680 Bs` (`~65 – 98 USD`, ref. Dic 2026) · **Tiempo de armado:** `2–3 horas` · **Autonomía:** `7 a 14+ días` seguidos sin sol en el verano lluvioso de Santa Cruz, Beni y Pando · **Cuota mensual:** `0 Bs` (banda libre **`US_915`** en Bolivia).
+
+---
+
+## 1. Qué logra este nodo (y por qué cambia el alcance de toda tu familia)
+
+Un teléfono con radio portátil en el patio apenas alcanza `0,5 – 1,5 km` entre casas y árboles. Al instalar este **<Term id="lora-meshtastic">Nodo Repetidor Solar Meshtastic `915 MHz`</Term>** en el punto más alto de tu techo o en un mástil de `8–12 m`, despejas la **<Term id="linea-de-vista-fresnel">Zona de Fresnel</Term>** sobre techos y copas de árboles y multiplicas el alcance familiar a **`10 – 30+ km`**, sin meter ningún cable coaxial largo dentro de tu casa y con cero dependencia de CRE/ENDE.
+
+<CommsOffgridDiagrams diagram="diy-meshtastic-solar-node" />
+
+---
+
+## 2. Lista de materiales (Bolivia / importación electrónica — Dic 2026)
+
+| Material | Especificación exacta | Precio ref. (Bs) | Nota crítica para el Trópico boliviano |
+| :--- | :--- | :---: | :--- |
+| **Placa LoRa `nRF52840` (`915 MHz`)** | **RAK WisBlock Starter Kit (`RAK19007 + RAK4631`)** o **Heltec Mesh Node `T114`** (`US_915`) | `190 – 260 Bs` | **NO usar ESP32** en nodo solar: consume `6×` más corriente |
+| **Batería + protección <Term id="bms-bateria">BMS</Term>** | `1` o `2` celdas `18650` (`3.500–6.800 mAh`, `3,7 V`) en portapilas c/ BMS **o** celda <Term id="lifepo4">`LiFePO4` `32700`</Term> + cargador compatible | `55 – 110 Bs` | **Verificar polaridad del conector JST 2.0 mm** antes de enchufar |
+| **Mini panel solar `5 – 6 W`** | `5 V` o `6 V` encapsulado ETFE / vidrio pequeño (`~16 × 20 cm`) con salida USB o cable pelado | `70 – 110 Bs` | Tamaño perfecto para actuar como **techo de sombra** sobre la caja |
+| **Antena exterior `915 MHz` + *pigtail*** | Fibra de vidrio omnidireccional **`3 a 5,8 dBi`** sintonizada `902–928 MHz` + *pigtail* IPEX a N-hembra (`15–25 cm`) | `85 – 140 Bs` | Evitar antenas de `> 8 dBi` (dejan zona ciega debajo del techo) |
+| **Caja estanca `IP65` + prensaestopas** | Caja ABS/policarbonato color **blanco o gris claro** (`~150 × 110 × 70 mm`) + `2` prensaestopas `PG7/PG9` | `35 – 55 Bs` | Color claro refleja calor; empaque de goma perimetral intacto |
+| **Insumos de sellado tropical y fijación** | Cinta **auto-vulcanizante** (autofundente), cinta aislante UV, `2` bolsitas de sílica gel o válvula PTFE `M12`, silicona neutra, abrazaderas en U | `25 – 45 Bs` | **Silicona neutra** (nunca acética) + abrazaderas inox al mástil |
+| **TOTAL ESTIMADO** | — | **`460 – 720 Bs`** | **~65 – 103 USD** (ajustable según 1 o 2 celdas) |
+
+**Herramientas:** destornillador fino, taladro con broca escalonada (`12–16 mm`), multímetro digital (obligatorio para chequear polaridad de batería y panel), cautín básico (si sueldas cable solar/JST) y llaves para abrazaderas.
+
+---
+
+## 3. Armado y configuración paso a paso (7 pasos)
+
+### Paso 1: Flashear firmware y configurar la placa EN MESA (con antena conectada)
+> **Regla #1 de radiofrecuencia:** **NUNCA conectes USB ni batería a la placa sin tener una antena `915 MHz` conectada al conector IPEX/SMA.** Encender el transmisor al vacío quema el chip `SX1262`.
+
+1. Conecta la antena de prueba a la placa **RAK4631 / Heltec T114** y conéctala por USB a tu PC.
+2. Instala el firmware oficial **Meshtastic** (puedes hacerlo previamente con internet en `flasher.meshtastic.org` o desde los binarios `.uf2` guardados en tu FlashDrive offline arrastrándolos al disco USB que aparece al pulsar dos veces el botón `RESET` en placas `nRF52`).
+3. Empareja la placa con la app **Meshtastic** en tu celular por Bluetooth y aplica estos ajustes exactos:
+   - **Region:** **`US`** (`902 – 928 MHz`, banda ISM libre en Bolivia).
+   - **Modem Preset:** **`LongFast`** (estándar interoperable).
+   - **Device Role:** **`CLIENT`** (NO uses `ROUTER` en un techo doméstico para no saturar la malla).
+   - **Canal Primario o Secundario Familiar:** configura tu canal privado con clave **AES-256** (`32 bytes`) compartida solo con tu familia por QR.
+   - **Ahorro energético:** desactiva Wi-Fi y pantalla OLED si existe; fija coordenadas aproximadas en *Fixed Position* (sin GPS hardware encendido `24/7`) y sube el intervalo de telemetría de dispositivo a `1800 – 3600 s`.
+   - **Bluetooth PIN:** define un PIN fijo (no aleatorio) y anótalo en tu libreta técnica para poder reconfigurar el nodo desde el patio sin bajarlo del mástil.
+
+### Paso 2: Verificar polaridad de batería y voltaje del panel solar con multímetro
+1. Mide con el multímetro en `V DC` el conector **JST-PH `2,0 mm`** de tu batería protegida con BMS: confirma que el cable **rojo (`+`)** y el **negro (`-`)** coinciden exactamente con las marcas `+` y `-` impresas en la placa `RAK19007` o `T114`. *(Muchos paquetes de baterías comprados sueltos traen el conector JST invertido — revisarlo antes evita quemar la placa al instante).*
+2. Mide el panel solar al sol pleno en circuito abierto (`Voc`):
+   - En la entrada solar directa de la placa **RAK19007** el límite máximo típico es **`≤ 5,5 V`** (verifica hoja técnica de tu versión; si tu panel es de `6 V` nominal con `Voc = 7,2 V`, intercala un mini regulador reductor/MPPT de `5 V` o un diodo Schottky + regulador `5 V` hacia la entrada USB/solar para no dañar el chip cargador).
+   - Si usas celda <Term id="lifepo4">`LiFePO4` (`3,2 V` nominal, carga máxima `3,65 V`)</Term>, utiliza una plaquita cargadora dedicada **`LiFePO4` `3,6 V`** (tipo CN3791/TP5000 configurada a `3,6 V`), nunca un cargador directo de `4,2 V` de Li-ion.
+
+### Paso 3: Perforar SOLO la cara inferior de la caja `IP65`
+1. Coloca la caja verticalmente tal como irá en el mástil. **Jamás perfores la tapa frontal ni la cara superior.**
+2. En la cara **inferior** haz:
+   - `1` orificio para el **prensaestopas del cable solar** (con goma selladora).
+   - `1` orificio para el **prensaestopas del *pigtail* coaxial** (o montaje inferior del conector N-hembra con arandela de goma y silicona neutra).
+   - `1` orificio de `12 mm` para **válvula de respiración PTFE `IP67`** (iguala presión con el calor del día y evita condensación de agua adentro) **o**, si sellas completamente, mete `2` sobres frescos de **sílica gel** secos dentro de la caja.
+
+### Paso 4: Montaje interno anti-vibración y anti-calor
+1. Fija la placa `nRF52` y el portabatería dentro de la caja sobre separadores plásticos o espuma firme de célula cerrada (nunca sueltos golpeándose con el viento).
+2. Aplica una gota mínima de silicona neutra en el borde exterior del conector miniatura `IPEX / U.FL` (sin tocar el pin central) para que no se desconecte con las vibraciones del mástil.
+3. Confirma con la app Meshtastic que la placa lee correctamente el voltaje de batería y que sube al poner el panel solar al sol.
+
+### Paso 5: Sellado tropical del conector de antena (el paso más crítico)
+El `90%` de las fallas en nodos exteriores en Santa Cruz, Beni y Pando ocurren porque entra agua de lluvia por la rosca del conector de la antena y corroe el cable coaxial en 2 meses:
+1. Atornilla firmemente la antena `915 MHz` (`3–5,8 dBi`) en su soporte metálico en L, separada al menos **`15 – 20 cm`** del mástil principal y con toda su longitud libre por encima del panel solar.
+2. Envuelve la unión del conector `N` o `SMA` con **cinta auto-vulcanizante (autofundente)** estirándola al `50%` y superponiendo cada vuelta a la mitad, empezando **de abajo hacia arriba** (como las tejas de un techo) para que el agua resbale hacia afuera.
+3. Cubre toda la cinta auto-vulcanizante con **2 capas de cinta aislante negra resistente a UV** (la cinta vulcanizante sola se degrada con el sol tropical; la cinta UV la protege por años).
+
+### Paso 6: Montaje sombreado en mástil con bucle de goteo (*Drip Loop*)
+1. Fija el panel solar de `5–6 W` inclinado **`15° – 20°` mirando al Norte** (latitud `11°–18° S` de Bolivia).
+2. Monta la caja `IP65` **inmediatamente debajo del panel solar** dejando `4–6 cm` de espacio libre para ventilación: así el panel protege la caja del sol directo de las 14:00 h, reduciendo `10–15 °C` la temperatura interna de la batería.
+3. Forma un **bucle de goteo en "U"** (`8–12 cm` hacia abajo) tanto en el cable solar como en el cable coaxial antes de entrar por los prensaestopas inferiores.
+4. **Seguridad contra rayos:** si el mástil es metálico y sobresale mucho del techo en zona abierta (finca), aterriza la base del mástil a una **<Term id="puesta-a-tierra">jabalina de tierra</Term>** exterior y añade un <Term id="spd">descargador coaxial tipo `N` (`0–3 GHz`)</Term> en línea con la antena.
+
+### Paso 7: Prueba de campo y verificación de recarga
+1. Verifica desde el patio (con tu celular o segundo nodo en `CLIENT_MUTE`) que ves el nodo de techo con batería reportando `> 85%` y subiendo durante el mediodía.
+2. Aléjate **`1 km`, `3 km` y `5+ km`** (en bici o vehículo) enviando mensajes por tu canal privado familiar y comprueba los saltos automáticos (`ACK` recibido).
+3. Anota la fecha de instalación, PIN Bluetooth y resultados de alcance en tu **[Bitácora de Laboratorio (`LAB-017`)](/offgrid-home-lab/courses/comms-offgrid/06-protocolo-familiar-y-simulacro-sin-torres/)**.
+
+---
+
+## 4. Mantenimiento preventivo cada 6 meses (5 minutos)
+
+- Revisa desde la app la curva de voltaje de batería tras una noche lluviosa: si baja de `3,6 V` (en Li-ion) con apenas 1 día nublado, revisa el panel (polvo o ceniza de chaqueos de agosto–octubre reducen el rendimiento hasta `35%`).
+- Limpia el panel solar con un trapo húmedo suave, verifica que las abrazaderas del mástil no se aflojaron con los vientos del surazo y confirma que la cinta UV del conector de antena sigue intacta.
+
+---
+
+<LessonGlossary
+	ids={[
+		'lora-meshtastic',
+		'linea-de-vista-fresnel',
+		'lifepo4',
+		'bms-bateria',
+		'watt-watthora',
+		'spd',
+		'puesta-a-tierra',
+		'off-grid',
+	]}
+/>

@@ -1,0 +1,531 @@
+---
+---
+
+<div class="calc-box comms-planner">
+	<h3>Simulador Offline: Enlace de Radio (Horizonte / Fresnel) + Autonomía Solar Meshtastic</h3>
+	<p class="calc-intro">
+		Herramienta 100% offline con dos módulos integrados: estima el horizonte de radio y el alcance
+		práctico real en entornos urbanos o boscosos del Llano boliviano, y calcula cuántos días sin sol
+		aguanta tu nodo solar Meshtastic durante los temporales nublados de noviembre a marzo.
+	</p>
+
+	<!-- MÓDULO A: ESTIMADOR DE HORIZONTE DE RADIO Y ENLACE -->
+	<section class="planner-module" aria-labelledby="comms-mod-a-heading">
+		<h4 id="comms-mod-a-heading">Módulo A — Estimador de Horizonte de Radio y Enlace (Meshtastic / VHF / UHF)</h4>
+
+		<div class="preset-bar" role="group" aria-label="Escenarios rápidos de enlace de radio">
+			<span class="preset-label">Escenarios rápidos:</span>
+			<button type="button" class="preset-btn" data-cl-preset="patio">
+				Urbano patio-a-patio (1,5 m)
+			</button>
+			<button type="button" class="preset-btn" data-cl-preset="rooftop">
+				Techo urbano a techo (7 m)
+			</button>
+			<button type="button" class="preset-btn" data-cl-preset="farm">
+				Finca mástil 12 m a pueblo (8 m)
+			</button>
+		</div>
+
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Altura antena A sobre el suelo (1–40 m):</span>
+				<input type="number" id="cl-h1" min="1" max="40" step="0.5" value="7" />
+			</label>
+			<label class="calc-field">
+				<span>Altura antena B sobre el suelo (1–40 m):</span>
+				<input type="number" id="cl-h2" min="1" max="40" step="0.5" value="7" />
+			</label>
+			<label class="calc-field">
+				<span>Entorno / obstrucción predominante:</span>
+				<select id="cl-env">
+					<option value="urban">Urbano denso (muros, edificios, techos)</option>
+					<option value="periurban" selected>Periurbano / Arboleda Llano (casas y árboles)</option>
+					<option value="open">Campo abierto / Despejado (sabana / vista directa)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Tecnología de radio evaluada:</span>
+				<select id="cl-tech">
+					<option value="lora915" selected>LoRa Meshtastic 915 MHz (LongFast)</option>
+					<option value="vhf5w">Handy VHF 5 W (2 m · 144–174 MHz)</option>
+					<option value="uhf5w">Handy UHF 5 W (70 cm · 430–470 MHz)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result" aria-live="polite">
+			<div class="calc-metric">
+				<span class="calc-label">Horizonte geométrico de radio</span>
+				<strong class="calc-value calc-value-sm" id="cl-horizon">18,9 km</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Alcance práctico estimado</span>
+				<strong class="calc-value calc-value-sm" id="cl-practical">~6,5 – 11,5 km</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Diagnóstico del enlace</span>
+				<strong class="calc-value calc-value-sm" id="cl-status">ENLACE VIABLE</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">¿Requiere nodo repetidor elevado?</span>
+				<strong class="calc-value calc-value-sm" id="cl-repeater">Opcional (mejora margen)</strong>
+			</div>
+		</div>
+
+		<div class="calc-advice" id="cl-advice-a" aria-live="polite"></div>
+	</section>
+
+	<hr class="module-sep" />
+
+	<!-- MÓDULO B: AUTONOMÍA SOLAR DE NODO MESHTASTIC -->
+	<section class="planner-module" aria-labelledby="comms-mod-b-heading">
+		<h4 id="comms-mod-b-heading">Módulo B — Autonomía Solar de Nodo Meshtastic (Temporales Nov–Mar)</h4>
+
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Arquitectura de placa Meshtastic:</span>
+				<select id="sm-board">
+					<option value="nrf52" selected>nRF52840 ultra-bajo (~15 mA · RAK4631 / Heltec T114)</option>
+					<option value="esp32">ESP32 estándar (~95 mA · Heltec V3 / T-Beam)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Capacidad de batería (500–20.000 mAh):</span>
+				<input type="number" id="sm-mah" min="500" max="20000" step="500" value="3500" />
+			</label>
+			<label class="calc-field">
+				<span>Química / voltaje nominal de batería:</span>
+				<select id="sm-volt">
+					<option value="3.7" selected>Li-ion 18650 / LiPo (3,7 V nominal)</option>
+					<option value="3.2">LiFePO4 32700 / cilíndrica (3,2 V nominal)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Panel solar pequeño (1–20 W):</span>
+				<input type="number" id="sm-panel" min="1" max="20" step="0.5" value="5" />
+			</label>
+		</div>
+
+		<div class="calc-result" aria-live="polite">
+			<div class="calc-metric">
+				<span class="calc-label">Consumo diario del nodo</span>
+				<strong class="calc-value calc-value-sm" id="sm-daily-wh">1,33 Wh/día</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Energía útil de batería (80% DoD)</span>
+				<strong class="calc-value calc-value-sm" id="sm-batt-wh">10,4 Wh</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Autonomía SIN sol (lluvia continua)</span>
+				<strong class="calc-value calc-value-sm" id="sm-days">7,8 días</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Horas de sol pico para recarga diaria</span>
+				<strong class="calc-value calc-value-sm" id="sm-sun-h">0,44 h/día</strong>
+			</div>
+		</div>
+
+		<div class="calc-advice" id="sm-advice-b" aria-live="polite"></div>
+	</section>
+</div>
+
+<script>
+	function fmtSp(val: number, dec = 1): string {
+		return val.toFixed(dec).replace('.', ',');
+	}
+
+	function updateRadioModule() {
+		const h1El = document.getElementById('cl-h1') as HTMLInputElement | null;
+		const h2El = document.getElementById('cl-h2') as HTMLInputElement | null;
+		const envEl = document.getElementById('cl-env') as HTMLSelectElement | null;
+		const techEl = document.getElementById('cl-tech') as HTMLSelectElement | null;
+
+		const h1 = Math.min(40, Math.max(1, parseFloat(h1El?.value || '7') || 7));
+		const h2 = Math.min(40, Math.max(1, parseFloat(h2El?.value || '7') || 7));
+		const env = envEl?.value || 'periurban';
+		const tech = techEl?.value || 'lora915';
+
+		// Horizonte geométrico de radio estándar (factor k = 4/3): d ≈ 3,57 × (√h1 + √h2) km
+		const horizonKm = 3.57 * (Math.sqrt(h1) + Math.sqrt(h2));
+
+		// Factores de atenuación realistas por entorno + tecnología (edificios y follaje húmedo del Llano)
+		const envTechFactor: Record<string, Record<string, [number, number]>> = {
+			urban: {
+				lora915: [0.09, 0.22],
+				vhf5w: [0.12, 0.26],
+				uhf5w: [0.16, 0.34],
+			},
+			periurban: {
+				lora915: [0.24, 0.48],
+				vhf5w: [0.34, 0.62],
+				uhf5w: [0.26, 0.5],
+			},
+			open: {
+				lora915: [0.68, 1.05],
+				vhf5w: [0.65, 0.95],
+				uhf5w: [0.55, 0.85],
+			},
+		};
+
+		// Penalización extra cuando ambas antenas están bajo la copa de árboles / techos (< 4 m)
+		const minH = Math.min(h1, h2);
+		const maxH = Math.max(h1, h2);
+		let canopyPenalty = 1.0;
+		if (env !== 'open') {
+			if (maxH <= 3) canopyPenalty = 0.52;
+			else if (minH <= 2.5 && maxH <= 6) canopyPenalty = 0.72;
+			else if (minH >= 7) canopyPenalty = 1.18;
+		}
+
+		const [fMin, fMax] = envTechFactor[env]?.[tech] ?? [0.25, 0.5];
+		const rawMin = horizonKm * fMin * canopyPenalty;
+		const rawMax = horizonKm * fMax * canopyPenalty;
+
+		// Topes físicos razonables para potencias típicas (LoRa sensibilidad extrema ~-137 dBm en LoS, VHF/UHF 5 W)
+		const capMax = tech === 'lora915' ? horizonKm * 1.15 : horizonKm * 1.0;
+		const practMin = Math.max(0.3, Math.min(rawMin, capMax));
+		const practMax = Math.max(practMin + 0.4, Math.min(rawMax, capMax));
+
+		let state: 'ok' | 'warn' | 'danger' = 'ok';
+		let statusText = 'ENLACE SÓLIDO';
+		let repeaterText = 'No indispensable (margen bueno)';
+
+		if (practMax < 2.5 || (env === 'urban' && maxH <= 3.5)) {
+			state = 'danger';
+			statusText = 'MUY OBSTRUIDO (CORTO ALCANCE)';
+			repeaterText = 'SÍ — Urgente subir antena o nodo solar en techo';
+		} else if (practMin < 4.5 || minH < 4) {
+			state = 'warn';
+			statusText = 'ALCANCE MEDIO / SENSIBLE A ÁRBOLES';
+			repeaterText = 'Recomendado 1 nodo elevado (8–12 m) para cobertura barrial';
+		}
+
+		const statusClass =
+			state === 'ok' ? 'status-ok' : state === 'warn' ? 'status-warn' : 'status-danger';
+		const adviceClass =
+			state === 'ok' ? 'advice-ok' : state === 'warn' ? 'advice-warn' : 'advice-danger';
+
+		const horizonOut = document.getElementById('cl-horizon');
+		const practOut = document.getElementById('cl-practical');
+		const statusOut = document.getElementById('cl-status');
+		const repeaterOut = document.getElementById('cl-repeater');
+		const adviceOut = document.getElementById('cl-advice-a');
+
+		if (horizonOut) horizonOut.textContent = `${fmtSp(horizonKm, 1)} km`;
+		if (practOut) {
+			practOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			practOut.classList.add(statusClass);
+			practOut.textContent = `~${fmtSp(practMin, 1)} – ${fmtSp(practMax, 1)} km`;
+		}
+		if (statusOut) {
+			statusOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			statusOut.classList.add(statusClass);
+			statusOut.textContent = statusText;
+		}
+		if (repeaterOut) {
+			repeaterOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			repeaterOut.classList.add(statusClass);
+			repeaterOut.textContent = repeaterText;
+		}
+
+		const techNames: Record<string, string> = {
+			lora915: 'LoRa Meshtastic 915 MHz',
+			vhf5w: 'Handy VHF 5 W (2 m)',
+			uhf5w: 'Handy UHF 5 W (70 cm)',
+		};
+
+		if (adviceOut) {
+			adviceOut.classList.remove('advice-ok', 'advice-warn', 'advice-danger');
+			adviceOut.classList.add(adviceClass);
+			if (state === 'danger') {
+				adviceOut.innerHTML =
+					`<strong>Diagnóstico (${techNames[tech]}, ${fmtSp(h1, 1)} m ↔ ${fmtSp(h2, 1)} m):</strong> ` +
+					`Aunque tu horizonte geométrico es de <strong>${fmtSp(horizonKm, 1)} km</strong>, las paredes y el follaje húmedo bloquean la 1.ª Zona de Fresnel y reducen el alcance real a apenas <strong>${fmtSp(practMin, 1)}–${fmtSp(practMax, 1)} km</strong>. ` +
+					`<strong>Solución de mayor impacto:</strong> antes de gastar en más potencia, instala un <strong>nodo solar Meshtastic IP65</strong> (o antena J-Pole externa para VHF) a <strong>8–12 m</strong> sobre el techo: duplicar o triplicar la altura suele multiplicar por 4× a 8× la distancia útil.`;
+			} else if (state === 'warn') {
+				adviceOut.innerHTML =
+					`<strong>Diagnóstico (${techNames[tech]}, ${fmtSp(h1, 1)} m ↔ ${fmtSp(h2, 1)} m):</strong> ` +
+					`Tendrás un enlace local útil de <strong>${fmtSp(practMin, 1)}–${fmtSp(practMax, 1)} km</strong> (horizonte geométrico ${fmtSp(horizonKm, 1)} km), suficiente dentro del barrio o la finca, pero vulnerable a arboledas densas o construcciones altas. ` +
+					`Colocar al menos <strong>un extremo en el punto más alto despejado</strong> (techo o mástil de 10–12 m con cable coaxial corto) estabilizará la señal para que los equipos portátiles en la calle salten a través de él.`;
+			} else {
+				adviceOut.innerHTML =
+					`<strong>Enlace limpio (${techNames[tech]}, ${fmtSp(h1, 1)} m ↔ ${fmtSp(h2, 1)} m):</strong> ` +
+					`Con alturas despejadas logras un alcance práctico estimado de <strong>${fmtSp(practMin, 1)}–${fmtSp(practMax, 1)} km</strong> (límite de horizonte ${fmtSp(horizonKm, 1)} km). ` +
+					`${
+						tech === 'lora915'
+							? 'En Meshtastic recuerda usar el rol <strong>CLIENT</strong> en nodos de techo normales y mantener la antena vertical (3–5,8 dBi) bien sellada contra la lluvia tropical.'
+							: 'En VHF/UHF recuerda mantener la antena vertical, usar cables coaxiales cortos de baja pérdida y recordar que transmitir en bandas de radioaficionados en Bolivia requiere licencia ATT/RCE (salvo emergencia real).'
+					}`;
+			}
+		}
+	}
+
+	function updateSolarNodeModule() {
+		const boardEl = document.getElementById('sm-board') as HTMLSelectElement | null;
+		const mahEl = document.getElementById('sm-mah') as HTMLInputElement | null;
+		const voltEl = document.getElementById('sm-volt') as HTMLSelectElement | null;
+		const panelEl = document.getElementById('sm-panel') as HTMLInputElement | null;
+
+		const board = boardEl?.value || 'nrf52';
+		const mah = Math.min(20000, Math.max(500, parseFloat(mahEl?.value || '3500') || 3500));
+		const volt = parseFloat(voltEl?.value || '3.7') || 3.7;
+		const panelW = Math.min(20, Math.max(1, parseFloat(panelEl?.value || '5') || 5));
+
+		// Consumo medio realista de nodo Meshtastic activo con BLE apagado/intermitente y GPS inactivo
+		const avgMa = board === 'nrf52' ? 15 : 95;
+		const dailyAh = (avgMa * 24) / 1000;
+		const dailyWh = dailyAh * volt;
+
+		// Energía útil de batería (80% profundidad de descarga segura para proteger ciclos)
+		const totalWh = (mah / 1000) * volt;
+		const usableWh = totalWh * 0.8;
+		const autonomyDays = usableWh / dailyWh;
+
+		// Rendimiento real del mini panel solar (eficiencia global ~60% incluyendo calor 38 °C, MPPT/regulador lineal y pérdidas de carga)
+		const effectivePanelW = panelW * 0.6;
+		const sunHoursNeeded = dailyWh / effectivePanelW;
+
+		let state: 'ok' | 'warn' | 'danger' = 'ok';
+		if (autonomyDays < 3 || sunHoursNeeded > 3.5) {
+			state = 'danger';
+		} else if (autonomyDays < 5.5 || sunHoursNeeded > 1.8) {
+			state = 'warn';
+		}
+
+		const statusClass =
+			state === 'ok' ? 'status-ok' : state === 'warn' ? 'status-warn' : 'status-danger';
+		const adviceClass =
+			state === 'ok' ? 'advice-ok' : state === 'warn' ? 'advice-warn' : 'advice-danger';
+
+		const dailyOut = document.getElementById('sm-daily-wh');
+		const battOut = document.getElementById('sm-batt-wh');
+		const daysOut = document.getElementById('sm-days');
+		const sunOut = document.getElementById('sm-sun-h');
+		const adviceOut = document.getElementById('sm-advice-b');
+
+		if (dailyOut) dailyOut.textContent = `${fmtSp(dailyWh, 2)} Wh/día (${avgMa} mA)`;
+		if (battOut) battOut.textContent = `${fmtSp(usableWh, 1)} Wh útiles (${fmtSp(totalWh, 1)} Wh nom.)`;
+		if (daysOut) {
+			daysOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			daysOut.classList.add(statusClass);
+			daysOut.textContent = `${fmtSp(autonomyDays, 1)} días sin sol`;
+		}
+		if (sunOut) {
+			sunOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			sunOut.classList.add(sunHoursNeeded <= 1.2 ? 'status-ok' : sunHoursNeeded <= 2.8 ? 'status-warn' : 'status-danger');
+			sunOut.textContent = `${fmtSp(sunHoursNeeded, 2)} h de sol/día`;
+		}
+
+		if (adviceOut) {
+			adviceOut.classList.remove('advice-ok', 'advice-warn', 'advice-danger');
+			adviceOut.classList.add(adviceClass);
+			if (state === 'ok') {
+				adviceOut.innerHTML =
+					`<strong>Nodo solar listo para temporales del Llano (Nov–Mar):</strong> ` +
+					`Tu configuración <strong>${board === 'nrf52' ? 'nRF52840' : 'ESP32'}</strong> con batería de <strong>${mah} mAh (${fmtSp(volt, 1)} V)</strong> y panel de <strong>${fmtSp(panelW, 1)} W</strong> aguanta <strong>${fmtSp(autonomyDays, 1)} días seguidos sin sol</strong> y recupera su consumo diario con apenas <strong>${fmtSp(sunHoursNeeded, 2)} horas de sol efectivo</strong>. ` +
+					`Cumple con holgura el estándar de 5–7 días nublados para Santa Cruz, Beni y Pando.`;
+			} else if (state === 'warn') {
+				adviceOut.innerHTML =
+					`<strong>Autonomía justa para época de lluvias (${fmtSp(autonomyDays, 1)} días):</strong> ` +
+					`En época seca (mayo–septiembre) funcionará bien, pero un temporal cerrado de 5–7 días entre noviembre y marzo puede apagar el nodo justo cuando más lo necesitas. ` +
+					`${
+						board === 'esp32'
+							? 'Cambiar de <strong>ESP32 (~95 mA)</strong> a una placa <strong>nRF52840 (~15 mA)</strong> multiplica por <strong>6×</strong> tu autonomía usando la misma batería y panel.'
+							: 'Subir a dos celdas en paralelo (ej. 6.000–7.000 mAh) o un panel de 5–6 W te dará tranquilidad total todo el año.'
+					}`;
+			} else {
+				adviceOut.innerHTML =
+					`<strong>Riesgo alto de apagón del nodo (${fmtSp(autonomyDays, 1)} días sin sol · requiere ${fmtSp(sunHoursNeeded, 2)} h de sol/día):</strong> ` +
+					`Esta combinación se quedará sin batería tras apenas 1–2 días nublados. ` +
+					`${
+						board === 'esp32'
+							? 'Las placas <strong>ESP32</strong> son excelentes conectadas a USB en casa o para llevar en mano, pero <strong>muy ineficientes para nodos solares en techo</strong> (gastan ~6× más que nRF52840). Usa <strong>RAK4631 / Heltec T114 (nRF52)</strong> o sube a batería ≥ 12.000 mAh + panel 10–15 W.'
+							: 'Aumenta la capacidad de batería a al menos <strong>3.000–6.000 mAh</strong> y el panel a <strong>5–6 W</strong> para garantizar ≥ 7 días de respaldo.'
+					}`;
+			}
+		}
+	}
+
+	const RADIO_PRESETS: Record<
+		string,
+		{ h1: number; h2: number; env: string; tech: string }
+	> = {
+		patio: { h1: 1.5, h2: 1.5, env: 'urban', tech: 'lora915' },
+		rooftop: { h1: 7, h2: 7, env: 'periurban', tech: 'lora915' },
+		farm: { h1: 12, h2: 8, env: 'periurban', tech: 'vhf5w' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-cl-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.clPreset || 'rooftop';
+			const p = RADIO_PRESETS[key];
+			if (!p) return;
+			const h1El = document.getElementById('cl-h1') as HTMLInputElement | null;
+			const h2El = document.getElementById('cl-h2') as HTMLInputElement | null;
+			const envEl = document.getElementById('cl-env') as HTMLSelectElement | null;
+			const techEl = document.getElementById('cl-tech') as HTMLSelectElement | null;
+			if (h1El) h1El.value = String(p.h1);
+			if (h2El) h2El.value = String(p.h2);
+			if (envEl) envEl.value = p.env;
+			if (techEl) techEl.value = p.tech;
+			updateRadioModule();
+		});
+	});
+
+	['cl-h1', 'cl-h2', 'cl-env', 'cl-tech'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateRadioModule);
+		el?.addEventListener('change', updateRadioModule);
+	});
+
+	['sm-board', 'sm-mah', 'sm-volt', 'sm-panel'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateSolarNodeModule);
+		el?.addEventListener('change', updateSolarNodeModule);
+	});
+
+	updateRadioModule();
+	updateSolarNodeModule();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.planner-module h4 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1rem;
+		color: var(--sl-color-text);
+	}
+	.module-sep {
+		border: 0;
+		border-top: 1px dashed var(--sl-color-gray-5);
+		margin: 1.35rem 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0.65rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		margin-right: 0.2rem;
+	}
+	.preset-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		border-radius: 999px;
+		padding: 0.32rem 0.72rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.preset-btn:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.9rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-value-sm {
+		font-size: 0.88rem;
+		line-height: 1.35;
+	}
+	.status-ok {
+		color: #15803d;
+	}
+	.status-warn {
+		color: #b45309;
+	}
+	.status-danger {
+		color: #dc2626;
+	}
+	:global([data-theme='dark']) .status-ok {
+		color: #4ade80;
+	}
+	:global([data-theme='dark']) .status-warn {
+		color: #fbbf24;
+	}
+	:global([data-theme='dark']) .status-danger {
+		color: #f87171;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.8rem 0.9rem;
+		border-left: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+		border-radius: 0 0.45rem 0.45rem 0;
+	}
+	.calc-advice.advice-ok {
+		border-left-color: #15803d;
+	}
+	.calc-advice.advice-warn {
+		border-left-color: #d97706;
+	}
+	.calc-advice.advice-danger {
+		border-left-color: #dc2626;
+	}
+</style>

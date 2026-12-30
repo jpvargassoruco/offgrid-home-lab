@@ -1,0 +1,105 @@
+---
+title: "Lección 04: Radios de Dos Vías VHF/UHF, CHIRP y Marco Regulatorio ATT Bolivia"
+description: "Guía práctica de radios portátiles (handies VHF 2 m / UHF 70 cm) y móviles para la capa de Contingencia PACE: programación offline con software libre CHIRP, marco regulatorio honesto de la ATT y Radio Club Boliviano, protocolos de voz claros, regla 3-3-3 y antenas externas J-Pole / Slim Jim."
+sidebar:
+  label: "04. Radios VHF/UHF y Marco ATT"
+  order: 4
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 04 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Principio rector:** Cuando tu familia necesita coordinar una evacuación, cruzar una zona inundada o hablar en segundos con las manos ocupadas, nada reemplaza la **voz directa instantánea** de un buen radio **<Term id="radio-vhf-uhf">VHF / UHF</Term>** bien programado y operado con disciplina legal y técnica.
+
+---
+
+## 1. Handies portátiles vs. radios móviles: VHF (`2 m`) y UHF (`70 cm`)
+
+En la capa de **Contingencia (C)** del Plan PACE existen dos formatos principales:
+
+| Tipo de equipo | Potencia típica | Alcance práctico en el Llano | Consumo y alimentación | Uso recomendado en Bolivia |
+| :--- | :---: | :---: | :--- | :--- |
+| **Handy portátil doble banda** (ej. Quansheng UV-K5, Baofeng UV-5R/UV-17, Yaesu FT-65) | `1 – 5 W` | `1 – 4 km` urbano · `5 – 12 km` con antena externa alta | Batería propia `7,4 V` (`1–2 días` en escucha); recargable por USB-C / `12 V` | **Escala A y B:** mochila familiar, patrullaje en finca, vehículo y respaldo portátil |
+| **Radio móvil / estación base** (ej. Yaesu FTM, Icom IC-2300H, Retevis RT95) | `25 – 50 W` | `15 – 40+ km` con antena exterior a `8–12 m` | `12 V DC` (`0,4 A` en escucha, `6–10 A` al hablar) directo de batería <Term id="lifepo4">LiFePO4</Term> | **Escala B:** casa rural, camioneta 4×4, estación fija de finca a pueblo |
+
+### ¿VHF o UHF? Cuándo elegir cada banda
+- **VHF (`136 – 174 MHz`, banda amateur `2 m`: `144 – 148 MHz`):** su longitud de onda de `~2 metros` rodea mejor la arboleda y se absorbe menos en el follaje tropical. Es la **reina del campo abierto, ríos y fincas** en Santa Cruz, Beni y Pando.
+- **UHF (`400 – 470 MHz`, banda amateur `70 cm`: `430 – 440 MHz`):** su onda de `~70 cm` penetra mejor ventanas, pasillos y muros de ladrillo. Ideal dentro de **ciudad densa**, edificios o entre vehículos en caravana urbana.
+
+---
+
+## 2. Marco Regulatorio Honesto en Bolivia (ATT y Radioaficionados)
+
+En internet abundan consejos irresponsables que sugieren comprar radios de `5 W` y transmitir en cualquier frecuencia. En **Bolivia** el espectro radioeléctrico es un recurso regulado por la **ATT (Autoridad de Regulación y Fiscalización de Telecomunicaciones y Transportes)**:
+
+1. **Escuchar (Recepción) es 100% libre:** Puedes tener un radio portátil o escáner para **recibir** frecuencias de clima, repetidores de radioaficionados, defensa civil o avisos locales sin ningún permiso. En **CHIRP** puedes incluso configurar canales en modo **`Duplex: off`** (bloqueo de transmisión) para evitar apretar el botón PTT por accidente.
+2. **Transmisión en bandas de radioaficionados (`VHF 144–148 MHz`, `UHF 430–440 MHz`, `HF`):** **Requiere licencia vigente de radioaficionado** tramitada en Bolivia (a través del **Radio Club Boliviano — RCB** / clubes departamentales como el Radio Club Santa Cruz y la **ATT**). Sacar tu indicativo (prefijo `CP` en Bolivia, ej. `CP6...` en Santa Cruz) es un proceso educativo accesible, te abre repetidores comunitarios legales en todo el país y te permite entrenar sin infringir la ley.
+3. **Bandas sin licencia de baja potencia (`FRS / PMR` de `0,5 W`):** Existen walkie-talkies familiares certificados de baja potencia con antena fija; sirven para comunicación muy corta (`300 m – 1,5 km` en barrio/supermercado/caravana), pero **no deben modificarse** ni sustituirse por handies de `5 W` transmitiendo ilegalmente en frecuencias comerciales, policiales, aéreas o de bomberos.
+4. **Regla universal de emergencia real (vida o muerte):** Tanto la normativa internacional de la UIT como las leyes nacionales reconocen que, ante una **emergencia inminente donde peligre la vida humana o la integridad física y no exista otro medio de comunicación disponible**, cualquier persona puede usar cualquier frecuencia disponible para pedir auxilio. **Eso aplica solo a emergencias reales — jamás para pruebas cotidianas.**
+
+> **Consejo práctico honesto:** Si hoy aún no tienes licencia de radioaficionado, usa **Meshtastic `915 MHz`** (banda libre) para tus prácticas familiares semanales, mantén tus handies VHF/UHF programados en modo **solo escucha** (o saca tu licencia de radioaficionado en tu departamento para practicar legalmente en `2 m / 70 cm` y `HF`).
+
+---
+
+## 3. Programación Offline con Software Libre **CHIRP**
+
+Programar frecuencias, saltos de repetidor y subtonos desde el teclado diminuto de un handy en medio de un apagón es frustrante y propenso a errores. Usa **CHIRP** (software libre gratuito para Windows, Linux y macOS; guarda también su instalador en tu FlashDrive offline):
+
+1. **Cable de programación USB** (conector Kenwood 2 pines para la mayoría de handies económicos; `~45–75 Bs`). Verifica que el cable encaje hasta el fondo (es la causa #1 de fallo de lectura).
+2. **Siempre haz "Descargar desde la radio" primero** y guarda el archivo original `.img` como respaldo antes de editar nada.
+3. **Arma una plantilla limpia de canales con nombre visible** (ej. `FAM-1`, `FAM-2`, `RPT-SCZ`, `CRUZ-RJ`, `CLIMA`):
+   - **Canales Simplex (directo de radio a radio):** sin repetidor, potencia media/baja (`1–2 W`) para ahorrar batería en distancias cortas.
+   - **Subtonos CTCSS / DCS:** sirven únicamente para **silenciar interferencias ajenas** en tu altavoz (tu radio solo abre audio cuando escucha tu subtono). **Atención:** los subtonos **NO cifran ni dan privacidad** — cualquiera en la misma frecuencia sin subtono escucha todo lo que hablas.
+   - **Bloqueo de TX en frecuencias de escucha pública:** marca `Duplex = off` en canales de Defensa Civil, aeropuertos, bomberos o servicios públicos para que nadie de la familia interfiera por accidente.
+4. Clona exactamente la misma tabla `.csv` en **todos los radios de la familia** e imprime la lista numerada en tu tarjeta PACE.
+
+*(Para tablas completas de tonos CTCSS/DCS, conectores RF y protocolos de repetidores, consulta el manual de dominio público **CISA NIFOG v2.02** y **AUXFOG** incluidos en nuestra **[Biblioteca PDF Open-Source](/offgrid-home-lab/compendium/biblioteca-pdf/)**).*
+
+---
+
+## 4. Antenas Externas que Multiplican tu Alcance (`J-Pole` y `Roll-up Slim Jim`)
+
+La pequeña antena de goma original (*rubber duck*) que viene con los handies económicos mide apenas `12–17 cm`, lo que representa una fracción diminuta de los `2 metros` de longitud de onda VHF y desperdicia más del `70%` de tu señal.
+
+- **Mejora portátil en mano (`~70–110 Bs`):** antena látigo flexible de `38–42 cm` sintonizada a `1/4` de onda VHF (`144 MHz`) y `3/4` UHF (`435 MHz`), como la Nagoya NA-771 original o Signal Stick.
+- **Mejora de base / mochila (`Roll-up Slim Jim` / `J-Pole`, `~100–180 Bs` o DIY con cable paralelo de TV `300 Ω`):** se guarda enrollada en la mochila y, ante una emergencia, se cuelga de una rama alta o caña de tacuara a **`6 – 10 metros`** del suelo usando un trozo de cuerda y una piedra. Duplica o triplica instantáneamente el alcance del mismo handy de `5 W`.
+- **Regla de seguridad eléctrica de RF:** **JAMÁS aprietes el botón PTT (transmitir) sin una antena conectada** (la potencia reflejada quema el transistor final en segundos), y nunca toques la punta metálica de la antena mientras transmites.
+
+---
+
+## 5. Protocolos de Voz Claros y la Regla **3-3-3** de Ahorro de Batería
+
+En un apagón sin electricidad, dejar un handy encendido `24 horas` escaneando canales vacía la batería en menos de un día. Los grupos de comunicaciones de emergencia aplican dos hábitos clave:
+
+### Disciplina de voz (estándar AUXFOG)
+- **Piensa antes de pulsar PTT:** presiona el botón, **espera `1 segundo`** (para que el circuito/repetidor abra), habla claro y despacio a `5–8 cm` del micrófono, y suelta.
+- **Mensajes cortos (`< 15 segundos`):** evita monólogos largos. Identifica a quién llamas y quién eres: *"Base Casa, aquí Móvil 2, cambio."*
+- **Nunca des datos sensibles al aire:** recuerda que VHF/UHF analógico es **100% abierto** (cualquier vecino con un radio escucha). Usa nombres clave o números de punto de encuentro preacordados en tu tarjeta PACE (*"Nos vemos en Punto Alfa a las 18:00"*) en lugar de decir direcciones exactas o anunciar que tu casa quedó sola.
+
+### La Regla **3-3-3** (Sincronización sin gastar batería)
+Cuando toda la red eléctrica cae por días y no puedes recargar fácil:
+- **Cada `3 horas`** en punto (por ejemplo `06:00`, `09:00`, `12:00`, `15:00`, `18:00`, `21:00`).
+- **Durante `3 minutos`** exactos (del minuto `:00` al `:03`).
+- **En el Canal `3`** (o el canal de encuentro impreso en tu tarjeta PACE).
+- Si nadie responde al minuto `:03`, **apagas el radio por completo** hasta la siguiente ventana de 3 horas. Con este simple método, la batería de un handy económico dura **`7 a 10 días`** sin necesitar enchufe.
+
+---
+
+## 6. Siguiente paso
+
+Los radios VHF/UHF resuelven la voz local (`2–25 km`), pero ¿cómo te enteras de lo que pasa en el resto del país o cómo te comunicas a `300 km` desde Beni, Pando o la Chiquitanía hasta Santa Cruz sin ninguna torre? En la **[Lección 05: Onda Corta, HF NVIS y Satelital SOS](/offgrid-home-lab/courses/comms-offgrid/05-radio-hf-nvis-onda-corta-y-satelital-sos/)** exploraremos la última capa del Plan PACE.
+
+---
+
+<LessonGlossary
+	ids={[
+		'radio-vhf-uhf',
+		'linea-de-vista-fresnel',
+		'lora-meshtastic',
+		'lifepo4',
+		'off-grid',
+	]}
+/>

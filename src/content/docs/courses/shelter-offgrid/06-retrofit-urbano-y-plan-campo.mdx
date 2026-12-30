@@ -1,0 +1,109 @@
+---
+title: "Lección 06: Retrofit Urbano vs. Plan de Campo, Integración Circular y LAB-015"
+description: "Cierre del Curso 06 con matriz de mejoras pasivas por presupuesto en Bolivia (Dic 2026) para Escala A (casa existente/alquilada) vs Escala B (nueva vivienda rural), integración circular con agua, solar y saneamiento, y el protocolo práctico LAB-015 de medición Antes/Después."
+sidebar:
+  label: "06. Retrofit, Campo y LAB-015"
+  order: 6
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 06 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Cierre del Curso 06:** Convierte la física pasiva en un plan ejecutable según tu presupuesto y tipo de vivienda, conecta tu casa con tus sistemas de agua, energía y saneamiento, y verifica resultados reales con **`LAB-015`**.
+
+---
+
+## 1. Matriz de mejoras pasivas por presupuesto (Bolivia — Dic 2026)
+
+No necesitas construir una casa nueva para bajar `5 a 9 °C` la temperatura interior ni para resistir los *surazos*. Ordena siempre tu inversión de **mayor reducción térmica por boliviano** hacia mejoras estructurales más amplias:
+
+### Escala A: Casa Urbana Existente o Alquilada (Mejoras sin obra pesada)
+
+| Fase y Presupuesto ref. (Bolivia Dic 2026) | Intervenciones exactas | Reducción térmica estimada (`15:00 h`) | Reversible si alquilas | Guía DIY / Referencia |
+| :--- | :--- | :---: | :---: | :--- |
+| **Nivel A1: Urgencia Rápida (`450 – 950 Bs`)** | Bastidores desmontables con malla mosquitera en `3–4` ventanas + burletes y cortina térmica en fachada Sur + toldo/malla sombra `80%` separada `20 cm` del muro Oeste | **`-2,0 a -3,5 °C`** + `0` dengue + abrigo *surazo* | ✅ `100%` desmontable | [DIY Mosquitera + Surazo](/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/) |
+| **Nivel A2: Techo Frío (`1.400 – 2.800 Bs` para `60–80 m²`)** | Lavado + imprimante + `2` manos pintura elastomérica blanca reflectiva en calamina/losa + apertura de ventilación alta con malla en entretecho | **`-3,5 a -5,5 °C`** acumulados | Media (requiere acuerdo con dueño) | [DIY Techo Ventilado](/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/) |
+| **Nivel A3: Retrofit Pasivo Completo (`3.200 – 6.200 Bs` para `60–80 m²`)** | Suma **<Term id="barrera-radiante-techo">barrera radiante doble cara bajo cámara ventilada `5–10 cm`</Term>** + salida en cumbrera + pérgola/enredadera al Oeste + rejillas sobre puertas | **`-6,0 a -9,0 °C`** acumulados (evita AC de `1.200 W`) | Obra permanente (casa propia) | Ambas Guías DIY + Simulador L01 |
+
+### Escala B: Nueva Cabaña o Vivienda Rural en Campo (Diseño desde cimientos)
+
+| Estrategia bioclimática (Escala B) | Especificación mínima recomendada | Sobrecosto vs. obra tradicional sin criterio | Retorno vitalicio |
+| :--- | :--- | :---: | :--- |
+| **1. Orientación Este–Oeste + cuartos escudo** | Eje largo N–S; baños, cocina/depósito o galería de `2 m` al Oeste; dormitorios al Este/NE | **`0 Bs`** *(solo diseño inteligente)* | Elimina el horno nocturno para siempre |
+| **2. Techo blanco + cámara `5–10 cm` + cumbrera monitor** | Listones continuos, barrera radiante doble cara, aleros y cumbrera con malla `≤ 1 mm` y compuerta *surazo* | **`+45 a +75 Bs/m²`** de cubierta | Baja `6–9 °C` sin gastar `1 W` de solar |
+| **3. Galerías perimetrales `1,5–2,0 m`** | Cubierta prolongada en Oeste, Este y fachada principal + canaletas anchas `≥ 15 cm` | **`+15–20%`** área de techo (espacio habitable extra barato) | Sombrea muros, permite ventilar con lluvia y duplica cosecha pluvial |
+| **4. Pilotes `60–100 cm` + escudos anti-*turiro*** | Hormigón/madera dura + chapa galvanizada #24 doblada a `45°` + piso machihembrado sellado | Comparable a relleno + contrapiso armado en zona baja | `0` daños por crecidas, humedad ni termitas |
+| **5. Ventilación cruzada + postigos sellables Sur** | Aberturas opuestas `≥ 18%` área piso + malla fija + postigos abatibles rígidos en cara Sur | **`+180–350 Bs`** por ventana Sur | Confort `365 días/año` (`38 °C` verano y `8 °C` *surazo*) |
+
+---
+
+## 2. Integración circular: tu casa como plataforma de los Cursos 01–05
+
+Una vivienda bioclimática no es un proyecto aislado: multiplica el rendimiento y abarata todos los demás sistemas de tu hogar <Term id="off-grid">Off-Grid</Term>:
+
+1. **Con el Curso 01 (Cocina sin GLP):** ubica la cocina (o cocina de respaldo cohete/TLUD/horno solar) en una **galería ventilada separada o en el costado Oeste** con buena salida de aire. Así el calor de cocinar no entra al dormitorio, y usar **<Term id="olla-bruja">Olla Bruja</Term>** evita liberar horas de vapor caliente dentro de la casa.
+2. **Con el Curso 02 (Energía Solar FV):** al eliminar la necesidad de aire acondicionado (`6,5–8,5 kWh/día`) y estufas eléctricas en *surazos*, un sistema solar compacto de `1,5–2,5 kWp` + `5 kWh` LiFePO4 alcanza con holgura para heladera, iluminación, comunicaciones, bomba de agua y ventiladores DC de `25–35 W`. Además, montar los paneles **`10–15 cm` elevados** sobre el techo blanco reduce su **<Term id="derating-termico">derating térmico</Term>** y sombrea aún más la cubierta.
+3. **Con el Curso 03 (Agua Off-Grid):** las **<Term id="alero-galeria-tropical">galerías de `1,5–2,0 m`</Term>** amplían el área de captación de **<Term id="cosecha-agua-lluvia">agua de lluvia</Term>**. Usa siempre pintura elastomérica acrílica libre de plomo/asfalto (apta para agua pluvial) en techos de captación, más tu desviador *first-flush* y malla mosquitera en bajantes.
+4. **Con el Curso 04 (Alimentos y Despensa):** guarda tus granos herméticos y fermentos en el rincón **más fresco, sombreado y ventilado** de la casa (costado Sur/Este bajo techo ventilado, jamás contra el muro Oeste) para duplicar la vida útil y prevenir humedad y moho.
+5. **Con el Curso 05 (Saneamiento y Aguas Grises):** orienta el **<Term id="aguas-grises-biofiltro">Círculo de Plátanos</Term>** hacia el costado **Oeste o Noroeste** (a `≥ 15–30 m` de pozos y `≥ 4 m` de cimientos): las plantas de plátano y papaya regadas gratis con tus aguas grises crecen `3–5 m` de altura en pocos meses y te regalan **sombra viva gratuita** bloqueando el sol de la tarde! Y ubica el **<Term id="bano-seco-uddt">Baño Seco UDDT</Term>** a sotavento (lado Sur/Oeste respecto a vientos dominantes del Norte) con su tubo negro al sol.
+
+---
+
+## 3. Protocolo Práctico `LAB-015`: Medición Verificada Antes/Después de Mejora Pasiva
+
+En ingeniería práctica, una mejora solo cuenta cuando se demuestra con termómetro en mano. Ejecuta al menos **una mejora pasiva real** en tu casa (según tu escala) y documenta el resultado en tu **[Bitácora de Laboratorio](/offgrid-home-lab/lab/)**:
+
+### Paso 1 — Elige tu intervención medible (1 fin de semana)
+- **Opción A (Techo — mayor impacto):** aplica `2` manos de pintura elastomérica blanca reflectiva en el techo de un ambiente o instala **cámara ventilada `5–10 cm` + barrera radiante** bajo calamina siguiendo la **[Guía DIY Techo Ventilado](/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/)**.
+- **Opción B (Muro Oeste — ideal si alquilas):** instala una cortina/toldo de malla sombra `80%` separada `20–30 cm` frente a tu pared y ventana Oeste.
+- **Opción C (Ventilación + *Surazo*):** construye e instala `2` bastidores desmontables con malla mosquitera en ventanas opuestas + burletes y cortina térmica Sur siguiendo la **[Guía DIY Mosquitera + Surazo](/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/)**.
+
+### Paso 2 — Protocolo de medición justa `"ANTES vs. DESPUÉS"`
+Para que la comparación sea científicamente válida (sin engañarte si un día estuvo nublado y el otro despejado), mide siempre la **diferencia entre el interior y el exterior (`ΔT = T_interior - T_exterior`)** a las **`15:00 h`** en dos días despejados comparables:
+
+| Dato registrado (a las `15:00 h`, día despejado) | Medición ANTES (`LAB-014`) | Medición DESPUÉS (`LAB-015`) | Mejora real ganada |
+| :--- | :---: | :---: | :---: |
+| **1. Temperatura aire exterior a la sombra (`T_ext`)** | `___ °C` | `___ °C` | *(referencia climática)* |
+| **2. Temperatura interior ambiente (`T_int`, a `1,5 m`)** | `___ °C` | `___ °C` | — |
+| **3. Diferencia `ΔT = T_int - T_ext`** | `+ / - ___ °C` | `+ / - ___ °C` | **`ΔT_después - ΔT_antes`** |
+| **4. Temp. cara interior muro Oeste o cielo raso (`16:30 h`)** | `___ °C` *(o tacto)* | `___ °C` *(o tacto)* | Menor radiación nocturna |
+| **5. Flujo de aire / hermeticidad en prueba** | Estancado / con fugas | Brisa cruzada / `0` fugas Sur | Verificado con tira de papel |
+
+*Ejemplo real esperado:* si ANTES con `36 °C` afuera tu cuarto marcaba `39 °C` (`ΔT = +3 °C`), y DESPUÉS de pintar de blanco + poner barrera radiante ventilada con `37 °C` afuera marca `31,5 °C` (`ΔT = -5,5 °C`), lograste una ganancia térmica real de **`-8,5 °C`** totalmente gratis de por vida.
+
+### Checklist de cierre del Curso 06
+- ¿Ejecutaste y registraste tu medición comparativa `"ANTES vs. DESPUÉS"` (`LAB-014` → `LAB-015`) en tu Bitácora?
+- ¿Verificaste que **todas** las entradas de ventilación (ventanas, aleros y cumbrera) cuenten con malla mosquitera `≤ 1 mm` sin huecos?
+- ¿Tienes listo el protocolo de `5 minutos` para pasar a **Modo *Surazo*** sin recurrir a braseros interiores ni calefactores de `2.000 W`?
+- ¿Imprimiste las 2 Guías DIY de vivienda y archivaste los manuales de **SEDATU/CONAVI (ES)** y **UN-Habitat (EN)** de la Biblioteca PDF en tu **<Term id="respaldo-3-2-1">Respaldo Offline 3-2-1</Term>**?
+
+---
+
+### Guías DIY Offline y Biblioteca PDF del Curso 06
+
+- **[Guía DIY (Offline): Techo Ventilado + Barrera Radiante + Pintura Reflectiva (`~35–65 Bs/m²`)](/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/)**
+- **[Guía DIY (Offline): Bastidor Mosquitera + Cerramiento Móvil Anti-Surazo (`< 180 Bs/ventana`)](/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/)**
+- **[Biblioteca PDF Open-Source (incluye Manuales SEDATU/CONAVI ES y UN-Habitat EN)](/offgrid-home-lab/compendium/biblioteca-pdf/)**
+
+---
+
+<LessonGlossary
+	ids={[
+		'barrera-radiante-techo',
+		'alero-galeria-tropical',
+		'ventilacion-cruzada',
+		'efecto-chimenea-pasivo',
+		'surazo-cerramiento-sur',
+		'pilotes-control-turiro',
+		'derating-termico',
+		'cosecha-agua-lluvia',
+		'aguas-grises-biofiltro',
+		'bano-seco-uddt',
+		'olla-bruja',
+		'respaldo-3-2-1',
+		'off-grid',
+	]}
+/>

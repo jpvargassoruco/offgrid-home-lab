@@ -1,0 +1,103 @@
+---
+title: "Lección 01: Física Pasiva y Clima del Llano — Por Qué Enfriar Sin AC Primero"
+description: "Por qué la física bioclimática pasiva viene siempre antes de comprar aire acondicionado solar en Santa Cruz, Beni y Pando: las 3 vías de entrada de calor (70% techo, 20% muros Oeste, 10% aire), orientación Este–Oeste, simulador offline de confort pasivo y diagnóstico práctico LAB-014."
+sidebar:
+  label: "01. Física Pasiva y Clima"
+  order: 1
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import ShelterOffgridDiagrams from '../../../../components/diagrams/ShelterOffgridDiagrams.astro';
+import ShelterPassivePlanner from '../../../../components/ShelterPassivePlanner.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 01 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Principio rector:** En el Trópico boliviano, cada boliviano invertido en **frenar el calor antes de que entre a tu casa** rinde **8 a 12 veces más** que intentar sacarlo después con un aire acondicionado alimentado por baterías solares.
+
+> **La cuenta que casi nadie hace antes de comprar paneles solares:** Un solo aire acondicionado split de `12.000 BTU` (`~1.200 W` nominales) funcionando `8 horas` al día en una casa mal aislada de Santa Cruz o Trinidad consume **`6,5 a 8,5 kWh/día`**. Alimentar **solo ese equipo** con energía solar <Term id="off-grid">Off-Grid</Term> (paneles + regulador MPPT + inversor + banco LiFePO4 de `10 kWh`) cuesta fácilmente **`32.000 a 48.000 Bs`** (`~4.600–6.900 USD`). En cambio, mejorar el techo, sombrear el muro Oeste y abrir <Term id="ventilacion-cruzada">ventilación cruzada</Term> cuesta una fracción mínima, dura décadas, no tiene compresores que se quemen y **sigue enfriando tu casa aunque se corte la luz una semana entera**.
+
+---
+
+## 1. Las 3 vías de entrada de calor en una casa del Llano boliviano
+
+En Santa Cruz, Beni y Pando (latitudes `11° S` a `18° S`), el sol alcanza ángulos casi verticales al mediodía durante gran parte del año (`900–1.050 W/m²` de irradiancia pico) y golpea casi horizontal por el Oeste entre las `14:00` y las `17:30 h`. El calor entra a tu vivienda por las tres leyes básicas de la transferencia térmica —**<Term id="radiacion-termica">radiación térmica</Term>**, **<Term id="conduccion-termica">conducción térmica</Term>** y **<Term id="conveccion">convección</Term>**— repartidas de forma muy desigual:
+
+| Vía de entrada de calor | Peso típico en el Llano | Cómo calienta tu casa realmente | Defensa pasiva de mayor retorno |
+| :--- | :---: | :--- | :--- |
+| **1. Techo (radiación infrarroja descendente)** | **`~65 – 70%`** | La calamina o teja absorbe sol directo (`60–75 °C`) y se convierte en una estufa gigante irradiando calor hacia tu cabeza | **<Term id="barrera-radiante-techo">Techo reflectivo + cámara ventilada `5–10 cm` + barrera radiante</Term>** |
+| **2. Muros Oeste / Este y ventanas soleadas** | **`~20 – 25%`** | El sol bajo de la tarde (`14:00–17:30 h`) recalienta el ladrillo/hormigón del Oeste y libera ese calor toda la noche dentro del dormitorio | **<Term id="alero-galeria-tropical">Galería `1,5–2 m`</Term>**, toldo ventilado, enredaderas o árboles de copa alta |
+| **3. Aire caliente y humedad estancada** | **`~10%`** | Cocina, cuerpos humanos y aire caliente atrapado sin salida en cuartos de 1 sola ventana elevan la sensación térmica `3–5 °C` | **<Term id="ventilacion-cruzada">Ventilación cruzada</Term>** + **<Term id="efecto-chimenea-pasivo">cumbrera ventilada</Term>** + malla mosquitera |
+
+**Conclusión inmediata:** Si vives bajo una calamina sin cielo raso ventilado, comprar cortinas caras o ventiladores enormes apenas ataca el `10%` del problema mientras el `70%` del calor sigue lloviendo desde arriba. **Siempre se empieza por el techo y la sombra Oeste.**
+
+---
+
+## 2. Anatomía completa de una vivienda pasiva en el Trópico
+
+El siguiente corte resume las cinco defensas pasivas que desarrollaremos paso a paso a lo largo de las próximas lecciones. En **Escala B (Campo)** las diseñas desde los planos; en **Escala A (Casa Existente)** puedes ir agregándolas por fases sobre tu vivienda actual:
+
+<ShelterOffgridDiagrams diagram="tropical-section" />
+
+---
+
+## 3. Regla de orientación óptima en Santa Cruz, Beni y Pando
+
+Si estás construyendo en lote o finca (Escala B) —o decidiendo qué cuartos usar como dormitorios y cocina en una casa ya construida (Escala A)— respeta la geometría solar del Llano:
+
+1. **Eje largo orientado Este–Oeste:** coloca las fachadas **más largas** mirando al **Norte y al Sur**, y las fachadas **más cortas (y sin ventanas grandes)** mirando al **Oeste y al Este**.
+   - **¿Por qué?** El sol del Norte (mayo–septiembre) y del mediodía (verano) viene **alto** y es facilísimo de bloquear con un alero de `1,0–1,5 m`. En cambio, el sol del Oeste a las `16:00 h` entra **casi horizontal** por debajo de cualquier alero corto y calienta la pared durante `3,5 horas` seguidas.
+2. **Zona "escudo" al Oeste:** ubica en el costado Oeste los espacios que menos habitas de tarde o que toleran más calor (**baño, depósito, lavandería, garaje, cocina exterior o galería ancha de `2 m`**). Deja los **dormitorios al Este o Sureste/Noreste** para que lleguen frescos a la hora de dormir.
+3. **Respeto a los dos vientos del Llano:**
+   - **Vientos cálidos/frescos predominantes (`~85%` del año):** llegan del **Norte / Noroeste**. Ahí colocas tus aberturas de entrada con malla mosquitera.
+   - **Vientos polares de *<Term id="surazo-cerramiento-sur">surazo</Term>* (mayo–septiembre):** golpean desde el **Sur / Sureste** con ráfagas de `40–60 km/h` y lluvia horizontal. La fachada Sur debe tener aberturas más controladas y **postigos sellables** (Lección 04).
+
+---
+
+## 4. Simulador Offline: Evalúa tu Casa Hoy y Prioriza Mejoras
+
+Prueba primero los **3 escenarios rápidos** y luego carga los datos reales de tu casa actual para ver cuánto puedes bajar la temperatura a las `15:00 h` y qué `2–3` mejoras te devuelven más frescura por cada boliviano invertido:
+
+<ShelterPassivePlanner />
+
+---
+
+## 5. Práctica `LAB-014`: Auditoría Térmica Base de tu Vivienda (`45 minutos`, `0 Bs`)
+
+Antes de gastar un solo boliviano en materiales, mide con datos reales dónde entra el calor hoy en tu casa y anótalo en tu **[Bitácora de Laboratorio](/offgrid-home-lab/lab/)**. Estos números serán tu línea base `"ANTES"` para comparar en **`LAB-015`** (Lección 06):
+
+1. **Mapa solar de tu casa (con brújula del celular o viendo dónde se pone el sol a las `17:00 h`):**
+   - Dibuja un croquis sencillo de tu planta indicando **Norte, Sur, Este y Oeste**.
+   - Marca con lápiz rojo las paredes y ventanas que reciben sol directo entre las **`14:00` y `17:30 h`** (esa es tu prioridad Oeste).
+2. **Medición térmica de las `15:00 h` (día despejado):**
+   - Usa un termómetro digital de ambiente (o termómetro infrarrojo si tienes, `~90–140 Bs`; incluso el termómetro digital de cocina de `35 Bs` del Curso 01 sirve para medir aire a la sombra).
+   - Registra `3` temperaturas exactas a las `15:00 h`:
+     1. **Aire exterior a la sombra** (bajo un árbol o galería ventilada, sin sol directo).
+     2. **Centro del dormitorio o sala principal** (a `1,5 m` del piso).
+     3. **Sensación del techo y del muro Oeste:** acerca la palma de tu mano a `5 cm` del cielo raso/calamina y luego toca el lado interior del muro Oeste a las `16:30 h` (¿se siente tibio o caliente como un radiador?).
+3. **Verificación de flujo de aire (`prueba del papel/incienso`):**
+   - Abre todas las ventanas y puertas interiores y observa con una tira fina de papel higiénico en cada abertura si el aire realmente **cruza** la casa o queda estancado.
+4. **Diagnóstico en el simulador:** carga tus observaciones en el Simulador Offline de esta lección y anota tu **Top 2 de mejoras prioritarias** para las próximas semanas.
+
+---
+
+## 6. Siguiente paso
+
+Como el techo representa hasta el **`70%`** de la ganancia térmica en el Llano, en la **[Lección 02: Techos Reflectivos, Ventilados y Barrera Radiante](/offgrid-home-lab/courses/shelter-offgrid/02-techos-reflectivos-ventilados-y-barrera-radiante/)** aprenderás a desactivar esa "sartén sobre tu cabeza" con pintura de alto albedo, cámara de aire ventilada de `5–10 cm`, barrera radiante bien instalada y sinergia directa con paneles solares.
+
+---
+
+<LessonGlossary
+	ids={[
+		'barrera-radiante-techo',
+		'ventilacion-cruzada',
+		'efecto-chimenea-pasivo',
+		'alero-galeria-tropical',
+		'surazo-cerramiento-sur',
+		'radiacion-termica',
+		'conduccion-termica',
+		'conveccion',
+		'off-grid',
+	]}
+/>

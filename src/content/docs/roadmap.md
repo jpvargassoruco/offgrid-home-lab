@@ -38,8 +38,8 @@ La versión **v2.0** de la hoja de ruta articula todo el aprendizaje en **dos es
 | **Fase 2** | Feb–Abr 2027 | **Completada (100%)** | **57 recursos verificados** + **84 términos bilingües ES/EN** + `/en/roadmap` + Guía `3-2-1` + **Biblioteca PDF (16 manuales · R2 aprovisionado + FlashDrive)** + QA P0/P1 cerrado. |
 | **Fase 3** | Abr–Ago 2027 | **Completada (100%)** | **Investigación 04 (PVGIS/AETN)** + **Curso 02 (Solar Off-Grid 6/6 + 2 DIY)** + **Curso 03 (Agua Potable 365d 6/6 + 2 DIY)** + **Investigación 05 (Movilidad Eléctrica)** completos y verificados. |
 | **Fase 4** | Sep–Dic 2027 | **Completada (100%)** | **Curso 04 (Alimentos Tropicales, Conservación/Canning/Despensa 6/6 + 2 DIY)** + **Curso 05 (UDDT, Aguas Grises e Inocuidad 4–6 h 6/6 + 2 DIY)** completos y verificados. |
-| **Fase 5** | Ene–May 2028 | Planificada (Siguiente) | **Curso 06 (Vivienda bioclimática pasiva tropical y surazos)** y **Curso 07 (Mapas offline Bolivia, Meshtastic solar, VHF/UHF/HF y SOS satelital)**. |
-| **Fase 6** | Jun–Dic 2028 | Planificada | **Simulacros reales** (7 días sin GLP, 72 h apagón eléctrico y 7 días operación rural 6 pilares) + **Manual Maestro Offline v2.0**. |
+| **Fase 5** | Ene–May 2028 | **Completada (100%)** | **Curso 06 (Vivienda Bioclimática Tropical y Surazos 6/6 + 2 DIY)** + **Curso 07 (Mapas Offline, Meshtastic Solar, VHF/HF y SOS 6/6 + 2 DIY)** completos y verificados. |
+| **Fase 6** | Jun–Dic 2028 | Planificada (Siguiente) | **Pilar 7 propuesto (Salud y Primeros Auxilios Tropicales)** + **Auditoría #2 + Repositorios Open-Source** + **Simulacros reales** + **FlashDrive Maestro y Manual Offline v2.0**. |
 
 ---
 

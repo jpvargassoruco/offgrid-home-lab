@@ -1,0 +1,444 @@
+---
+---
+
+<div class="calc-box shelter-planner">
+	<h3>Simulador Offline: Confort Térmico Pasivo en el Llano Boliviano</h3>
+	<p class="calc-intro">
+		Herramienta 100% offline para estimar la temperatura interior de tu vivienda a las 15:00 h sin
+		aire acondicionado en Santa Cruz, Beni o Pando, calcular cuántos kWh/día ahorras frente a un AC
+		de 1.200 W y priorizar las 2–3 mejoras pasivas de mayor retorno por boliviano.
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos de vivienda tropical">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-sh-preset="urban-raw">
+			1. Casa Urbana Calamina sin Aislante (Escala A)
+		</button>
+		<button type="button" class="preset-btn" data-sh-preset="urban-retro">
+			2. Casa Urbana Retrofiteada (Techo + Oeste)
+		</button>
+		<button type="button" class="preset-btn" data-sh-preset="rural-bio">
+			3. Vivienda Bioclimática de Campo (Escala B)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Temperatura pico exterior a las 15:00 h (32–42 °C):</span>
+			<input type="number" id="sh-ext-temp" min="32" max="42" step="1" value="36" />
+		</label>
+		<label class="calc-field">
+			<span>Tipo de techo y barrera radiante:</span>
+			<select id="sh-roof">
+				<option value="bare" selected>Calamina oscura sin cielo raso</option>
+				<option value="simple">Calamina/teja con cielo raso simple</option>
+				<option value="ventilated">Techo claro + cámara ventilada + barrera radiante</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Orientación / sombra del muro Oeste:</span>
+			<select id="sh-west">
+				<option value="direct" selected>Sol directo sin sombra</option>
+				<option value="partial">Sombra parcial / toldo o enredadera</option>
+				<option value="gallery">Galería 1,5–2 m o árboles de copa alta</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Ventilación cruzada y salida alta:</span>
+			<select id="sh-vent">
+				<option value="poor" selected>Pobre / 1 solo lado</option>
+				<option value="medium">Media (2 lados con malla)</option>
+				<option value="cross-stack">Cruzada + salida alta / cumbrera</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Preparación contra surazos (fachada Sur):</span>
+			<select id="sh-surazo">
+				<option value="none" selected>Sin cierre Sur</option>
+				<option value="curtain">Burletes + cortina térmica</option>
+				<option value="shutters">Postigos sellables en fachada Sur</option>
+			</select>
+		</label>
+	</div>
+
+	<div class="calc-result" aria-live="polite">
+		<div class="calc-metric">
+			<span class="calc-label">Temperatura interior estimada (15:00 h)</span>
+			<strong class="calc-value" id="sh-indoor-temp">39,5 °C</strong>
+			<span class="calc-sub" id="sh-delta-out">ΔT = 0,0 °C ganados vs. techo pelado</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Índice de confort pasivo (sin AC)</span>
+			<strong class="calc-value calc-value-sm" id="sh-comfort">CRÍTICO · Estrés térmico</strong>
+			<span class="calc-sub" id="sh-surazo-status">Surazo: vulnerable a viento frío</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Ahorro estimado frente a AC de 1.200 W</span>
+			<strong class="calc-value calc-value-sm" id="sh-kwh-saved">0,0 kWh/día ahorrados</strong>
+			<span class="calc-sub" id="sh-bs-saved">Evitar AC ahorra ~0 Bs/mes (o 0 kWh solar)</span>
+		</div>
+	</div>
+
+	<div class="calc-advice" id="sh-advice" aria-live="polite"></div>
+</div>
+
+<script>
+	function fmtNum(val: number, dec = 1): string {
+		return val.toFixed(dec).replace('.', ',');
+	}
+
+	function updateShelterPlanner() {
+		const extEl = document.getElementById('sh-ext-temp') as HTMLInputElement | null;
+		const roofEl = document.getElementById('sh-roof') as HTMLSelectElement | null;
+		const westEl = document.getElementById('sh-west') as HTMLSelectElement | null;
+		const ventEl = document.getElementById('sh-vent') as HTMLSelectElement | null;
+		const surazoEl = document.getElementById('sh-surazo') as HTMLSelectElement | null;
+
+		const extTemp = Math.min(42, Math.max(32, parseFloat(extEl?.value || '36') || 36));
+		const roof = roofEl?.value || 'bare';
+		const west = westEl?.value || 'direct';
+		const vent = ventEl?.value || 'poor';
+		const surazo = surazoEl?.value || 'none';
+
+		// Línea base: casa con calamina oscura sin cielo raso, muro Oeste al sol y ventilación pobre
+		// En el Llano, una calamina oscura sin cielo raso supera el aire exterior en +3,5 °C a las 15:00 h
+		const baselineIndoor = extTemp + 3.5;
+
+		// Reducciones físicas acumuladas (techo 70%, Oeste 20%, ventilación 10% + efecto refrescamiento)
+		let roofGain = 0;
+		if (roof === 'simple') roofGain = 3.2;
+		else if (roof === 'ventilated') roofGain = 6.8;
+
+		let westGain = 0;
+		if (west === 'partial') westGain = 1.2;
+		else if (west === 'gallery') westGain = 2.4;
+
+		let ventGain = 0;
+		if (vent === 'medium') ventGain = 1.0;
+		else if (vent === 'cross-stack') ventGain = 2.1;
+
+		const totalReduction = roofGain + westGain + ventGain;
+		const indoorTemp = Math.max(extTemp - 7.8, baselineIndoor - totalReduction);
+
+		// Ahorro diario frente a usar un aire acondicionado split de 1.200 W (ciclo promedio 65% compresor = 0,78 kWh/h)
+		// Cada 1 °C menos de carga térmica evita ~0,95 h equivalentes de compresor (~0,75 kWh/día; tope ~8,5 kWh/día)
+		const kwhSavedDay = Math.min(9.0, Math.max(0, totalReduction * 0.78));
+		const acHoursAvoided = kwhSavedDay / 0.85; // ~0,85 kW promedio real de un equipo nominal 1.200 W
+		const bsMonthSaved = Math.round(kwhSavedDay * 30 * 0.95); // ~0,95 Bs/kWh promedio residencial en Bolivia
+
+		// Estado de confort pasivo a las 15:00 h
+		let state: 'ok' | 'warn' | 'danger' = 'danger';
+		let comfortLabel = 'CRÍTICO · Estrés térmico alto';
+		if (indoorTemp <= 30.0) {
+			state = 'ok';
+			comfortLabel = 'ÓPTIMO PASIVO · Habitable sin AC (ventilador 35 W opcional)';
+		} else if (indoorTemp <= 33.5) {
+			state = 'warn';
+			comfortLabel = 'MODERADO · Tolerable con ventilador DC, mejorable';
+		}
+
+		let surazoNote = 'Surazo: ALTO RIESGO de viento frío y lluvia horizontal (fachada Sur abierta)';
+		if (surazo === 'curtain') {
+			surazoNote = 'Surazo: protección MEDIA (burletes + cortina frenan corrientes, vigilar lluvia)';
+		} else if (surazo === 'shutters') {
+			surazoNote = 'Surazo: PROTEGIDA (sellado Sur en 5 min → interior 18–21 °C sin estufa)';
+		}
+
+		const statusClass =
+			state === 'ok' ? 'status-ok' : state === 'warn' ? 'status-warn' : 'status-danger';
+		const adviceClass =
+			state === 'ok' ? 'advice-ok' : state === 'warn' ? 'advice-warn' : 'advice-danger';
+
+		const indoorOut = document.getElementById('sh-indoor-temp');
+		const deltaOut = document.getElementById('sh-delta-out');
+		const comfortOut = document.getElementById('sh-comfort');
+		const surazoOut = document.getElementById('sh-surazo-status');
+		const kwhOut = document.getElementById('sh-kwh-saved');
+		const bsOut = document.getElementById('sh-bs-saved');
+		const adviceOut = document.getElementById('sh-advice');
+
+		if (indoorOut) {
+			indoorOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			indoorOut.classList.add(statusClass);
+			indoorOut.textContent = `${fmtNum(indoorTemp, 1)} °C`;
+		}
+		if (deltaOut) {
+			deltaOut.textContent = `ΔT = -${fmtNum(totalReduction, 1)} °C vs. calamina pelada (${fmtNum(baselineIndoor, 1)} °C)`;
+		}
+		if (comfortOut) {
+			comfortOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			comfortOut.classList.add(statusClass);
+			comfortOut.textContent = comfortLabel;
+		}
+		if (surazoOut) {
+			surazoOut.textContent = surazoNote;
+		}
+		if (kwhOut) {
+			kwhOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			kwhOut.classList.add(kwhSavedDay >= 5.0 ? 'status-ok' : kwhSavedDay >= 2.5 ? 'status-warn' : 'status-danger');
+			kwhOut.textContent = `${fmtNum(kwhSavedDay, 1)} kWh/día (~${fmtNum(acHoursAvoided, 1)} h de AC 1.200 W)`;
+		}
+		if (bsOut) {
+			bsOut.textContent =
+				kwhSavedDay > 0
+					? `Ahorro red: ~${bsMonthSaved} Bs/mes · En solar off-grid ahorra ~${Math.round((kwhSavedDay / 4.2) * 1.25)} paneles 450 Wp`
+					: 'Sin mejoras pasivas un AC de 1.200 W exige 8–10 kWh/día (inviable en solar básico)';
+		}
+
+		// Priorización de las 2-3 mejoras de mayor retorno por boliviano
+		const recs: string[] = [];
+		if (roof === 'bare') {
+			recs.push(
+				'<strong>1. Techo reflectivo + cámara ventilada + barrera radiante (mayor retorno):</strong> el techo aporta ~70% del calor. Pintura blanca elastomérica + aluminio bajo listones de 5–10 cm baja <strong>5–7 °C</strong> (~35–65 Bs/m²).',
+			);
+		} else if (roof === 'simple') {
+			recs.push(
+				'<strong>1. Actualizar a techo claro ventilado + barrera radiante:</strong> ventilar el entretecho hacia la cumbrera y sumar lámina reflectiva + pintura blanca gana otros <strong>3–4 °C</strong> de frescura.',
+			);
+		}
+		if (west === 'direct') {
+			recs.push(
+				`<strong>${recs.length + 1}. Sombra urgente en fachada Oeste:</strong> el sol de 14:00–17:30 recalienta el ladrillo hasta la noche. Instala toldo/pérgola ventilada o enredadera rápida mientras crecen árboles de copa alta (baja <strong>2–2,5 °C</strong>).`,
+			);
+		} else if (west === 'partial') {
+			recs.push(
+				`<strong>${recs.length + 1}. Completar galería o barrera vegetal Oeste:</strong> ampliar sombra continua de 1,5–2 m bloquea el 100% del sol bajo de la tarde y gana <strong>~1,2 °C</strong> extra.`,
+			);
+		}
+		if (vent === 'poor') {
+			recs.push(
+				`<strong>${recs.length + 1}. Abrir ventilación cruzada con malla mosquitera:</strong> habilita una salida alta opuesta al viento Norte/NO y malla fija ≤ 1 mm para barrer calor 24/7 sin dengue (gana <strong>2 °C</strong> y baja sensación térmica).`,
+			);
+		} else if (vent === 'medium') {
+			recs.push(
+				`<strong>${recs.length + 1}. Añadir salida alta / cumbrera ventilada (efecto chimenea):</strong> permite expulsar el aire caliente acumulado en noches húmedas sin viento.`,
+			);
+		}
+		if (surazo === 'none' && recs.length < 3) {
+			recs.push(
+				`<strong>${recs.length + 1}. Cerramiento desmontable Sur para surazos (&lt; 180 Bs/ventana):</strong> agrega burletes + postigo o cortina térmica pesada en la fachada Sur para mantener 18–21 °C sin calefactor en mayo–septiembre.`,
+			);
+		} else if (surazo === 'curtain' && recs.length < 3) {
+			recs.push(
+				`<strong>${recs.length + 1}. Sumar postigos rígidos exteriores al Sur:</strong> detienen la lluvia horizontal con viento de 50 km/h y protegen las ventanas.`,
+			);
+		}
+
+		if (adviceOut) {
+			adviceOut.classList.remove('advice-ok', 'advice-warn', 'advice-danger');
+			adviceOut.classList.add(adviceClass);
+			if (recs.length === 0) {
+				adviceOut.innerHTML =
+					`<strong>Envolvente bioclimática óptima (exterior ${extTemp} °C → interior ${fmtNum(indoorTemp, 1)} °C):</strong> ` +
+					`Tu vivienda ya combina las cuatro defensas pasivas del Llano (techo ventilado reflectivo, sombra Oeste, ventilación cruzada con salida alta y cierre Sur contra surazos). ` +
+					`Con solo un ventilador eficiente DC de 25–35 W (consumo &lt; 0,35 kWh/noche en tu sistema solar del Curso 02) lograrás confort total todo el año. Recuerda mantener limpia la pintura blanca del techo cada 2–3 años y revisar escudos anti-turiro en Escala B.`;
+			} else {
+				adviceOut.innerHTML =
+					`<strong>Top ${Math.min(3, recs.length)} mejoras pasivas de mayor retorno por boliviano:</strong>` +
+					`<ul class="sh-rec-list">${recs
+						.slice(0, 3)
+						.map((r) => `<li>${r}</li>`)
+						.join('')}</ul>`;
+			}
+		}
+	}
+
+	const SHELTER_PRESETS: Record<
+		string,
+		{ extTemp: number; roof: string; west: string; vent: string; surazo: string }
+	> = {
+		'urban-raw': {
+			extTemp: 37,
+			roof: 'bare',
+			west: 'direct',
+			vent: 'poor',
+			surazo: 'none',
+		},
+		'urban-retro': {
+			extTemp: 37,
+			roof: 'ventilated',
+			west: 'partial',
+			vent: 'medium',
+			surazo: 'curtain',
+		},
+		'rural-bio': {
+			extTemp: 37,
+			roof: 'ventilated',
+			west: 'gallery',
+			vent: 'cross-stack',
+			surazo: 'shutters',
+		},
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-sh-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.shPreset || 'urban-raw';
+			const p = SHELTER_PRESETS[key];
+			if (!p) return;
+			const extEl = document.getElementById('sh-ext-temp') as HTMLInputElement | null;
+			const roofEl = document.getElementById('sh-roof') as HTMLSelectElement | null;
+			const westEl = document.getElementById('sh-west') as HTMLSelectElement | null;
+			const ventEl = document.getElementById('sh-vent') as HTMLSelectElement | null;
+			const surazoEl = document.getElementById('sh-surazo') as HTMLSelectElement | null;
+			if (extEl) extEl.value = String(p.extTemp);
+			if (roofEl) roofEl.value = p.roof;
+			if (westEl) westEl.value = p.west;
+			if (ventEl) ventEl.value = p.vent;
+			if (surazoEl) surazoEl.value = p.surazo;
+			updateShelterPlanner();
+		});
+	});
+
+	['sh-ext-temp', 'sh-roof', 'sh-west', 'sh-vent', 'sh-surazo'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateShelterPlanner);
+		el?.addEventListener('change', updateShelterPlanner);
+	});
+
+	updateShelterPlanner();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0.65rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		margin-right: 0.2rem;
+	}
+	.preset-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		border-radius: 999px;
+		padding: 0.34rem 0.75rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.preset-btn:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.9rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.75rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.15rem;
+		color: var(--sl-color-text-accent);
+		line-height: 1.25;
+	}
+	.calc-value-sm {
+		font-size: 0.9rem;
+		line-height: 1.35;
+	}
+	.calc-sub {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.35;
+	}
+	.status-ok {
+		color: #15803d;
+	}
+	.status-warn {
+		color: #b45309;
+	}
+	.status-danger {
+		color: #dc2626;
+	}
+	:global([data-theme='dark']) .status-ok {
+		color: #4ade80;
+	}
+	:global([data-theme='dark']) .status-warn {
+		color: #fbbf24;
+	}
+	:global([data-theme='dark']) .status-danger {
+		color: #f87171;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.85rem 0.95rem;
+		border-left: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+		border-radius: 0 0.45rem 0.45rem 0;
+	}
+	.calc-advice.advice-ok {
+		border-left-color: #15803d;
+	}
+	.calc-advice.advice-warn {
+		border-left-color: #d97706;
+	}
+	.calc-advice.advice-danger {
+		border-left-color: #dc2626;
+	}
+	.calc-advice :global(.sh-rec-list) {
+		margin: 0.45rem 0 0;
+		padding-left: 1.15rem;
+	}
+	.calc-advice :global(.sh-rec-list li) {
+		margin-bottom: 0.35rem;
+	}
+</style>

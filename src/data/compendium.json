@@ -1491,5 +1491,113 @@
     "llanoRelevance": "high",
     "summaryEs": "Armado de trampa de grasas en balde HDPE + PVC 2\" y excavación de biofiltro subsuperficial de plátanos/cañas 100% libre de charcos superficiales para evitar criaderos de Aedes aegypti (dengue). 100% offline.",
     "summaryEn": "DIY HDPE bucket + 2-inch PVC grease trap paired with a subsurface banana-circle greywater biofilter leaving zero standing water to prevent Aedes aegypti (dengue) breeding. 100% offline."
+  },
+  {
+    "id": "local-diy-techo-ventilado-barrera-radiante",
+    "title": "Guía DIY: Techo Ventilado y Barrera Radiante bajo Calamina (~35–65 Bs/m²)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "diy",
+      "vivienda-bioclimatica",
+      "barrera-radiante",
+      "techo-ventilado",
+      "calor-tropical",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG techo + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Instalación paso a paso de cámara de aire ventilada (5–10 cm), barrera radiante reflectiva y pintura blanca elastomérica en techos existentes del Llano para reducir 5–10 °C sin aire acondicionado. 100% offline.",
+    "summaryEn": "Step-by-step installation of a 5–10 cm ventilated roof cavity, reflective radiant barrier, and white elastomeric roof coating to cut afternoon heat by 5–10 °C with zero AC. 100% offline."
+  },
+  {
+    "id": "local-diy-cerramiento-surazo-mosquitera",
+    "title": "Guía DIY: Bastidor Mosquitero + Cerramiento Móvil Anti-Surazo (< 180 Bs/ventana)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "diy",
+      "surazo",
+      "mosquitera",
+      "ventilacion-cruzada",
+      "vivienda-pasiva",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Fabricación de bastidores desmontables con malla mosquitera permanente + postigo/cortina térmica sellable en la fachada Sur para alternar entre ventilación cruzada de verano y abrigo en surazos de 8–12 °C. 100% offline.",
+    "summaryEn": "DIY removable mosquito-screen frames paired with sealable South-facing shutters and thermal curtains to switch smoothly between tropical cross-ventilation and 8–12 °C surazo protection. 100% offline."
+  },
+  {
+    "id": "local-diy-nodo-solar-meshtastic-ip65",
+    "title": "Guía DIY: Nodo Repetidor Solar Meshtastic 915 MHz IP65 (~450–680 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "diy",
+      "meshtastic",
+      "lora-915mhz",
+      "nodo-solar",
+      "ip65",
+      "comunicaciones-offline"
+    ],
+    "format": "Guía DIY + Plano SVG IP65 + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Armado de un nodo repetidor autónomo LoRa/Meshtastic (US_915) con placa nRF52840 de ultra-bajo consumo, panel 5–6 W, caja estanca IP65 a la sombra, antena 915 MHz sellada y prueba de alcance en el Llano. 100% offline.",
+    "summaryEn": "Step-by-step build of a weatherproof IP65 915 MHz LoRa/Meshtastic solar repeater node using an ultra-low-power nRF52840 board, 5–6 W panel, sealed antenna feed, and lowland range test. 100% offline."
+  },
+  {
+    "id": "local-diy-kit-navegacion-offline-bolivia",
+    "title": "Guía DIY: Kit de Navegación y Conocimiento Offline de Bolivia (< 200 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "diy",
+      "mapas-offline",
+      "organic-maps",
+      "osmand",
+      "kiwix",
+      "plan-pace"
+    ],
+    "format": "Guía DIY + Checklist PACE + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Configuración completa en celular de respaldo + microSD 64 GB con Organic Maps/OsmAnd (Bolivia completa + waypoints), Kiwix .zim, mapa físico plastificado con brújula, radio AM/FM/SW y tarjeta PACE familiar. 100% offline.",
+    "summaryEn": "Complete setup of a backup smartphone + 64 GB microSD with Organic Maps/OsmAnd (all Bolivia + waypoints), Kiwix .zim archives, laminated paper map/compass, AM/FM/SW radio, and family PACE card. 100% offline."
   }
 ]

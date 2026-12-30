@@ -1,0 +1,82 @@
+---
+title: "Lección 05: Onda Corta Gratuita, Radio HF NVIS (50–500 km) y Mensajeros Satelitales SOS"
+description: "Última capa del Plan PACE para información y comunicaciones de largo alcance en Bolivia: recepción gratuita de Onda Corta (AM/SW/FM), física de propagación HF NVIS en 40 m y 80 m sobre selva y cordillera sin repetidores, y análisis honesto de costos de Mensajeros Satelitales SOS."
+sidebar:
+  label: "05. Onda Corta, HF NVIS y Satelital"
+  order: 5
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import CommsOffgridDiagrams from '../../../../components/diagrams/CommsOffgridDiagrams.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 05 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Principio rector:** Cuando un desastre regional (inundaciones extensas en Beni/Pando, corte nacional eléctrico o bloqueo prolongado) supera los `30 km` de alcance de las redes locales, necesitas herramientas que **no dependan de ninguna torre intermedia**: el espejo natural de la ionosfera o satélites de órbita baja.
+
+---
+
+## 1. Primera herramienta obligatoria (`~150 Bs`): Receptor Portátil AM / FM / Onda Corta (SW)
+
+Antes de pensar en transmisores costosos, **toda familia en Bolivia (Escala A y B)** debe tener en su kit de emergencia un **radio receptor multibanda AM / FM / Onda Corta (SW)** a pilas `AA` recargables (tipo Eneloop) o con carga solar/USB de respaldo (`~120–220 Bs`, ej. XHDATA D-219, Tecsun R-9012, Retekess V115 o radio de emergencia con linterna):
+
+- **FM (`88 – 108 MHz`):** noticias locales de ciudad/pueblo (alcance `20–60 km`, depende de si la emisora local tiene generador).
+- **AM / Onda Media (`530 – 1710 kHz`):** de noche rebota en la ionosfera y permite escuchar emisoras departamentales bolivianas y de países vecinos a **`300 – 1.000 km`** de distancia aunque tu ciudad esté a oscuras.
+- **Onda Corta / SW (`3 – 26 MHz`):** recibe emisiones internacionales de noticias en español y portugués desde miles de kilómetros con solo extender la antena telescópica (o enganchar un cable de cobre de `5 metros` lanzado hacia un árbol o ventana).
+- **Costo operativo:** **`0 Bs`**, **100% legal sin licencia** en todo el mundo y un juego de `2–3` pilas `AA` dura **`40 – 80 horas`** de escucha.
+
+---
+
+## 2. Radio **HF NVIS (`3 – 10 MHz`)**: el "repetidor gratuito" del cielo sobre selva y cordillera
+
+Como vimos en la Lección 02, las ondas VHF, UHF y LoRa atraviesan la atmósfera hacia el espacio, por lo que quedan atrapadas detrás del horizonte y de los cerros. En cambio, las ondas **<Term id="radio-hf-nvis">HF (Alta Frecuencia, `3 – 30 MHz`)</Term>** rebotan en las capas ionizadas de la alta atmósfera (**ionosfera**, a `~200–300 km` de altitud).
+
+Normalmente, los radioaficionados colocan antenas HF muy altas para disparar en ángulo bajo y hablar con Europa o Japón (dejando una "zona de silencio" de `50 a 500 km` donde la señal salta por encima). El truco de emergencia regional se llama **NVIS (*Near Vertical Incidence Skywave*)**:
+
+1. **Antena horizontal BAJA (a propósito):** en vez de una torre de `20 m`, cuelgas un simple **dipolo de cable de cobre** horizontal entre dos árboles o postes a apenas **`3 a 6 metros` del suelo** (`0,10 a 0,25` longitudes de onda).
+2. **Rebote casi vertical (`70° – 90°`):** la cercanía al suelo húmedo del Llano refleja la energía **directo hacia arriba**, hacia el cielo. La ionosfera la devuelve como una "ducha de paraguas" que baña uniformemente un radio de **`50 a 500 km`** alrededor, sin zonas muertas.
+3. **Salta selvas, ríos y montañas:** una finca aislada en el **Beni**, **Pando** o la **Chiquitanía** puede hablar o enviar texto digital (**JS8Call / Winlink**) directamente con **Santa Cruz, Trinidad o Cochabamba** con apenas `10 – 25 W` alimentados desde una batería <Term id="lifepo4">LiFePO4 `12 V`</Term>, sin un solo repetidor intermedio.
+
+<CommsOffgridDiagrams diagram="hf-nvis-vs-vhf" />
+
+### Bandas NVIS prácticas en Bolivia (día vs. noche)
+- **De día (sol alto, `08:00 – 17:30`):** banda de **`40 metros` (`7,0 – 7,3 MHz`)**. Un dipolo de media onda mide `~20 metros` de punta a punta (`10 m` por brazo, fácil de colgar entre dos árboles de un patio o finca).
+- **De noche (cuando baja la ionización, `18:00 – 07:00`):** banda de **`80 metros` (`3,5 – 4,0 MHz`)**. Un dipolo mide `~38–40 metros` de punta a punta (o se usa configuración *V invertida* con un mástil central de `6 m`).
+- **Requisito legal honesto:** escuchar HF es libre (incluso con un receptor barato con modo **SSB** o un dongle SDR), pero **transmitir en HF en Bolivia exige licencia de radioaficionado (ATT / RCE)** en la categoría correspondiente. Además, un transceptor HF completo + fuente/batería + sintonizador cuesta entre **`3.500 y 9.000 Bs`** (`500 – 1.300 USD`), por lo que suele ser una inversión de **Escala B avanzada** o comunitaria entre varios productores/fincas.
+
+---
+
+## 3. Última Capa (E): Mensajeros Satelitales SOS — Análisis Honesto de Costos
+
+Cuando una familia opera una finca remota en Pando, Beni profundo, el Pantanal o viaja por rutas aisladas donde un accidente grave (mordedura de serpiente, trauma, emergencia obstétrica) no puede esperar ni depender de condiciones ionosféricas, la capa final de vida o muerte es un **<Term id="mensajero-satelital-sos">Mensajero Satelital SOS</Term>**:
+
+| Alternativa Satelital | Red orbital | Cobertura en Bolivia | Costo equipo ref. (Dic 2026) | Suscripción mensual ref. | Ventaja / Limitación honesta |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| **Garmin inReach Messenger / Mini 2** | **Iridium** (cobertura global real 100%) | Todo Bolivia (selva, ríos, cordillera) | `2.100 – 3.200 Bs` (`~300–460 USD`) | `~105 – 210 Bs/mes` (`15–30 USD`) + tasa activación | Botón SOS 24/7 con centro de respuesta, batería `14–28 días`, texto bidireccional; **requiere plan activo** |
+| **ZOLEO Satellite Communicator** | **Iridium** (cobertura global real 100%) | Todo Bolivia | `1.400 – 1.800 Bs` (`~200–260 USD`) | `~140 – 250 Bs/mes` (`20–36 USD`) | Equipo más económico, usa tu celular vía Bluetooth y tiene botón SOS físico; se puede pausar por temporadas |
+| **SOS Satelital nativo en iPhone / Android** | Globalstar / Skylo / Starlink Direct-to-Cell | **Limitado / sujeto a disponibilidad regional** | Ya incluido en modelos compatibles recientes | Incluido temporalmente según fabricante/operadora | **No confíes ciegamente:** verifica soporte oficial activo en **Bolivia** antes de salir al monte; en zonas remotas hoy Iridium sigue siendo el estándar probado |
+| **Starlink Mini (Internet satelital DC)** | Constelación LEO Starlink | Alta cobertura en Bolivia (con cielo despejado) | `~3.200 – 4.500 Bs` + instalación | `~350 – 550 Bs/mes` (según plan vigente) | Excelente para **Escala B (finca permanente)** con energía solar `20–40 W DC`; **no es de bolsillo** ni sirve bajo dosel cerrado de selva |
+
+### Regla práctica para decidir si necesitas mensajero satelital
+- **En Escala A (casa urbana en Santa Cruz, Cochabamba, La Paz, Trinidad):** **NO necesitas** pagar suscripción satelital. Invierte primero en **Mapas Offline + Kiwix + Radio AM/FM/SW + Red Meshtastic `915 MHz` + Handies VHF/UHF** (`0 Bs/mes`).
+- **En Escala B (finca remota `> 40 km` sin señal celular o expediciones frecuentes):** un **inReach / ZOLEO** con plan estacional (activado en época de lluvias o viajes) es un seguro de vida irremplazable, complementado por Meshtastic/VHF para la comunicación gratuita diaria dentro de la propiedad.
+
+---
+
+## 4. Siguiente paso
+
+Ya conoces todas las capas técnicas desde el mapa en papel hasta los satélites. En la **[Lección 06: Protocolo Familiar, Protección contra Rayos y Simulacro `LAB-017`](/offgrid-home-lab/courses/comms-offgrid/06-protocolo-familiar-y-simulacro-sin-torres/)** unirás todo en una tarjeta plastificada, protegerás tus antenas contra tormentas eléctricas tropicales y probarás el sistema real con tu familia.
+
+---
+
+<LessonGlossary
+	ids={[
+		'radio-hf-nvis',
+		'mensajero-satelital-sos',
+		'radio-vhf-uhf',
+		'lora-meshtastic',
+		'lifepo4',
+		'off-grid',
+	]}
+/>

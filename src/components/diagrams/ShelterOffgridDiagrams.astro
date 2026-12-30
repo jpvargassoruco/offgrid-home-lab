@@ -1,0 +1,554 @@
+---
+interface Props {
+	diagram:
+		| 'tropical-section'
+		| 'ventilated-roof'
+		| 'cross-ventilation-surazo'
+		| 'stilts-termite-shield';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'tropical-section' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 450" role="img" aria-labelledby="svg-trop-title">
+				<title id="svg-trop-title">
+					Corte bioclimático integral de vivienda pasiva en el Llano boliviano con sobretecho ventilado, cumbrera por efecto chimenea, galerías de 1,5 a 2 metros, ventilación cruzada con malla mosquitera, pilotes y vegetación de sombra al Oeste
+				</title>
+				<defs>
+					<marker id="trop-arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+					<marker id="trop-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626" />
+					</marker>
+					<marker id="trop-arr-y" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="450" rx="12" fill="#f8fafc" />
+				<text x="380" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+					Corte Bioclimático Pasivo Integral — Vivienda en el Llano Boliviano
+				</text>
+				<text x="380" y="40" text-anchor="middle" font-size="10" fill="#475569">
+					Techo reflectivo + cámara ventilada + cumbrera chimenea + galerías 1,5–2 m + ventilación cruzada + piso elevado + sombra Oeste
+				</text>
+
+				<!-- SOL DE LA TARDE (OESTE - IZQUIERDA) -->
+				<circle cx="64" cy="92" r="22" fill="#fde047" stroke="#d97706" stroke-width="2" />
+				<text x="64" y="96" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">SOL</text>
+				<text x="64" y="128" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b45309">OESTE (15:00 h)</text>
+				<!-- Rayos solares bloqueados por árbol y galería -->
+				<line x1="88" y1="106" x2="136" y2="146" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#trop-arr-y)" />
+				<line x1="86" y1="86" x2="210" y2="128" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#trop-arr-y)" />
+
+				<!-- ÁRBOL DE SOMBRA DE COPA ALTA AL OESTE -->
+				<rect x="116" y="238" width="16" height="122" rx="4" fill="#78350f" />
+				<ellipse cx="124" cy="200" rx="52" ry="44" fill="#22c55e" fill-opacity="0.78" stroke="#15803d" stroke-width="1.8" />
+				<ellipse cx="96" cy="214" rx="28" ry="24" fill="#16a34a" fill-opacity="0.72" />
+				<ellipse cx="150" cy="212" rx="28" ry="24" fill="#16a34a" fill-opacity="0.72" />
+				<text x="124" y="196" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffffff">Árbol copa alta</text>
+				<text x="124" y="209" text-anchor="middle" font-size="7.6" fill="#dcfce7">Bloquea sol Oeste</text>
+				<text x="124" y="220" text-anchor="middle" font-size="7.4" fill="#dcfce7">deja pasar brisa abajo</text>
+
+				<!-- ESTRUCTURA DE TECHO CON SOBRETECHO VENTILADO Y CUMBRERA MONITOR -->
+				<!-- Sombrerete / Monitor de cumbrera -->
+				<polygon points="354,82 414,62 474,82 474,90 414,70 354,90" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6" />
+				<!-- Faldones principales superiores (chapa blanca reflectiva) -->
+				<polygon points="182,168 386,88 386,98 182,178" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+				<polygon points="646,168 442,88 442,98 646,178" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+				<!-- Capa inferior: barrera radiante + cielo raso liviano (cámara ventilada 5-10 cm entre ambos) -->
+				<line x1="210" y1="184" x2="390" y2="114" stroke="#94a3b8" stroke-width="4" />
+				<line x1="210" y1="181" x2="390" y2="111" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 3" />
+				<line x1="618" y1="184" x2="438" y2="114" stroke="#94a3b8" stroke-width="4" />
+				<line x1="618" y1="181" x2="438" y2="111" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 3" />
+
+				<!-- Flechas de aire caliente subiendo por cámara ventilada y saliendo por cumbrera -->
+				<line x1="252" y1="156" x2="366" y2="110" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#trop-arr-r)" />
+				<line x1="576" y1="156" x2="462" y2="110" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#trop-arr-r)" />
+				<!-- Escape por cumbrera (efecto chimenea) -->
+				<path d="M414,166 L414,96" fill="none" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#trop-arr-r)" />
+				<path d="M402,90 Q382,78 368,80" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trop-arr-r)" />
+				<path d="M426,90 Q446,78 460,80" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#trop-arr-r)" />
+
+				<!-- Malla mosquitera en cumbrera -->
+				<line x1="386" y1="93" x2="442" y2="93" stroke="#f59e0b" stroke-width="3" stroke-dasharray="3 2" />
+
+				<!-- COLUMNAS DE GALERÍAS ESTE Y OESTE (1,5 - 2,0 m) -->
+				<rect x="202" y="176" width="10" height="142" fill="#92400e" />
+				<rect x="616" y="176" width="10" height="142" fill="#92400e" />
+
+				<!-- CUERPO PRINCIPAL DE LA VIVIENDA -->
+				<rect x="280" y="176" width="268" height="142" fill="#ffffff" stroke="#334155" stroke-width="2.2" />
+
+				<!-- Ventana baja Oeste (barlovento / entrada fresca sombreada con malla) -->
+				<rect x="276" y="232" width="10" height="48" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6" />
+				<!-- Ventana alta Este (sotavento / salida con malla) -->
+				<rect x="542" y="200" width="10" height="54" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6" />
+
+				<!-- Flechas de Ventilación Cruzada (aire fresco entra bajo y sale alto) -->
+				<path d="M180,256 L270,256" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#trop-arr-b)" />
+				<path d="M294,256 Q370,252 440,236 Q492,226 536,226" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="6 3" marker-end="url(#trop-arr-b)" />
+				<path d="M556,226 L652,226" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#trop-arr-b)" />
+
+				<!-- Etiqueta interior fresca -->
+				<rect x="336" y="264" width="156" height="40" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1.3" />
+				<text x="414" y="281" text-anchor="middle" font-size="9.2" font-weight="700" fill="#14532d">Interior 27–30 °C</text>
+				<text x="414" y="295" text-anchor="middle" font-size="8" fill="#166534">(-5 a -9 °C vs exterior 36 °C)</text>
+
+				<!-- PISO ELEVADO SOBRE PILOTES (60-100 cm) -->
+				<rect x="196" y="318" width="436" height="12" rx="2" fill="#92400e" stroke="#451a03" stroke-width="1.5" />
+				<!-- Pilotes con escudos anti-turiro -->
+				<rect x="206" y="330" width="12" height="48" fill="#64748b" stroke="#1e293b" stroke-width="1.2" />
+				<rect x="282" y="330" width="14" height="48" fill="#64748b" stroke="#1e293b" stroke-width="1.2" />
+				<rect x="407" y="330" width="14" height="48" fill="#64748b" stroke="#1e293b" stroke-width="1.2" />
+				<rect x="532" y="330" width="14" height="48" fill="#64748b" stroke="#1e293b" stroke-width="1.2" />
+				<rect x="610" y="330" width="12" height="48" fill="#64748b" stroke="#1e293b" stroke-width="1.2" />
+				<!-- Escuditos metálicos -->
+				<polygon points="200,340 224,340 228,346 196,346" fill="#0f766e" />
+				<polygon points="276,340 302,340 306,346 272,346" fill="#0f766e" />
+				<polygon points="401,340 427,340 431,346 397,346" fill="#0f766e" />
+				<polygon points="526,340 552,340 556,346 522,346" fill="#0f766e" />
+				<polygon points="604,340 628,340 632,346 600,346" fill="#0f766e" />
+
+				<!-- Aire fresco circulando debajo del piso -->
+				<line x1="230" y1="358" x2="394" y2="358" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#trop-arr-b)" />
+				<line x1="436" y1="358" x2="594" y2="358" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#trop-arr-b)" />
+
+				<!-- NIVEL DEL TERRENO NATURAL -->
+				<rect x="16" y="378" width="728" height="16" rx="3" fill="#d6d3d1" />
+				<text x="380" y="390" text-anchor="middle" font-size="8.4" font-weight="700" fill="#44403c">
+					Suelo natural con drenaje perimetral · Piso elevado 60–100 cm protege contra humedad, crecidas y termitas (turiro)
+				</text>
+
+				<!-- COTAS GALERÍAS OESTE Y ESTE -->
+				<line x1="202" y1="305" x2="278" y2="305" stroke="#0f172a" stroke-width="1.3" />
+				<text x="240" y="299" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Galería</text>
+				<text x="240" y="314" text-anchor="middle" font-size="7.9" font-weight="700" fill="#b45309">1,5–2,0 m</text>
+
+				<line x1="550" y1="305" x2="626" y2="305" stroke="#0f172a" stroke-width="1.3" />
+				<text x="588" y="299" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Galería</text>
+				<text x="588" y="314" text-anchor="middle" font-size="7.9" font-weight="700" fill="#b45309">1,5–2,0 m</text>
+
+				<!-- ANOTACIONES SUPERIORES DERECHA -->
+				<rect x="514" y="54" width="230" height="72" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="524" y="72" font-size="9" font-weight="700" fill="#0f172a">1. Cumbrera Ventilada + Barrera</text>
+				<text x="524" y="88" font-size="8.1" fill="#334155">• Efecto chimenea expulsa aire caliente</text>
+				<text x="524" y="101" font-size="8.1" fill="#334155">  aún en noches sin viento en el Llano.</text>
+				<text x="524" y="115" font-size="8.1" font-weight="700" fill="#b45309">• Malla fina bloquea insectos y murciélagos.</text>
+
+				<!-- PIE INSTRUCTIVO -->
+				<rect x="16" y="402" width="728" height="38" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="380" y="418" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">
+					Regla bioclimática del Llano: 70% del calor entra por el techo, 20% por muros Oeste/ventanas y 10% por aire caliente.
+				</text>
+				<text x="380" y="432" text-anchor="middle" font-size="8.2" fill="#475569">
+					Resolver techo + sombra Oeste + ventilación cruzada reduce 5–9 °C antes de gastar 1 solo boliviano en aire acondicionado.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Corte bioclimático pasivo del Trópico boliviano:</strong> integra cinco defensas sin electricidad —sobretecho ventilado reflectivo, cumbrera chimenea, galerías perimetrales de 1,5–2 m, ventilación cruzada con malla mosquitera y piso elevado sobre pilotes— más sombra arbórea al Oeste.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'ventilated-roof' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-vroof-title">
+				<title id="svg-vroof-title">
+					Detalle constructivo acotado del techo ventilado con barrera radiante: chapa reflectiva clara, listones formando cámara de aire ventilada de 5 a 10 centímetros, lámina de aluminio con cara brillante hacia la cámara, cielo raso liviano y salida de aire caliente por cumbrera con malla
+				</title>
+				<defs>
+					<marker id="vr-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626" />
+					</marker>
+					<marker id="vr-arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+					<marker id="vr-arr-y" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+					Detalle Constructivo Acotado — Techo Ventilado + Barrera Radiante
+				</text>
+				<text x="380" y="40" text-anchor="middle" font-size="10" fill="#475569">
+					Sin cámara de aire ventilada la barrera radiante NO refleja calor: conduce por contacto directo
+				</text>
+
+				<!-- RAYOS SOLARES REBOTANDO EN CHAPA BLANCA -->
+				<line x1="150" y1="68" x2="220" y2="128" stroke="#d97706" stroke-width="2.2" marker-end="url(#vr-arr-y)" />
+				<line x1="226" y1="126" x2="270" y2="74" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#vr-arr-y)" />
+				<text x="150" y="62" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b45309">Sol 1.000 W/m²</text>
+				<text x="278" y="66" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803d">Rebota 75–85%</text>
+				<text x="278" y="77" text-anchor="middle" font-size="7.6" fill="#166534">(Pintura blanca / albedo alto)</text>
+
+				<!-- CAPA 1: CHAPA / CALAMINA CLARA REFLECTIVA ARRIBA (INCLINADA) -->
+				<polygon points="88,244 432,102 438,114 94,256" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" />
+				<!-- Cumbrera ventilada arriba a la derecha -->
+				<polygon points="410,94 468,78 518,96 514,106 468,90 414,104" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8" />
+				<!-- Malla mosquitera en boca de cumbrera -->
+				<line x1="436" y1="106" x2="466" y2="118" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="3 2" />
+				<!-- Salida aire caliente en cumbrera -->
+				<path d="M446,118 Q480,104 510,114" fill="none" stroke="#dc2626" stroke-width="2.4" marker-end="url(#vr-arr-r)" />
+				<text x="536" y="88" font-size="8.6" font-weight="700" fill="#dc2626">Salida cumbrera (malla ≤ 1 mm)</text>
+				<text x="536" y="101" font-size="8" fill="#475569">Aire 50–60 °C escapa solo</text>
+
+				<!-- CAPA 2: CÁMARA DE AIRE VENTILADA (5–10 cm) CON LISTONES / CLAVADORES -->
+				<polygon points="94,256 438,114 454,154 110,296" fill="#ffedd5" fill-opacity="0.72" />
+				<!-- Listones transversales de madera/perfil dejando paso libre continuo -->
+				<rect x="148" y="236" width="16" height="36" transform="rotate(-22.5 156 254)" fill="#92400e" stroke="#451a03" stroke-width="1.2" />
+				<rect x="260" y="190" width="16" height="36" transform="rotate(-22.5 268 208)" fill="#92400e" stroke="#451a03" stroke-width="1.2" />
+				<rect x="372" y="144" width="16" height="36" transform="rotate(-22.5 380 162)" fill="#92400e" stroke="#451a03" stroke-width="1.2" />
+
+				<!-- Flecha de entrada de aire fresco por alero y subida por cámara -->
+				<line x1="48" y1="292" x2="108" y2="268" stroke="#0284c7" stroke-width="2.4" marker-end="url(#vr-arr-b)" />
+				<line x1="126" y1="262" x2="246" y2="212" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="6 3" marker-end="url(#vr-arr-r)" />
+				<line x1="276" y1="200" x2="418" y2="140" stroke="#dc2626" stroke-width="2.3" stroke-dasharray="6 3" marker-end="url(#vr-arr-r)" />
+				<!-- Malla en entrada del alero -->
+				<line x1="94" y1="256" x2="110" y2="296" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="3 2" />
+				<text x="58" y="314" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0369a1">Entrada en alero</text>
+				<text x="58" y="326" text-anchor="middle" font-size="7.6" fill="#475569">(con malla mosquitera)</text>
+
+				<!-- COTA CÁMARA DE AIRE 5–10 CM -->
+				<line x1="198" y1="214" x2="214" y2="252" stroke="#0f172a" stroke-width="1.6" />
+				<line x1="192" y1="217" x2="204" y2="212" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="208" y1="255" x2="220" y2="250" stroke="#0f172a" stroke-width="1.5" />
+				<rect x="218" y="218" width="90" height="22" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.1" />
+				<text x="263" y="233" text-anchor="middle" font-size="8.4" font-weight="700" fill="#b91c1c">Cámara 5–10 cm</text>
+
+				<!-- CAPA 3: LÁMINA BARRERA RADIANTE (CARA BRILLANTE HACIA CÁMARA) -->
+				<polygon points="110,296 454,154 459,165 115,307" fill="#38bdf8" stroke="#0369a1" stroke-width="1.6" />
+				<!-- Pequeños rebotes infrarrojos en la cara brillante -->
+				<path d="M320,174 L334,198 L350,178" fill="none" stroke="#0369a1" stroke-width="1.8" />
+
+				<!-- CAPA 4: CIELO RASO LIVIANO (MADERA, YESO, PVC O CAÑA) -->
+				<polygon points="115,307 459,165 468,186 124,328" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+				<text x="296" y="255" transform="rotate(-22.5 296 255)" text-anchor="middle" font-size="8.4" font-weight="700" fill="#1e293b">
+					Cielo raso liviano (baja masa térmica)
+				</text>
+
+				<!-- AMBIENTE INTERIOR FRESCO DEBAJO -->
+				<rect x="174" y="302" width="290" height="58" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5" />
+				<text x="319" y="324" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">
+					Interior Protegido: solo 5–10% del calor radiante pasa
+				</text>
+				<text x="319" y="342" text-anchor="middle" font-size="8.4" fill="#166534">
+					Chapa exterior a 42–48 °C (blanca) vs. 68–75 °C (oscura) → interior 5–10 °C más fresco
+				</text>
+
+				<!-- LEYENDA DE 4 CAPAS (DERECHA) -->
+				<rect x="494" y="132" width="250" height="236" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+				<text x="506" y="152" font-size="9.8" font-weight="700" fill="#0f172a">Orden obligatorio (de arriba abajo):</text>
+
+				<circle cx="512" cy="174" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.6" />
+				<text x="526" y="172" font-size="8.5" font-weight="700" fill="#0f172a">1. Chapa clara / pintura elastomérica blanca</text>
+				<text x="526" y="185" font-size="7.9" fill="#475569">Refleja 75–85% de la luz solar directa.</text>
+
+				<circle cx="512" cy="212" r="7" fill="#ffedd5" stroke="#d97706" stroke-width="1.4" />
+				<text x="526" y="210" font-size="8.5" font-weight="700" fill="#b45309">2. Cámara ventilada de 5–10 cm (listones)</text>
+				<text x="526" y="223" font-size="7.9" fill="#475569">Aire entra por alero y sale por cumbrera.</text>
+
+				<circle cx="512" cy="252" r="7" fill="#38bdf8" stroke="#0369a1" stroke-width="1.4" />
+				<text x="526" y="250" font-size="8.5" font-weight="700" fill="#0369a1">3. Barrera radiante (foil aluminio doble)</text>
+				<text x="526" y="263" font-size="7.9" fill="#475569">Cara brillante hacia la cámara de aire;</text>
+				<text x="526" y="275" font-size="7.9" fill="#475569">cuelga con leve panza, sin tocar la chapa.</text>
+
+				<circle cx="512" cy="300" r="7" fill="#e2e8f0" stroke="#475569" stroke-width="1.4" />
+				<text x="526" y="298" font-size="8.5" font-weight="700" fill="#334155">4. Cielo raso liviano (PVC, yeso, madera)</text>
+				<text x="526" y="311" font-size="7.9" fill="#475569">Cierra el ambiente y evita polvo/condensación.</text>
+
+				<rect x="504" y="324" width="230" height="36" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.1" />
+				<text x="512" y="339" font-size="7.9" font-weight="700" fill="#991b1b">❌ ERROR TÍPICO: pegar el aluminio directo</text>
+				<text x="512" y="352" font-size="7.8" fill="#7f1d1d">a la calamina → conduce calor y falla.</text>
+
+				<!-- PIE INFERIOR: SINERGIA PANELES SOLARES -->
+				<rect x="16" y="382" width="728" height="44" rx="7" fill="#eff6ff" stroke="#0284c7" stroke-width="1.3" />
+				<text x="380" y="400" text-anchor="middle" font-size="8.9" font-weight="700" fill="#0c4a6e">
+					Sinergia con Curso 02 (Solar FV): paneles elevados 10–15 cm sobre el techo dan sombra extra a la chapa
+				</text>
+				<text x="380" y="416" text-anchor="middle" font-size="8.2" fill="#1e3a8a">
+					y la corriente de aire bajo el panel reduce el derating térmico de las celdas fotovoltaicas en días de 38 °C.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Techo ventilado + barrera radiante:</strong> la clave física es mantener una cámara de aire ventilada continua de 5 a 10 cm entre la calamina y el aluminio reflectivo, con entrada libre en el alero y salida alta en la cumbrera.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'cross-ventilation-surazo' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-cvs-title">
+				<title id="svg-cvs-title">
+					Dos modos estacionales de la misma vivienda pasiva en el Llano boliviano: Modo Verano a 32–38 °C con ventilación cruzada desde el Norte y salida alta, frente a Modo Surazo a 8–12 °C con postigos móviles herméticos y cortina térmica sellando la fachada Sur
+				</title>
+				<defs>
+					<marker id="cvs-arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+					<marker id="cvs-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626" />
+					</marker>
+					<marker id="cvs-arr-i" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#1d4ed8" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+					La Misma Vivienda en Dos Modos Estacionales — Verano vs. Surazo
+				</text>
+				<text x="380" y="40" text-anchor="middle" font-size="10" fill="#475569">
+					Diseño adaptable en el Llano: máxima brisa 320 días al año y refugio abrigado sin calefactor los 30–45 días de frente frío
+				</text>
+
+				<!-- PANEL IZQUIERDO: MODO VERANO (32–38 °C) -->
+				<rect x="16" y="54" width="356" height="370" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8" />
+				<rect x="16" y="54" width="356" height="28" rx="10" fill="#d97706" />
+				<text x="194" y="73" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">
+					MODO A: VERANO TROPICAL (32–38 °C · ~320 días/año)
+				</text>
+
+				<!-- Brújula N / S -->
+				<text x="48" y="106" font-size="9.5" font-weight="700" fill="#0369a1">NORTE / NO</text>
+				<text x="336" y="106" text-anchor="end" font-size="9.5" font-weight="700" fill="#64748b">SUR</text>
+
+				<!-- Casa Modo Verano (abierta) -->
+				<!-- Techo con cumbrera abierta -->
+				<polygon points="84,174 176,120 176,130 84,184" fill="#e2e8f0" stroke="#334155" stroke-width="1.6" />
+				<polygon points="304,174 212,120 212,130 304,184" fill="#e2e8f0" stroke="#334155" stroke-width="1.6" />
+				<polygon points="168,118 194,106 220,118 220,124 194,113 168,124" fill="#cbd5e1" stroke="#334155" stroke-width="1.4" />
+
+				<!-- Paredes -->
+				<rect x="108" y="176" width="172" height="114" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+				<!-- Ventana Norte (entrada baja con malla mosquitera abierta) -->
+				<rect x="104" y="220" width="8" height="44" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5" />
+				<!-- Ventana Sur (salida alta abierta) -->
+				<rect x="276" y="192" width="8" height="50" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5" />
+
+				<!-- Flujos de aire en Modo Verano -->
+				<line x1="36" y1="242" x2="98" y2="242" stroke="#0284c7" stroke-width="2.5" marker-end="url(#cvs-arr-b)" />
+				<path d="M118,242 Q188,238 228,224 Q252,217 272,217" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#cvs-arr-b)" />
+				<line x1="290" y1="217" x2="352" y2="217" stroke="#0284c7" stroke-width="2.5" marker-end="url(#cvs-arr-b)" />
+				<!-- Salida alta por cumbrera -->
+				<line x1="194" y1="210" x2="194" y2="128" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#cvs-arr-r)" />
+
+				<text x="58" y="262" text-anchor="middle" font-size="7.9" font-weight="700" fill="#0369a1">Brisa N/NO</text>
+				<text x="194" y="274" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803d">Flujo cruzado + malla</text>
+
+				<!-- Resumen Modo Verano -->
+				<rect x="30" y="302" width="328" height="108" rx="7" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2" />
+				<text x="42" y="321" font-size="9" font-weight="700" fill="#92400e">Configuración Modo Verano:</text>
+				<text x="42" y="338" font-size="8.2" fill="#334155">• Postigos móviles 100% abiertos (anclados contra viento).</text>
+				<text x="42" y="354" font-size="8.2" fill="#334155">• Malla mosquitera fija ≤ 1 mm en todas las aberturas.</text>
+				<text x="42" y="370" font-size="8.2" fill="#334155">• Compuerta de cumbrera ABIERTA: extrae aire caliente.</text>
+				<text x="42" y="388" font-size="8.2" font-weight="700" fill="#15803d">• Resultado: ventilación constante 24 h sin mosquitos.</text>
+
+				<!-- PANEL DERECHO: MODO SURAZO (8–12 °C) -->
+				<rect x="388" y="54" width="356" height="370" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8" />
+				<rect x="388" y="54" width="356" height="28" rx="10" fill="#1d4ed8" />
+				<text x="566" y="73" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">
+					MODO B: SURAZO AUSTRAL (8–12 °C · Mayo–Septiembre)
+				</text>
+
+				<!-- Brújula N / S -->
+				<text x="420" y="106" font-size="9.5" font-weight="700" fill="#64748b">NORTE</text>
+				<text x="724" y="106" text-anchor="end" font-size="9.5" font-weight="700" fill="#1d4ed8">VIENTO SUR 40–60 km/h</text>
+
+				<!-- Casa Modo Surazo (sellada al Sur) -->
+				<!-- Techo con compuerta de cumbrera CERRADA -->
+				<polygon points="456,174 548,120 548,130 456,184" fill="#e2e8f0" stroke="#334155" stroke-width="1.6" />
+				<polygon points="676,174 584,120 584,130 676,184" fill="#e2e8f0" stroke="#334155" stroke-width="1.6" />
+				<polygon points="540,118 566,106 592,118 592,124 566,113 540,124" fill="#cbd5e1" stroke="#334155" stroke-width="1.4" />
+				<!-- Compuerta selladora en cumbrera -->
+				<rect x="548" y="128" width="36" height="8" rx="2" fill="#dc2626" />
+				<text x="566" y="148" text-anchor="middle" font-size="7.4" font-weight="700" fill="#991b1b">Cumbrera cerrada</text>
+
+				<!-- Paredes (interior abrigado) -->
+				<rect x="480" y="176" width="172" height="114" fill="#fef9c3" fill-opacity="0.55" stroke="#334155" stroke-width="2" />
+
+				<!-- Ventana Norte cerrada con vidrio/cortina -->
+				<rect x="476" y="220" width="8" height="44" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5" />
+
+				<!-- FACHADA SUR BLINDADA: POSTIGO EXTERIOR + BURLETE + CORTINA TÉRMICA -->
+				<rect x="649" y="190" width="10" height="54" fill="#78350f" stroke="#451a03" stroke-width="1.6" />
+				<rect x="641" y="190" width="6" height="54" fill="#dc2626" />
+				<text x="614" y="256" text-anchor="middle" font-size="7.4" font-weight="700" fill="#991b1b">Cortina térmica</text>
+
+				<!-- Viento frío Sur rebotando en el postigo sellado -->
+				<line x1="734" y1="205" x2="668" y2="205" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#cvs-arr-i)" />
+				<line x1="734" y1="230" x2="668" y2="230" stroke="#1d4ed8" stroke-width="2.6" marker-end="url(#cvs-arr-i)" />
+				<path d="M666,196 Q682,174 708,164" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#cvs-arr-i)" />
+
+				<!-- Interior abrigado -->
+				<rect x="504" y="204" width="120" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3" />
+				<text x="564" y="220" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400e">Interior 18–21 °C</text>
+				<text x="564" y="233" text-anchor="middle" font-size="7.7" fill="#78350f">0 corrientes frías</text>
+
+				<!-- Resumen Modo Surazo -->
+				<rect x="402" y="302" width="328" height="108" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.2" />
+				<text x="414" y="321" font-size="9" font-weight="700" fill="#1e3a8a">Configuración Modo Surazo (5 minutos):</text>
+				<text x="414" y="338" font-size="8.2" fill="#334155">• Cerrar postigos rígidos + burletes en fachada Sur.</text>
+				<text x="414" y="354" font-size="8.2" fill="#334155">• Bajar cortina térmica interior (lona/frazada pesada).</text>
+				<text x="414" y="370" font-size="8.2" fill="#334155">• Cerrar compuerta de cumbrera y burlete bajo puertas.</text>
+				<text x="414" y="388" font-size="8.2" font-weight="700" fill="#1e40af">• Ahorro: 0 W de estufas eléctricas en red o solar.</text>
+			</svg>
+			<figcaption>
+				<strong>Doble modo estacional del Llano boliviano:</strong> la misma envolvente funciona con ventilación cruzada y efecto chimenea durante el calor de 32–38 °C, y se sella en 5 minutos contra el viento polar del Sur durante los surazos de 8–12 °C.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'stilts-termite-shield' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-stilt-title">
+				<title id="svg-stilt-title">
+					Detalle constructivo acotado de pilotes de 60 a 100 centímetros con escudo metálico anti-turiro en chapa galvanizada doblada a 45 grados bloqueando termitas subterráneas y protegiendo la estructura de madera contra humedad y crecidas
+				</title>
+				<defs>
+					<marker id="st-arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+					<marker id="st-arr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="24" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+					Detalle Acotado — Pilotes (60–100 cm) + Escudo Metálico Anti-Turiro (Termitas)
+				</text>
+				<text x="380" y="40" text-anchor="middle" font-size="10" fill="#475569">
+					Protección pasiva triple en Beni, Pando y zonas bajas de Santa Cruz: contra crecidas, humedad capilar y termitas subterráneas
+				</text>
+
+				<!-- PISO DE MADERA Y VIGA MAESTRA SUPERIOR -->
+				<rect x="76" y="74" width="388" height="22" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.8" />
+				<text x="270" y="89" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">
+					Entablado de piso ventilado (madera dura / tratada con bórax)
+				</text>
+
+				<!-- Viga maestra -->
+				<rect x="96" y="96" width="348" height="36" rx="2" fill="#92400e" stroke="#451a03" stroke-width="2" />
+				<text x="270" y="118" text-anchor="middle" font-size="9.4" font-weight="700" fill="#fef3c7">
+					Viga maestra estructural (ej. tajibo, cuchi o pino tratado)
+				</text>
+
+				<!-- ANCLAJE METÁLICO CON PERNO SELLADO -->
+				<rect x="242" y="106" width="56" height="40" fill="none" stroke="#334155" stroke-width="3" />
+				<circle cx="256" cy="116" r="3.5" fill="#1e293b" />
+				<circle cx="284" cy="116" r="3.5" fill="#1e293b" />
+
+				<!-- ESCUDO METÁLICO ANTI-TURIRO (CHAPA GALVANIZADA #24/#26 DOBLADA A 45°) -->
+				<path d="M188,166 L216,144 L324,144 L352,166 L344,173 L320,152 L220,152 L196,173 Z" fill="#0f766e" stroke="#0f172a" stroke-width="1.6" />
+				<!-- Cota ángulo 45° -->
+				<path d="M324,144 L366,144" stroke="#0f172a" stroke-width="1.2" stroke-dasharray="3 2" />
+				<text x="372" y="156" font-size="9" font-weight="700" fill="#0f766e">Doblez a 45°</text>
+				<text x="372" y="169" font-size="8" fill="#334155">(ala ≥ 5 cm libre)</text>
+
+				<!-- PILOTE DE HORMIGÓN ARMADO / LADRILLO REVOQUE LISO -->
+				<rect x="228" y="152" width="84" height="176" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+				<text x="270" y="232" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">Pilote de</text>
+				<text x="270" y="246" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1e293b">hormigón</text>
+				<text x="270" y="260" text-anchor="middle" font-size="8.2" fill="#475569">20 × 20 cm</text>
+
+				<!-- TÚNEL DE BARRO DE TURIRO (TERMITAS) DETENIDO POR EL ESCUDO -->
+				<path d="M228,328 Q222,290 228,255 Q232,216 226,184 Q224,166 218,162" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round" />
+				<circle cx="218" cy="162" r="5" fill="#dc2626" />
+				<line x1="158" y1="210" x2="218" y2="210" stroke="#dc2626" stroke-width="1.6" marker-end="url(#st-arr-r)" />
+				<rect x="22" y="182" width="136" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+				<text x="90" y="199" text-anchor="middle" font-size="8.4" font-weight="700" fill="#991b1b">Túnel de turiro</text>
+				<text x="90" y="213" text-anchor="middle" font-size="7.8" fill="#7f1d1d">Choca en el borde a 45°</text>
+				<text x="90" y="226" text-anchor="middle" font-size="7.8" font-weight="700" fill="#15803d">100% visible al inspeccionar</text>
+
+				<!-- NIVEL DE CRECIDA ESTACIONAL DE AGUA -->
+				<rect x="16" y="280" width="446" height="48" fill="#bae6fd" fill-opacity="0.52" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5 3" />
+				<text x="116" y="302" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0c4a6e">Cota de crecida / lluvia</text>
+				<text x="116" y="315" text-anchor="middle" font-size="7.8" fill="#0369a1">(piso seco arriba + aire libre)</text>
+
+				<!-- ZAPATA Y SUELO NATURAL -->
+				<rect x="16" y="328" width="446" height="22" fill="#a8a29e" />
+				<text x="116" y="343" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">Nivel de terreno natural</text>
+				<rect x="196" y="350" width="148" height="34" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="1.6" />
+				<text x="270" y="371" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffffff">Zapata hormigón (≥ 60 cm bajo suelo)</text>
+
+				<!-- COTA ALTURA LIBRE 60–100 CM -->
+				<line x1="436" y1="132" x2="436" y2="328" stroke="#0f172a" stroke-width="1.6" />
+				<line x1="428" y1="132" x2="444" y2="132" stroke="#0f172a" stroke-width="1.6" />
+				<line x1="428" y1="328" x2="444" y2="328" stroke="#0f172a" stroke-width="1.6" />
+				<rect x="378" y="210" width="84" height="34" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+				<text x="420" y="225" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">60–100 cm</text>
+				<text x="420" y="238" text-anchor="middle" font-size="7.5" fill="#475569">altura libre</text>
+
+				<!-- PANEL DERECHO: ESPECIFICACIONES Y REGLAS -->
+				<rect x="480" y="64" width="264" height="320" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4" />
+				<text x="494" y="86" font-size="10" font-weight="700" fill="#0f172a">Cómo funciona el escudo anti-turiro:</text>
+
+				<text x="494" y="108" font-size="8.5" font-weight="700" fill="#0f766e">1. Chapa galvanizada N.° 24 o 26 (≥ 0,5 mm):</text>
+				<text x="494" y="122" font-size="8.1" fill="#334155">Sobresale 5 cm en todo el perímetro del pilote</text>
+				<text x="494" y="135" font-size="8.1" fill="#334155">con un doblez hacia abajo a 45° bien soldado</text>
+				<text x="494" y="148" font-size="8.1" fill="#334155">o engrafado (sin rendijas en las esquinas).</text>
+
+				<text x="494" y="172" font-size="8.5" font-weight="700" fill="#0f766e">2. Sellado del perno central:</text>
+				<text x="494" y="186" font-size="8.1" fill="#334155">Las termitas pasan por grietas de 1 mm.</text>
+				<text x="494" y="199" font-size="8.1" fill="#334155">Sella el paso del anclaje con masilla asfáltica</text>
+				<text x="494" y="212" font-size="8.1" fill="#334155">o arandela gruesa + silicona neutra.</text>
+
+				<text x="494" y="236" font-size="8.5" font-weight="700" fill="#0f766e">3. Inspección visual de 2 minutos/mes:</text>
+				<text x="494" y="250" font-size="8.1" fill="#334155">El escudo NO "envenena" al turiro: le impide</text>
+				<text x="494" y="263" font-size="8.1" fill="#334155">subir oculto dentro de la madera. Si intenta</text>
+				<text x="494" y="276" font-size="8.1" fill="#334155">rodear el filo a 45°, delata su túnel de barro</text>
+				<text x="494" y="289" font-size="8.1" fill="#334155">y puedes destruirlo antes de que toque vigas.</text>
+
+				<rect x="492" y="306" width="240" height="64" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+				<text x="502" y="323" font-size="8.3" font-weight="700" fill="#92400e">Regla extra: cero puentes ocultos</text>
+				<text x="502" y="338" font-size="7.9" fill="#78350f">• Nunca apoyes leña, tablones ni escaleras</text>
+				<text x="502" y="351" font-size="7.9" fill="#78350f">  de madera directo del suelo a la galería:</text>
+				<text x="502" y="363" font-size="7.9" fill="#78350f">  servirían de puente para saltar el escudo.</text>
+
+				<!-- PIE INFERIOR -->
+				<rect x="16" y="394" width="728" height="34" rx="7" fill="#ecfdf5" stroke="#15803d" stroke-width="1.2" />
+				<text x="380" y="415" text-anchor="middle" font-size="8.6" font-weight="700" fill="#14532d">
+					Bono térmico y sanitario: el aire circulando bajo el piso enfría la vivienda 1–2 °C extra y permite revisar tuberías sin romper losas.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Pilotes + escudo metálico anti-turiro:</strong> elevar la vivienda 60–100 cm sobre pilotes con sombrero galvanizado doblado a 45° elimina la humedad capilar, protege contra crecidas y hace imposible un ataque oculto de termitas subterráneas.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

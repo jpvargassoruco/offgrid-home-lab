@@ -237,6 +237,16 @@ export default defineConfig({
 							translations: { en: 'Course 05: Eco-Sanitation & Food Safety (4–6 h)' },
 							items: [{ autogenerate: { directory: 'courses/sanitation-offgrid' } }],
 						},
+						{
+							label: 'Curso 06: Vivienda Bioclimática (Llano)',
+							translations: { en: 'Course 06: Passive Tropical Shelter' },
+							items: [{ autogenerate: { directory: 'courses/shelter-offgrid' } }],
+						},
+						{
+							label: 'Curso 07: Comunicaciones Offline',
+							translations: { en: 'Course 07: Off-Grid Comms & Navigation' },
+							items: [{ autogenerate: { directory: 'courses/comms-offgrid' } }],
+						},
 					],
 				},
 				{

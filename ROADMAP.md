@@ -86,12 +86,12 @@
 
 ---
 
-## Fase 5 — Vivienda Bioclimática Pasiva y Comunicaciones Off-Grid (Ene – May 2028)
+## Fase 5 — Vivienda Bioclimática Pasiva y Comunicaciones Off-Grid (Ene – May 2028) · *Completada (100%)*
 
 *Meta práctica:* Asegurar habitabilidad térmica pasiva sin depender de aire acondicionado (**Pilar 4**) y coordinación/navegación autónoma cuando caen las redes celulares e internet (**Pilar 6**).
 
-- [ ] **Curso 06 (Pilar 4 — Vivienda Bioclimática y Clima Pasivo para el Llano):** Física pasiva antes de climatización mecánica: orientación Este–Oeste, **galerías/verandas profundas (`1,5–2 m`)**, techos reflectivos con cámara de aire ventilada y aislamiento radiante, ventilación cruzada con malla mosquitera integral, elevación sobre pilotes/zócalo contra inundaciones y termitas (*turiro*), y **cerramiento Sur contra frentes fríos de *surazo***.
-- [ ] **Curso 07 (Pilar 6 — Comunicaciones, Navegación y Conocimiento sin Torres):** Cartografía vectorial 100% offline de Bolivia (**Organic Maps / OsmAnd** + brújula y mapa físico plastificado), despliegue de **red malla LoRa / Meshtastic (`915 MHz`)** con **nodo repetidor solar autónomo** para finca/comunidad, radios de dos vías (**VHF/UHF** corto/medio alcance y fundamentos **HF** regional con normativa ATT Bolivia) y mensajeros satelitales SOS para zonas remotas de Beni, Pando y Chiquitanía.
+- [x] **Curso 06 completo (`#19` — Pilar 4 Vivienda Bioclimática y Clima Pasivo para el Llano: 6/6 lecciones + `ShelterPassivePlanner` + 4 SVG + 2 Guías DIY):** Física pasiva antes de climatización mecánica, orientación Este–Oeste, **galerías/verandas profundas (`1,5–2 m`)**, techos reflectivos con cámara de aire ventilada y barrera radiante (*DIY `~35–65 Bs/m²`*), ventilación cruzada con malla mosquitera integral, elevación sobre pilotes/zócalo contra inundaciones y *turiro*, y **cerramiento Sur contra *surazos*** (*DIY `< 180 Bs/ventana`*).
+- [x] **Curso 07 completo (`#20` — Pilar 6 Comunicaciones, Navegación y Conocimiento sin Torres: 6/6 lecciones + `CommsLinkPlanner` + 4 SVG + 2 Guías DIY):** Cartografía vectorial 100% offline de Bolivia (**Organic Maps / OsmAnd** + brújula y mapa físico plastificado + Kiwix `.zim` — *DIY `< 200 Bs`*), plan familiar **PACE**, despliegue de **red malla LoRa / Meshtastic (`915 MHz`)** con **nodo repetidor solar IP65** (*DIY `~450–680 Bs`*), radios de dos vías (**VHF/UHF** y fundamentos **HF NVIS** con normativa ATT Bolivia) y mensajeros satelitales SOS.
 
 ---
 

@@ -1,0 +1,536 @@
+---
+interface Props {
+	diagram:
+		| 'comms-layers-pace'
+		| 'fresnel-antenna-height'
+		| 'diy-meshtastic-solar-node'
+		| 'hf-nvis-vs-vhf';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'comms-layers-pace' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-pace-title">
+				<title id="svg-pace-title">
+					Pirámide del Plan PACE de comunicaciones resilientes en Bolivia: Primario celular y Wi-Fi, Alterno Red Malla LoRa Meshtastic 915 MHz con Kiwix y Mapas Offline, Contingencia Radio VHF y UHF, y Emergencia Radio HF NVIS y Mensajero Satelital SOS
+				</title>
+				<defs>
+					<marker id="pace-arr-down" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#475569" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plan PACE de Comunicaciones Resilientes para Familias en Bolivia
+				</text>
+				<text x="380" y="43" text-anchor="middle" font-size="10.2" fill="#475569">
+					Si cae una capa por apagón, tormenta o corte de red, toda la familia pasa en orden a la siguiente sin improvisar
+				</text>
+
+				<!-- FLECHA VERTICAL IZQUIERDA (ESCALAMIENTO ANTE FALLA) -->
+				<line x1="42" y1="84" x2="42" y2="366" stroke="#475569" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#pace-arr-down)" />
+				<text x="24" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155" transform="rotate(-90 24 226)">
+					Si cae la infraestructura pública → escalar capa por capa
+				</text>
+
+				<!-- CAPA P: PRIMARIO -->
+				<rect x="68" y="64" width="444" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+				<rect x="68" y="64" width="106" height="72" rx="8" fill="#0284c7" />
+				<text x="121" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">P</text>
+				<text x="121" y="116" text-anchor="middle" font-size="9.2" font-weight="700" fill="#e0f2fe">PRIMARIO</text>
+				<text x="188" y="86" font-size="11.2" font-weight="700" fill="#0c4a6e">
+					Telefonía Celular 4G/5G + Wi-Fi Fibra / Starlink
+				</text>
+				<text x="188" y="104" font-size="8.8" fill="#334155">
+					Uso diario (WhatsApp, llamadas, internet). Depende 100% de electricidad
+				</text>
+				<text x="188" y="119" font-size="8.6" font-weight="700" fill="#b91c1c">
+					Falla en: apagones &gt; 4–8 h (baterías de torres), bloqueos o tormentas
+				</text>
+
+				<!-- CAPA A: ALTERNO -->
+				<rect x="68" y="148" width="444" height="76" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+				<rect x="68" y="148" width="106" height="76" rx="8" fill="#15803d" />
+				<text x="121" y="182" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">A</text>
+				<text x="121" y="202" text-anchor="middle" font-size="9.2" font-weight="700" fill="#dcfce7">ALTERNO</text>
+				<text x="188" y="170" font-size="11.2" font-weight="700" fill="#14532d">
+					Red Malla LoRa / Meshtastic (915 MHz) + Kiwix / Mapas Offline
+				</text>
+				<text x="188" y="188" font-size="8.8" fill="#334155">
+					Texto cifrado AES-256 + ubicación GPS sin torres ni cuotas (1–30+ km).
+				</text>
+				<text x="188" y="204" font-size="8.6" font-weight="700" fill="#166534">
+					0 Bs mensuales · Energía solar mínima · Conocimiento offline en celular
+				</text>
+
+				<!-- CAPA C: CONTINGENCIA -->
+				<rect x="68" y="236" width="444" height="74" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+				<rect x="68" y="236" width="106" height="74" rx="8" fill="#d97706" />
+				<text x="121" y="269" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">C</text>
+				<text x="121" y="289" text-anchor="middle" font-size="8.8" font-weight="700" fill="#fef3c7">CONTINGENCIA</text>
+				<text x="188" y="258" font-size="11.2" font-weight="700" fill="#92400e">
+					Radios de Dos Vías VHF (2 m) / UHF (70 cm) + Radio AM/FM/SW
+				</text>
+				<text x="188" y="276" font-size="8.8" fill="#334155">
+					Voz instantánea punto a punto (2–15+ km) + recepción gratuita de noticias.
+				</text>
+				<text x="188" y="292" font-size="8.6" font-weight="700" fill="#92400e">
+					Escucha libre · Regla 3-3-3 · Transmisión regulada por ATT / licencia RCE
+				</text>
+
+				<!-- CAPA E: EMERGENCIA -->
+				<rect x="68" y="322" width="444" height="74" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+				<rect x="68" y="322" width="106" height="74" rx="8" fill="#dc2626" />
+				<text x="121" y="355" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">E</text>
+				<text x="121" y="375" text-anchor="middle" font-size="8.8" font-weight="700" fill="#fee2e2">EMERGENCIA</text>
+				<text x="188" y="344" font-size="11.2" font-weight="700" fill="#991b1b">
+					Radio HF NVIS (3–10 MHz) / Mensajero Satelital SOS
+				</text>
+				<text x="188" y="362" font-size="8.8" fill="#334155">
+					Salto regional 50–500 km por ionosfera (Beni/Pando ↔ Santa Cruz) o
+				</text>
+				<text x="188" y="378" font-size="8.6" font-weight="700" fill="#991b1b">
+					rescate orbital Iridium/Globalstar para vida o muerte en zonas remotas
+				</text>
+
+				<!-- PANEL LATERAL DERECHO: COSTO Y ESCALA -->
+				<rect x="528" y="64" width="216" height="332" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+				<rect x="528" y="64" width="216" height="28" rx="8" fill="#1e293b" />
+				<text x="636" y="82" text-anchor="middle" font-size="9.6" font-weight="700" fill="#ffffff">
+					Guía Rápida por Escala
+				</text>
+
+				<text x="540" y="110" font-size="9.2" font-weight="700" fill="#0c4a6e">Escala A (Casa Urbana):</text>
+				<text x="540" y="125" font-size="8.2" fill="#334155">• P: Celular + banco USB solar</text>
+				<text x="540" y="139" font-size="8.2" fill="#334155">• A: Mapas Offline + Kiwix +</text>
+				<text x="540" y="152" font-size="8.2" fill="#15803d" font-weight="700">  2–3 nodos Meshtastic 915</text>
+				<text x="540" y="166" font-size="8.2" fill="#334155">• C: Radio AM/FM/SW + 2 handies</text>
+				<text x="540" y="180" font-size="8.2" fill="#334155">• E: Punto de encuentro físico</text>
+
+				<line x1="540" y1="194" x2="732" y2="194" stroke="#e2e8f0" stroke-width="1.2" />
+
+				<text x="540" y="213" font-size="9.2" font-weight="700" fill="#14532d">Escala B (Quinta / Campo):</text>
+				<text x="540" y="228" font-size="8.2" fill="#334155">• P: Celular c/ antena ext. / Starlink</text>
+				<text x="540" y="242" font-size="8.2" fill="#334155">• A: Nodo Solar Meshtastic IP65</text>
+				<text x="540" y="255" font-size="8.2" fill="#15803d" font-weight="700">  en mástil 8–12 m + Kiwix</text>
+				<text x="540" y="269" font-size="8.2" fill="#334155">• C: Radio móvil/base VHF + J-Pole</text>
+				<text x="540" y="283" font-size="8.2" fill="#334155">• E: HF NVIS (licencia RCE) o</text>
+				<text x="540" y="296" font-size="8.2" fill="#b91c1c" font-weight="700">  Mensajero Satelital SOS</text>
+
+				<rect x="540" y="314" width="192" height="68" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+				<text x="636" y="331" text-anchor="middle" font-size="8.6" font-weight="700" fill="#92400e">
+					Base 0 Electricidad (Siempre):
+				</text>
+				<text x="636" y="346" text-anchor="middle" font-size="8" fill="#334155">
+					Tarjeta plastificada con canales,
+				</text>
+				<text x="636" y="359" text-anchor="middle" font-size="8" fill="#334155">
+					horarios 3-3-3, mapa en papel y
+				</text>
+				<text x="636" y="372" text-anchor="middle" font-size="8" font-weight="700" fill="#78350f">
+					brújula magnética de placa base
+				</text>
+
+				<!-- PIE -->
+				<text x="380" y="422" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">
+					Regla de oro PACE: un plan que no se prueba en simulacro real falla el día de la emergencia.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Metodología PACE en Bolivia:</strong> evita depender de una sola tecnología. Combinando redes locales sin licencia (<code>915 MHz</code>), radio de dos vías, navegación offline y radio de largo alcance aseguras comunicación familiar ante cualquier corte.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'fresnel-antenna-height' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-fresnel-title">
+				<title id="svg-fresnel-title">
+					Comparación de Línea de Vista y Zona de Fresnel en el Llano boscoso: antena a 1,5 metros bloqueada por árboles y casas logrando menos de 1 kilómetro versus antena elevada a 8 a 12 metros sobre techo o mástil despejado logrando 10 a 30 kilómetros o más
+				</title>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Línea de Vista y Zona de Fresnel en el Llano Boscoso (LoRa 915 MHz / VHF)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					La altura sobre techos y copas de árboles vale 10× más alcance que comprar una radio más potente
+				</text>
+
+				<!-- CASO A: ANTENA BAJA BLOQUEADA (MITAD SUPERIOR) -->
+				<rect x="18" y="58" width="724" height="168" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+				<rect x="18" y="58" width="724" height="24" rx="8" fill="#dc2626" />
+				<text x="380" y="74" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">
+					A. ANTENA A NIVEL DEL PECHO (1,5 m) — BLOQUEADA POR CASAS Y ARBOLEDA → ALCANCE REAL &lt; 0,5 – 1,5 km
+				</text>
+
+				<!-- Suelo caso A -->
+				<line x1="34" y1="196" x2="726" y2="196" stroke="#78350f" stroke-width="2.4" />
+
+				<!-- Operador A (izquierda) -->
+				<circle cx="82" cy="166" r="7" fill="#1e293b" />
+				<line x1="82" y1="173" x2="82" y2="196" stroke="#1e293b" stroke-width="2.5" />
+				<line x1="89" y1="178" x2="89" y2="160" stroke="#dc2626" stroke-width="2" />
+				<text x="82" y="212" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Antena A (1,5 m)</text>
+
+				<!-- Obstáculos en el medio (casa + árboles húmedos + muro) -->
+				<rect x="194" y="142" width="72" height="54" fill="#cbd5e1" stroke="#475569" stroke-width="1.4" />
+				<polygon points="186,142 230,116 274,142" fill="#94a3b8" stroke="#475569" stroke-width="1.3" />
+				<text x="230" y="174" text-anchor="middle" font-size="8" font-weight="700" fill="#334155">Muros / Casas</text>
+
+				<!-- Árboles tropicales densos (agua en hojas absorbe 915 MHz) -->
+				<rect x="334" y="156" width="12" height="40" fill="#78350f" />
+				<circle cx="340" cy="136" r="24" fill="#16a34a" fill-opacity="0.82" stroke="#15803d" stroke-width="1.3" />
+				<rect x="404" y="150" width="14" height="46" fill="#78350f" />
+				<circle cx="411" cy="128" r="28" fill="#15803d" fill-opacity="0.86" stroke="#14532d" stroke-width="1.3" />
+				<rect x="480" y="158" width="12" height="38" fill="#78350f" />
+				<circle cx="486" cy="138" r="22" fill="#16a34a" fill-opacity="0.82" stroke="#15803d" stroke-width="1.3" />
+				<text x="411" y="108" text-anchor="middle" font-size="8.2" font-weight="700" fill="#991b1b">
+					Follaje húmedo absorbe señal (especialmente 915 MHz / UHF)
+				</text>
+
+				<!-- Señal bloqueada -->
+				<line x1="91" y1="162" x2="210" y2="162" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5 3" />
+				<line x1="210" y1="162" x2="650" y2="162" stroke="#dc2626" stroke-width="1.4" stroke-opacity="0.35" stroke-dasharray="2 5" />
+				<text x="206" y="155" font-size="14" font-weight="700" fill="#dc2626">✕</text>
+				<text x="380" y="155" font-size="14" font-weight="700" fill="#dc2626">✕</text>
+
+				<!-- Operador B (derecha) -->
+				<circle cx="672" cy="166" r="7" fill="#1e293b" />
+				<line x1="672" y1="173" x2="672" y2="196" stroke="#1e293b" stroke-width="2.5" />
+				<line x1="665" y1="178" x2="665" y2="160" stroke="#dc2626" stroke-width="2" />
+				<text x="672" y="212" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Antena B (1,5 m)</text>
+
+				<!-- CASO B: ANTENA ELEVADA 8-12 M (MITAD INFERIOR) -->
+				<rect x="18" y="238" width="724" height="186" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8" />
+				<rect x="18" y="238" width="724" height="24" rx="8" fill="#15803d" />
+				<text x="380" y="254" text-anchor="middle" font-size="9.8" font-weight="700" fill="#ffffff">
+					B. ANTENA ELEVADA EN TECHO O MÁSTIL (8–12 m) — ZONA DE FRESNEL DESPEJADA → ALCANCE 10 – 30+ km
+				</text>
+
+				<!-- Suelo caso B -->
+				<line x1="34" y1="392" x2="726" y2="392" stroke="#78350f" stroke-width="2.4" />
+
+				<!-- Casa + Mástil A (izquierda) -->
+				<rect x="52" y="346" width="60" height="46" fill="#e2e8f0" stroke="#334155" stroke-width="1.4" />
+				<polygon points="46,346 82,326 118,346" fill="#64748b" />
+				<line x1="82" y1="326" x2="82" y2="288" stroke="#0f172a" stroke-width="3" />
+				<circle cx="82" cy="286" r="4.5" fill="#0284c7" />
+				<text x="82" y="408" text-anchor="middle" font-size="8.4" font-weight="700" fill="#14532d">Nodo Solar A (10 m)</text>
+
+				<!-- Casa + Mástil B (derecha) -->
+				<rect x="646" y="346" width="60" height="46" fill="#e2e8f0" stroke="#334155" stroke-width="1.4" />
+				<polygon points="640,346 676,326 712,346" fill="#64748b" />
+				<line x1="676" y1="326" x2="676" y2="288" stroke="#0f172a" stroke-width="3" />
+				<circle cx="676" cy="286" r="4.5" fill="#0284c7" />
+				<text x="676" y="408" text-anchor="middle" font-size="8.4" font-weight="700" fill="#14532d">Nodo / Base B (10 m)</text>
+
+				<!-- Obstáculos abajo sin tocar la zona de Fresnel -->
+				<rect x="210" y="354" width="54" height="38" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+				<polygon points="204,354 237,338 270,354" fill="#94a3b8" />
+				<rect x="352" y="362" width="10" height="30" fill="#78350f" />
+				<circle cx="357" cy="348" r="18" fill="#22c55e" fill-opacity="0.75" stroke="#15803d" stroke-width="1.1" />
+				<rect x="444" y="360" width="10" height="32" fill="#78350f" />
+				<circle cx="449" cy="344" r="20" fill="#22c55e" fill-opacity="0.75" stroke="#15803d" stroke-width="1.1" />
+
+				<!-- ELIPSE ZONA DE FRESNEL (60% despejada = enlace limpio) -->
+				<ellipse cx="379" cy="286" rx="292" ry="24" fill="#38bdf8" fill-opacity="0.22" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="5 3" />
+				<!-- Línea de vista central -->
+				<line x1="87" y1="286" x2="671" y2="286" stroke="#15803d" stroke-width="2.4" />
+
+				<!-- Etiqueta Zona de Fresnel -->
+				<text x="379" y="281" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">
+					1.ª Zona de Fresnel (balón de energía RF — mantener ≥ 60% libre de árboles/techos)
+				</text>
+				<text x="379" y="302" text-anchor="middle" font-size="8.2" font-weight="700" fill="#15803d">
+					Horizonte de radio: d ≈ 3,57 × (√h₁ + √h₂) km · Con 10 m + 10 m → horizonte ~22,6 km
+				</text>
+
+				<!-- Cota de altura -->
+				<line x1="128" y1="288" x2="128" y2="392" stroke="#0f172a" stroke-width="1.2" />
+				<line x1="123" y1="288" x2="133" y2="288" stroke="#0f172a" stroke-width="1.2" />
+				<line x1="123" y1="392" x2="133" y2="392" stroke="#0f172a" stroke-width="1.2" />
+				<text x="158" y="344" font-size="8.4" font-weight="700" fill="#0f172a">8–12 m</text>
+			</svg>
+			<figcaption>
+				<strong>Efecto de la altura y la Zona de Fresnel:</strong> la energía de radio no viaja por un hilo fino, sino por un "balón" invisible entre antenas. Subir un nodo solar de 100 mW a 10 metros en un mástil supera en alcance a un handy de 5 W usado dentro de casa.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'diy-meshtastic-solar-node' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 460" role="img" aria-labelledby="svg-mesh-title">
+				<title id="svg-mesh-title">
+					Plano acotado del Nodo Repetidor Solar Meshtastic 915 MHz IP65: panel solar de 5 a 6 watts montado dando sombra a una caja estanca IP65 con placa nRF52, batería LiFePO4 o 18650 con BMS, prensaestopas inferior con bucle de goteo y antena omnidireccional 915 MHz sellada con cinta vulcanizada
+				</title>
+				<defs>
+					<marker id="mesh-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="460" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano Acotado DIY — Nodo Repetidor Solar Meshtastic 915 MHz (IP65 Tropical)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Placa nRF52 ultra-bajo consumo (~15 mA) · Caja a la sombra del panel · Autonomía 7–14 días sin sol · Costo ~450–680 Bs
+				</text>
+
+				<!-- MÁSTIL METÁLICO / PVC RIGIDO IZQUIERDA-CENTRO -->
+				<rect x="192" y="74" width="18" height="360" fill="#64748b" stroke="#1e293b" stroke-width="1.6" />
+				<text x="201" y="426" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">Mástil 2–4 m sobre techo</text>
+
+				<!-- ANTENA OMNIDIRECCIONAL 915 MHz (ARRIBA DEL TODO, LIBRE DE SOMBRA METÁLICA) -->
+				<rect x="114" y="64" width="10" height="106" rx="4" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.6" />
+				<!-- Conector N / SMA sellado con cinta vulcanizada -->
+				<rect x="110" y="168" width="18" height="20" rx="3" fill="#1e293b" />
+				<line x1="110" y1="178" x2="128" y2="178" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="2 2" />
+				<!-- Soporte en L separando antena del mástil -->
+				<rect x="108" y="188" width="90" height="8" rx="2" fill="#475569" />
+				<!-- Ondas RF saliendo de la antena -->
+				<path d="M98,94 Q88,112 98,130" fill="none" stroke="#0284c7" stroke-width="1.8" />
+				<path d="M86,84 Q70,112 86,140" fill="none" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="3 2" />
+				<path d="M138,94 Q148,112 138,130" fill="none" stroke="#0284c7" stroke-width="1.8" />
+
+				<!-- PANEL SOLAR 5-6 W / 6 V INCLINADO 15-20° AL NORTE HACIENDO SOMBRA A LA CAJA -->
+				<polygon points="214,132 454,96 462,110 222,146" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.8" />
+				<!-- Celdas solares decorativas -->
+				<line x1="274" y1="123" x2="282" y2="137" stroke="#60a5fa" stroke-width="1.2" />
+				<line x1="334" y1="114" x2="342" y2="128" stroke="#60a5fa" stroke-width="1.2" />
+				<line x1="394" y1="105" x2="402" y2="119" stroke="#60a5fa" stroke-width="1.2" />
+				<!-- Soporte inclinado -->
+				<line x1="210" y1="142" x2="288" y2="136" stroke="#334155" stroke-width="3" />
+				<line x1="210" y1="176" x2="364" y2="124" stroke="#334155" stroke-width="2.5" />
+				<!-- Zona de sombra debajo del panel -->
+				<polygon points="236,144 452,112 452,186 236,186" fill="#cbd5e1" fill-opacity="0.35" />
+				<text x="348" y="164" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">
+					Cámara de SOMBRA ventilada (baja 10–15 °C la batería en Santa Cruz/Beni)
+				</text>
+
+				<!-- CAJA ESTANCA IP65 (COLOR CLARO, BAJO LA SOMBRA DEL PANEL) -->
+				<rect x="236" y="186" width="212" height="172" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2.4" />
+				<!-- Empaque perimetral goma -->
+				<rect x="242" y="192" width="200" height="160" rx="7" fill="none" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4 3" />
+				<text x="342" y="207" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0f172a">
+					Caja Estanca IP65 (ABS/Policarbonato claro)
+				</text>
+
+				<!-- PLACA nRF52840 (RAK WisBlock 4631 / Heltec T114) -->
+				<rect x="256" y="218" width="114" height="58" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+				<text x="313" y="236" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">Placa nRF52840</text>
+				<text x="313" y="250" text-anchor="middle" font-size="7.8" fill="#166534">RAK4631 / Heltec T114</text>
+				<text x="313" y="264" text-anchor="middle" font-size="7.6" font-weight="700" fill="#15803d">Consumo ~12–18 mA</text>
+
+				<!-- BATERÍA 18650 / LiFePO4 + BMS -->
+				<rect x="256" y="288" width="114" height="54" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+				<text x="313" y="305" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400e">Batería + BMS</text>
+				<text x="313" y="319" text-anchor="middle" font-size="7.8" fill="#78350f">1–2× 18650 (3,7 V) o</text>
+				<text x="313" y="332" text-anchor="middle" font-size="7.8" fill="#78350f">LiFePO4 3,2 V (3–6 Ah)</text>
+
+				<!-- BOLSA DESECANTE / VÁLVULA RESPIRACIÓN -->
+				<rect x="380" y="220" width="54" height="54" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" />
+				<text x="407" y="241" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0c4a6e">Sílica Gel</text>
+				<text x="407" y="254" text-anchor="middle" font-size="7.2" fill="#0369a1">o Válvula</text>
+				<text x="407" y="265" text-anchor="middle" font-size="7.2" fill="#0369a1">PTFE</text>
+
+				<!-- REGULADOR SOLAR / ENTRADA USB-5V O JST -->
+				<rect x="380" y="288" width="54" height="54" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" />
+				<text x="407" y="309" text-anchor="middle" font-size="7.4" font-weight="700" fill="#334155">Entrada</text>
+				<text x="407" y="322" text-anchor="middle" font-size="7.4" fill="#334155">Solar 5–6 V</text>
+				<text x="407" y="334" text-anchor="middle" font-size="7" fill="#475569">(JST / MPPT)</text>
+
+				<!-- CABLE COAXIAL CORTO (PIGTAIL SMA/N) CON BUCLE DE GOTEO INFERIOR -->
+				<path d="M119,196 L119,388 Q119,408 148,408 L268,408 Q286,408 286,368 L286,358" fill="none" stroke="#1e293b" stroke-width="3.2" />
+				<!-- Prensaestopas inferior izquierdo (coaxial) -->
+				<rect x="278" y="352" width="16" height="14" rx="2" fill="#0f766e" />
+				<!-- Cable solar entrando POR ABAJO con bucle de goteo -->
+				<path d="M430,122 L476,122 L476,388 Q476,408 450,408 L410,408 Q396,408 396,368 L396,358" fill="none" stroke="#d97706" stroke-width="2.8" />
+				<!-- Prensaestopas inferior derecho (solar) -->
+				<rect x="388" y="352" width="16" height="14" rx="2" fill="#0f766e" />
+				<!-- Válvula / drenaje inferior con malla -->
+				<rect x="334" y="354" width="14" height="10" rx="2" fill="#0284c7" />
+
+				<text x="342" y="394" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f766e">
+					Todas las entradas SOLO por abajo + bucle de goteo (Drip Loop)
+				</text>
+
+				<!-- ABRAZADERAS EN U AL MÁSTIL -->
+				<rect x="188" y="218" width="48" height="8" rx="2" fill="#334155" />
+				<rect x="188" y="324" width="48" height="8" rx="2" fill="#334155" />
+
+				<!-- PANEL DERECHO: ESPECIFICACIONES CLAVE -->
+				<rect x="498" y="64" width="246" height="122" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="510" y="83" font-size="9.4" font-weight="700" fill="#0f172a">1. Antena 915 MHz (3–5,8 dBi)</text>
+				<text x="510" y="99" font-size="8.2" fill="#334155">• Fibra de vidrio omnidireccional</text>
+				<text x="510" y="113" font-size="8.2" fill="#334155">  sintonizada para 902–928 MHz.</text>
+				<text x="510" y="128" font-size="8.2" font-weight="700" fill="#b45309">• Sellar conector N/SMA con cinta</text>
+				<text x="510" y="141" font-size="8.2" font-weight="700" fill="#b45309">  auto-vulcanizante + cinta aislante UV.</text>
+				<text x="510" y="157" font-size="8.2" fill="#b91c1c" font-weight="700">• NUNCA encender el radio sin antena</text>
+				<text x="510" y="170" font-size="8.2" fill="#b91c1c">  conectada (quema el transmisor).</text>
+
+				<rect x="498" y="198" width="246" height="114" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3" />
+				<text x="510" y="217" font-size="9.4" font-weight="700" fill="#14532d">2. Panel 5–6 W + nRF52840</text>
+				<text x="510" y="233" font-size="8.2" fill="#334155">• Inclinación 15–20° hacia el Norte</text>
+				<text x="510" y="246" font-size="8.2" fill="#334155">  (Bolivia latitud 11°–18° S).</text>
+				<text x="510" y="261" font-size="8.2" fill="#334155">• Placa nRF52 gasta ~6× menos que</text>
+				<text x="510" y="274" font-size="8.2" fill="#334155">  ESP32: sobrevive 7+ días nublados.</text>
+				<text x="510" y="290" font-size="8.2" font-weight="700" fill="#166534">• Batería protegida con BMS (corte</text>
+				<text x="510" y="303" font-size="8.2" font-weight="700" fill="#166534">  por baja/alta tensión y calor).</text>
+
+				<rect x="498" y="324" width="246" height="96" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" />
+				<text x="510" y="343" font-size="9.4" font-weight="700" fill="#991b1b">3. Clima Tropical (38 °C + Lluvia)</text>
+				<text x="510" y="359" font-size="8.2" fill="#334155">• Jamás perforar la tapa ni cara superior.</text>
+				<text x="510" y="373" font-size="8.2" fill="#334155">• Montar caja blanca/gris bajo sombra.</text>
+				<text x="510" y="387" font-size="8.2" fill="#334155">• Si el mástil supera el techo: agregar</text>
+				<text x="510" y="400" font-size="8.2" font-weight="700" fill="#991b1b">  descargador coaxial N a jabalina PE.</text>
+			</svg>
+			<figcaption>
+				<strong>Nodo Repetidor Solar Meshtastic IP65:</strong> combinando una placa nRF52 de bajo consumo, caja sombreada y antena 915 MHz despejada en altura, el nodo opera meses seguidos sin intervención en pleno verano lluvioso del Llano.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'hf-nvis-vs-vhf' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-nvis-title">
+				<title id="svg-nvis-title">
+					Comparación de propagación de radio: onda directa VHF y LoRa limitada al horizonte y bloqueada por selva o cerros frente a onda HF NVIS de 3 a 10 MHz rebotando casi verticalmente en la ionosfera para cubrir de 50 a 500 kilómetros sin repetidores
+				</title>
+				<defs>
+					<marker id="nvis-arr-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+					<marker id="nvis-arr-orange" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Propagación de Onda Directa (VHF / LoRa) vs. HF NVIS Regional (3–10 MHz)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Cómo enlazar una finca en Beni, Pando o Chiquitanía con Santa Cruz (50–500 km) sin satélites ni torres
+				</text>
+
+				<!-- CAPA IONOSFERA SUPERIOR -->
+				<path d="M18,98 Q380,68 742,98 L742,134 Q380,104 18,134 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 3" />
+				<text x="380" y="96" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e40af">
+					IONOSFERA (Capa F · ~200–300 km de altura) — Actúa como espejo natural para HF 3–10 MHz
+				</text>
+				<text x="380" y="113" text-anchor="middle" font-size="8.4" fill="#1d4ed8">
+					Las ondas VHF/UHF/915 MHz atraviesan la ionosfera hacia el espacio · Las ondas HF NVIS rebotan hacia abajo
+				</text>
+
+				<!-- ONDA VHF/LoRa ESCAPANDO AL ESPACIO / CHOCANDO CON CERRO -->
+				<line x1="112" y1="306" x2="294" y2="278" stroke="#d97706" stroke-width="2.6" marker-end="url(#nvis-arr-orange)" />
+				<line x1="112" y1="306" x2="260" y2="62" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 4" />
+				<text x="190" y="274" text-anchor="middle" font-size="8.6" font-weight="700" fill="#b45309">
+					VHF / LoRa (onda directa)
+				</text>
+				<text x="242" y="294" text-anchor="middle" font-size="8" font-weight="700" fill="#dc2626">
+					Bloqueada por horizonte / selva / cerros
+				</text>
+
+				<!-- ONDAS HF NVIS SUBIENDO CASI VERTICAL Y REBOTANDO COMO PARAGUAS -->
+				<!-- Haz NVIS hacia Estación B (200 km) -->
+				<path d="M112,306 L258,108 L452,308" fill="none" stroke="#0284c7" stroke-width="2.8" marker-end="url(#nvis-arr-blue)" />
+				<!-- Haz NVIS hacia Estación C (450 km) -->
+				<path d="M112,306 L378,102 L650,312" fill="none" stroke="#0284c7" stroke-width="2.8" marker-end="url(#nvis-arr-blue)" />
+				<!-- Haz NVIS cercano (80 km) -->
+				<path d="M112,306 L186,114 L250,314" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#nvis-arr-blue)" />
+
+				<!-- Etiqueta ángulo alto NVIS -->
+				<rect x="294" y="144" width="194" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" />
+				<text x="391" y="161" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">
+					Rebote HF NVIS (70°–90°)
+				</text>
+				<text x="391" y="177" text-anchor="middle" font-size="8" fill="#0369a1">
+					Cubre 50–500 km sin zonas de silencio
+				</text>
+
+				<!-- RELIEVE / SELVA / CORDILLERA / CURVATURA TERRESTRE -->
+				<path d="M18,342 Q380,308 742,342 L742,366 L18,366 Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8" />
+				<!-- Bloque selva / serranía intermedia (ej. serranías Chiquitanas / estribaciones) -->
+				<polygon points="274,328 334,254 384,322" fill="#64748b" stroke="#334155" stroke-width="1.5" />
+				<polygon points="344,324 402,268 442,324" fill="#475569" stroke="#334155" stroke-width="1.4" />
+				<text x="358" y="308" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Selva / Cerros</text>
+
+				<!-- ESTACIÓN A (FINCA BENI / CHIQUITANÍA) -->
+				<rect x="74" y="314" width="76" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+				<text x="112" y="329" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Finca (A)</text>
+				<!-- Dipolo NVIS horizontal bajo (3-6 m) -->
+				<line x1="88" y1="306" x2="136" y2="306" stroke="#0284c7" stroke-width="3" />
+				<line x1="112" y1="306" x2="112" y2="314" stroke="#0f172a" stroke-width="1.8" />
+
+				<!-- ESTACIÓN B (PUEBLO REGIONAL 150-250 km) -->
+				<rect x="424" y="314" width="84" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+				<text x="466" y="329" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Pueblo (200 km)</text>
+
+				<!-- ESTACIÓN C (SANTA CRUZ / COCHABAMBA 400-500 km) -->
+				<rect x="606" y="318" width="108" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.4" />
+				<text x="660" y="333" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0f172a">Santa Cruz (450 km)</text>
+
+				<!-- CAJAS COMPARATIVAS INFERIORES -->
+				<rect x="18" y="376" width="354" height="52" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
+				<text x="30" y="394" font-size="9" font-weight="700" fill="#92400e">
+					VHF (144 MHz) / UHF / LoRa (915 MHz):
+				</text>
+				<text x="30" y="409" font-size="8.1" fill="#334155">
+					• Alcance local 1–30 km (línea de vista). Equipos pequeños y baratos.
+				</text>
+				<text x="30" y="422" font-size="8.1" fill="#334155">
+					• Ideal para coordinación diaria de barrio, familia y finca.
+				</text>
+
+				<rect x="388" y="376" width="354" height="52" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3" />
+				<text x="400" y="394" font-size="9" font-weight="700" fill="#0c4a6e">
+					HF NVIS (Banda 40 m / 7 MHz día · 80 m / 3,5 MHz noche):
+				</text>
+				<text x="400" y="409" font-size="8.1" fill="#334155">
+					• Dipolo horizontal bajo (3–6 m del suelo) dispara hacia arriba.
+				</text>
+				<text x="400" y="422" font-size="8.1" fill="#334155">
+					• Salta selva y cordillera (50–500 km). Exige licencia RCE para TX.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>VHF/LoRa vs. HF NVIS:</strong> la onda directa cubre tu entorno local sin infraestructura, mientras que HF NVIS usa la propia atmósfera como repetidor natural gratuito para enlazar departamentos enteros de Bolivia durante emergencias mayores.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

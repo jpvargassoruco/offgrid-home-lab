@@ -1,0 +1,103 @@
+---
+title: "Lección 03: Red Malla LoRa / Meshtastic 915 MHz en Bolivia"
+description: "Arquitectura completa de Meshtastic en la banda libre US_915 de Bolivia: elección de placas nRF52840 vs ESP32, roles de nodo (CLIENT vs CLIENT_MUTE y por qué evitar ROUTER), cifrado familiar AES-256, preajustes LongFast/LongSlow y Simulador Offline de Horizonte RF + Autonomía Solar."
+sidebar:
+  label: "03. Red Malla Meshtastic 915 MHz"
+  order: 3
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import CommsLinkPlanner from '../../../../components/CommsLinkPlanner.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 03 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 35–40 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Principio rector:** **<Term id="lora-meshtastic">Meshtastic</Term>** es hoy la herramienta de mejor relación costo/resiliencia para la capa **Alterna (A)** de tu Plan PACE: mensajería de texto cifrada y ubicación GPS entre celulares sin internet, sin chip, sin licencias y con consumo eléctrico minúsculo.
+
+---
+
+## 1. Qué es Meshtastic y cómo opera en Bolivia (`US_915`)
+
+**Meshtastic** es un proyecto 100% open-source que corre sobre radios **LoRa** (*Long Range*) de espectro ensanchado. En lugar de enviar audio o video pesados, envía paquetes ultracompactos de texto (`≤ 228 bytes`), coordenadas GPS y telemetría de batería:
+
+- **Banda libre en Bolivia (`US_915`):** América Latina (incluyendo Bolivia) opera en la banda ISM libre de **`902 – 928 MHz`** (en la app Meshtastic elige siempre región **`US`**). No requiere licencia de operador ni pago de cuotas mensuales.
+- **Funcionamiento en malla (*Multi-Hop*):** si el nodo A (tu celular en el trabajo) no alcanza directamente al nodo C (tu casa), el nodo B (tu **nodo repetidor solar en el techo** o el nodo de un vecino) recibe el paquete y lo retransmite automáticamente hasta **`3 saltos`** por defecto (`Max Hops = 3`).
+- **Interfaz cotidiana:** cada persona empareja su pequeño radio portátil (`~180–350 Bs`) por Bluetooth con la app gratuita **Meshtastic** (Android / iOS) y chatea como en un grupo de WhatsApp, viendo además en el mapa offline dónde se encuentra cada miembro de la familia.
+
+---
+
+## 2. Elección crítica de hardware: por qué **`nRF52840`** vence a `ESP32` en solar
+
+Todos los nodos modernos usan el excelente chip de radio **Semtech SX1262**, pero el microcontrolador que lo controla marca una diferencia abismal en consumo de energía (medido en <Term id="watt-watthora">Watt-hora</Term>):
+
+| Arquitectura / Placas comunes | Consumo típico continuo | Autonomía con 1× 18650 (`3.500 mAh`) | Ventajas | Mejor uso recomendado |
+| :--- | :---: | :---: | :--- | :--- |
+| **`nRF52840`** (RAK WisBlock `4631`, Heltec `Mesh Node T114`, Seeed `T1000-E`) | **`~12 – 18 mA`** | **`~7 – 9 días`** sin sol | Ultra-eficiente, no recalienta, ideal solar IP65 | **OBLIGATORIO para nodos solares en techo/mástil** y bolsillo multi-día |
+| **`ESP32-S3`** (Heltec `LoRa32 V3`, LilyGO `T-Beam`, `T-Deck`) | **`~85 – 110 mA`** | **`~1 – 1,3 días`** sin sol | Más económico, incluye Wi-Fi y pantalla OLED | Solo para nodos de escritorio enchufados a USB o uso portátil con *power bank* |
+
+> **Regla de compra inteligente:** Nunca instales un **ESP32** en una caja solar de techo esperando que sobreviva un temporal de 5 días de lluvia en Santa Cruz, Beni o Pando: consume **`6×` más corriente** que un **`nRF52840`** y te obligará a pagar un panel y batería seis veces más grandes.
+
+---
+
+## 3. Simulador Offline: Horizonte de Radio + Autonomía Solar Meshtastic
+
+Usa ambos módulos para estimar tu alcance real según la altura de tus antenas en el Llano y dimensionar la batería y panel de tu nodo solar para aguantar `≥ 5–7 días` de lluvia continua (Nov–Mar):
+
+<CommsLinkPlanner />
+
+---
+
+## 4. Roles de nodo: el error #1 que arruina redes Meshtastic
+
+Uno de los errores más frecuentes de principiantes es poner su nodo de techo en rol **`ROUTER`** pensando que así "repetirá mejor". **En Meshtastic eso suele empeorar la red para todos:**
+
+- **`CLIENT` (Estándar recomendado para tu casa y techo):** Recibe y retransmite paquetes de la malla usando un algoritmo inteligente que prioriza al nodo que escuchó la señal más débil (el más lejano), evitando colisiones. **Usa `CLIENT` en el 95% de los nodos de techo urbanos y rurales.**
+- **`CLIENT_MUTE` (Recomendado para nodos portátiles en bolsillo o auto):** Envía y recibe tus mensajes con total normalidad, pero **NO retransmite** paquetes de terceros. Ahorra batería y evita que un nodo metido dentro de tu bolsillo o de una casa de ladrillo robe saltos a un nodo bien ubicado en el techo.
+- **`ROUTER` / `ROUTER_LATE` (SOLO para cerros o torres dominantes `> 50–100 m`):** Fuerza la retransmisión prioritaria y consume un salto (*hop*) incluso si está mal ubicado. Solo debe usarse en cumbres, torres de agua comunitarias o edificios altísimos con vista de decenas de kilómetros; jamás dentro de un patio o techo común.
+
+---
+
+## 5. Cifrado AES-256 familiar y preajustes de módem (`LongFast` vs `LongSlow`)
+
+Por defecto, el canal primario `LongFast` de Meshtastic usa la clave pública `AQ==`, lo que significa que cualquier radio Meshtastic cercano puede leer lo que escribes en el canal público. Para privacidad familiar real:
+
+1. **Canal Privado Familiar (Cifrado `AES-256`):**
+   - Crea un canal (por ejemplo `FAMILIA`) y genera una **clave PSK aleatoria de `256 bits` (`32 bytes`)** desde la app.
+   - Comparte el código **QR** de ese canal únicamente en persona con los teléfonos de tu familia (o imprime el QR en tu tarjeta PACE guardada en casa).
+   - **Nota sobre privacidad y malla:** Incluso usando un canal privado cifrado, tus mensajes **siguen rebotando a través de nodos públicos de vecinos** en la misma frecuencia/preajuste, pero esos nodos solo ven paquetes cifrados ilegibles y no pueden leer tu conversación.
+2. **Preajustes de módem (*LoRa Modem Preset*):**
+   - **`LongFast` (Predeterminado — recomendado para 90% de usuarios):** Excelente equilibrio entre alcance (`10–30+ km` en línea de vista), velocidad de envío y compatibilidad con la comunidad local de Bolivia.
+   - **`LongModerate` / `LongSlow`:** Aumenta ligeramente la sensibilidad (`+3 a +6 dB`) a costa de transmitir mucho más lento (satura rápido si hay muchos nodos). Úsalo solo en enlaces privados punto-a-punto muy lejanos en fincas aisladas donde no necesitas interoperar con la red pública de la ciudad.
+3. **Configuración esencial de ahorro de red:**
+   - Ajusta `Position Broadcast Interval` a **`1800 – 3600 s`** (`30–60 min`) y activa **`Smart Position`** (solo envía tu GPS si te moviste `> 100 m`).
+   - En un nodo solar fijo en el techo, **desactiva el módulo GPS hardware** y escribe sus coordenadas fijas a mano (*Fixed Position*) o deja ubicación aproximada: ahorras `25–35 mA` constantes las 24 horas.
+
+---
+
+## 6. Energía solar de nodos: sobrevivir el verano nublado de Bolivia
+
+Para un nodo solar montado en techo o mástil (`24/7` todo el año) en Santa Cruz, Beni o Pando:
+- **Placa:** `nRF52840` (`~15 mA` promedio → `~1,3 Wh/día`).
+- **Batería:** `1` o `2` celdas `18650` protegidas (`3.500 – 6.800 mAh` a `3,7 V`) o celda <Term id="lifepo4">`LiFePO4` `32700` (`6.000 mAh` a `3,2 V`)</Term> con su placa de protección <Term id="bms-bateria">BMS</Term> (la química `LiFePO4` tolera mucho mejor el calor tropical de `40–50 °C` dentro de una caja exterior).
+- **Panel solar:** `5 W` a `6 W` (`5–6 V` regulado o directo a entrada solar del RAK4631/T114). Inclinado **`15°–20°` hacia el Norte** y montado **encima de la caja `IP65` para darle sombra permanente**.
+- **Plano constructivo completo:** sigue paso a paso la **[Guía DIY (Offline): Nodo Repetidor Solar Meshtastic 915 MHz IP65](/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/)**.
+
+---
+
+## 7. Siguiente paso
+
+Meshtastic resuelve texto y ubicación GPS con consumo mínimo, pero en una emergencia dinámica muchas veces necesitas **hablar de voz en tiempo real**. En la **[Lección 04: Radios VHF/UHF y Marco Regulatorio ATT en Bolivia](/offgrid-home-lab/courses/comms-offgrid/04-radios-dos-vias-vhf-uhf-y-att-bolivia/)** aprenderás a elegir, programar con CHIRP y operar radios de dos vías legalmente y con disciplina.
+
+---
+
+<LessonGlossary
+	ids={[
+		'lora-meshtastic',
+		'linea-de-vista-fresnel',
+		'watt-watthora',
+		'lifepo4',
+		'bms-bateria',
+		'off-grid',
+	]}
+/>
