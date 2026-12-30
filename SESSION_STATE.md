@@ -1,16 +1,16 @@
 # SESSION_STATE.md — Estado Vivo del Proyecto
 
-> **Última actualización:** 2026-12-30 · **Último handoff:** [`docs/handoffs/017-auditoria2-salud-curso08-opensource-flashdrive-v2.md`](./docs/handoffs/017-auditoria2-salud-curso08-opensource-flashdrive-v2.md)
+> **Última actualización:** 2026-12-30 · **Último handoff:** [`docs/handoffs/018-fase6-simulacros-manual-maestro-r2.md`](./docs/handoffs/018-fase6-simulacros-manual-maestro-r2.md)
 
 ## 1. Identidad y contexto fijado
 
 - **Directorio local:** `/home/kali/personal_dev/offgrid-home-lab`
 - **Repositorio GitHub:** `https://github.com/jpvargassoruco/offgrid-home-lab` (público · ultraliviano `< 10 MB`)
 - **Sitio web (GitHub Pages):** `https://jpvargassoruco.github.io/offgrid-home-lab/`
-- **Bucket Cloudflare R2 (Biblioteca PDF):** `offgrid-home-lab-pdfs` · `https://pub-35c13a4d811044788c523691d76c116f.r2.dev` (creado, CORS activo, `SHA256SUMS.txt` y `ATTRIBUTION_AND_LICENSES.md` en vivo; 23 PDFs `201,23 MB` cacheados localmente esperando subida S3 `#12`)
-- **FlashDrive Maestro v2.1 ensamblado y probado en vivo:** `flashdrive-dist/` (ignorado por Git; bug P0 `base` corregido en `sitio-web/offgrid-home-lab/` + redirect `sitio-web/index.html`, probado HTTP 200 con servidor local; incluye 8 cursos / 48 lecciones + 22 guías DIY + 23 PDFs verificados con `SHA256SUMS.txt`)
+- **Bucket Cloudflare R2 (Biblioteca PDF — 100% EN VIVO):** `offgrid-home-lab-pdfs` · `https://pub-35c13a4d811044788c523691d76c116f.r2.dev` (**23/23 PDFs `201,23 MB`** + `SHA256SUMS.txt` + `ATTRIBUTION_AND_LICENSES.md` subidos y verificados `HTTP 200`; `PUBLIC_PDF_BASE_URL` activado en GitHub Actions — **`#12` CERRADO**)
+- **FlashDrive Maestro v2.1 ensamblado y probado en vivo:** `flashdrive-dist/` (`232 MB`, ignorado por Git; incluye los 8 cursos / 48 lecciones + 22 guías DIY + 3 simulacros + Manual Maestro v2.1 + 23 PDFs verificados)
 - **Stack:** Astro 7 + Starlight (bilingüe ES/EN) + Pagefind offline + GitHub Actions · **Node 24** (`.nvmrc`)
-- **Hito alcanzado:** **PLATAFORMA COMPLETA v2.1 (7 PILARES · 8 CURSOS · 48 LECCIONES · 22 GUÍAS DIY · 15 SIMULADORES · 108 TÉRMINOS BILINGÜES · 97 RECURSOS VERIFICADOS · 23 PDFs · 0 WARNINGS EN BUILD · AUDITORÍA CARBON 002 P0/P1 CERRADA)**.
+- **Hito alcanzado:** **PLATAFORMA INTEGRAL v2.1 100% COMPLETA — 7 PILARES · 8 CURSOS (48 LECCIONES) · 22 GUÍAS DIY · 3 SIMULACROS OPERATIVOS · MANUAL MAESTRO v2.1 · 15 SIMULADORES · 108 TÉRMINOS BILINGÜES · 99 RECURSOS · 23 PDFs EN CLOUDFLARE R2 + FLASHDRIVE (`193` PÁGINAS · `0` WARNINGS)**.
 
 ---
 
@@ -32,11 +32,10 @@
 
 ---
 
-## 3. Issues activos en GitHub (Solo ejecución personal del usuario)
+## 3. Issues activos en GitHub (Solo ejecución práctica en casa y campo)
 
 | Issue | Prioridad | Fase | Resumen |
 | :--- | :---: | :--- | :--- |
-| **#12** | Media | Fase 2 | `[Infra/PDFs]: Subir los 23 PDFs (201,23 MB) desde .cache/pdf-library/pdfs/ a bucket R2 offgrid-home-lab-pdfs y activar PUBLIC_PDF_BASE_URL` |
-| **#2** | Alta | Fase 1 / 6 | `[Lab]: Registrar mediciones reales en casa y campo (LAB-001 a LAB-019)` |
+| **#2** | Alta | Fase 1 / 6 | `[Lab]: Registrar mediciones reales en casa y campo (LAB-001 a LAB-019 y 3 Simulacros)` |
 
-*(Cerrados: **#1**, **#3**, **#4**, **#5**, **#6**, **#7**, **#8**, **#9**, **#10**, **#11**, **#13**, **#14**, **#15**, **#16**, **#17**, **#18**, **#19**, **#20**).*
+*(Cerrados: **#1**, **#3**, **#4**, **#5**, **#6**, **#7**, **#8**, **#9**, **#10**, **#11**, **#12**, **#13**, **#14**, **#15**, **#16**, **#17**, **#18**, **#19**, **#20**).*

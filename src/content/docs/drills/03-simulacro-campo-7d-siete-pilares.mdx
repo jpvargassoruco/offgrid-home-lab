@@ -1,0 +1,142 @@
+---
+title: "Simulacro Rural / Campo 3: 7 Días Autónomos Integrando los 7 Pilares"
+description: "Simulacro avanzado de 7 días para quinta o finca en Santa Cruz, Beni o Pando integrando los 7 pilares: agua (pluvial/pozo solar DC + BioSand/SODIS), energía FV + dual-fuel, alimentos/despensa sin GLP, UDDT + biofiltro, confort térmico pasivo, comunicaciones VHF/HF/Meshtastic y evacuación MIST."
+sidebar:
+  label: "03 · Campo 7 Días (7 Pilares)"
+  order: 3
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Simulacro 03 + Evaluación de 7 Pilares (A4)" />
+
+**Duración:** `7 días` continuos (`168 horas`) · **Escala:** Quinta, chaco o finca rural en **Santa Cruz, Beni o Pando** · **Objetivo central:** operar la propiedad con **autonomía integral de los 7 pilares** (Cocción, Energía, Agua, Alimentos, Saneamiento, Vivienda Pasiva y Comunicaciones/Salud), sin compras externas, sin red eléctrica ni GLP, y validando la capacidad de respuesta ante un temporal o una urgencia médica rural.
+
+<Aside type="caution" title="Reglas de seguridad rural obligatorias">
+1. Antes de entrar en aislamiento simulado, **avisa a un contacto externo** (ciudad o vecino de finca) las fechas exactas y fija un horario diario de reporte por radio/Meshtastic (o verificación por teléfono satelital/celular solo en caso de emergencia real).
+2. Mantén el vehículo/moto con combustible lleno y el camino de salida revisado para evacuación real en caso de accidente, <Term id="accidente-ofidico-bothrops">accidente ofídico</Term>, <Term id="golpe-de-calor-termorregulacion">golpe de calor</Term> o <Term id="hipotermia-por-surazo">hipotermia por surazo</Term>.
+3. Opera el <Term id="generador-respaldo-dualfuel">generador dual-fuel</Term> siempre a `≥ 6 m` de la vivienda, bajo techo abierto, con <Term id="puesta-a-tierra">puesta a tierra</Term> y <Term id="transfer-switch">conmutador manual</Term>.
+</Aside>
+
+---
+
+## 1. Integración operativa de los 7 Pilares (Día 1 a Día 7)
+
+### Pilar 1 y Pilar 4 · Alimentación desde despensa/huerto + Cocción 0 GLP
+- **Abastecimiento cerrado (`7 días`):** cocina exclusivamente con lo disponible en tu despensa de <Term id="sellado-hermetico-granos">granos sellados herméticamente</Term> (inspeccionar visualmente y por olor para descartar <Term id="aflatoxinas-micotoxinas">aflatoxinas/moho</Term>), cosecha de tus <Term id="cama-elevada-drenada">camas elevadas drenadas</Term> con <Term id="terra-preta-tropical">Terra Preta tropical</Term>, <Term id="fermentacion-lactica">fermentos lácticos</Term> y conservas seguras.
+- **Seguridad en conservas:** consume solo conservas ácidas (`pH < 4,6`, ver <Term id="envasado-canning-ph-46">envasado seguro</Term>) o esterilizadas a presión (`116 °C`); descarta sin probar cualquier frasco abombado, con burbujas o mal olor por riesgo de <Term id="botulismo-clostridium">botulismo</Term>.
+- **Cocción sin GLP:** combina <Term id="horno-solar">horno solar</Term> en días despejados, <Term id="estufa-cohete">estufa cohete</Term> / <Term id="tlud">TLUD</Term> (o <Term id="biodigestor">biodigestor</Term> si la quinta dispone de uno) + <Term id="olla-bruja">olla bruja</Term>, verificando `≥ 65 °C` al servir. Si hay sol fuerte, ejecuta una tanda de prueba en tu <Term id="deshidratador-solar-indirecto">deshidratador solar indirecto</Term> (plátano, yuca, hierbas o tomate).
+
+### Pilar 2 · Balance solar FV + contingencia de temporal (Dual-Fuel + Cargador AC-DC)
+- **Registro diario de energía:** anota cada mañana (`07:00`) y atardecer (`18:00`) el `SoC` (`%`) y voltaje del banco <Term id="lifepo4">LiFePO4</Term>, la cosecha solar del <Term id="mppt">MPPT</Term> (`kWh/día`) y el impacto real de las <Term id="hsp-horas-sol-pico">HSP</Term> y el <Term id="derating-termico">derating térmico</Term> o humo de chaqueo.
+- **Protocolo de temporal prolongado (`≥ 2 días` nublados):** si el banco baja al `25–30%` de carga, ejecuta una recarga controlada encendiendo el <Term id="generador-respaldo-dualfuel">generador dual-fuel</Term> acoplado a un **cargador dedicado AC-DC** (`20–40 A`) durante `2–3 horas` hasta llevar la batería al `75–80%` (fase *bulk* de máxima eficiencia de combustible) y luego apágalo. Registra los litros de gasolina o kg de combustible usados.
+
+### Pilar 3 · Balance diario de agua (Cosecha pluvial / Pozo solar DC + Barreras múltiples)
+- **Fuente primaria:** mide el nivel inicial y diario de tus tanques de <Term id="cosecha-agua-lluvia">cosecha de agua de lluvia</Term> (verificando purga limpia del <Term id="first-flush">desviador first-flush</Term>) o el bombeo diario desde pozo con <Term id="bombeo-solar-dc">bombeo solar directo DC</Term> hacia el tanque elevado por gravedad (calculado para tu <Term id="altura-dinamica-total-tdh">TDH</Term>).
+- **Consumo y potabilización:** registra los litros/persona/día (`meta rural racional: 35–60 L/pers/día` incluyendo aseo y cocina; `3–5 L/pers/día` para bebida). Toda el agua de bebida y lavado de verduras pasa por <Term id="filtro-biosand">filtro BioSand</Term> (o cerámico) + desinfección verificada (<Term id="sodis">SODIS</Term>, hervido `1 min` o cloro).
+
+### Pilar 5 · Saneamiento cerrado (Baño seco UDDT + Trampa de grasas / Círculo de plátanos)
+- **Operación del <Term id="bano-seco-uddt">baño seco UDDT</Term>:** verifica durante los `7 días` separación estricta de orina, adición de material secante (ceniza, aserrín o tierra seca) tras cada uso, ausencia total de moscas y malos olores, y disponibilidad constante de agua + jabón en la estación de lavado de manos.
+- **Gestión de <Term id="aguas-grises-biofiltro">aguas grises</Term>:** inspecciona el Día 1 y el Día 6 la <Term id="trampa-de-grasas">trampa de grasas</Term> (retirar nata/sólidos al compost, nunca al drenaje) y comprueba que el **círculo de plátanos** absorba el flujo diario sin encharcamientos ni criaderos de mosquitos *Aedes*.
+
+### Pilar 6 · Auditoría de confort térmico pasivo (`15:00 h` y noches / surazo)
+- **Medición de pico de calor (`15:00 h`):** mide con termómetro ambiental/infrarrojo la temperatura exterior a la sombra, la cara interna del techo (<Term id="barrera-radiante-techo">techo ventilado + barrera radiante</Term>), el muro Oeste (<Term id="alero-galeria-tropical">alero/galería</Term>) y el interior con <Term id="ventilacion-cruzada">ventilación cruzada</Term> + <Term id="efecto-chimenea-pasivo">efecto chimenea pasivo</Term> abiertos.
+- **Medición nocturna / surazo:** registra la temperatura a las `05:30 h`. Si coincide un <Term id="surazo-cerramiento-sur">surazo</Term> (o simula el cierre en el Día 4), cierra hermeticamente los vanos orientados al Sur y verifica ausencia de filtraciones de viento frío, humedad y vectores (malla mosquitera intacta contra dengue y <Term id="chagas-vectorial-y-oral">Chagas</Term>). Revisa además la barrera física de <Term id="pilotes-control-turiro">pilotes y control de turiro</Term>.
+
+### Pilar 7 · Comunicaciones rurales y ensayo de reporte `MIST` + evacuación
+- **Malla diaria de comunicaciones:** ejecuta al menos `1` enlace diario exitoso usando tu red rural: <Term id="lora-meshtastic">Meshtastic (915 MHz)</Term> dentro de la quinta/vecindario, <Term id="radio-vhf-uhf">VHF (2 m)</Term> con vecino o repetidora local, y prueba de recepción/enlace en <Term id="radio-hf-nvis">HF NVIS</Term> (si cuentas con licencia/equipo) o verificación de cobertura del <Term id="mensajero-satelital-sos">mensajero satelital SOS</Term>.
+- **Simulacro de trauma / urgencia médica (Día 5):** elige un escenario realista (ej. caída con fractura/hemorragia en el chaco o mordedura de serpiente). Aplica <Term id="triaje-pas-cabcde">PAS y C-ABCDE</Term>, ensaya <Term id="presion-directa-hemorragia">presión directa</Term> o entablillado, y transmite por radio/Meshtastic un **reporte `MIST`** completo en menos de `45 segundos`:
+  - **`M` (Mecanismo):** qué ocurrió y hace cuántos minutos.
+  - **`I` (Lesiones / *Injuries*):** ubicación y gravedad visible.
+  - **`S` (Signos vitales):** conciencia, respiración, pulso, temperatura/sangrado.
+  - **`T` (Tratamiento aplicado):** presión directa, inmovilización, SRO, hora exacta + coordenadas GPS offline y tiempo estimado de llegada al hospital SEDES.
+
+---
+
+## 2. Cronograma resumido de hitos (7 días)
+
+| Día | Foco de validación adicional (además de la operación diaria de los 7 pilares) |
+| :---: | :--- |
+| **Día 1** | Inventario inicial cerrado (tanques de agua `L`, batería `%`, combustible `L`, granos `kg`), purga *first-flush* y revisión de trampa de grasas. |
+| **Día 2** | Auditoría de agua y potabilización BioSand/SODIS + medición térmica `15:00 h` (techo/muro Oeste/interior). |
+| **Día 3** | Prueba de cocción en lote sin GLP + tanda en deshidratador solar indirecto (o biomasa/TLUD si llueve). |
+| **Día 4** | Ensayo de contingencia energética (carga controlada con generador dual-fuel + cargador AC-DC `2 h` o gestión de día nublado) + prueba de cerramiento anti-surazo. |
+| **Día 5** | **Simulacro médico rural:** escenario PAS / C-ABCDE + transmisión de reporte `MIST` por radio/Meshtastic + verificación física de ruta de evacuación y combustible. |
+| **Día 6** | Mantenimiento preventivo: limpieza de trampa de grasas, inspección UDDT, revisión de paneles FV y barrera contra turiro. |
+| **Día 7** | Cierre de balances de `7 días` (agua, energía, combustible, despensa), evaluación de los 7 pilares y archivo en Bitácora Lab. |
+
+---
+
+## 3. Hoja de evaluación imprimible de los 7 Pilares
+
+Completa esta matriz al cierre del Día 7 (escala `1 = Falló / crítico`, `2 = Operó con fricción`, `3 = Estándar autónomo`):
+
+| Pilar | Métrica real medida en 7 días | Estado (`1`–`3`) | Falla o cuello de botella detectado | Acción correctiva (Iteración 2) |
+| :--- | :--- | :---: | :--- | :--- |
+| **1 · Cocción (`0 GLP`)** | Leña: `___ kg` · Comidas `≥ 65 °C`: `___/___` | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+| **2 · Energía FV / Dual** | FV: `___ kWh/d` · Gen: `___ L` · Min SoC: `___%` | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+| **3 · Agua Potable** | Consumo: `___ L/d` · BioSand/SODIS: `___ L` | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+| **4 · Alimentos / Huerto** | `%` desde despensa/huerto: `___%` · `0` moho | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+| **5 · Saneamiento** | UDDT sin olor/moscas `[ ]` · Biofiltro OK `[ ]` | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+| **6 · Vivienda Pasiva** | `15:00 h`: Ext `___°C` / Int `___°C` · Sur OK `[ ]` | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+| **7 · Comms + Salud** | Enlaces OK: `___/7` · `MIST < 45 s` `[ ]` | `[ ] 1` `[ ] 2` `[ ] 3` | | |
+
+---
+
+## 4. Criterios de aprobación global
+
+- **Autonomía Rural Validada (`≥ 18 / 21 puntos` y ningún pilar en `1`):** la quinta puede sostener a la familia `7+ días` sin suministros externos, manteniendo agua segura, inocuidad alimentaria, energía controlada, saneamiento higiénico y capacidad real de pedir ayuda y evacuar.
+- **Autonomía Parcial (`13 – 17 puntos` o 1 pilar en `1`):** identifica el pilar más débil (suele ser autonomía eléctrica en temporal, reserva de agua en época seca o falta de línea de vista en radio), corrígelo y re-evalúa ese pilar en un ensayo enfocado de `48 h`.
+- **No apto para aislamiento (`< 13 puntos`):** corrige primero los pilares vitales (Agua, Energía de respaldo y Salud/Evacuación) antes de repetir la prueba completa de `7 días`.
+
+Registra tu evaluación final en la [Bitácora del Laboratorio Domiciliario](/offgrid-home-lab/lab/) y actualiza tu copia impresa del [Manual Maestro](/offgrid-home-lab/manual-maestro/).
+
+<LessonGlossary
+  title="Glosario clave del Simulacro 03 (7 Pilares en Campo)"
+  ids={[
+    'cosecha-agua-lluvia',
+    'first-flush',
+    'bombeo-solar-dc',
+    'altura-dinamica-total-tdh',
+    'filtro-biosand',
+    'sodis',
+    'hsp-horas-sol-pico',
+    'derating-termico',
+    'lifepo4',
+    'mppt',
+    'generador-respaldo-dualfuel',
+    'transfer-switch',
+    'puesta-a-tierra',
+    'sellado-hermetico-granos',
+    'aflatoxinas-micotoxinas',
+    'cama-elevada-drenada',
+    'terra-preta-tropical',
+    'deshidratador-solar-indirecto',
+    'envasado-canning-ph-46',
+    'botulismo-clostridium',
+    'fermentacion-lactica',
+    'biodigestor',
+    'bano-seco-uddt',
+    'trampa-de-grasas',
+    'aguas-grises-biofiltro',
+    'ventilacion-cruzada',
+    'barrera-radiante-techo',
+    'efecto-chimenea-pasivo',
+    'alero-galeria-tropical',
+    'surazo-cerramiento-sur',
+    'pilotes-control-turiro',
+    'lora-meshtastic',
+    'radio-vhf-uhf',
+    'radio-hf-nvis',
+    'mensajero-satelital-sos',
+    'triaje-pas-cabcde',
+    'presion-directa-hemorragia',
+    'accidente-ofidico-bothrops',
+    'golpe-de-calor-termorregulacion',
+    'hipotermia-por-surazo',
+    'chagas-vectorial-y-oral',
+  ]}
+/>

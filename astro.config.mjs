@@ -206,7 +206,17 @@ export default defineConfig({
 							translations: { en: 'Workflow & Handoffs' },
 							slug: 'workflow',
 						},
+						{
+							label: 'Manual Maestro Integrado (v2.1)',
+							translations: { en: 'Integrated Master Manual (v2.1)' },
+							slug: 'manual-maestro',
+						},
 					],
+				},
+				{
+					label: 'Simulacros Operativos (Fase 6)',
+					translations: { en: 'Field Drills (Phase 6)' },
+					items: [{ autogenerate: { directory: 'drills' } }],
 				},
 				{
 					label: 'Cursos',

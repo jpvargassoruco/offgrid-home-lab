@@ -1,0 +1,109 @@
+---
+title: "Centro de Simulacros Operativos Guiados (Fase 6)"
+description: "Guía maestra de validación en tiempo de paz: reglas absolutas de seguridad, matriz comparativa de los 3 simulacros progresivos (7 días sin GLP, apagón urbano 72 h + salud, y 7 días de campo integrando los 7 pilares) y enlace a la Bitácora Lab."
+sidebar:
+  label: "Centro de Simulacros"
+  order: 0
+---
+
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Guía del Centro de Simulacros (A4)" />
+
+Un plan <Term id="off-grid">off-grid</Term> que nunca se probó en condiciones reales es solo una lista de buenos deseos. Los **Simulacros Operativos Guiados (Fase 6)** están diseñados para ejecutarse en **tiempo de paz** —cuando la red eléctrica, las farmacias, los mercados y los hospitales funcionan con normalidad— para descubrir fricciones reales antes de que una emergencia real golpee a tu familia en Santa Cruz, Beni o Pando.
+
+---
+
+## ¿Por qué practicar en tiempo de paz?
+
+Practicar de forma controlada revela en `48` a `168 horas` los fallos invisibles que ningún manual puede predecir para tu casa específica:
+
+1. **Cuellos de botella logísticos:** descubrirás si tu leña realmente está seca (`< 20%` humedad), si la <Term id="olla-bruja">olla bruja</Term> pierde demasiado calor después de `3 horas`, o si falta un adaptador `12 V` para el router.
+2. **Fricción humana y de hábitos:** cocinar sin <Term id="glp">GLP</Term>, racionar agua o respetar la <Term id="regla-apagon-4-6-horas">regla de 4–6 horas</Term> en la heladera requiere coordinación familiar. Practicarlo sin estrés convierte los protocolos en memoria muscular.
+3. **Medición con datos reales:** reemplazas suposiciones por números propios (litros/día, `Wh/día`, temperaturas en `°C`, alcance real de radio en tu barrio o quinta) que luego archivas en la [Bitácora del Laboratorio Domiciliario](/offgrid-home-lab/lab/).
+4. **Cero riesgo real:** si una capa falla durante un simulacro, puedes detener la prueba, corregir el defecto con calma y repetirla el mes siguiente.
+
+---
+
+## Reglas de seguridad absolutas (no negociables)
+
+<Aside type="danger" title="Si cualquiera de estas 5 reglas se compromete, DETÉN el simulacro de inmediato">
+Un simulacro exitoso es un simulacro **sin accidentes, sin intoxicaciones y sin equipos quemados**. El aprendizaje nunca justifica poner en riesgo a la familia ni a los vecinos.
+</Aside>
+
+1. **Cero riesgo de <Term id="monoxido-carbono">monóxido de carbono (CO)</Term> e incendios:** toda combustión (<Term id="estufa-cohete">estufa cohete</Term>, <Term id="tlud">estufa TLUD</Term>, brasas o <Term id="generador-respaldo-dualfuel">generador dual-fuel</Term>) se opera **estrictamente al aire libre** o en patio abierto muy ventilado, lejos de ventanas, puertas, garrafas, combustible y techos bajos inflamables. Ten siempre agua o arena seca a mano.
+2. **Seguridad eléctrica total:** nunca conectes un generador ni un inversor directo a un tomacorriente de la casa ("cable suicida" macho-macho). Todo respaldo al tablero exige un <Term id="transfer-switch">conmutador de transferencia manual</Term>, protecciones adecuadas y <Term id="puesta-a-tierra">puesta a tierra</Term>. Apaga equipos sensibles antes de cortar la red.
+3. **Inocuidad alimentaria estricta (`4–6 h` y `> 65 °C`):** ningún alimento perecedero debe permanecer en la <Term id="zona-peligro-alimentos">zona de peligro (5 °C – 60 °C)</Term> más allá de los límites seguros (`4–6 h` en heladera sin luz; `> 65 °C` al salir de olla bruja u horno solar). Ante la duda, descarta el alimento: nunca pruebes para ver si "todavía aguanta".
+4. **Agua segura garantizada:** jamás bebas agua de lluvia, pozo o reservorio sin aplicar barreras múltiples (filtración + desinfección verificada por hervido `1 min`, cloro dosificado, <Term id="wapi">WAPI</Term> o <Term id="sodis">SODIS</Term>). En un simulacro urbano, mantén agua potable sellada de respaldo en caso de error.
+5. **Aviso familiar y palabra de parada:** antes de iniciar, acuerda con toda la familia (y con un vecino de confianza si corresponde) la fecha, la duración y una regla clara: **cualquier integrante puede pausar o cancelar el simulacro** ante enfermedad, urgencia laboral, tormenta severa o malestar.
+
+---
+
+## Matriz comparativa de los 3 simulacros
+
+| Simulacro | Duración | Escala / Entorno | Prerrequisitos mínimos | Pilares que valida | Nivel |
+| :--- | :---: | :--- | :--- | :--- | :---: |
+| **[01 · 7 Días con 0 GLP](/offgrid-home-lab/drills/01-simulacro-urbano-7d-sin-glp/)** | `7 días` (`168 h`) | Casa o departamento con patio / balcón urbano | Olla bruja, horno solar o CooKit, estufa cohete/TLUD + leña `< 20%`, termómetro digital | Pilar 1 (Cocción térmica, matriz sol/lluvia e inocuidad `> 65 °C`) | Inicial |
+| **[02 · Apagón 72 h + Salud](/offgrid-home-lab/drills/02-simulacro-urbano-72h-apagon-salud/)** | `72 horas` (`3 días`) | Vivienda urbana o periurbana | Banco LiFePO4 `12/24 V`, filtro de agua, botiquín IP65 + Tarjetas Rojas, Organic Maps + Kiwix | Pilares 2, 3, 5, 6 y 7 (Energía, Agua, Inocuidad `4–6 h`, PACE y Salud) | Intermedio |
+| **[03 · 7 Días Campo (7 Pilares)](/offgrid-home-lab/drills/03-simulacro-campo-7d-siete-pilares/)** | `7 días` (`168 h`) | Quinta, chaco o finca (Santa Cruz, Beni o Pando) | Cosecha pluvial o pozo solar DC, FV + respaldo dual-fuel, despensa/huerto, UDDT + biofiltro, radio/Meshtastic | Los **7 Pilares** integrados en autonomía continua | Avanzado |
+
+---
+
+## Ruta recomendada de ejecución
+
+<CardGrid>
+  <LinkCard
+    title="Simulacro 01: 7 Días Continuos con 0 GLP"
+    description="Valida tu matriz de cocción térmica en ciudad combinando horno solar/CooKit, estufa cohete/TLUD y olla bruja según sol o lluvia."
+    href="/offgrid-home-lab/drills/01-simulacro-urbano-7d-sin-glp/"
+  />
+  <LinkCard
+    title="Simulacro 02: Apagón Eléctrico Integral 72 h + Salud"
+    description="Ensaya un corte total de luz en ciudad con banco LiFePO4, regla 4–6 h de heladera, agua de respaldo, SRO OMS, Tarjetas Rojas y enlace PACE."
+    href="/offgrid-home-lab/drills/02-simulacro-urbano-72h-apagon-salud/"
+  />
+  <LinkCard
+    title="Simulacro 03: 7 Días Autónomos en Campo (7 Pilares)"
+    description="Integración completa para quinta o finca en el Llano: agua, energía solar/dual-fuel, alimentos, UDDT/aguas grises, confort pasivo, radio y MIST."
+    href="/offgrid-home-lab/drills/03-simulacro-campo-7d-siete-pilares/"
+  />
+  <LinkCard
+    title="Bitácora del Laboratorio Domiciliario"
+    description="Archiva tus mediciones reales, costos en Bs, fallas detectadas y mejoras para la iteración 2 después de cada simulacro."
+    href="/offgrid-home-lab/lab/"
+  />
+</CardGrid>
+
+---
+
+## Integración con el Manual Maestro y la Bitácora Lab
+
+- **Antes del simulacro:** imprime las fichas de registro de cada simulacro y verifica tus guías operativas en el [Manual Maestro de Resiliencia Doméstica](/offgrid-home-lab/manual-maestro/) para no depender de Internet ni de batería del celular durante la prueba.
+- **Durante el simulacro:** anota con lápiz en papel cada temperatura, voltaje, litro consumido y fricción operativa. Los datos tomados "en caliente" son los únicos confiables.
+- **Después del simulacro (cierre en `30 min`):** reúne a la familia, completa la evaluación de aprobación/mejora y transcribe tus hallazgos a la [Bitácora del Laboratorio Domiciliario](/offgrid-home-lab/lab/) creando una lista corta de `3 a 5` correcciones concretas antes del siguiente ensayo.
+
+<Aside type="tip" title="Frecuencia sugerida de práctica anual">
+Ejecuta el **Simulacro 01** una vez en época seca y otra en época de lluvias; realiza el **Simulacro 02** al menos una vez cada `6 meses` (idealmente antes de la temporada de tormentas de noviembre–marzo); y programa el **Simulacro 03** una vez al año si mantienes una quinta o finca rural.
+</Aside>
+
+<LessonGlossary
+  title="Glosario clave del Centro de Simulacros"
+  ids={[
+    'off-grid',
+    'glp',
+    'olla-bruja',
+    'estufa-cohete',
+    'tlud',
+    'monoxido-carbono',
+    'zona-peligro-alimentos',
+    'regla-apagon-4-6-horas',
+    'generador-respaldo-dualfuel',
+    'transfer-switch',
+    'puesta-a-tierra',
+    'wapi',
+    'sodis',
+  ]}
+/>

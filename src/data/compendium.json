@@ -2566,5 +2566,58 @@
     "llanoRelevance": "high",
     "summaryEs": "Índice permanente de Kiwix para descargar `ifixit_es_all` y `ifixit_en_all` (miles de manuales ilustrados de reparación de equipos, electrónica y herramientas) listos para usar sin internet.",
     "summaryEn": "Permanent Kiwix index to download `ifixit_es_all` and `ifixit_en_all` (thousands of illustrated repair guides for electronics, appliances, and tools) for 100% offline use."
+  },
+  {
+    "id": "local-manual-maestro-v21",
+    "title": "Manual Maestro Integrado de Autosuficiencia para el Llano Boliviano (v2.1 Imprimible)",
+    "organization": "Off-Grid Home Lab (Manual Maestro)",
+    "url": "/offgrid-home-lab/manual-maestro/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "manual-maestro",
+      "protocolo-crisis-72h",
+      "calendario-llano",
+      "7-pilares",
+      "imprimible"
+    ],
+    "format": "Manual ejecutivo imprimible + Protocolo 0–72 h",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Referencia ejecutiva 100% offline e imprimible que sintetiza los 7 Pilares (Escala A Patio y Escala B Campo), protocolo de crisis 0–72 h, ruta modular de inversión en Bolivia, calendario anual e índice de las 22 Guías DIY y 23 PDFs.",
+    "summaryEn": "Printable 100% offline executive handbook uniting all 7 Pillars (Urban Patio & Rural Homestead), 0–72 h crisis protocol, Bolivia modular budget roadmap, seasonal calendar, and index of 22 DIY guides & 23 PDFs."
+  },
+  {
+    "id": "local-simulacros-operativos-fase6",
+    "title": "Centro de Simulacros Operativos Guiados (7d sin GLP · 72h Apagón/Salud · 7d Campo 7 Pilares)",
+    "organization": "Off-Grid Home Lab (Fase 6)",
+    "url": "/offgrid-home-lab/drills/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "simulacros",
+      "apagon-72h",
+      "cero-glp",
+      "campo-7-pilares",
+      "checklists",
+      "imprimible"
+    ],
+    "format": "3 protocolos guiados + hojas de campo imprimibles",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Tres protocolos prácticos con checklists imprimibles para entrenar en tiempo de paz: 7 días continuos sin GLP, 72 h de apagón eléctrico con regla 4–6 h/SRO/PACE y 7 días rurales integrando los 7 Pilares. 100% offline.",
+    "summaryEn": "Three printable peacetime field drill protocols: 7 days gas-free cooking, 72 h blackout with 4–6 h food safety/ORS/PACE comms, and 7-day rural homestead drill across all 7 Pillars. 100% offline."
   }
 ]

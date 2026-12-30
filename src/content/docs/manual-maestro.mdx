@@ -1,0 +1,175 @@
+---
+title: "Manual Maestro Integrado de Autosuficiencia para el Llano Boliviano (v2.1)"
+description: "Manual ejecutivo de referencia rápida, 100% offline e imprimible en papel, para Casa con Patio (Escala A) y Propiedad en el Campo (Escala B) en Santa Cruz, Beni y Pando: 7 Pilares, protocolo de crisis 0–72 h, inversión modular en Bolivia, calendario anual e índice maestro completo."
+sidebar:
+  label: "Manual Maestro Integrado (v2.1)"
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import PrintButton from '../../components/PrintButton.astro';
+import Term from '../../components/Term.astro';
+import LessonGlossary from '../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Manual Maestro Integrado v2.1 (Carpeta Física)" />
+
+**Edición Casa con Patio (Escala A) y Propiedad en el Campo (Escala B) · Santa Cruz · Beni · Pando.** Este documento está diseñado para ir al frente de la **carpeta física de emergencias** de la familia: resume en pocas páginas accionables los **7 Pilares de Autosuficiencia <Term id="off-grid" />**, la tarjeta de respuesta inmediata **`0 → 72 horas`**, la ruta de inversión modular en Bolivia, el calendario estacional de mantenimiento y el índice maestro de todo el laboratorio.
+
+<Aside type="caution" title="Aviso Clínico y Ético — Alcance de la Sección de Salud">
+	Todo el contenido del <strong>Pilar 7 (Salud y Primeros Auxilios Tropicales)</strong> constituye <strong>educación comunitaria prehospitalaria y prevención</strong> basada en guías abiertas de OMS/OPS, Hesperian y Cruz Roja/CICR. <strong>No sustituye diagnóstico, prescripción ni atención médica o de enfermería profesional.</strong> Ante cualquier bandera roja (sangrado, signos de alarma de dengue, accidente ofídico, dificultad respiratoria o trauma grave), la prioridad absoluta es la <strong>evacuación médica temprana</strong>.
+</Aside>
+
+---
+
+## 1. Mapa Maestro de los 7 Pilares × Doble Escala (Patio Urbano vs. Campo)
+
+El sistema completo funciona en **dos escalas progresivas** para no depender de una sola tecnología ni gastar de más: la **Escala A** blinda una vivienda urbana o periurbana ante cortes de luz, escasez de <Term id="glp" />, fallas de agua o bloqueos; la **Escala B** integra ciclos cerrados para operar todo el año en una quinta o finca rural del Llano.
+
+| Pilar | Escala A: Casa con Patio (Urbano / Periurbano) | Escala B: Propiedad en el Campo (Quinta / Finca) | Cursos (Base Offline) |
+| :--- | :--- | :--- | :--- |
+| **1. Agua Potable 365 d** | <Term id="cosecha-agua-lluvia">Cosecha pluvial</Term> en techo (`1–2,5 m³`) + <Term id="first-flush" /> + <Term id="filtro-ceramico-carbon">filtro cerámico/carbón</Term> + hervido / <Term id="wapi" /> / <Term id="sodis" /> / cloro (`2 mg/L`). | Cisternas cerradas (`10–30 m³`) + pozo o arroyo con <Term id="bombeo-solar-dc" /> + tren <Term id="filtro-biosand" /> → cerámica/carbón → desinfección multi-barrera. | [Curso 03: Agua 365d](/offgrid-home-lab/courses/water-offgrid/) |
+| **2. Energía, Cocción y Movilidad** | Matriz sin <Term id="glp" /> (<Term id="olla-bruja" /> + <Term id="cocina-solar-panel">CooKit</Term>/<Term id="horno-solar">Horno Solar</Term> + <Term id="estufa-cohete" />/<Term id="tlud" />) + Solar `12/24 V` <Term id="lifepo4" /> + <Term id="mppt" /> + <Term id="spd" /> + bici/moto eléctrica urbana. | Biogás por co-digestión (<Term id="biodigestor" /> + <Term id="biol" />) + Solar `24/48 V` <Term id="lifepo4" /> + <Term id="generador-respaldo-dualfuel">generador respaldo</Term> + SPD/IP65 + <Term id="puesta-a-tierra" /> + movilidad eléctrica ligera. | [Curso 01: Cocción](/offgrid-home-lab/courses/cooking-offgrid/) · [Curso 02: Solar](/offgrid-home-lab/courses/solar-offgrid/) · [Inv. 05 Movilidad](/offgrid-home-lab/research/05-movilidad-electrica-llano/) |
+| **3. Alimentos y Conservación** | Macetas/camas compactas + <Term id="deshidratador-solar-indirecto" /> + <Term id="sellado-hermetico-granos">granos herméticos (`< 12%`)</Term> + rotación PEPS `14–30 días`. | <Term id="cama-elevada-drenada">Camas elevadas drenadas</Term> + semillas criollas + aves/peces ↔ biodigestor + envasado seguro (`pH 4,6`), fermentación y control de <Term id="aflatoxinas-micotoxinas">micotoxinas</Term>. | [Curso 04: Alimentos](/offgrid-home-lab/courses/food-offgrid/) |
+| **4. Vivienda Pasiva** | Techo claro reflectivo + <Term id="barrera-radiante-techo" /> + sombra al Oeste + <Term id="ventilacion-cruzada" /> + <Term id="surazo-cerramiento-sur">cerramiento móvil Sur</Term> con mallas `≤ 1 mm`. | Galerías perimetrales (`1,5–2 m`) + techo ventilado aislado + <Term id="pilotes-control-turiro">pilotes anti-inundación y anti-turiro</Term> + escudo Sur hermético. | [Curso 06: Vivienda](/offgrid-home-lab/courses/shelter-offgrid/) |
+| **5. Saneamiento e Inocuidad (`4–6 h`)** | <Term id="regla-apagon-4-6-horas">Regla de apagón `4–6 h`</Term> en heladera + comida `> 65 °C` + kit emergencia 2 baldes secos + cero charcos (*Aedes*) + lavado *Tippy-Tap*. | <Term id="bano-seco-uddt" /> doble cámara o séptico (`≥ 30 m` del pozo) + <Term id="trampa-de-grasas" /> + <Term id="aguas-grises-biofiltro">biofiltro de plátanos</Term> + higiene rural. | [Curso 05: Saneamiento](/offgrid-home-lab/courses/sanitation-offgrid/) |
+| **6. Comunicaciones Offline** | <Term id="respaldo-3-2-1" /> (carpeta impresa + USB + celular) + <Term id="mapas-vectoriales-offline">Organic Maps/OsmAnd</Term> + <Term id="kiwix-zim" /> + radio AM/FM/onda corta y VHF básica. | Plan PACE completo + red malla <Term id="lora-meshtastic">LoRa/Meshtastic `915 MHz`</Term> con nodo solar IP65 + <Term id="radio-vhf-uhf" /> / <Term id="radio-hf-nvis" /> + <Term id="mensajero-satelital-sos" />. | [Curso 07: Comms](/offgrid-home-lab/courses/comms-offgrid/) |
+| **7. Salud y Primeros Auxilios** | Botiquín isotérmico IP65 (`< 28 °C`) + <Term id="suero-rehidratacion-oral-sro">SRO OMS (`6:1/2`)</Term> + Tarjetas Rojas (<Term id="signos-alarma-dengue">dengue</Term> sin <Term id="aines-contraindicacion-dengue">AINEs</Term>) + evacuación rápida. | Botiquín Escala B + control de hemorragias e irrigación de heridas (`85% HR`) + protocolo <Term id="accidente-ofidico-bothrops">ofídico (*Bothrops*)</Term> + camilla rural y reporte `MIST`. | [Curso 08: Salud](/offgrid-home-lab/courses/health-offgrid/) |
+
+---
+
+## 2. Protocolo de Crisis `0 → 72 Horas` (Tarjeta de Acción Inmediata)
+
+Recorta o resalta esta sección al inicio de tu carpeta física. Cuando ocurra un **apagón prolongado, tormenta severa, corte de agua/gas o bloqueo vial**, ejecuta las ventanas en orden estricto sin improvisar:
+
+| Ventana | Acciones obligatorias paso a paso | Regla crítica / Umbral de seguridad |
+| :--- | :--- | :--- |
+| **Hora `0 – 1`**<br/>*Estabilización y Contención* | • **Electricidad y gas:** Baja el térmico principal (evita daños por picos al volver la red CRE/ENDE) o pasa el <Term id="transfer-switch" /> a posición `II`; cierra la válvula de la garrafa de <Term id="glp" /> si hubo tormenta eléctrica fuerte o fuga.<br/>• **Cadena de frío:** Cierra **de inmediato** heladera y freezer; pega una cinta en la puerta anotando la **hora exacta de inicio del corte**.<br/>• **Agua:** Llena bidones limpios, ollas grandes y tinas antes de que caiga la presión de la red pública.<br/>• **Comunicaciones (PACE):** Pon los celulares en **Modo Avión** (ahorra batería y usa GPS pasivo), abre <Term id="mapas-vectoriales-offline">mapas offline</Term> / <Term id="kiwix-zim" /> y enciende radio o nodo <Term id="lora-meshtastic">Meshtastic</Term> según el horario familiar. | **Cero aperturas innecesarias** de la heladera; proteger equipos antes del primer pico de retorno. |
+| **Hora `1 – 4`**<br/>*Rescate Térmico y Botiquín* | • **Rescate de perecederos:** Revisa si el corte superará `4 h`. Antes de cumplir la <Term id="regla-apagon-4-6-horas">regla `4–6 h`</Term>, cocina carnes, pollo, pescado y lácteos abiertos mientras sigan `< 5 °C`.<br/>• **Cocción sin GLP:** Enciende la capa que corresponda al clima: **sol directo con sombra nítida** → <Term id="cocina-solar-panel">CooKit</Term> / <Term id="horno-solar" />; **nublado o lluvia** → <Term id="estufa-cohete" /> o <Term id="tlud" /> en patio techado ventilado con <Term id="biomasa">leña seca (`< 20%` humedad)</Term>. Completa siempre en <Term id="olla-bruja" /> para ahorrar `60–75%` de combustible.<br/>• **Salud:** Verifica la <Term id="estabilidad-termica-botiquin">temperatura del botiquín IP65 (`< 28 °C`)</Term>, sobres de <Term id="suero-rehidratacion-oral-sro">SRO OMS</Term>, termómetro y Tarjetas Rojas (dengue cero <Term id="aines-contraindicacion-dengue">AINEs</Term>, ofidismo y evacuación). | Comida recién cocida debe entrar hirviendo (`100 °C`) a la Olla Bruja y mantenerse **`> 65 °C`** fuera de la <Term id="zona-peligro-alimentos" />. |
+| **Hora `4 – 24`**<br/>*Descarte Seguro, Despensa y Banco Solar* | • **Descarte obligatorio:** Si la heladera superó **`5 °C` por más de `2 horas`** (o más de `4–6 h` apagada en calor de `32–38 °C`), descarta carnes, embutidos, lácteos blandos y sobras cocidas. **Nunca "oler para probar".**<br/>• **Despensa sin frío:** Pasa a menú de <Term id="sellado-hermetico-granos">granos herméticos</Term> (arroz, lenteja, frejol remojado y hervido `≥ 15 min`), deshidratados, fermentos y conservas seguras.<br/>• **Energía <Term id="lifepo4" />:** Prioriza cargas críticas DC (luces LED, ventilador DC, radio, recarga de teléfonos/insulina). No bajes de **`20%` SoC (`80%` <Term id="profundidad-descarga-dod">DoD</Term>)** y **no cocines con batería de noche**.<br/>• **Agua multi-barrera:** Si usas lluvia o pozo, aplica **decantación → filtro cerámico/<Term id="filtro-biosand">BioSand</Term> → desinfección** (hervido `1 min`, <Term id="wapi" /> `65 °C`, <Term id="sodis" /> `6 h` o cloro `2 mg/L` por `30 min`). | Regla sanitaria innegociable: **`> 5 °C` por `> 2 h` = descartar**; agua segura = filtración + desinfección. |
+| **Hora `24 – 72`**<br/>*Freezer, Saneamiento Seco y Enlaces* | • **Freezer:** Un congelador lleno y cerrado (con botellas de hielo) aguanta **`24–48 h`**. Cocina de inmediato cualquier alimento que se descongele si ya no tiene cristales de hielo ni está `≤ 4 °C`.<br/>• **Saneamiento seco:** Si falta agua corriente, activa el <Term id="bano-seco-uddt" /> (kit de 2 baldes en casa o doble cámara en campo, cubriendo sólidos con ceniza/aserrín, cero agua en taza seca). Conduce aguas grises por <Term id="trampa-de-grasas" /> hacia el <Term id="aguas-grises-biofiltro">biofiltro</Term> (**cero charcos** para evitar *Aedes aegypti*).<br/>• **Ventanas de radio:** Respeta las ventanas acordadas (ej. `07:00`, `13:00`, `19:00`) en <Term id="radio-vhf-uhf">VHF/UHF</Term>, <Term id="lora-meshtastic">Meshtastic `915 MHz`</Term> o <Term id="radio-hf-nvis">HF NVIS</Term> para ahorrar batería.<br/>• **Chequeo diario de salud:** Revisa hidratación (orina clara), fiebre, heridas y criterios de evacuación temprana con <Term id="triaje-pas-cabcde">triaje PAS / C-ABCDE</Term> y reporte `MIST`. | Ante cualquier bandera roja médica o agotamiento de agua/medicamentos críticos, **evacuar antes de la noche**. |
+
+---
+
+## 3. Ruta Maestra de Inversión Modular en Bolivia (Fases `1 → 2 → 3` · Ref. Dic 2026)
+
+El mayor error en autosuficiencia es gastar demasiado el primer mes en equipos sobredimensionados o incompatibles. Esta ruta progresiva (referencia de mercado en **Bolivia, Diciembre 2026**, expresada en **Bs** y **USD** aproximados) garantiza que **cada fase conserva su valor al 100%** cuando escalas a la siguiente:
+
+| Fase / Nivel | Presupuesto ref. (Dic 2026) | Qué compras o construyes (100% reutilizable) | Autonomía real lograda |
+| :--- | :--- | :--- | :--- |
+| **Fase 1: Supervivencia Inmediata**<br/>*(Arranque hoy mismo)* | **`< 500 Bs`**<br/>*(`~50–70 USD`)* | • [Olla Bruja](/offgrid-home-lab/compendium/diy-olla-bruja/) (`< 50 Bs`) + [Cocina Solar CooKit](/offgrid-home-lab/compendium/diy-cocina-solar-cookit/) (`< 30 Bs`)<br/>• [Filtro 2 Baldes Cerámica + Carbón](/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/) (`< 220 Bs`)<br/>• [Kit Navegación Offline Bolivia](/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/) en celular propio + USB (`0–100 Bs`)<br/>• [Tarjetas Rojas + Estación SRO OMS](/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/) (`< 40 Bs`)<br/>• *Opcional inmediato:* [Estufa Cohete 16 Ladrillos](/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/) (`< 150 Bs`) | **72 h a 7 días** cocinando sin garrafa, potabilizando agua, navegando sin señal y atendiendo deshidratación/dengue en casa. |
+| **Fase 2: Casa Urbana Resiliente (`12/24 V`)**<br/>*(Escala A completa)* | **`~10.000 – 15.000 Bs`**<br/>*(`~1.450 – 2.200 USD`)* | • Sistema solar `12 V` portátil o base fija `24 V` <Term id="lifepo4" /> (`2,5–5 kWh`) + <Term id="mppt" /> real + <Term id="inversor-onda-pura">inversor onda pura `220 V / 50 Hz`</Term> + [Tablero SPD/IP65](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/)<br/>• Captación pluvial (`1–2,5 m³`) + [First-Flush](/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/)<br/>• [Horno Solar Caja](/offgrid-home-lab/compendium/diy-horno-solar-caja/) + [Estufa TLUD](/offgrid-home-lab/compendium/diy-estufa-tlud-latas/) + [Leñero Seco](/offgrid-home-lab/compendium/diy-lenero-seco-tropical/)<br/>• [Deshidratador Solar](/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/) + [Granos Herméticos](/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/)<br/>• [Botiquín IP65 Escala A](/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/) + [Cerramiento Surazo/Mosquitera](/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/) + par de radios VHF o 2 nodos Meshtastic | **Resiliencia urbana indefinida** ante apagones (`heladera 24 h` en `24 V`), escasez de GLP, cortes de agua, dengue y surazos. |
+| **Fase 3: Quinta / Campo Autónoma (`48 V`)**<br/>*(Escala B integral)* | **`~35.000 – 55.000 Bs`**<br/>*(`~5.000 – 8.000 USD`)* | • Banco solar `48 V` <Term id="lifepo4" /> (`10–15 kWh`) + `3,3–5,5 kWp` paneles + inversor híbrido `5 kW` + <Term id="generador-respaldo-dualfuel">generador Dual-Fuel</Term> + puesta a tierra<br/>• Cisternas `10–30 m³` + <Term id="bombeo-solar-dc" /> de pozo + BioSand/cerámica/UV<br/>• <Term id="biodigestor" /> tubular/co-digestión + [Baño Seco UDDT](/offgrid-home-lab/compendium/diy-bano-seco-uddt/) doble cámara + [Trampa Grasas + Biofiltro](/offgrid-home-lab/compendium/diy-trampa-grasas-biofiltro-platanos/)<br/>• [Techo Ventilado + Barrera Radiante](/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/)<br/>• [Botiquín Escala B](/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/) + [Camilla Rural](/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/) + [Nodo Solar Meshtastic IP65](/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/) + radio VHF/HF o SOS satelital | **Operación autónoma los 365 días** con agua, frío, cocción circular, saneamiento ecológico, confort térmico y comunicaciones regionales. |
+
+**Dos filtros anti-desperdicio al comprar en Bolivia:** (1) Exige siempre inversor de **onda senoidal pura `220 V / 50 Hz`** (jamás `110 V / 60 Hz` ni onda modificada para heladeras) y batería `12,8 V / 100 Ah` con peso real `9,5–12,5 kg` y BMS térmico; (2) resuelve primero **cocción sin GLP y vivienda pasiva** (baratos) antes de agrandar tu banco solar (caro), reduciendo a un tercio el tamaño eléctrico necesario.
+
+---
+
+## 4. Calendario Anual de Mantenimiento en el Llano Boliviano (Santa Cruz · Beni · Pando)
+
+En clima cálido-húmedo (`30–40 °C`, `75–90% HR`, tormentas eléctricas, surazos y humo de chaqueos), el mantenimiento preventivo de `30–60 minutos` por temporada evita el `90%` de las fallas críticas:
+
+| Temporada (Llano) | Agua, Saneamiento y Vivienda | Energía Solar y Cocción | Alimentos, Comms y Salud |
+| :--- | :--- | :--- | :--- |
+| **Época de Lluvias**<br/>*(Nov – Mar)* | • Purgar desviador <Term id="first-flush" /> tras cada aguacero fuerte y revisar mallas anti-mosquitos en cisternas.<br/>• Revisar drenajes de camas elevadas y biofiltro de plátanos (**cero agua estancada** contra *Aedes*).<br/>• Inspeccionar filtraciones en techos, goteras sobre pilotes y humedad en tablero eléctrico. | • Cocción principal con **Estufa Cohete / TLUD + Olla Bruja** usando <Term id="lenero-seco">leñero seco</Term> acopiado en época seca.<br/>• Revisar indicador verde/rojo del <Term id="spd">SPD DC y AC</Term> tras tormentas eléctricas.<br/>• Verificar sellos IP65 y ventilación del inversor en días de `38 °C`. | • **Pico de dengue:** reforzar mallas `≤ 1 mm`, repelente y Tarjetas Rojas visibles (cero AINEs).<br/>• Revisar sobres de sílica gel dentro del botiquín IP65 y frascos herméticos de granos.<br/>• Probar descarga/carga mensual de linternas, radios y nodo solar Meshtastic. |
+| **Transición**<br/>*(Abril)* | • Limpieza profunda de canaletas, bajantes y techo antes del periodo seco.<br/>• Vaciar/limpiar <Term id="trampa-de-grasas" /> y revisar cámara en reposo del <Term id="bano-seco-uddt" />.<br/>• Preparar y probar bastidores de <Term id="surazo-cerramiento-sur">cerramiento Sur</Term>. | • **Mantenimiento semestral #1:** lavar paneles solares a las `07:00` (vidrio frío) para quitar moho/polvo (`+10–15%` generación).<br/>• Re-apretar bornes de batería, revisar fusibles DC y limpiar filtros contra <Term id="derating-termico" />.<br/>• Comenzar acopio y troceado de ramas de poda para secar leña. | • **Rotación PEPS #1:** revisar fechas de vencimiento en despensa hermética y botiquín (reponer SRO, vendas y antiséptico).<br/>• Actualizar mapas offline Bolivia (`Organic Maps`/`OsmAnd`) y archivo <Term id="kiwix-zim" /> en celular y USB.<br/>• Ejecutar simulacro corto de fin de semana (`LAB-006` o `LAB-008`). |
+| **Época Seca / Surazos**<br/>*(May – Jul)* | • Gestionar reserva de cisternas con prioridad de agua potable; revisar estado de velas cerámicas y arena del BioSand.<br/>• Cerrar escudos y cortavientos en cara **Sur** al entrar frentes fríos (`8–12 °C`).<br/>• Inspeccionar base de pilotes y madera contra turiro (termitas). | • **Máximo rendimiento solar:** orientar CooKit y Horno Solar al **Norte**; cocinar `80–90%` con sol + Olla Bruja.<br/>• Cortar, partir y apilar toda la leña del año bajo techo ventilado (`< 20%` humedad) antes de agosto.<br/>• Probar arranque con carga del generador Dual-Fuel (15 min). | • **Prevención de surazos:** ropa seca en capas y mantas listas (evitar hipotermia en niños y adultos mayores; cero braseros dentro de cuartos cerrados por riesgo de monóxido).<br/>• Deshidratar frutas/verduras de temporada en el deshidratador solar y sellar granos en baldes/botellas herméticas. |
+| **Seca / Humo de Chaqueos**<br/>*(Ago – Oct)* | • Desconectar o desviar entrada de cisterna ante las primeras lluvias con ceniza (**first-flush obligatorio**).<br/>• Limpiar <Term id="trampa-de-grasas" /> y desmalezar perímetro corta-fuego alrededor de vivienda, leñero y biodigestor.<br/>• Revisar estado de techos y anclajes antes de los vientos de octubre. | • **Mantenimiento semestral #2:** lavar **ceniza de chaqueo** de los paneles (recupera `20–30%` de potencia).<br/>• Limpiar hormigas/avispas de tableros IP65, probar botón `TEST` del diferencial RCD y verificar puesta a tierra.<br/>• Confirmar reserva de leña seca lista para noviembre. | • **Rotación PEPS #2:** auditar temperatura máxima del botiquín (`< 28 °C`) en picos de `40 °C`, reponer barbijos N95/KN95 contra humo denso y lágrimas artificiales.<br/>• Verificar integridad de copias <Term id="respaldo-3-2-1" /> (carpeta física + FlashDrive + respaldo remoto). |
+
+---
+
+## 5. Índice Rápido de las 22 Guías DIY, 5 Investigaciones, 3 Simulacros y 23 PDFs
+
+Usa este índice como tabla de contenidos maestra de tu carpeta impresa y de tu FlashDrive USB offline.
+
+### A. Las 22 Guías DIY Offline (Organizadas por Pilar)
+
+| Pilar | Guías DIY Autocontenidas (Enlaces Directos Verificados) |
+| :--- | :--- |
+| **1. Agua (`2`)** | • [Desviador First-Flush PVC 4" (`< 180 Bs`)](/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/)<br/>• [Filtro 2 Baldes Cerámica+Carbón (`< 220 Bs`) y Capas BioSand](/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/) |
+| **2. Energía y Cocción (`9`)** | • [Olla Bruja (`< 50 Bs`)](/offgrid-home-lab/compendium/diy-olla-bruja/) · [Cocina Solar CooKit (`< 30 Bs`)](/offgrid-home-lab/compendium/diy-cocina-solar-cookit/) · [Horno Solar Doble Caja (`< 250 Bs`)](/offgrid-home-lab/compendium/diy-horno-solar-caja/)<br/>• [Estufa Cohete 16 Ladrillos (`< 150 Bs`)](/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/) · [Estufa TLUD Doble Lata (`< 120 Bs`)](/offgrid-home-lab/compendium/diy-estufa-tlud-latas/) · [Leñero Seco Tropical (`< 180 Bs`)](/offgrid-home-lab/compendium/diy-lenero-seco-tropical/)<br/>• [Biodigestor Tambor 200 L + Filtro H₂S (`< 350 Bs`)](/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/)<br/>• [Caja de Energía 12 V 100 Ah LiFePO4](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/) · [Tablero Protecciones Solar IP65](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/) |
+| **3. Alimentos (`2`)** | • [Deshidratador Solar Indirecto 4 Bandejas (`< 280 Bs`)](/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/)<br/>• [Almacenamiento Hermético de Granos y Semillas (`< 150 Bs`)](/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/) |
+| **4. Vivienda (`2`)** | • [Techo Ventilado + Barrera Radiante + Pintura Reflectiva (`~35–65 Bs/m²`)](/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/)<br/>• [Bastidor Mosquitera + Cerramiento Móvil Anti-Surazo (`< 180 Bs/ventana`)](/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/) |
+| **5. Saneamiento (`2`)** | • [Baño Seco UDDT — Emergencia (`< 220 Bs`) y Doble Cámara](/offgrid-home-lab/compendium/diy-bano-seco-uddt/)<br/>• [Trampa de Grasas PVC 2" + Biofiltro Círculo de Plátanos (`< 260 Bs`)](/offgrid-home-lab/compendium/diy-trampa-grasas-biofiltro-platanos/) |
+| **6. Comms (`2`)** | • [Kit de Navegación y Conocimiento Offline de Bolivia (`< 200 Bs`)](/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/)<br/>• [Nodo Repetidor Solar Meshtastic 915 MHz IP65 (`~450–680 Bs`)](/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/) |
+| **7. Salud (`3`)** | • [Botiquín Modular Isotérmico IP65 (`~220–850 Bs`)](/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/)<br/>• [4 Tarjetas Rojas de Emergencia: SRO, Dengue, Ofidismo y Evacuación](/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/)<br/>• [Férulas Acolchadas y Camilla Rural de 2 Varas (`> 120 kg`)](/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/) |
+
+### B. Las 5 Investigaciones Técnicas de Bolivia
+
+1. [Investigación 01: Alternativas al GLP en el Llano Boliviano](/offgrid-home-lab/research/01-alternativas-glp-llano/)
+2. [Investigación 02: Estufa Cohete vs. Gasificadora TLUD + Precios Locales](/offgrid-home-lab/research/02-estufa-cohete-vs-tlud/)
+3. [Investigación 03: Viabilidad Real de Biodigestor Doméstico en el Llano](/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/)
+4. [Investigación 04: Energía Solar Fotovoltaica en el Llano y Normativa AETN](/offgrid-home-lab/research/04-energia-solar-llano-aetn/)
+5. [Investigación 05: Movilidad Eléctrica Ligera sin Gasolina en el Llano](/offgrid-home-lab/research/05-movilidad-electrica-llano/)
+
+### C. Los 3 Simulacros Operativos (Fase 6) y Bitácora `LAB-001`–`LAB-019`
+
+Los protocolos detallados de los **3 Simulacros Integrales de Fase 6** están disponibles en el **[Índice de Simulacros Operativos](/offgrid-home-lab/drills/)** y se registran con la ficha impresa de la [Bitácora de Laboratorio (`LAB-001`–`LAB-019`)](/offgrid-home-lab/lab/):
+
+1. **[Simulacro 01 — 7 Días Urbanos sin GLP](/offgrid-home-lab/drills/01-simulacro-urbano-7d-sin-glp/):** validar Olla Bruja + Sol + Cohete/TLUD + despensa hermética (base en [Curso 01 · Lección 06](/offgrid-home-lab/courses/cooking-offgrid/06-coccion-electrica-y-plan-anual/) y `LAB-006`).
+2. **[Simulacro 02 — Apagón Urbano `72 h`, Agua, Regla `4–6 h` y Salud](/offgrid-home-lab/drills/02-simulacro-urbano-72h-apagon-salud/):** bajar el térmico, operar banco `LiFePO4`, aplicar la regla `4–6 h`, tren de agua potable y botiquín IP65 (base en [Curso 02 · L06](/offgrid-home-lab/courses/solar-offgrid/06-plan-modular-y-simulacro-apagon-72h/), [Curso 03 · L06](/offgrid-home-lab/courses/water-offgrid/06-almacenamiento-calidad-y-simulacro-agua-72h/) y [Curso 05 · L06](/offgrid-home-lab/courses/sanitation-offgrid/06-higiene-emergencia-y-simulacro-sanitario/)).
+3. **[Simulacro 03 — Operación Rural `7 Días` (7 Pilares y Evacuación Médica)](/offgrid-home-lab/drills/03-simulacro-campo-7d-siete-pilares/):** pruebas en Modo Avión, enlace Meshtastic/VHF, manejo térmico/surazo y reporte `MIST` (base en [Curso 07 · L06](/offgrid-home-lab/courses/comms-offgrid/06-protocolo-familiar-y-simulacro-sin-torres/) y [Curso 08 · L06](/offgrid-home-lab/courses/health-offgrid/06-plan-evacuacion-medica-radio-y-simulacro-salud/)).
+
+### D. Biblioteca PDF (23 Manuales Open-Source · `201,23 MB`) y Respaldo `3-2-1`
+
+- **[Catálogo Interactivo de los 23 Manuales PDF (R2 + FlashDrive USB)](/offgrid-home-lab/compendium/biblioteca-pdf/):** `3` Agua (FAO + Eawag SODIS ES/EN) · `3` Cocción (Aprovecho ES/EN) · `2` Biogás (FAO + RedBioLAC/IKIAM) · `2` Solar (GIZ + NREL) · `2` Alimentos (FAO Huerta + USDA Canning) · `1` Saneamiento (INTI/SuSanA UDDT) · `2` Vivienda (CONAVI + UN-Habitat) · `2` Comms (CISA AUXFOG + NIFOG) · `6` Salud (CICR ES/EN, TC 4-02.1, FM 4-25.11 y OSHA).
+- **[Guía de Archivo Offline y Respaldo 3-2-1](/offgrid-home-lab/compendium/guia-archivo-offline/)** · **[Compendio Completo (97 Recursos)](/offgrid-home-lab/compendium/)** · **[Glosario A–Z Imprimible (108 Términos)](/offgrid-home-lab/glossary/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'off-grid',
+		'respaldo-3-2-1',
+		'glp',
+		'olla-bruja',
+		'horno-solar',
+		'cocina-solar-panel',
+		'estufa-cohete',
+		'tlud',
+		'biomasa',
+		'lenero-seco',
+		'biodigestor',
+		'biol',
+		'lifepo4',
+		'mppt',
+		'inversor-onda-pura',
+		'spd',
+		'transfer-switch',
+		'profundidad-descarga-dod',
+		'derating-termico',
+		'generador-respaldo-dualfuel',
+		'puesta-a-tierra',
+		'cosecha-agua-lluvia',
+		'first-flush',
+		'bombeo-solar-dc',
+		'filtro-biosand',
+		'filtro-ceramico-carbon',
+		'wapi',
+		'sodis',
+		'cama-elevada-drenada',
+		'deshidratador-solar-indirecto',
+		'sellado-hermetico-granos',
+		'aflatoxinas-micotoxinas',
+		'zona-peligro-alimentos',
+		'regla-apagon-4-6-horas',
+		'bano-seco-uddt',
+		'trampa-de-grasas',
+		'aguas-grises-biofiltro',
+		'barrera-radiante-techo',
+		'ventilacion-cruzada',
+		'surazo-cerramiento-sur',
+		'pilotes-control-turiro',
+		'mapas-vectoriales-offline',
+		'kiwix-zim',
+		'lora-meshtastic',
+		'radio-vhf-uhf',
+		'radio-hf-nvis',
+		'mensajero-satelital-sos',
+		'suero-rehidratacion-oral-sro',
+		'signos-alarma-dengue',
+		'aines-contraindicacion-dengue',
+		'accidente-ofidico-bothrops',
+		'estabilidad-termica-botiquin',
+		'triaje-pas-cabcde',
+	]}
+/>

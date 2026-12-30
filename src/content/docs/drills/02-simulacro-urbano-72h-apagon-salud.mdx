@@ -1,0 +1,154 @@
+---
+title: "Simulacro Urbano 2: Apagón Eléctrico Integral 72 h + Inocuidad y Salud"
+description: "Protocolo urbano de 72 horas simulando corte total de red eléctrica y telefonía: preparación segura, cronograma Hora 0 a 72 h, gestión LiFePO4 12/24 V, regla 4–6 h en heladera, agua de respaldo, SRO OMS, Tarjetas Rojas, enlace PACE y hoja imprimible."
+sidebar:
+  label: "02 · Apagón 72 h + Salud"
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Simulacro 02 + Hoja de Control 72 h (A4)" />
+
+**Duración:** `72 horas` (`3 días`, ideal viernes `18:00` a lunes `18:00`) · **Escala:** Vivienda urbana o periurbana · **Objetivo central:** validar tu autonomía ante un **apagón eléctrico prolongado con caída de telefonía/Internet**, protegiendo la cadena de frío (`4–6 h`), el banco <Term id="lifepo4">LiFePO4</Term>, el agua segura, los protocolos críticos de salud tropical y las comunicaciones familiares.
+
+---
+
+## 1. Preparación segura (sin dañar equipos sensibles)
+
+Antes de iniciar la Hora 0, ejecuta esta secuencia ordenada para proteger tus electrodomésticos y electrónica:
+
+<Steps>
+1. **Apaga y desenchufa electrónica sensible:** computadoras de escritorio, consolas, televisores, impresoras y equipos sin UPS deben apagarse por software y desenchufarse antes de bajar el disyuntor.
+2. **Define el modo de corte seguro:**
+   - *Modo A (Corte real del tablero):* bajas el térmico general de la vivienda (después de apagar motores/aires acondicionados y desenchufar cargas sensibles).
+   - *Modo B (Simulacro no destructivo para inquilinos/home office):* bajas solo los circuitos de iluminación y tomas comunes, y desconectas físicamente la heladera (o la dejas cerrada monitoreando temperatura interna con sonda) si deseas probar la curva térmica real sin desperdiciar comida costosa. **Nunca pierdas comida cara innecesariamente:** en un primer simulacro puedes vaciar los perecederos críticos a una conservadora con hielo o planificar la heladera casi vacía antes del viernes.
+3. **Aísla cualquier respaldo de la red pública:** tu estación portátil o banco <Term id="lifepo4">LiFePO4</Term> alimenta cargas críticas por salida directa (regleta independiente o circuito separado con <Term id="transfer-switch">transfer switch</Term>). Jamás inyectes energía hacia un tomacorriente de pared.
+4. **Carga y verificación previa:** banco LiFePO4 al `100%` (`SoC`), panel plegable/techo limpio con <Term id="mppt">MPPT</Term> listo, celulares con mapas offline y <Term id="kiwix-zim">Kiwix `.zim`</Term> actualizados, `20–30 L` de agua en reserva, filtro listo y Botiquín IP65 con las 4 Tarjetas Rojas plastificadas.
+</Steps>
+
+<Aside type="danger" title="Prioridad sanitaria y clínica durante el simulacro">
+Si algún miembro del hogar usa equipos médicos eléctricos (CPAP, nebulizador, insulina refrigerada), **excluye ese circuito del corte** o valida su respaldo dedicado por separado antes de este ejercicio.
+</Aside>
+
+---
+
+## 2. Cronograma crítico: Hora 0 → 72 h
+
+| Hito | Acciones obligatorias del hogar | Meta verificable |
+| :---: | :--- | :--- |
+| **Hora 0** | Anotar hora exacta, temperatura interior y temperatura de heladera/freezer. Activar **Modo Avión** en los celulares de prueba (sin Wi-Fi ni datos móviles). Encender iluminación LED DC (`3–5 W`). | Registro base completo en hoja impresa; `0` cargas superfluas encendidas. |
+| **Hora 4** | **Ventana crítica de heladera:** evaluar alimentos de mayor riesgo (carnes crudas, lácteos abiertos, guisos, huevos cocidos). Si la heladera no tiene respaldo solar, planificar cocción inmediata de lo más perecedero. | Decisión documentada: consumir/cocinar ahora o trasladar a conservadora con hielo. |
+| **Hora 6** | **Cierre de <Term id="regla-apagon-4-6-horas">Regla 4–6 h en heladera</Term>:** medir temperatura interna de la heladera. Si superó `5 °C` por más de `2 h` acumuladas (o pasó de `6 h` cerrada en clima de `32–38 °C`), no confiar en perecederos crudos. | `0` alimentos riesgosos retenidos; registro de `°C` real en heladera y freezer. |
+| **24 h** | **Balance energético y agua:** revisar porcentaje/voltaje del banco LiFePO4 (`DoD ≤ 80%`), recargar de día con panel solar MPPT. Potabilizar el primer lote de `6–10 L` de agua de respaldo y realizar **Ensayo 1 de enlace PACE**. | Batería recuperada sobre `70%` al atardecer; `100%` del agua bebida proviene del lote tratado. |
+| **48 h** | **Límite de freezer y ensayo de salud:** verificar estado del freezer (`24 h` medio lleno / `48 h` lleno cerrado). Ejecutar **taller práctico de SRO OMS** + auditoría oral de **Tarjetas Rojas (Dengue y Ofidismo)** con la familia. | Todos los adultos/jóvenes preparan SRO correcto y recitan señales rojas sin dudar. |
+| **72 h** | **Reconexión escalonada y cierre:** apagar cargas del inversor, subir térmicos de red por etapas (esperando `5 min` antes de reconectar compresores de heladera/A/C). Completar evaluación y pasar hallazgos a la Bitácora Lab. | Reconexión sin picos ni daños; ficha de 72 h archivada. |
+
+---
+
+## 3. Gestión del banco LiFePO4 `12/24 V`
+
+Administra la energía en <Term id="watt-watthora">Watt-hora (Wh)</Term> por niveles de prioridad estricta, vigilando siempre el <Term id="bms-bateria">BMS</Term> y respetando una <Term id="profundidad-descarga-dod">profundidad de descarga (DoD)</Term> máxima del `80%`:
+
+| Prioridad | Cargas permitidas | Potencia típica (`W`) | Regla de operación en apagón |
+| :---: | :--- | :---: | :--- |
+| **P1 · Vital** | Iluminación LED DC, carga de celulares/linternas, radios/Meshtastic, termómetro/oxímetro | `10 – 35 W` | Siempre disponible; usar salidas **DC directas (`12 V` / USB-C PD)** sin encender el inversor AC para ahorrar `15–25%` de pérdidas en vacío. |
+| **P2 · Confort / Red** | Ventilador DC eficiente (`12–24 V`), router/ONT (si la fibra sigue activa) | `15 – 40 W` | Operar ventilador en velocidad media de noche; encender el <Term id="inversor-onda-pura">inversor de onda pura</Term> solo cuando sea imprescindible. |
+| **P3 · Frío (si hay banco ≥ 1,2 kWh)** | Heladera inverter o conservadora 12 V compresor | `45 – 120 W` (ciclo) | Solo si tu banco y paneles (`≥ 300–400 W`) cubren el consumo diario; si el banco es pequeño (`300–600 Wh`), **no** intentar alimentar una heladera común. |
+| **PROHIBIDO** | Plancha, hervidor eléctrico, microondas, aire acondicionado, secador de pelo | `1.000 – 2.500 W` | Descartados en apagón; cocina con tus capas térmicas del Simulacro 01. |
+
+---
+
+## 4. Inocuidad en apagón: Heladera (`4–6 h`) y Freezer (`24–48 h`)
+
+1. **No abras la puerta por curiosidad:** cada apertura en un ambiente de `35 °C` reemplaza el aire frío interno por aire caliente y húmedo, acortando a la mitad el tiempo seguro.
+2. **Heladera (`4–6 h`):** al llegar a `Hora 4`, cocina en tu estufa cohete/TLUD o cocina solar las carnes, pollos o sobras delicadas que no quieras perder. Al pasar `Hora 6` sin frío activo (`> 5 °C`), descarta carnes crudas, pescados, embutidos, salsas con huevo y lácteos abiertos.
+3. **Freezer (`24–48 h`):** un freezer lleno y sellado conserva temperatura segura hasta `48 h`; medio lleno, unas `24 h`. Si aún tiene **cristales de hielo visibles** o mide `≤ 4 °C`, el alimento se puede cocinar de inmediato (o recongelar si vuelve la luz). Si se descongeló por completo y estuvo tibio, descártalo.
+4. **Truco previo al apagón:** mantén siempre `2–3` botellas PET con agua congelada en el freezer; en apagón sirven como masa térmica extra y luego como agua fría bebible.
+
+---
+
+## 5. Agua segura, ensayo de SRO OMS y Tarjetas Rojas
+
+### A. Potabilización de agua de respaldo (`24 h` y `48 h`)
+Trata al menos `6 litros` usando tus barreras múltiples (verificando baja <Term id="turbidez-ntu">turbidez</Term> primero):
+- **Barrera 1 (Filtración):** pasa el agua por <Term id="filtro-ceramico-carbon">filtro cerámico con carbón activado</Term> o <Term id="filtro-biosand">filtro BioSand</Term>.
+- **Barrera 2 (Desinfección):** elige y registra el método ejecutado — hervido `1 min` en biomasa, cloro doméstico sin aroma dosificado (`2 gotas` al `5%` por litro + `30 min` de reposo), <Term id="sodis">SODIS</Term> (`6 h` sol pleno en PET transparente) o pasteurización con <Term id="wapi">WAPI</Term>.
+
+### B. Ensayo práctico de <Term id="suero-rehidratacion-oral-sro">SRO OMS</Term> (`48 h`)
+Prepara **1 litro real** con agua segura tratada durante el simulacro y verifica que toda la familia conozca ambas opciones:
+- **Opción 1 (Estándar):** `1` sobre de SRO OMS (`245 mOsm/L`) en exactamente `1 L` de agua segura fría/tibia.
+- **Opción 2 (Rescate `6 : 1/2`):** `6` cucharaditas rasas de azúcar + `1/2` cucharadita rasa de sal en exactamente `1 L` de agua segura. Haz la **prueba de sabor** (debe saber *menos salado que las lágrimas*). Recuerda la regla de caducidad: desechar a las `24 h`.
+
+### C. Verificación oral de Tarjetas Rojas (sin mirar el celular)
+Revisa el Botiquín IP65 (verifica <Term id="estabilidad-termica-botiquin">estabilidad térmica</Term>, sílica gel y fechas de vencimiento) y confirma que cada adulto responda correctamente:
+- **Dengue:** ¿cuándo es la fase más peligrosa? (*cuando baja la fiebre, días 3 a 7*). Nombra al menos `4` <Term id="signos-alarma-dengue">signos de alarma del dengue</Term> (dolor abdominal intenso, vómitos persistentes, sangrado, letargo/confusión, edema). ¿Qué medicamentos están estrictamente prohibidos? (*<Term id="aines-contraindicacion-dengue">AINEs</Term>: ibuprofeno, aspirina, diclofenaco, naproxeno*).
+- **Ofidismo:** ante mordedura de <Term id="accidente-ofidico-bothrops">Bothrops / cascabel</Term>, ¿qué se hace? (*calmar, quitar anillos/relojes, inmovilizar la extremidad a nivel del corazón y evacuar de inmediato a hospital con suero antiofídico*). ¿Qué está prohibido? (*torniquete, cortar, succionar, aplicar hielo, alcohol o remedios caseros*).
+
+---
+
+## 6. Enlace familiar PACE en Modo Avión
+
+Con todos los teléfonos en **Modo Avión** (sin señal celular ni Wi-Fi):
+1. **Navegación offline:** abre <Term id="mapas-vectoriales-offline">Organic Maps / OsmAnd</Term> y traza la ruta desde tu casa hasta el hospital de referencia más cercano (con suero antiofídico/emergencias) y hasta el punto de encuentro familiar.
+2. **Consulta médica/técnica offline:** busca en <Term id="kiwix-zim">Kiwix `.zim`</Term> la entrada de rehidratación oral o dengue sin conexión.
+3. **Prueba de enlace PACE:**
+   - **P (Primario):** celular (desactivado en este simulacro por Modo Avión).
+   - **A (Alternativo):** mensaje de texto por <Term id="lora-meshtastic">LoRa / Meshtastic (915 MHz)</Term> entre dos nodos separados (ej. casa ↔ plaza/familiar a `500 m–2 km`).
+   - **C (Contingencia):** llamada de voz en <Term id="radio-vhf-uhf">radio VHF/UHF</Term> en canal familiar acordado.
+   - **E (Emergencia):** punto de encuentro físico + nota en papel sellado en ubicación acordada (y <Term id="mensajero-satelital-sos">mensajero satelital SOS</Term> si dispones de uno).
+
+---
+
+## 7. Hoja de registro imprimible (72 horas)
+
+| Hito / Hora | Batería LiFePO4 (`V` / `%` / `Wh`) | Heladera / Freezer (`°C`) y estado | Agua tratada (`L` + método) | Enlace PACE / Modo Avión | Notas de salud, SRO y fricciones |
+| :---: | :---: | :---: | :---: | :--- | :--- |
+| **Hora 0** (`__:__`) | `____ V` / `___%` | Hel: `___°C` · Frz: `___°C` | `___ L` · `_______` | `[ ]` Modo Avión ON | |
+| **Hora 4** (`__:__`) | `____ V` / `___%` | Hel: `___°C` (`[ ]` Cocinado) | `___ L` · `_______` | `[ ]` Mapa offline OK | |
+| **Hora 6** (`__:__`) | `____ V` / `___%` | Hel: `___°C` (`[ ]` Regla 4–6h) | `___ L` · `_______` | `[ ]` Kiwix `.zim` OK | |
+| **24 h** (`__:__`) | `____ V` / `___%` | Frz: `___°C` (`[ ]` Hielo OK) | `___ L` · `_______` | `[ ]` Meshtastic/VHF OK | |
+| **48 h** (`__:__`) | `____ V` / `___%` | Frz: `___°C` (`[ ]` Evaluado) | `___ L` · `_______` | `[ ]` Enlace PACE #2 | `[ ]` SRO `6:1/2` `[ ]` Tarjetas Rojas |
+| **72 h** (`__:__`) | `____ V` / `___%` | Reconexión escalonada OK | Total: `___ L` | `[ ]` Cierre sin red | |
+
+---
+
+## 8. Criterios de aprobación y mejora
+
+- **Aprobado:** banco LiFePO4 nunca bajó del `20%` (`DoD ≤ 80%`) ni disparó corte del BMS; cero pérdidas evitables por desconocer la regla `4–6 h`; `100%` del agua consumida fue filtrada y desinfectada; la familia preparó SRO correctamente y pasó la verificación de Tarjetas Rojas; el enlace offline (mapas + Kiwix + radio/Meshtastic) funcionó en Modo Avión.
+- **Requiere mejora:** el inversor drenó la batería en vacío por la noche (migrar cargas a DC directo); no se logró recarga solar suficiente (aumentar panel o reducir consumo nocturno); falló el enlace Meshtastic/VHF por falta de <Term id="linea-de-vista-fresnel">línea de vista</Term>; o faltaban insumos vencidos en el botiquín.
+
+Documenta tu resultado en la [Bitácora Lab](/offgrid-home-lab/lab/) (vinculado a `LAB-008`, `LAB-010`, `LAB-016` y `LAB-019`) y, si cuentas con quinta o finca, prepárate para el [Simulacro 03: 7 Días Autónomos en Campo](/offgrid-home-lab/drills/03-simulacro-campo-7d-siete-pilares/).
+
+<LessonGlossary
+  title="Glosario clave del Simulacro 02 (Apagón 72 h + Salud)"
+  ids={[
+    'lifepo4',
+    'mppt',
+    'bms-bateria',
+    'profundidad-descarga-dod',
+    'watt-watthora',
+    'inversor-onda-pura',
+    'transfer-switch',
+    'regla-apagon-4-6-horas',
+    'turbidez-ntu',
+    'filtro-ceramico-carbon',
+    'filtro-biosand',
+    'sodis',
+    'wapi',
+    'suero-rehidratacion-oral-sro',
+    'signos-alarma-dengue',
+    'aines-contraindicacion-dengue',
+    'accidente-ofidico-bothrops',
+    'estabilidad-termica-botiquin',
+    'mapas-vectoriales-offline',
+    'kiwix-zim',
+    'lora-meshtastic',
+    'radio-vhf-uhf',
+    'linea-de-vista-fresnel',
+    'mensajero-satelital-sos',
+  ]}
+/>
