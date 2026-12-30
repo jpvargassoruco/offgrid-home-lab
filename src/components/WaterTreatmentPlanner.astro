@@ -1,0 +1,353 @@
+---
+---
+
+<div class="calc-box water-planner">
+	<h3>Simulador Offline de Tren de Potabilización y Dosificación Segura</h3>
+	<p class="calc-intro">
+		Selecciona tu fuente de agua, turbidez, volumen diario y clima del día para obtener el tren exacto
+		de Barreras Múltiples, la dosis segura de lavandina (en gotas y mL según OMS/CDC), las botellas
+		PET necesarias para SODIS y la alternativa de pasteurización solar 65 °C / WAPI.
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos de potabilización">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-wt-preset="rain">
+			Agua de lluvia con First-Flush (baja turbidez)
+		</button>
+		<button type="button" class="preset-btn" data-wt-preset="well">
+			Agua de pozo rural (claridad media)
+		</button>
+		<button type="button" class="preset-btn" data-wt-preset="stream">
+			Arroyo / inundación (turbia &gt; 30 NTU)
+		</button>
+		<button type="button" class="preset-btn" data-wt-preset="grid">
+			Corte de red pública (reserva doméstica)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Fuente y turbidez medida (prueba visual / NTU):</span>
+			<select id="wt-turbidity">
+				<option value="clear" selected>Clara (&lt; 5 NTU — lluvia First-Flush / red)</option>
+				<option value="moderate">Moderada (5–30 NTU — pozo rural / algo turbia)</option>
+				<option value="turbid">Turbia (&gt; 30 NTU — arroyo / inundación / barro)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Volumen diario a potabilizar (10–100 L/día):</span>
+			<input type="number" id="wt-volume" min="10" max="100" step="5" value="20" />
+		</label>
+		<label class="calc-field">
+			<span>Condición climática del día (Llano):</span>
+			<select id="wt-weather">
+				<option value="sunny" selected>Sol despejado (época seca / cielo abierto)</option>
+				<option value="cloudy">Parcial / Nublado (época de lluvias / humo)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Lavandina disponible (sin perfume ni gel):</span>
+			<select id="wt-bleach">
+				<option value="2.5" selected>2,5% — común en Bolivia (25 g/L)</option>
+				<option value="5.0">5,0% — concentrada (50 g/L)</option>
+			</select>
+		</label>
+	</div>
+
+	<div class="calc-result" aria-live="polite">
+		<div class="calc-metric">
+			<span class="calc-label">Estado sanitario / Tren recomendado</span>
+			<strong class="calc-value calc-value-sm" id="wt-train">Filtro + Desinfección directa</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Cloro (lavandina sin perfume · 30 min reposo)</span>
+			<strong class="calc-value calc-value-sm" id="wt-chlorine">32 gotas (1,6 mL)</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">SODIS (botellas PET transparentes de 2 L)</span>
+			<strong class="calc-value calc-value-sm" id="wt-sodis">10 botellas × 6 h sol</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Pasteurización Solar 65 °C / WAPI</span>
+			<strong class="calc-value calc-value-sm" id="wt-wapi">6 min a ≥ 65 °C (5 tandas)</strong>
+		</div>
+	</div>
+
+	<div class="calc-advice" id="wt-verdict" aria-live="polite"></div>
+</div>
+
+<script>
+	function fmtNum(val: number, dec = 1): string {
+		return val.toFixed(dec).replace('.', ',');
+	}
+
+	function updateWaterPlanner() {
+		const turbEl = document.getElementById('wt-turbidity') as HTMLSelectElement | null;
+		const volEl = document.getElementById('wt-volume') as HTMLInputElement | null;
+		const weatherEl = document.getElementById('wt-weather') as HTMLSelectElement | null;
+		const bleachEl = document.getElementById('wt-bleach') as HTMLSelectElement | null;
+
+		const turbidity = turbEl?.value || 'clear';
+		const volumeL = Math.min(100, Math.max(10, parseFloat(volEl?.value || '20') || 20));
+		const weather = weatherEl?.value || 'sunny';
+		const bleachPct = parseFloat(bleachEl?.value || '2.5') || 2.5;
+
+		// Estándar OMS/CDC para desinfección domiciliaria con hipoclorito de sodio:
+		// - Agua clara (< 5 NTU): dosis objetivo ~2 mg/L de cloro libre, esperar 30 min.
+		// - Agua moderada (5–30 NTU) o tras filtrar agua turbia: doble dosis (~4 mg/L), esperar 30 min.
+		// - 1% NaOCl = 10.000 mg/L = 10 mg/mL. Estándar gotero: 20 gotas = 1 mL (0,05 mL/gota).
+		const isTurbid = turbidity === 'turbid';
+		const isModerate = turbidity === 'moderate';
+		const targetMgPerL = turbidity === 'clear' ? 2 : 4;
+		const mgPerMl = bleachPct * 10; // 2,5% -> 25 mg/mL; 5,0% -> 50 mg/mL
+		const mlNeeded = (targetMgPerL * volumeL) / mgPerMl;
+		const dropsNeeded = Math.round(mlNeeded * 20);
+
+		// SODIS: botellas PET transparentes de 2 L (máximo recomendado para penetración UV-A)
+		const petBottles2L = Math.ceil(volumeL / 2);
+		const sodisHours = weather === 'sunny' ? '6 h sol directo' : '48 h (2 días seguidos)';
+
+		// Pasteurización Solar 65 °C / WAPI (Horno Solar o CooKit: ~4 L por tanda en 90–120 min al sol)
+		const solarBatches = Math.ceil(volumeL / 4);
+
+		const trainOut = document.getElementById('wt-train');
+		const chlorineOut = document.getElementById('wt-chlorine');
+		const sodisOut = document.getElementById('wt-sodis');
+		const wapiOut = document.getElementById('wt-wapi');
+		const verdictOut = document.getElementById('wt-verdict');
+
+		if (trainOut) {
+			trainOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (isTurbid) {
+				trainOut.textContent = 'ALERTA > 30 NTU: Pre-aclarar + Filtrar ANTES de desinfectar';
+				trainOut.classList.add('status-danger');
+			} else if (isModerate) {
+				trainOut.textContent = 'Tela/Reposo → Filtro Cerámico/BioSand → Desinfección';
+				trainOut.classList.add('status-warn');
+			} else {
+				trainOut.textContent = 'Filtro Cerámico/Carbón → Desinfección final → Grifo';
+				trainOut.classList.add('status-ok');
+			}
+		}
+
+		if (chlorineOut) {
+			chlorineOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (isTurbid) {
+				chlorineOut.textContent = `PROHIBIDO directo · Tras filtrar: ${dropsNeeded} gotas (${fmtNum(mlNeeded, 1)} mL)`;
+				chlorineOut.classList.add('status-danger');
+			} else if (isModerate) {
+				chlorineOut.textContent = `Tras filtrar: ${dropsNeeded} gotas (${fmtNum(mlNeeded, 1)} mL) · 30 min`;
+				chlorineOut.classList.add('status-warn');
+			} else {
+				chlorineOut.textContent = `${dropsNeeded} gotas (${fmtNum(mlNeeded, 1)} mL) · 2 mg/L · 30 min`;
+				chlorineOut.classList.add('status-ok');
+			}
+		}
+
+		if (sodisOut) {
+			sodisOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (isTurbid) {
+				sodisOut.textContent = `PROHIBIDO directo · Tras filtrar: ${petBottles2L} bot. PET 2 L (${sodisHours})`;
+				sodisOut.classList.add('status-danger');
+			} else if (weather === 'cloudy') {
+				sodisOut.textContent = `${petBottles2L} botellas PET 2 L × ${sodisHours}`;
+				sodisOut.classList.add('status-warn');
+			} else {
+				sodisOut.textContent = `${petBottles2L} botellas PET 2 L × ${sodisHours}`;
+				sodisOut.classList.add('status-ok');
+			}
+		}
+
+		if (wapiOut) {
+			wapiOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (weather === 'sunny') {
+				wapiOut.textContent = `6 min a ≥ 65 °C (~${solarBatches} tandas de 4 L en Horno/CooKit)`;
+				wapiOut.classList.add(isTurbid ? 'status-warn' : 'status-ok');
+			} else {
+				wapiOut.textContent = 'Nublado: usar Hervido 1 min (Cohete + Olla Bruja) o Cloro';
+				wapiOut.classList.add('status-warn');
+			}
+		}
+
+		if (verdictOut) {
+			verdictOut.classList.remove('advice-ok', 'advice-warn', 'advice-danger');
+			if (isTurbid) {
+				verdictOut.classList.add('advice-danger');
+				verdictOut.innerHTML =
+					`<strong>ADVERTENCIA CRÍTICA (Turbidez &gt; 30 NTU):</strong> Está <strong>PROHIBIDO aplicar SODIS directo o echar cloro directamente</strong> sobre agua barrosa de arroyo o inundación: las partículas en suspensión bloquean la luz UV y consumen el cloro antes de matar virus y bacterias.<br/>` +
+					`<strong>Tren obligatorio paso a paso para ${volumeL} L/día:</strong> ` +
+					`1) Deja reposar 12–24 h (o coagula con polvo de semilla de <em>Moringa oleifera</em> / alumbre) y pasa por tela de algodón doblada en 4 capas. ` +
+					`2) Filtra en <strong>BioSand o Filtro Cerámico + Carbón</strong> hasta leer letras grandes al fondo del envase (&lt; 5–30 NTU). ` +
+					`3) Recién entonces desinfecta: <strong>${weather === 'sunny' ? 'Hervido 1 min, Pasteurización 65 °C/WAPI o ' : 'Hervido 1 min (Estufa Cohete) o '}cloración doble dosis (${dropsNeeded} gotas = ${fmtNum(mlNeeded, 1)} mL de lavandina ${fmtNum(bleachPct, 1)}% sin perfume, esperar 30 min)</strong>. ` +
+					`4) Guarda en recipiente cerrado con grifo.`;
+			} else if (isModerate) {
+				verdictOut.classList.add('advice-warn');
+				verdictOut.innerHTML =
+					`<strong>Tren recomendado para agua de claridad media (${volumeL} L/día):</strong> ` +
+					`1) Cuela por tela limpia para alargar la vida de tus velas cerámicas o arena. ` +
+					`2) Pasa por <strong>Filtro Cerámico + Carbón Activado</strong> (o <strong>BioSand</strong> maduro) para retener protozoos (<em>Giardia</em>) y bajar turbidez bajo 5 NTU. ` +
+					`3) Aplica desinfección final: ${
+						weather === 'sunny'
+							? `coloca <strong>${petBottles2L} botellas PET transparentes de 2 L</strong> sobre calamina al sol (<strong>6 h</strong>), pasteuriza a <strong>65 °C con WAPI</strong> (~6 min sostenidos en Horno Solar/CooKit), hierve <strong>1 min</strong>, o dosifica <strong>${dropsNeeded} gotas (${fmtNum(mlNeeded, 1)} mL)</strong> de lavandina al ${fmtNum(bleachPct, 1)}% sin perfume (espera 30 min).`
+							: `al estar nublado, prioriza <strong>hervido franco 1 min</strong> en Estufa Cohete o <strong>cloración (${dropsNeeded} gotas = ${fmtNum(mlNeeded, 1)} mL</strong> de lavandina al ${fmtNum(bleachPct, 1)}%, esperar 30 min); si usas SODIS con nubes debes dejar las ${petBottles2L} botellas <strong>48 h seguidas</strong>.`
+					} 4) Sirve exclusivamente por grifo cerrado.`;
+			} else {
+				verdictOut.classList.add('advice-ok');
+				verdictOut.innerHTML =
+					`<strong>Tren óptimo para agua clara &lt; 5 NTU (${volumeL} L/día):</strong> ` +
+					`1) Pasa por <strong>Filtro Cerámico + Carbón Activado</strong> para retener partículas finas, protozoos y quitar olores/sabores. ` +
+					`2) Desinfección final (${weather === 'sunny' ? 'día soleado' : 'día nublado'}): ${
+						weather === 'sunny'
+							? `<strong>SODIS</strong> en <strong>${petBottles2L} botellas PET transparentes de 2 L</strong> por <strong>6 h</strong> sobre techo/calamina (costo 0 Bs), <strong>Pasteurización 65 °C / WAPI</strong> (6 min a ≥ 65 °C en ${solarBatches} tandas solares), <strong>hervido 1 min</strong>, o <strong>${dropsNeeded} gotas (${fmtNum(mlNeeded, 1)} mL)</strong> de lavandina al ${fmtNum(bleachPct, 1)}% sin perfume (2 mg/L, esperar 30 min).`
+							: `<strong>${dropsNeeded} gotas (${fmtNum(mlNeeded, 1)} mL)</strong> de lavandina al ${fmtNum(bleachPct, 1)}% sin perfume (2 mg/L, esperar 30 min) o <strong>hervido franco 1 min</strong>; si optas por SODIS en día nublado, extiende a <strong>48 h</strong>.`
+					} 3) Almacena a la sombra en recipiente cerrado con grifo para evitar recontaminación.`;
+			}
+		}
+	}
+
+	const WATER_PRESETS: Record<string, { turbidity: string; volume: number; weather: string; bleach: string }> = {
+		rain: { turbidity: 'clear', volume: 20, weather: 'sunny', bleach: '2.5' },
+		well: { turbidity: 'moderate', volume: 30, weather: 'sunny', bleach: '2.5' },
+		stream: { turbidity: 'turbid', volume: 25, weather: 'cloudy', bleach: '2.5' },
+		grid: { turbidity: 'clear', volume: 15, weather: 'cloudy', bleach: '5.0' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-wt-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.wtPreset || 'rain';
+			const p = WATER_PRESETS[key];
+			if (!p) return;
+			const turbEl = document.getElementById('wt-turbidity') as HTMLSelectElement | null;
+			const volEl = document.getElementById('wt-volume') as HTMLInputElement | null;
+			const weatherEl = document.getElementById('wt-weather') as HTMLSelectElement | null;
+			const bleachEl = document.getElementById('wt-bleach') as HTMLSelectElement | null;
+			if (turbEl) turbEl.value = p.turbidity;
+			if (volEl) volEl.value = String(p.volume);
+			if (weatherEl) weatherEl.value = p.weather;
+			if (bleachEl) bleachEl.value = p.bleach;
+			updateWaterPlanner();
+		});
+	});
+
+	['wt-turbidity', 'wt-volume', 'wt-weather', 'wt-bleach'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateWaterPlanner);
+		el?.addEventListener('change', updateWaterPlanner);
+	});
+
+	updateWaterPlanner();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		margin-right: 0.2rem;
+	}
+	.preset-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		border-radius: 999px;
+		padding: 0.32rem 0.72rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.preset-btn:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.9rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-value-sm {
+		font-size: 0.88rem;
+		line-height: 1.35;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.8rem 0.9rem;
+		border-left: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+		border-radius: 0 0.45rem 0.45rem 0;
+	}
+	.calc-advice.advice-ok {
+		border-left-color: #15803d;
+	}
+	.calc-advice.advice-warn {
+		border-left-color: #d97706;
+	}
+	.calc-advice.advice-danger {
+		border-left-color: #dc2626;
+	}
+</style>

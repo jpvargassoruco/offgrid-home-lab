@@ -1,0 +1,220 @@
+---
+title: "Investigación 05: Movilidad Eléctrica Ligera sin Gasolina en el Llano Boliviano"
+description: Matemática energética real (Wh/km y costo por 100 km en Bolivia), doble escala urbana y quinta rural, comparativa DIY (Hub vs. Mid-Drive) y moto eléctrica, seguridad térmica de baterías LiFePO4 vs. NMC a 35–40 °C, recarga 100% solar desde el Curso 02 y precios Bolivia (Dic 2026).
+sidebar:
+  label: "05. Movilidad Eléctrica Ligera"
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Investigación 05 (Biblioteca)" />
+
+**Fecha de referencia:** Diciembre 2026 · **Issue vinculado:** `#16` · **Región objetivo:** **Santa Cruz de la Sierra, Trinidad (Beni) y Cobija (Pando)** *(terreno plano, calor de `35–40 °C` y lluvias torrenciales)* · **Doble escala:** **Escala A** (Movilidad Urbana/Periurbana `10–30 km/día`) y **Escala B** (Quinta / Campo con caminos de tierra, ripio y carga).
+
+---
+
+## 1. Pregunta de investigación (por qué mover 1.400 kg de acero para llevar 75 kg de persona nos vuelve frágiles)
+
+En Bolivia, cada crisis de abastecimiento de combustible, fila de varias horas en surtidores o ajuste en el precio real de la gasolina paraliza al instante a quienes dependen al 100% de un automóvil o una motocicleta a combustión para trayectos cotidianos de apenas **`5` a `15 km` por sentido**. Sin embargo, el **Llano boliviano** (Santa Cruz, Beni y Pando) reúne una ventaja geográfica extraordinaria que rara vez se aprovecha con ingeniería seria: **es casi completamente plano** (pendientes menores al `1–2%`), tiene trayectos diarios cortos y recibe entre **`4,3` y `5,1` <Term id="hsp-horas-sol-pico">Horas Sol Pico (HSP)</Term>** al día.
+
+> **Pregunta central (`Issue #16`):** ¿Cuánta energía real (`Wh/km`) exige desplazarse y transportar víveres o herramientas sin gasolina en **Escala A (Urbana)** y **Escala B (Quinta/Campo)**, qué arquitectura eléctrica conviene en terreno plano (conversión DIY con <Term id="motor-hub-vs-middrive">Motor Hub vs. Mid-Drive</Term>, e-bike de carga, remolque o moto eléctrica), qué batería sobrevive con seguridad al calor de `35–40 °C` (**<Term id="lifepo4">LiFePO4</Term>** frente a **NMC/NCA**), cómo recargar al 100% con el sistema solar del Curso 02 y cuánto cuesta realmente en Bolivia a diciembre de 2026?
+
+### Doble escala de diseño en el Llano boliviano
+
+- **Escala A — Urbana / Periurbana (`10–30 km/día`):** Ir al trabajo, universidad, mercado o hacer diligencias dentro de anillos, barrios y urbanizaciones sin perder horas en colas de surtidor ni sufrir asfixia por calor al pedalear. Opciones clave: **bicicleta eléctrica asistida** (conversión DIY o comercial), **e-cargo bike** (capaz de llevar compras semanales, bidones de agua o una garrafa de gas) y **moto eléctrica ligera**.
+- **Escala B — Quinta / Campo (`10–40 km/día` en ripio, tierra o barro leve):** Recorridos entre la propiedad rural, caminos vecinales y el pueblo más cercano cargando insumos, semillas, herramientas o cosecha. Opciones clave: **bicicleta reforzada con kit eléctrico + remolque de carga (*bike trailer*)** o **triciclo eléctrico de carga**, recargados al 100% desde el sistema solar <Term id="off-grid">off-grid</Term> del Curso 02.
+
+---
+
+## 2. Matemática energética honesta: `Wh/km` y costo real por `100 km` en Bolivia
+
+La física del transporte es brutalmente honesta: un automóvil urbano pesa **`1.200–1.500 kg`** para mover a una persona de **`75 kg`**, desperdiciando más del **90% de su energía** en mover su propia carrocería de acero. Una bicicleta eléctrica pesa **`20–28 kg`**: la energía necesaria por kilómetro (<Term id="movilidad-electrica-wh-km">consumo específico en Wh/km</Term>, basado en la relación <Term id="watt-watthora">Watt vs. Watt-hora</Term> donde los `W` marcan la fuerza del motor y los `Wh` la capacidad de tu batería) cae más de **15 veces**.
+
+Para comparar en igualdad de condiciones, calculamos la energía real consumida en **`100 km`** en terreno plano del Llano (incluyendo `~15%` de pérdida en el cargador AC-DC al enchufar) y comparamos el gasto monetario frente a dos escenarios de gasolina en Bolivia:
+1. **Escenario Gasolina Subvencionada (`3,74 Bs/L`):** precio regulado en surtidor, pero sujeto a colas, tiempo perdido y cupos de racionamiento.
+2. **Escenario Precio Real / Premium / Escasez (`8,00–12,00 Bs/L`):** costo efectivo cuando se compra gasolina de mayor octanaje sin subsidio pleno, en mercado informal durante escasez o ante una sinceración gradual de precios.
+
+| Vehículo (terreno plano del Llano) | Consumo real (`Wh/km` o `L/100 km`) | Energía total / `100 km` *(con carga)* | Costo / `100 km` Red (`~1,0 Bs/kWh`) | Costo / `100 km` Gasolina *(subv. vs. real)* | Costo / `100 km` Solar Curso 02 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **E-bike asistida** *(pedaleo suave, `25 km/h`)* | **`10–18 Wh/km`** *(prom. `14`)* | `1,2 – 2,1 kWh` | **`1,2 – 2,1 Bs`** | `0 Bs` *(sin colas)* | **`0 Bs`** *(marginal)* |
+| **E-cargo bike / Bici + remolque** *(con `30–50 kg`)* | **`18–30 Wh/km`** *(prom. `24`)* | `2,1 – 3,5 kWh` | **`2,1 – 3,5 Bs`** | `0 Bs` *(sin colas)* | **`0 Bs`** *(marginal)* |
+| **Moto eléctrica ligera / Triciclo carga** *(sin pedal)* | **`35–50 Wh/km`** *(prom. `42`)* | `4,1 – 5,9 kWh` | **`4,1 – 5,9 Bs`** | `0 Bs` *(sin colas)* | **`0 Bs`** *(marginal)* |
+| **Motocicleta gasolina `125–150 cc`** *(urbana)* | `2,8 – 3,5 L / 100 km` *(~`300 Wh/km` térm.)* | `~28–35 kWh` térm. | No aplica | **`10,5 – 13,1 Bs`** vs. **`22,4 – 42,0 Bs`** | No aplica |
+| **Automóvil urbano gasolina** *(tráfico + A/C)* | `9,0 – 11,5 L / 100 km` *(~`950 Wh/km` térm.)* | `~90–115 kWh` térm. | No aplica | **`33,7 – 43,0 Bs`** vs. **`72,0 – 138,0 Bs`** | No aplica |
+
+*Nota de mantenimiento:* A los montos de la motocicleta `125–150 cc` hay que sumar cambios de aceite cada `2.000 km`, filtros, bujía y afinado (`~6–10 Bs` adicionales cada `100 km`). En una e-bike o moto eléctrica no existe aceite de motor, carburador, filtro de aire ni embrague; el mantenimiento se reduce a frenos, llantas, limpieza y cadena.
+
+<Aside type="tip" title="El dato Nivel 0 que cambia la perspectiva">
+Recorrer **`20 km` diarios** en bicicleta eléctrica asistida (`~280 Wh` en batería, `~330 Wh` desde el enchufe) consume **menos electricidad que hervir una pava eléctrica dos veces al día** o encender un aire acondicionado apenas **20 minutos**. Con `1.000 km/mes` de uso urbano, una e-bike gasta **`15–20 Bs/mes`** en luz de CRE/ENDE (o **`0 Bs`** cargada con sol), frente a **`350–1.100 Bs/mes`** en combustible de un auto urbano.
+</Aside>
+
+---
+
+## 3. Comparativa de arquitecturas: DIY vs. Comercial, Cargo y Moto Eléctrica
+
+No existe un vehículo único para todos. La regla de ingeniería en el Llano es elegir el vehículo **más liviano capaz de cumplir el 85% de tus viajes reales** y resolver la carga extra con accesorios modulares (alforjas o remolque).
+
+### A. <Term id="motor-hub-vs-middrive">Motor Hub con engranajes vs. Mid-Drive</Term> en conversiones DIY
+
+Si ya tienes una bicicleta de montaña (*MTB*) sólida con cuadro de acero o aluminio y frenos de disco, convertirla con un kit eléctrico de **`36 V` o `48 V`** (`350–750 W`) suele ser la forma más económica, reparable y duradera de entrar a la movilidad eléctrica:
+
+1. **Motor Hub trasero con engranajes (*Geared Hub*, `350–500 W`, `36–48 V`) — Rey del Llano plano:**
+   - Va alojado dentro de la masa de la rueda trasera con un embrague interno de rueda libre (si te quedas sin batería, pedaleas casi como una bici normal sin arrastre magnético).
+   - **Gran ventaja en Bolivia:** No transmite fuerza extra a la cadena ni a los piñones; incluso si se corta la cadena en un camino rural, puedes llegar a casa usando el acelerador de pulgar (*throttle*). Cuesta casi la mitad que un Mid-Drive y su mantenimiento es mínimo.
+   - **Regla de seguridad mecánica:** Instala siempre un **brazo de torque (*torque arm*)** de acero en el eje del motor (`~80–150 Bs`) para evitar que el par del motor abra o fisure las punteras del cuadro (obligatorio en cuadros de aluminio y recomendable en acero desde `500 W`).
+2. **Motor Central (*Mid-Drive*, ej. tipo `BBS02` / `TSDZ2`, `500–750 W`, `48 V`) — Especialista en carga pesada y barro:**
+   - Se instala en la caja pedalera y empuja directamente la cadena aprovechando **todos los cambios de marcha** de la bicicleta.
+   - Brinda excelente torque a baja velocidad para jalar un remolque de `50–80 kg` en tierra blanda, subir rampas empinadas de garajes o moverse con carga en la quinta.
+   - **Contraparte:** Más costoso, exige cadena reforzada para e-bike y cambios bien calibrados (si se rompe la cadena, el motor no impulsa la rueda).
+3. **¿Por qué evitar Hub Direct-Drive barato de `1.000+ W` para empezar?** Es muy pesado (`6–8 kg` solo el motor), tiene arrastre magnético al pedalear sin batería y consume mucha corriente en arranques frecuentes de semáforo, calentando baterías pequeñas.
+
+### B. Matriz de arquitecturas para Escala A y Escala B
+
+| Arquitectura eléctrica | Potencia / Voltaje típico | Autonomía real *(1 carga)* | Carga útil típica | Reparabilidad en Bolivia | Escala ideal |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Conversión DIY Hub engranado** *(en MTB existente)* | `350–500 W` · `36/48 V` | `40–70 km` *(con pedaleo)* | Ciclista + `15–20 kg` | **Muy alta** *(repuestos bici estándar)* | **Escala A** urbana económica |
+| **Conversión DIY Mid-Drive** *(en MTB reforzada)* | `500–750 W` · `48 V` | `35–60 km` *(con pedaleo)* | Ciclista + `40–70 kg` *(con remolque)* | **Alta** *(bici estándar + cadena reforzada)* | **Escala B** tierra/ripio y carga |
+| **E-bike comercial plegable / urbana** | `250–500 W` · `36/48 V` | `30–55 km` | Ciclista + `10–15 kg` | **Media** *(batería integrada propietaria)* | **Escala A** departamentos sin garaje |
+| **E-cargo bike o Bici + Remolque (*trailer*)** | `500–750 W` · `48 V` | `30–50 km` *(cargada)* | Ciclista + **`50–100 kg`** *(garrafas/víveres)* | **Alta** *(remolque desenganchable)* | **Escala A** compras + **Escala B** quinta |
+| **Moto eléctrica ligera** *(estilo scooter/cub)* | `1.000–2.000 W` · `48/60/72 V` | `40–75 km` *(sin pedal)* | `1–2` personas (`150 kg`) | **Media** *(verificar stock controlador/pastillas)* | **Escala A** sin transpirar (`15–30 km/día`) |
+| **Triciclo eléctrico de carga** *(moto-cargo)* | `1.000–1.500 W` · `48/60 V` | `35–60 km` *(a `20–30 km/h`)* | **`250–400 kg`** insumos | **Alta** *(chasis/llantas de motocarro)* | **Escala B** finca, granja y reparto local |
+
+<Aside type="note" title="El truco más inteligente: bicicleta DIY + remolque desenganchable">
+Una e-cargo bike comercial de cuadro largo cuesta entre `18.000` y `35.000 Bs` y ocupa demasiado espacio en casa. En cambio, una **bicicleta MTB electrificada (`500 W / 48 V`) más un remolque de carga de dos ruedas (`45–60 kg` de capacidad)** cuesta menos de la mitad, entra por cualquier puerta, te sirve ágilmente sin remolque de lunes a viernes y enganchas el carrito en 10 segundos el sábado para traer compras del mercado, bidones de agua o herramientas a la quinta.
+</Aside>
+
+---
+
+## 4. Baterías en el calor del Llano (`35–40 °C`): seguridad contra incendio (<Term id="lifepo4">LiFePO4</Term> vs. NMC/NCA)
+
+La batería representa entre el **40% y el 55%** del costo del vehículo eléctrico y es el único componente que puede generar un **incendio grave** si se elige mal o se carga sin criterio bajo el sol tropical de Santa Cruz, Beni o Pando.
+
+### A. Comparativa de químicas en clima tropical (`35–40 °C`)
+
+| Química de batería | Voltaje nominal / celda | Peso por `500 Wh` | Ciclos de vida útiles | Riesgo térmico / incendio | Veredicto para el Llano boliviano |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **<Term id="lifepo4">LiFePO4</Term> (Litio-Ferrofosfato)** | `3,2 V` (`12S/15S/16S`) | `~4,2–5,0 kg` | **`3.000–4.000+`** *(8–10 años)* | **Muy bajo** *(no entra en fuga explosiva)* | **#1 en seguridad y vida útil:** ideal para cargo bike, remolque, moto y triciclo |
+| **Litio NMC / NCA** *(celdas `18650` / `21700`)* | `3,6–3,7 V` (`10S/13S`) | **`~2,5–3,0 kg`** | `600–1.000` *(2–4 años en calor)* | **Medio-Alto** *(fuga térmica por golpe o sobrecarga)* | Viable en e-bike liviana **solo con celdas de marca, BMS certificado y carga estricta** |
+| **Plomo-Ácido / Gel** *(motos económicas)* | `12 V` bloques (`4–5` en serie) | **`~15–18 kg`** | **`250–400`** *(8–14 meses)* | Bajo *(pero libera hidrógeno al cargar)* | **Trampa económica:** muy pesadas y mueren rápido con el calor y <Term id="profundidad-descarga-dod">DoD</Term> profundo |
+
+*Advertencia sobre motos eléctricas baratas en Bolivia:* Muchas motos y triciclos eléctricos económicos vendidos en plaza incluyen de fábrica **4 o 5 baterías de plomo-gel (`48 V / 60 V 20 Ah`)** que pesan `28–35 kg` y pierden la mitad de su autonomía en menos de un año. Si compras uno de estos vehículos por su buen precio de chasis, planifica desde el día 1 migrar a un pack **<Term id="lifepo4">LiFePO4</Term> `48 V` o `60 V` con <Term id="bms-bateria">BMS</Term>**: bajarás `20 kg` de peso muerto, ganarás `30–40%` más autonomía y la batería te durará 8 años en vez de 1.
+
+### B. Reglas obligatorias de carga segura (especialmente para packs NMC/NCA)
+
+Un incendio de litio NMC/NCA produce **fuga térmica** (*thermal runaway*): se autoalimenta con su propio oxígeno químico, libera humo tóxico denso y **un extintor pequeño de polvo común casi no logra apagarlo** (solo se controla enfriando masivamente con agua o aislando el pack en exterior). Por eso la prevención es innegociable:
+
+<Aside type="caution" title="6 reglas de oro contra incendios de baterías en el Llano (35–40 °C)">
+1. **Nunca cargues sin supervisión ni mientras duermes:** carga de día (idealmente al mediodía con tu sistema solar) y desconecta el cargador al llegar al 80–100%.
+2. **Jamás bloquees puertas ni pasillos de salida:** carga la batería en un patio techado ventilado, galería o piso de cerámica/cemento, **lejos de cortinas, muebles, madera o garrafas**.
+3. **Nunca cargues al sol directo ni con la batería caliente:** al llegar de rodar a `38 °C`, deja reposar la batería **30 a 60 minutos a la sombra** antes de enchufarla. Cargar litio por encima de `45 °C` internos acelera la degradación y el riesgo de falla.
+4. **Prohibido mezclar cargadores:** usa únicamente el cargador del voltaje y química exactos (ej. un cargador de `48 V` conectado a una batería de `36 V` sobrecarga las celdas y puede provocar fuego si falla el <Term id="bms-bateria">BMS</Term>).
+5. **Revisa daños físicos tras caídas o golpes:** si una batería NMC recibió un impacto fuerte, se mojó por dentro, se hinchó, huele dulce/químico o calienta más de `50 °C` al tacto, **sácala inmediatamente al patio abierto sobre suelo de tierra o cemento** y no la vuelvas a cargar.
+6. **Cuida el <Term id="profundidad-descarga-dod">DoD</Term> diario (`20%–80%`):** salvo que necesites el máximo rango un día puntual, mantener la batería entre `20%` y `85%` de carga (y guardarla alrededor del `50–60%` si no la usarás por más de 2 semanas) **duplica su vida útil** en climas cálidos.
+</Aside>
+
+---
+
+## 5. Recarga 100% solar desde el Curso 02 (sin agotar la batería de tu casa)
+
+Integrar tu movilidad ligera con el sistema fotovoltaico del **[Curso 02: Energía Eléctrica Off-Grid en el Llano Boliviano](/offgrid-home-lab/courses/solar-offgrid/)** cierra el círculo de autonomía energética: **el sol que cae en tu techo produce el "combustible" de tus traslados diarios**.
+
+### A. ¿Cuánta energía solar exige realmente recargar cada día?
+
+Tomando la radiación útil conservadora del Llano calculada en la Investigación 04 (**`3,2–3,5` <Term id="hsp-horas-sol-pico">HSP</Term>** útiles de diseño descontando <Term id="derating-termico">derating térmico</Term> a `35–40 °C`, humo de chaqueo y pérdidas eléctricas `PR ≈ 0,75`):
+- **Recargar una e-bike (`20–30 km/día`):** consume **`280–420 Wh`** en su batería → con eficiencia de carga (`~85%`) pide **`~330–500 Wh/día`** al sistema solar.
+- **Recargar una moto eléctrica ligera (`20–25 km/día`):** consume **`840–1.050 Wh`** en su batería → pide **`~1.000–1.250 Wh/día`** al sistema solar.
+- **¿Cuánto produce un solo panel solar de `550 Wp` en el Llano?** `550 Wp × 3,4 HSP × 0,75 ≈ 1.400 Wh/día` útiles (incluso en invierno o época lluviosa moderada). Es decir: **un único panel solar de `550 Wp` (`~1.800 Bs`) genera combustible diario para recorrer `80–90 km` en e-bike o `25–30 km` en moto eléctrica, todos los días durante 20 años**.
+
+### B. Dos estrategias correctas de recarga solar (sin dañar el banco del hogar)
+
+El error típico de principiante es llegar a casa a las 19:00 y enchufar la bicicleta o moto al inversor **de noche**: eso vacía el banco <Term id="lifepo4">LiFePO4</Term> de la casa y te puede dejar sin heladera al amanecer. Existen dos soluciones limpias:
+
+| Método de recarga solar | Cómo funciona | Eficiencia total | Ventaja principal | Cuándo elegirlo |
+| :--- | :--- | :---: | :--- | :--- |
+| **1. Carga AC diurna en horas pico (`10:00–15:00`)** | Enchufas el cargador original (`100–250 W` e-bike; `350–500 W` moto) al <Term id="inversor-onda-pura">inversor de onda pura</Term> del Curso 02 cuando el banco de la casa ya supera el `85–90%` | `~75–80%` *(DC→AC→DC)* | **Costo extra `0 Bs`:** aprovecha excedentes solares que se perderían al mediodía | **Escala A** (teletrabajo, turnos partidos o batería extraíble de repuesto en casa) |
+| **2. Cargador Solar DC-DC Elevador (<Term id="mppt">MPPT</Term> Boost)** | Conecta 1 panel dedicado (`200–450 Wp`, `Voc ~32–45 V`) directo a un controlador elevador MPPT (`ej. MPT-7210A`) configurado al voltaje exacto de la bici (`42,0 / 54,6 / 58,4 V`) | **`~90–94%`** *(1 sola conversión)* | **No toca las baterías ni el inversor de la casa** y ahorra `~20%` de energía | **Escala B (Quinta)**, garaje independiente o si necesitas 100% separación del hogar |
+
+*Seguridad eléctrica en la estación solar dedicada:* Si armas un cargador solar DC-DC independiente en el garaje o galpón, respeta el **<Term id="calibre-cable-awg">calibre de cable AWG</Term>** adecuado (`10–12 AWG` / `4–6 mm²` solar UV desde el panel), instala un fusible DC junto a la salida hacia la batería y protege la bajada del panel con un descargador **<Term id="spd">SPD</Term> DC** conectado a tierra contra las tormentas eléctricas del Llano.
+
+<Aside type="tip" title="Truco para quienes trabajan en oficina de 08:00 a 18:00">
+Si tu bicicleta no está en casa al mediodía para aprovechar el sol directo, tienes dos alternativas muy prácticas: (1) pedir permiso para cargar tu batería extraíble (`~0,35 kWh`, cuesta `0,35 Bs` al día) en tu oficina, o (2) en **Escala A** con Fase 2 del Curso 02 (`2,56 kWh` de banco) o con una **segunda batería intercambiable**, dejar la Batería #1 cargando al sol de `10:00` a `15:00` en casa mientras ruedas con la Batería #2.
+</Aside>
+
+---
+
+## 6. Tropicalización para el Llano: lluvias torrenciales, espinas, baches y barro
+
+Un kit o bicicleta eléctrica pensado para ciclovías secas de Europa dura menos de una temporada de lluvias (`noviembre–marzo`) en Santa Cruz, Trinidad o Cobija si no se adapta al entorno tropical. Aplica estos **4 pilares de tropicalización** desde la primera semana:
+
+1. **Sellado contra lluvias torrenciales (`IP65`) y calles inundadas:**
+   - Exige kits con conectores impermeables moldeados (tipo **Julet** o **Higo** con código de colores) y conectores de potencia **XT60 / XT90** sellados con funda termocontraíble y un toque de **grasa dieléctrica** en los contactos.
+   - Guarda el controlador electrónico dentro de una caja estanca o bolso rígido **<Term id="spd">IP65</Term>** bajo el cuadro o portaequipajes, **nunca atado expuesto debajo del eje pedalero** donde recibe chorros directos de agua sucia.
+   - Forma siempre un **bucle de goteo (*drip loop*)**: haz que el cable del motor baje ligeramente por debajo del eje antes de subir al cuadro, para que las gotas de lluvia caigan al piso y no resbalen hacia el interior del motor.
+   - **Límite absoluto en inundaciones:** la lluvia intensa no daña un motor bien sellado, pero **jamás sumerjas el eje del motor Hub ni la batería en una calle anegada** (agua por encima del tobillo / altura del eje): la presión del agua vence los retenes y destruye los rodamientos y sensores Hall.
+2. **Defensa total contra pinchazos (espinas, vidrios y baches):**
+   - Pinchar la rueda trasera donde va el motor Hub es el mayor dolor de cabeza del usuario novato (quitar la rueda exige desconectar el cable del motor y soltar el brazo de torque).
+   - **Solución preventiva obligatoria:** instala **cubiertas con protección antipinchazos integrada** (banda de Kevlar / goma gruesa de `3–5 mm`, tipo *Schwalbe Marathon* o equivalentes urbanos reforzados), agrega una **cinta antipinchazos de poliuretano** entre cubierta y cámara, o carga **líquido sellante antipinchazos** (`60–90 mL` por rueda) y revisa la presión cada semana (`40–55 PSI` en MTB/urbana) para evitar pinchazos por pellizco en baches.
+3. **Frenos diseñados para peso extra y lluvia:**
+   - Una bicicleta electrificada pesa `8–12 kg` más (y hasta `+50 kg` con carga) y circula de forma sostenida a `25–35 km/h`. Los frenos antiguos de zapata de goma (*V-brake*) pierden más de la mitad de su potencia cuando la llanta se moja con lluvia y barro.
+   - **Estándar mínimo recomendado:** **frenos de disco mecánicos** (ej. rotores `160–180 mm` con pastillas semimetálicas, fáciles de regular en el campo con una llave Allen) o **frenos de disco hidráulicos** para uso diario intenso / e-cargo. Instala siempre los **sensores de corte eléctrico en las manijas de freno (*e-brake cutoff*)**: al apretar el freno, cortan al instante la corriente del motor.
+4. **Transmisión, guardabarros y mantenimiento en barro y polvo:**
+   - Coloca **guardabarros completos** (*fenders* delantero y trasero): en el Llano no son estética, impiden que el lodo bañe la cadena, los frenos, la batería y tu espalda.
+   - Usa **lubricante húmedo (*wet lube*)** en época de lluvias (`Nov–Mar`, resiste lavados por charcos) y **lubricante seco o de cera (*dry lube*)** en época seca (`May–Oct`, evita que el polvo fino y la arena conviertan la cadena en una lija abrasiva). Limpia y lubrica cada `150–200 km` o inmediatamente después de rodar en barro.
+
+---
+
+## 7. Matriz de precios referenciales en Bolivia (Dic 2026)
+
+<Aside type="note" title="Transparencia cambiaria Bolivia (Dic 2026)">
+Al igual que en la Investigación 04, la gran mayoría de kits eléctricos, celdas <Term id="lifepo4">LiFePO4</Term>, controladores y vehículos eléctricos son importados. Aunque el tipo de cambio oficial continúa en `6,96 Bs/USD`, los precios reales en plaza en **Bolivianos (Bs)** (Santa Cruz, eje troncal e importación directa) reflejan el costo efectivo de divisas y logística de mercado (referencia práctica **`~10,5 Bs/USD`**). Presentamos primero el precio real en `Bs` y su equivalente aproximado en `USD` de mercado.
+</Aside>
+
+| Componente o vehículo | Especificación recomendada (Llano) | Precio plaza (`Bs`) | Ref. `USD` mercado | Vida útil est. | Escala / Uso principal |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **Kit DIY Motor Hub engranado** *(sin batería)* | `350–500 W` · `36/48 V` + controlador + PAS + display | **`2.400 – 3.600 Bs`** | `230 – 345 USD` | `6–10 años` | **Escala A** sobre MTB existente |
+| **Kit DIY Motor Mid-Drive** *(sin batería)* | `500–750 W` · `48 V` *(ej. tipo BBS02 / TSDZ2)* | **`4.800 – 6.800 Bs`** | `455 – 650 USD` | `5–8 años` | **Escala B** tierra/ripio y remolque |
+| **Batería <Term id="lifepo4">LiFePO4</Term> `48 V 15–20 Ah`** | `720–960 Wh` + <Term id="bms-bateria">BMS</Term> `30 A` + cargador | **`3.200 – 4.800 Bs`** | `305 – 455 USD` | `8–10 años` | **#1 recomendada** para calor y seguridad |
+| **Batería Litio NMC `36/48 V 13–15 Ah`** | `470–720 Wh` celdas de marca + BMS + carcasa | **`2.500 – 3.900 Bs`** | `240 – 370 USD` | `2–4 años` | Solo si priorizas mínimo peso (carga vigilada) |
+| **E-bike comercial completa** | `350–500 W` · batería litio extraíble + frenos disco | **`6.800 – 11.500 Bs`** | `650 – 1.095 USD` | `5–8 años` | **Escala A** lista para rodar hoy |
+| **Remolque de carga (*Bike Trailer*)** | Acero/aluminio, `2` ruedas `16–20"`, carga `45–60 kg` | **`1.100 – 2.100 Bs`** | `105 – 200 USD` | `8–12 años` | Compras, garrafas, herramientas (**A y B**) |
+| **Moto eléctrica ligera (con LiFePO4)** | `1.200–1.500 W` · `48/60 V` (`1,2–1,5 kWh` LiFePO4) | **`11.500 – 16.500 Bs`** | `1.095 – 1.570 USD` | `7–10 años` | **Escala A** diaria sin pedaleo (`15–30 km`) |
+| **Triciclo eléctrico de carga** *(con LiFePO4)* | `1.000–1.500 W` · tolva trasera `250–350 kg` | **`16.000 – 24.000 Bs`** | `1.525 – 2.285 USD` | `7–10 años` | **Escala B** finca, granja y reparto local |
+| **Cargador Solar DC-DC Boost (<Term id="mppt">MPPT</Term>)** | Elevador programable `24–72 V` (`10 A`, `~450 W`) | **`450 – 750 Bs`** | `45 – 70 USD` | `5–8 años` | Carga solar directa sin pasar por inversor |
+| **Kit tropicalización completo** | 2 llantas antipinchazos + sellante + brazo torque + sellado | **`650 – 1.200 Bs`** | `60 – 115 USD` | `2–4 años` | **Obligatorio** en Santa Cruz, Beni y Pando |
+
+### Resumen de presupuesto por ruta (Escala A y Escala B)
+
+- **Ruta 1 — Conversión Urbana Resiliente (Escala A):** Bicicleta MTB propia + Kit Hub `500 W / 48 V` + Batería <Term id="lifepo4">LiFePO4</Term> `48 V 15 Ah` + tropicalización = **`~6.300 – 9.200 Bs`** (`~600–875 USD`). Se paga sola frente a gastos de combustible y mantenimiento de un auto urbano en menos de 12–18 meses.
+- **Ruta 2 — Quinta Autónoma sin Gasolina (Escala B):** Conversión Mid-Drive `750 W` o Hub reforzado + Batería LiFePO4 `48 V 20 Ah` + Remolque de carga + Panel solar `450 Wp` + MPPT Boost DC-DC = **`~10.800 – 15.200 Bs`** (`~1.030–1.450 USD`), operando con **`0 Bs` de gasolina** y **`0 Bs` de electricidad de red**.
+
+---
+
+## 8. Siguientes pasos en el Laboratorio Off-Grid
+
+Para conectar esta investigación con tu sistema energético doméstico y guías prácticas imprimibles:
+- **Generación y recarga 100% solar:** Revisa el **[Curso 02: Energía Eléctrica Off-Grid en el Llano Boliviano](/offgrid-home-lab/courses/solar-offgrid/)** para dimensionar tu panel de `450–550 Wp`, tu banco <Term id="lifepo4">LiFePO4</Term>, el <Term id="inversor-onda-pura">inversor de onda pura</Term> y las protecciones contra rayos (<Term id="spd">SPD</Term> + jabalina).
+- **Compendio Técnico y Recursos de Movilidad:** Explora el **[Compendio de Ingeniería Off-Grid y Movilidad](/offgrid-home-lab/compendium/)** para acceder a referencias técnicas curadas, calculadoras y guías DIY imprimibles 100% offline.
+
+---
+
+<LessonGlossary
+	ids={[
+		'off-grid',
+		'watt-watthora',
+		'movilidad-electrica-wh-km',
+		'motor-hub-vs-middrive',
+		'lifepo4',
+		'bms-bateria',
+		'profundidad-descarga-dod',
+		'hsp-horas-sol-pico',
+		'derating-termico',
+		'mppt',
+		'inversor-onda-pura',
+		'calibre-cable-awg',
+		'spd',
+	]}
+/>

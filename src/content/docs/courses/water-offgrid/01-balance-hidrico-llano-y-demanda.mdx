@@ -1,0 +1,119 @@
+---
+title: "Lección 01: Balance Hídrico en el Llano Boliviano y Demanda Real"
+description: "Aprende a medir cuánta agua necesita tu hogar, por qué separar el 5–10% potable del resto multiplica tu resiliencia, cómo planificar la estacionalidad bimodal de Santa Cruz, Trinidad y Cobija, y ejecuta la práctica LAB-009."
+sidebar:
+  label: "01. Balance Hídrico y Demanda"
+  order: 1
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import WaterOffgridDiagramsA from '../../../../components/diagrams/WaterOffgridDiagramsA.astro';
+import WaterHarvestCalculator from '../../../../components/WaterHarvestCalculator.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 01 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Práctica clave:** Auditoría hídrica doméstica de 7 días (`LAB-009`).
+
+> **Por qué el agua es la prioridad absoluta en autonomía:** puedes pasar una semana sin electricidad y varios días cocinando frío, pero en el calor de `35–40 °C` del Llano boliviano una familia entra en crisis crítica en **menos de 24–48 horas** si se queda sin agua segura para beber. Además, el agua contaminada causa infecciones gastrointestinales graves justo cuando menos acceso médico hay.
+
+---
+
+## 1. Arquitectura de agua potable 365 días: el principio de barreras múltiples
+
+Antes de comprar tanques o filtros, mira el mapa completo de un sistema hídrico <Term id="off-grid">Off-Grid</Term> diseñado para el Llano boliviano. Su regla central es el **principio de barreras múltiples** (<Term id="turbidez-ntu">turbidez y barreras múltiples</Term>): nunca confíes tu salud a una sola etapa ni a una sola fuente.
+
+<WaterOffgridDiagramsA diagram="water-multi-source" />
+
+Como ves en el diagrama, las fuentes (lluvia y pozo/arroyo) se complementan entre estaciones, el almacenamiento opaco protege el agua de algas y mosquitos, y el tren de potabilización (filtración + desinfección final) se aplica **únicamente** a la pequeña fracción destinada a beber y cocinar.
+
+---
+
+## 2. Demanda real de agua: emergencia OMS vs. hogar eficiente vs. finca
+
+El primer error al planificar agua autónoma es diseñar para el desperdicio de la ciudad (`200+ litros por persona al día`, donde más de la mitad se pierde en inodoros antiguos de `12 L/descarga`, duchas abiertas 15 minutos y mangueras). Conocer tus tres niveles reales de consumo cambia por completo el tamaño y costo de tus cisternas:
+
+| Nivel de operación | Consumo por persona | Familia de 4 personas | Qué cubre en la práctica | Escala típica |
+| :--- | :---: | :---: | :--- | :--- |
+| **Emergencia mínima (OMS / Esfera)** | 15–20 L/día | 60–80 L/día | Beber (`3–4 L`), cocinar (`3–5 L`), higiene básica de manos y cuerpo (`8–11 L`). | Contingencia 72 h / cortes severos |
+| **Hogar urbano eficiente (Escala A)** | 50–80 L/día | 200–320 L/día | Beber, cocinar, ducha corta o con balde, lavado racional de platos/ropa e inodoro doble descarga. | Casa urbana / patio con cisterna |
+| **Quinta / Campo con huerto (Escala B)** | 90–140 L/día | 360–560 L/día | Todo lo anterior + animales de corral menores + huerto familiar con riego por goteo y acolchado. | Quinta / finca (lluvia + pozo) |
+| **Casa urbana sin eficiencia (referencia)** | 180–250+ L/día | 720–1.000+ L/día | Fugas en grifos, inodoros viejos, lavado de pisos y autos con manguera abierta. | Insostenible solo con lluvia |
+
+### Recortes de eficiencia que ahorran miles de litros al mes (casi a costo cero)
+
+1. **Aireadores en grifos y ducha eficiente:** reducen el caudal de `12 L/min` a `5–6 L/min` sin perder comodidad (`20–40 Bs` por grifo en ferreterías locales).
+2. **Botella llena o mecanismo doble descarga en inodoro:** un inodoro clásico de `12 L` usado 5 veces al día por 4 personas consume `240 L/día` (¡más que todo el resto de la casa junta!). Pasar a doble descarga (`3/6 L`) o usar **aguas grises** de la lavadora/ducha para el inodoro recorta de golpe `120–160 L/día`.
+3. **Riego del patio solo al atardecer con goteo y acolchado (*mulch*):** regar al mediodía en Santa Cruz con `36 °C` evapora hasta el `60%` del agua antes de llegar a las raíces.
+
+---
+
+## 3. La regla de oro del 10%: separa agua potable de agua de uso general
+
+Esta es la decisión de ingeniería que más dinero, combustible y mantenimiento ahorra en todo el curso:
+
+- **Agua potable (solo `5% a 10%` del consumo total → `5 a 8 L/persona/día`):** es únicamente el agua para **beber, preparar alimentos, lavar frutas/verduras crudas y cepillarse los dientes**. Para una familia de 4 personas son apenas **`20 a 32 litros por día`**.
+- **Agua de uso general (`90% a 95%` del consumo total):** ducha, lavado de ropa, lavado de pisos, inodoro y riego de huerto. Esta agua necesita estar limpia de hojas, barro y larvas de mosquito (lo logra la <Term id="cosecha-agua-lluvia">cosecha de lluvia</Term> con <Term id="first-flush">First-Flush</Term> o un pozo protegido), **pero NO necesita pasar por filtros cerámicos, carbón activado, hervido ni botellas <Term id="sodis">SODIS</Term>**.
+
+> **Impacto práctico:** filtrar y desinfectar `25 L/día` con un <Term id="filtro-ceramico-carbon">filtro cerámico</Term> de balde y <Term id="pasteurizacion-solar">pasteurización solar</Term> o <Term id="sodis">SODIS</Term> toma pocos minutos y cuesta casi cero bolivianos. Intentar potabilizar `300 L/día` multiplicaría por 12 el desgaste de velas filtrantes, el consumo de gas/leña y el trabajo diario sin ningún beneficio sanitario.
+
+---
+
+## 4. Estacionalidad bimodal del Llano boliviano (Santa Cruz, Trinidad y Cobija)
+
+En el Llano boliviano **no falta agua al año** —de hecho llueve más que en muchas regiones de Europa—, pero la lluvia cae de manera **fuertemente estacional**. Si dimensionas mirando solo el promedio anual, en agosto tu cisterna quedará seca:
+
+| Ciudad del Llano | Lluvia anual aprox. | Época húmeda (Nov–Mar) | Transición (Abr–Jun) | Época seca crítica (Jul–Sep/Oct) | Reto principal de diseño |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **Santa Cruz de la Sierra** | ~1.300 mm/año | Lluvias intensas (`160–210 mm/mes`), tormentas y crecidas | Lluvias moderadas y primeros *surazos* | Meses secos (`30–50 mm/mes`), viento norte con polvo y ceniza de chaqueos | Cisterna amplia o apoyo de pozo/red + *First-Flush* obligatorio |
+| **Trinidad (Beni)** | ~1.900 mm/año | Diluvios (`230–300 mm/mes`) y riesgo alto de inundación | Humedad alta, descenso progresivo de lluvias | Estiaje marcado (`40–60 mm/mes`) + humo intenso Ago–Oct | Proteger pozos de crecidas + gran potencial pluvial |
+| **Cobija (Pando)** | ~1.800 mm/año | Lluvias amazónicas fuertes (`220–280 mm/mes`) | Lluvias regulares en descenso | Seca corta pero nítida (`35–55 mm/mes`) en Jun–Ago | Fácil autonomía pluvial con cisterna mediana + control *Aedes* |
+
+### Dos consecuencias directas para tu hogar
+
+1. **Noviembre a marzo (abundancia + riesgo de contaminación):** un solo aguacero de `40 mm` sobre un techo de `100 m²` entrega más de **`3.500 litros` en una tarde**. Sin embargo, en inundaciones los pozos superficiales y arroyos se enturbian y se contaminan con aguas servidas; la cosecha de techo limpia se vuelve tu fuente más sana.
+2. **Julio a octubre (sequía + polvo + ceniza de chaqueo):** caen apenas `30–50 mm/mes` y pasan semanas enteras sin lluvia mientras el viento del norte y los incendios depositan polvo fino y ceniza sobre los techos. Por eso:
+   - En **Escala A (casa urbana)** necesitas una cisterna cerrada para respaldo de emergencia y ahorro, manteniendo el agua potable asegurada en tanques/bidones rotados.
+   - En **Escala B (quinta/campo)** la combinación imbatible 365 días es **cosecha pluvial (Nov–Jun) + pozo protegido con <Term id="bombeo-solar-dc">bombeo solar DC</Term> (Jul–Oct)**.
+
+---
+
+## 5. Simulador de Balance Hídrico y Cosecha Pluvial (100% Offline)
+
+Prueba los 3 escenarios rápidos (Emergencia Urbana, Casa Urbana Integral y Quinta/Campo con Huerto) o ajusta los valores reales de tu ciudad, tu techo y tu familia:
+
+<WaterHarvestCalculator />
+
+---
+
+## 6. Práctica de Laboratorio (`LAB-009`): Auditoría Hídrica Doméstica de 7 Días
+
+Antes de comprar tanques, canaletas o bombas, mide tus números reales durante **7 días** y regístralos en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/):
+
+1. **Revisa tus últimas 3 facturas de agua (SAGUAPAC, COOPAGUAS o cooperativa local):** anota los metros cúbicos (`m³`) consumidos por mes. Multiplica por `1.000` y divide entre `30` para obtener tu consumo real diario en litros (ejemplo: `21 m³/mes × 1.000 ÷ 30 = 700 L/día`; dividido entre 4 personas = `175 L/persona/día`).
+2. **Mide caudales reales con balde y cronómetro (prueba de 1 minuto):** coloca un balde graduado de `10 L` bajo la ducha y bajo el grifo de cocina. Mide cuántos segundos tarda en llenarse para conocer sus `L/min` reales (`600 ÷ segundos = L/min`).
+3. **Detecta fugas silenciosas (prueba nocturna del medidor):** antes de dormir cierra todas las llaves, anota todos los dígitos de tu medidor y vuelve a leerlo al despertar sin abrir nada. Si se movió aunque sea `1 litro`, tienes una fuga (casi siempre el flotador/empaque del inodoro) que puede estar botando `200–500 L/día`.
+4. **Mide el área proyectada útil de tu techo:** mide el **largo y el ancho horizontal** (planta vista desde arriba, NO siguiendo la inclinación de las calaminas) de los faldones que pueden llevar canaleta limpia sin ramas podridas encima.
+5. **Define tus dos metas en el Simulador de arriba:**
+   - *Modo Emergencia (72 h–30 días):* `20–25 L/persona/día` (de los cuales `5–6 L/p/día` son potables).
+   - *Modo Cotidiano Eficiente:* `50–80 L/persona/día` en ciudad o `90–120 L/persona/día` en quinta.
+
+> **Siguiente paso del Curso 03:** Con el tamaño útil de tu techo y tu demanda real medidos, avanza a la **[Lección 02: Cosecha de Agua de Lluvia, Desviador First-Flush y Cisternas Opacas](/offgrid-home-lab/courses/water-offgrid/02-cosecha-lluvia-first-flush-cisternas/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'off-grid',
+		'cosecha-agua-lluvia',
+		'first-flush',
+		'bombeo-solar-dc',
+		'turbidez-ntu',
+		'filtro-biosand',
+		'filtro-ceramico-carbon',
+		'pasteurizacion-solar',
+		'wapi',
+		'sodis',
+	]}
+/>

@@ -222,6 +222,11 @@ export default defineConfig({
 							translations: { en: 'Course 02: Off-Grid Solar Power (Lowlands)' },
 							items: [{ autogenerate: { directory: 'courses/solar-offgrid' } }],
 						},
+						{
+							label: 'Curso 03: Agua Potable 365 Días (Llano)',
+							translations: { en: 'Course 03: Year-Round Safe Water (Lowlands)' },
+							items: [{ autogenerate: { directory: 'courses/water-offgrid' } }],
+						},
 					],
 				},
 				{

@@ -1,0 +1,141 @@
+---
+title: "Lección 02: Cosecha de Agua de Lluvia, First-Flush y Cisternas Opacas"
+description: "Cómo calcular la captación real de tu techo, elegir materiales seguros, dimensionar canaletas tropicales, construir un desviador First-Flush (1–2 L/m²) y sellar cisternas opacas contra algas y mosquitos Aedes aegypti."
+sidebar:
+  label: "02. Cosecha Pluvial y First-Flush"
+  order: 2
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import WaterOffgridDiagramsA from '../../../../components/diagrams/WaterOffgridDiagramsA.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 02 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Guía práctica asociada:** [Guía DIY: Desviador de Primeras Lluvias (*First-Flush*) en PVC 4"](/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/).
+
+> **Tu techo ya está pagado y es un embudo gigante:** un techo común de `100 m²` en Santa Cruz recibe más de **`114.000 litros` aprovechables al año** (y en Trinidad o Cobija supera **`155.000 litros/año`**). La diferencia entre almacenar agua cristalina o almacenar un caldo sucio con larvas de dengue depende de 4 detalles constructivos simples que dominarás en esta lección.
+
+---
+
+## 1. Anatomía completa de una cosecha pluvial segura
+
+Mira paso a paso el recorrido que debe seguir cada gota desde que golpea tu techo hasta que sale lista para uso general o para entrar a tu filtro potable:
+
+<WaterOffgridDiagramsA diagram="rainwater-first-flush" />
+
+Nunca conectes un bajante directo del techo al tanque sin malla de hojas ni desviador <Term id="first-flush">First-Flush</Term>: las hojas en descomposición acidifican el agua, consumen el oxígeno y generan olor a pantano dentro de la cisterna en pocos días de calor tropical.
+
+---
+
+## 2. Cálculo exacto de captación en techo (sin matemáticas complicadas)
+
+La regla física de la <Term id="cosecha-agua-lluvia">cosecha de agua de lluvia</Term> es extraordinariamente simple: **`1 milímetro (mm)` de lluvia cayendo sobre `1 metro cuadrado (m²)` equivale exactamente a `1 litro` de agua**.
+
+Para obtener el agua real que llega a tu cisterna (descontando salpicaduras y humedad que queda pegada al techo) usa esta fórmula en texto plano:
+
+```text
+Litros cosechados = Área proyectada horizontal (m²) × Lluvia (mm) × Coeficiente de escorrentía
+```
+
+### Regla clave: usa el área proyectada (planta), NO la inclinada
+
+La lluvia cae verticalmente. Aunque tu techo tenga mucha pendiente y mida `12 m` de caída de calamina, si visto desde arriba cubre `10 m × 8 m`, tu área captadora real es **`80 m²`**, no más.
+
+### Ejemplo paso a paso (casa típica en Santa Cruz)
+
+- **Techo:** `10 m × 10 m = 100 m²` de calamina galvanizada/aluzinc (coeficiente `0,88`).
+- **En un año normal en Santa Cruz (`1.300 mm`):** `100 × 1.300 × 0,88 = 114.400 litros/año` (`114,4 m³`).
+- **En un solo aguacero fuerte de verano (`40 mm`):** `100 × 40 × 0,88 = 3.520 litros` en apenas una tarde. ¡Una sola tormenta llena casi por completo un tanque de `3.500 L`!
+
+---
+
+## 3. Materiales de techo: cuáles son seguros y cuáles debes evitar
+
+No todo techo sirve para agua destinada a beber y cocinar. El agua de lluvia es ligeramente ácida (`pH ~5,6–6,2`) y puede arrastrar metales pesados o químicos si el techo tiene recubrimientos riesgosos:
+
+| Material del techo | Coeficiente típico | Seguridad para consumo humano | Notas prácticas en el Llano boliviano |
+| :--- | :---: | :--- | :--- |
+| **Calamina galvanizada / Aluzinc / Zincalum** | 0,88–0,90 | **Muy buena** (opción #1) | Lisa, se lava rápido con el *First-Flush* y genera muy poca retención de hojas. |
+| **Teja cerámica (arcilla cocida / colonial)** | 0,80–0,85 | **Buena** (requiere limpieza) | Retiene más polvo y musgo en sus curvas; usar *First-Flush* generoso (`1,5–2 L/m²`). |
+| **Losa plana de hormigón limpio** | 0,70–0,75 | **Aceptable** (mejor uso general) | Acumula charcos, tierra y aves; evitar si está impermeabilizada con brea/alquitrán. |
+| **Fibrocemento antiguo (Duralit viejo)** | 0,80 | **Riesgoso (evitar beber)** | Placas antiguas pueden liberar fibras de asbesto por desgaste; destinar solo a riego/inodoro. |
+| **Pinturas con plomo / techos bituminosos / paja** | 0,20–0,75 | **Prohibido para beber** | Liberan hidrocarburos, metales pesados o exceso de taninos y materia orgánica. |
+
+> **Verificación rápida de canaletas y pinturas:** usa canaletas de PVC sanitario, aluminio o chapa galvanizada soldada sin plomo. Si pintas un techo metálico viejo del cual cosecharás agua potable, utiliza únicamente pintura acrílica base agua certificada como atóxica (libre de plomo, cromatos y fungicidas tóxicos).
+
+---
+
+## 4. Canaletas tropicales y malla mosquitera anti-hojas
+
+En Santa Cruz, Beni y Pando las tormentas de verano descargan aguaceros muy intensos (`60 a 100 mm/hora`). Las canaletas estrechas pensadas para climas templados se rebalsan en los primeros 5 minutos:
+
+1. **Ancho y pendiente de canaleta:** para faldones de `40–80 m²` usa canaleta de al menos **`12 a 15 cm` de ancho** (o tubo PVC `6"` cortado a lo largo en soluciones DIY económicas), instalada con una pendiente constante de **`0,5% a 1%`** (`5 a 10 mm` de caída por cada metro lineal hacia el bajante) para que no quede agua estancada donde críen mosquitos.
+2. **Diámetro de bajante:** usa tubo **`PVC 3"` (`75 mm`)** para techos pequeños (`≤ 50 m²`) y **`PVC 4"` (`100 mm`)** para techos de `50 a 120 m²`.
+3. **Malla inclinada anti-hojas (antes del bajante):** coloca una rejilla o malla mosquitera rígida (inoxidable o nylon grueso) inclinada a **45°** en la entrada del bajante o dentro de una caja de corte visible. Al quedar inclinada, la misma fuerza del agua empuja las hojas hacia afuera (autolimpieza) en vez de formar un tapón plano.
+
+---
+
+## 5. Física y dimensionamiento del desviador *First-Flush* (`1–2 L/m²`)
+
+El <Term id="first-flush">desviador de primeras lluvias (First-Flush)</Term> es el componente más importante para tener agua limpia en el Llano boliviano. Entre agosto y octubre —y tras cualquier semana seca de viento norte—, el techo acumula polvo fino, excrementos de aves/murciélagos y ceniza de chaqueos.
+
+### Cómo funciona (sin electricidad ni partes electrónicas)
+
+1. Cuando empieza a llover, el agua sucia baja por el tubo vertical y cae primero dentro de una **cámara vertical cerrada abajo** (tubo `PVC 4"` o bidón vertical).
+2. Dentro de esa cámara hay una **pelota flotante liviana** (pelota de goma lisa o boya plástica de diámetro ligeramente mayor al asiento superior).
+3. A medida que la cámara se llena con los primeros litros sucios, la pelota sube flotando hasta **apoyarse contra el asiento superior y sellar el paso**.
+4. Recién en ese instante el agua limpia que sigue bajando del techo se desvía horizontalmente por la `Tee` hacia la cisterna cerrada.
+5. Después de la tormenta, un **tapón de purga inferior** o una válvula de goteo lento vacía la cámara sucia hacia el jardín/árboles, dejando la bola abajo lista para la siguiente lluvia.
+
+### Cálculo exacto del tamaño de tu *First-Flush*
+
+- **Regla estándar:** **`1,5 litros por cada m²`** de techo captado (`1 L/m²` en época de lluvias frecuentes; **`2 L/m²`** tras semanas secas, humo de chaqueo o árboles sobre el techo).
+- **Capacidad de tubo PVC `4"` (`100 mm`):** almacena aproximadamente **`8,1 litros por cada metro`** de longitud vertical.
+
+| Área de techo conectada al bajante | Volumen *First-Flush* (`1,5 L/m²`) | Equivalente en tubo PVC 4" | Solución constructiva recomendada |
+| :---: | :---: | :---: | :--- |
+| `25 m²` (alero / galería) | ~38 L | ~4,7 m | 1 tubo vertical de 2,5 m + 1 paralelo (o PVC 6") |
+| `50 m²` (media casa) | ~75 L | ~9,3 m | 2 bajantes de 25 m² o cámara con bidón vertical 80–100 L |
+| `100 m²` (casa completa) | ~150 L | ~18,5 m | Turril/bidón vertical cerrado de 150–200 L con boya, o dividir en 2–3 bajantes |
+
+> **Manos a la obra hoy mismo:** tienes el plano acotado, lista de piezas de ferretería (`< 180 Bs`) y pasos de armado en la **[Guía DIY: Desviador de Primeras Lluvias (*First-Flush*) en PVC 4"](/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/)**.
+
+---
+
+## 6. Cisternas cerradas opacas y control absoluto contra algas y *Aedes aegypti*
+
+Almacenar miles de litros en un clima tropical de `28–38 °C` exige dos barreras sanitarias estrictas: **oscuridad total** (sin luz solar las algas no pueden hacer fotosíntesis) y **hermeticidad total contra insectos** (en Santa Cruz, Beni y Pando un tanque mal tapado se convierte en pocos días en criadero de *Aedes aegypti*, transmisor de **dengue, zika y chikungunya**).
+
+### Comparativa de cisternas viables en Bolivia
+
+| Tipo de cisterna | Volumen típico | Ventajas principales | Cuidados obligatorios |
+| :--- | :---: | :--- | :--- |
+| **Tanque polietileno tricapa negro/azul** | 1.000–5.000 L | Rápido de instalar, capa interior blanca/oscura anti-UV, modular (puedes unir 2 o 3 en paralelo). | Apoyar sobre base plana 100% nivelada; verificar que la pared sea **opaca** (sin paso de luz). |
+| **Cisterna de ferrocemento (malla + mortero)** | 10.000–30.000 L | El costo más bajo por m³ para Escala B; mantiene el agua fresca y dura 25+ años. | Curar bien el cemento y enjuagar el primer llenado (el cemento fresco sube el pH inicialmente). |
+| **Aljibe enterrado / semienterrado** | 5.000–20.000 L | Agua fresca todo el año; no ocupa patio superficial. | Exige sello perimetral elevado (`≥ 30 cm`) para que JAMÁS entre agua sucia de escorrentía o inundación. |
+
+### Las 4 reglas sanitarias innegociables en toda cisterna tropical
+
+1. **Entrada calma (*calming inlet*):** no dejes que el chorro de agua caiga desde arriba salpicando como cascada (eso revuelve el sedimento fino asentado en el fondo y dispara la <Term id="turbidez-ntu">turbidez</Term>). Baja el tubo de entrada por dentro casi hasta el fondo y ponle dos codos de 90° formando una **`U` hacia arriba** (`15 cm` sobre el piso del tanque) para frenar la velocidad del chorro suavemente.
+2. **Rebose y respiradero con malla fina anti-*Aedes* (`< 1 mm`):** todo tanque necesita un tubo de rebose igual o mayor al tubo de entrada (para que en un diluvio no reviente la tapa). Coloca en la boca de salida del rebose una **malla mosquitera fina inoxidable o doble nylon sujeta con abrazadera** (o sifón trampa de agua) para bloquear el ingreso de mosquitos, ranas y lagartijas.
+3. **Salida de servicio elevada `10–15 cm` del fondo + purga independiente:** toma el agua de consumo `10–15 cm` por encima del piso del tanque para no arrastrar el fino sedimento natural, y deja una llave separada al ras del fondo para desagotar y lavar el interior **1 vez al año** (idealmente en octubre, justo antes de que inicien las lluvias fuertes de noviembre).
+4. **Sombra y tapa hermética con seguro:** colocar la cisterna bajo sombra (alero, pérgola o enredadera) mantiene el agua varios grados más fresca, reduce el crecimiento microbiano y alarga la vida del plástico bajo la radiación UV boliviana.
+
+> **Importante:** incluso con un techo limpio, *First-Flush* bien calibrado y cisterna opaca perfecta, el agua de lluvia almacenada es excelente para uso general (`90–95%`), **pero para beber y cocinar (`5–10%`) debe pasar siempre por filtración (Lección 04) y desinfección final (Lección 05)**.
+
+> **Siguiente paso del Curso 03:** Si vives en quinta/campo (Escala B) o buscas respaldo total durante los meses secos de julio a septiembre, avanza a la **[Lección 03: Pozos Protegidos, Arroyos y Bombeo Solar DC Directo](/offgrid-home-lab/courses/water-offgrid/03-pozos-arroyos-bombeo-solar-dc/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'cosecha-agua-lluvia',
+		'first-flush',
+		'turbidez-ntu',
+		'filtro-ceramico-carbon',
+		'filtro-biosand',
+		'sodis',
+	]}
+/>

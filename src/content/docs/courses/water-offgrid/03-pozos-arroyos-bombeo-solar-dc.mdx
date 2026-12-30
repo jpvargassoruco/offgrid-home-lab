@@ -1,0 +1,158 @@
+---
+title: "Lección 03: Pozos Protegidos, Arroyos y Bombeo Solar DC Directo"
+description: "Autonomía hídrica en época seca para Escala B (Campo): protección sanitaria de pozos a ≥ 30 m aguas arriba, galerías de grava en arroyos, bombeo solar DC directo a tanque elevado por gravedad, cálculo exacto de TDH y precios en Bolivia."
+sidebar:
+  label: "03. Pozos y Bombeo Solar DC"
+  order: 3
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import WaterOffgridDiagramsA from '../../../../components/diagrams/WaterOffgridDiagramsA.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 03 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 35–40 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Enfoque principal:** Escala B (Quinta / Campo) y autonomía total durante la época seca (julio–octubre) del Llano boliviano.
+
+> **La regla de oro del bombeo solar en el campo:** almacenar agua arriba en un tanque elevado es **más barato, más seguro y dura el triple** que almacenar electricidad en baterías <Term id="lifepo4">LiFePO4</Term> para bombear de noche. Un tanque elevado a `4–5 metros` te entrega presión silenciosa las 24 horas del día con **cero desgaste de baterías** y cero consumo de gasolina.
+
+---
+
+## 1. Pozo excavado vs. pozo perforado y regla sanitaria de `≥ 30 m`
+
+Para cruzar la estación seca (julio–octubre) en una quinta o comunidad rural del Llano sin construir cisternas gigantes de `30–50 m³`, el agua subterránea de un pozo protegido (o una vertiente/arroyo bien captado) es el complemento ideal de tu cosecha de lluvia.
+
+### Ubicación y sello sanitario: la diferencia entre agua limpia y diarrea crónica
+
+Un pozo mal ubicado o sin brocal sellado actúa como un embudo que recoge agua sucia de lluvia, estiércol del corral y filtraciones de letrinas. Respeta siempre el perfil sanitario del diagrama:
+
+<WaterOffgridDiagramsA diagram="well-sanitary-distance" />
+
+### Las 4 defensas sanitarias obligatorias de un pozo seguro
+
+1. **Distancia mínima `≥ 30 metros` y SIEMPRE aguas ARRIBA:** ubica el pozo en la cota más alta del terreno, a no menos de `30 metros` (ideal **`50 metros` en suelos arenosos** típicos de zonas de Santa Cruz) de cualquier letrina, cámara séptica, zanja de infiltración o corral de animales. El flujo subterráneo debe alejar las filtraciones *desde* el pozo hacia la zona baja, nunca al revés.
+2. **Brocal elevado (`40–50 cm`) con tapa hermética cerrada:** impide que animales, niños, hojas o escorrentía superficial entren por la boca del pozo. En zonas inundables (Beni, Norte Integrado o riberas), eleva el brocal por encima de la marca histórica de crecida.
+3. **Delantal de concreto con pendiente hacia afuera (`1–1,5 m` de radio):** desvía toda agua derramada o de lluvia lejos de las paredes del pozo hacia un canal de drenaje.
+4. **Sello sanitario exterior (primeros `3 metros`):** rellena el espacio entre el tubo/camisa del pozo y la tierra en los primeros `3 m` de profundidad con mezcla impermeable (arcilla compactada o lechada de cemento) para bloquear infiltraciones contaminadas desde la superficie.
+
+### Comparativa práctica: pozo excavado vs. pozo perforado
+
+| Criterio | Pozo excavado a mano (noria) | Pozo perforado entubado (semisurgente) |
+| :--- | :--- | :--- |
+| **Profundidad típica en el Llano** | 6 a 15 metros (napa freática superficial) | 25 a 80+ metros (acuíferos más profundos) |
+| **Calidad microbiológica natural** | Más vulnerable a lluvias, crecidas y fosas vecinas | Mucho mejor protegido (menor riesgo bacteriológico) |
+| **Estabilidad en época seca** | Puede bajar mucho o secarse en sequías severas | Caudal muy estable los 365 días del año |
+| **Respaldo sin electricidad** | Permite sacar agua con balde/polea o bomba manual | Requiere bomba sumergible DC o bomba manual profunda |
+| **Costo relativo en Bolivia** | Bajo (construcción local con anillos de hormigón) | Medio-alto (perforación mecanizada + entubado PVC/filtro) |
+
+*Nota sobre hierro y dureza en el Llano:* muchos pozos profundos en Santa Cruz y Beni presentan hierro disuelto (agua clara al salir que se torna naranja/herrumbrosa al airearse) o dureza calcárea. Airear el agua al entrar al tanque elevado y pasar el `5–10%` potable por <Term id="filtro-biosand">BioSand</Term> o <Term id="filtro-ceramico-carbon">filtro cerámico + carbón</Term> (Lección 04) resuelve eficazmente el hierro oxidado y el sabor metálico.
+
+---
+
+## 2. Captación de arroyo o vertiente con galería filtrante de grava
+
+Si tu finca cuenta con una vertiente natural o arroyo permanente, **jamás sumerjas la succión de la bomba directo en el agua abierta**: la arena fina destruye el rotor de la bomba en semanas y el agua arrastra alta <Term id="turbidez-ntu">turbidez</Term>, hojas y parásitos.
+
+### Cómo armar una galería filtrante de grava en la orilla
+
+1. **Excava una pequeña fosa (`80 × 80 cm`, profundidad `1 m`)** en la orilla arenosa a `1–2 m` del cauce (o dentro del lecho en zona protegida de crecidas) por debajo del nivel mínimo de estiaje.
+2. **Coloca un tubo colector ranurado (`PVC 4"` con cortes finos o perforaciones)** o un tambor plástico perforado envuelto en malla sombra/geotextil.
+3. **Rodea el colector con capas graduadas de grava lavada** (piedra gruesa `3–5 cm` por fuera, grava mediana `1–2 cm` al centro y arena gruesa limpia) para prefiltrar el agua de forma natural antes de que llegue a la succión.
+4. **Regla sanitaria estricta:** el agua de arroyo o vertiente superficial **siempre** se considera potencialmente contaminada por ganado o fauna aguas arriba; sirve excelente para riego y limpieza, pero la porción de beber/cocinar debe pasar obligatoriamente por filtración + desinfección final (Lecciones 04 y 05).
+
+---
+
+## 3. Bombeo solar DC directo a tanque elevado por gravedad (`12 / 24 / 48 V`)
+
+La arquitectura más confiable y duradera para el campo es el <Term id="bombeo-solar-dc">bombeo solar DC directo</Term> sin baterías intermedias:
+
+<WaterOffgridDiagramsA diagram="solar-well-gravity" />
+
+### Por qué esta arquitectura vence a bombear con inversor y baterías
+
+- **Cero desgaste de baterías LiFePO4:** los motores de bombas AC tradicionales tienen picos de arranque de `3×` a `5×` su potencia nominal que castigan inversores y baterías. Una bomba solar DC sin escobillas (*brushless*) arranca suave con su propio controlador <Term id="mppt">MPPT</Term> desde las `9:00` hasta las `15:30`.
+- **"Batería de agua" de 20+ años:** un tanque tricapa de `2.500 L` elevado a `4–5 m` cuesta una fracción de un banco de litio, almacena agua para varios días nublados y entrega presión continua por gravedad (`~0,1 bar` por cada metro de altura → `0,4–0,5 bar` a `4–5 m`, suficiente para duchas, grifos, llenado de filtros y riego por goteo).
+- **Dos protecciones automáticas obligatorias:**
+  1. **Sensor de pozo seco (sonda de nivel bajo):** se instala `30–50 cm` sobre la bomba dentro del pozo; si el nivel de agua cae en época seca, el controlador apaga la bomba automáticamente en segundos evitando que se queme por marcha en seco.
+  2. **Flotador eléctrico en el tanque elevado:** corta el bombeo en cuanto el tanque se llena, evitando desperdiciar agua y sobreexplotar el pozo.
+
+---
+
+## 4. Cálculo paso a paso de `TDH` (Altura Dinámica Total) y dimensionamiento
+
+El error más costoso al comprar una bomba solar es confundir la **profundidad del pozo** con la <Term id="altura-dinamica-total-tdh">Altura Dinámica Total (TDH)</Term>. Si compras una bomba con altura insuficiente, el motor girará todo el día sin subir ni una gota al tanque.
+
+### Paso 1: calcula tu `TDH` exacto (fórmula en texto plano)
+
+```text
+TDH (m) = Profundidad nivel dinámico (m) + Altura del tanque elevado (m) + Pérdidas por fricción (m)
+```
+
+- **Profundidad del nivel dinámico:** NO es la profundidad total del pozo, sino a cuántos metros bajo el suelo baja el espejo de agua **mientras estás bombeando** (si el agua en reposo está a `12 m` y al bombear baja `6 m`, tu nivel dinámico es `18 m`).
+- **Altura del tanque elevado:** metros desde el suelo hasta el tubo de entrada superior del tanque (ejemplo: torre de `3,5 m` + altura del tanque `1,5 m` = `5 m`).
+- **Pérdidas por fricción en tuberías y codos:** regla práctica segura: suma aproximadamente **`10% a 15%` de la longitud horizontal total** si usas tubería generosa (`HDPE` o `PVC` de `1"` o `1 1/4"`). Nunca estrangules una bomba solar con manguera fina de `1/2"` en distancias largas porque disparas la fricción.
+
+### Ejemplo numérico real (quinta en Santa Cruz o Beni)
+
+- Nivel dinámico del pozo: `18 m`
+- Altura hasta la boca del tanque elevado: `5 m`
+- Tubería horizontal `HDPE 1"` desde pozo hasta torre (`40 m` + 4 codos): pérdida estimada `~4 m`
+- **`TDH` total real:** `18 + 5 + 4 = 27 metros` (redondeamos a **`30 m` de diseño** con margen de seguridad).
+
+### Paso 2: elige la bomba mirando la curva (NUNCA la altura máxima)
+
+- **Error fatal:** comprar una bomba que dice *"Altura máxima: 30 m"* para un sistema de `27–30 m TDH`. En su altura máxima, **toda bomba entrega 0 litros por hora**.
+- **Regla de ingeniería:** elige una bomba cuya altura máxima sea al menos **`1,5×` a `2×` tu `TDH`** (para `30 m TDH`, elige una bomba solar DC de `50 a 65 m` de altura máxima, ej. bomba sumergible DC `24 V` o `48 V` de `300–500 W`, tipo tornillo helicoidal o centrífuga multietapa). A `30 m TDH`, ese equipo entregará alrededor de **`800 a 1.400 litros/hora`**.
+
+### Paso 3: dimensiona los paneles FV (sin baterías)
+
+1. Verifica tu demanda diaria en la quinta (ejemplo: `2.500 L/día` para casa + huerto).
+2. En el Llano boliviano cuentas con **`4,5 a 5,0` <Term id="hsp-horas-sol-pico">Horas Sol Pico (HSP)</Term>** promedio (y `~3,5 HSP` en peores días con humo/nubes). Con una bomba que entrega `1.000 L/h` a tu `TDH`, en apenas `3 horas` de buen sol ya llenaste los `3.000 L`.
+3. **Potencia de paneles (`Wp`):** multiplica la potencia nominal de la bomba por **`1,30 a 1,40`** para compensar el <Term id="derating-termico">derating térmico</Term> del calor tropical (`38 °C`) y lograr que la bomba arranque temprano en la mañana:
+   - Ejemplo: bomba de `300 W` (`24 V DC`) × `1,35 = 405 Wp` → **`1 panel de 450–550 Wp`** (siempre confirmando que el voltaje `Voc` del panel en frío esté por debajo del límite `Voc máx.` del controlador MPPT de la bomba).
+4. **Orientación y cableado:** inclina el panel `15°–20°` hacia el **Norte**, instala breaker DC + protector <Term id="spd">SPD</Term> conectado a <Term id="puesta-a-tierra">puesta a tierra</Term> contra rayos de tormentas tropicales, y usa el <Term id="calibre-cable-awg">calibre de cable</Term> sumergible adecuado para que la caída de tensión bajo el pozo no supere el `3%`.
+
+---
+
+## 5. Protecciones físicas obligatorias y precios referenciales en Bolivia (Dic 2026)
+
+### 4 detalles mecánicos que salvan tu inversión en el campo
+
+- **Cuerda de seguridad dedicada (nylon trenzado `8–10 mm` o cable inox):** cuelga SIEMPRE el peso de la bomba de una cuerda independiente amarrada al brocal; **jamás cuelgues la bomba del cable eléctrico** ni solo de una manguera floja.
+- **Empalme sumergible impermeable:** toda unión de cable bajo el agua exige manguitos termocontraíbles con adhesivo interno o kit de resina epóxica (nunca cinta aislante común).
+- **Válvula de retención (*check valve*):** instalada a la salida de la bomba (si no la trae integrada) para evitar que toda la columna de agua regrese golpeando el rotor cuando pasa una nube.
+- **Respaldo de emergencia:** si tu pozo es excavado o somero, conserva una bomba manual de palanca o cuerda con balde limpio como plan B por si un rayo daña el controlador electrónico.
+
+### Tabla orientativa de inversión en Bolivia (Referencia Diciembre 2026)
+
+*Los precios en bolivianos varían según ciudad y tipo de cambio efectivo de importación; usa los rangos en USD como referencia estable para cotizar en Santa Cruz, Trinidad o Cobija.*
+
+| Componente | Especificación típica Escala B | Rango orientativo (USD) | Notas de compra en Bolivia |
+| :--- | :--- | :---: | :--- |
+| **Kit Bomba Sumergible Solar DC `24 V`** | 250–370 W + controlador MPPT (`TDH` hasta 35–40 m) | 180–280 USD | Ideal para quintas pequeñas (`1.500–4.000 L/día`); incluye sensores de nivel. |
+| **Kit Bomba Sumergible Solar DC `48 V`** | 500–750 W + controlador MPPT (`TDH` hasta 55–80 m) | 290–460 USD | Pozos más profundos o fincas con huerto/ganado (`4.000–10.000 L/día`). |
+| **Paneles solares monocristalinos** | 1 a 2 paneles de `450–550 Wp` | 130–280 USD | Revisar compatibilidad de voltaje `Voc` con el controlador de la bomba. |
+| **Tanque elevado polietileno tricapa** | 1.500 a 2.500 L opaco + flotador eléctrico | 190–360 USD | Sumar estructura metálica o de madera dura (`3–5 m` de altura) bien arriostrada. |
+| **Tubería `HDPE 1"` + protecciones DC** | 50 m HDPE + cable sumergible + breaker DC + SPD + jabalina | 140–240 USD | Indispensable SPD + jabalina de cobre por tormentas eléctricas del Llano. |
+
+> **Siguiente paso del Curso 03:** Ya sea que tu agua venga del techo (Lección 02) o de un pozo/arroyo (Lección 03), el `5–10%` destinado a beber y cocinar necesita claridad y remoción microbiana sin depender de electricidad. Avanza a la **[Lección 04: Tren de Filtración por Gravedad (BioSand, Cerámico y Carbón Activado)](/offgrid-home-lab/courses/water-offgrid/04-tren-filtracion-biosand-ceramico-carbon/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'bombeo-solar-dc',
+		'altura-dinamica-total-tdh',
+		'lifepo4',
+		'mppt',
+		'hsp-horas-sol-pico',
+		'derating-termico',
+		'calibre-cable-awg',
+		'spd',
+		'puesta-a-tierra',
+		'turbidez-ntu',
+		'filtro-biosand',
+		'filtro-ceramico-carbon',
+	]}
+/>

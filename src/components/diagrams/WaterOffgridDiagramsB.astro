@@ -1,0 +1,541 @@
+---
+interface Props {
+	diagram: 'multi-barrier-train' | 'biosand-layers' | 'diy-first-flush-pvc' | 'diy-two-bucket-ceramic';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'multi-barrier-train' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 400" role="img" aria-labelledby="svg-mbt-title">
+				<title id="svg-mbt-title">
+					Tren de Barreras Múltiples para potabilización de agua off-grid en 4 etapas obligatorias
+				</title>
+				<defs>
+					<marker id="w-arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="400" rx="12" fill="#f8fafc" />
+				<text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Principio de Barreras Múltiples — Tren de Potabilización en 4 Etapas
+				</text>
+				<text x="380" y="43" text-anchor="middle" font-size="10.4" fill="#475569">
+					Ningún filtro casero elimina el 100% de todo por sí solo: encadenar barreras protege contra barro, parásitos, bacterias y virus
+				</text>
+
+				<!-- ETAPA 1: PRE-CLARIFICACIÓN -->
+				<rect x="16" y="64" width="166" height="176" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+				<rect x="16" y="64" width="166" height="30" rx="8" fill="#d97706" />
+				<text x="99" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ETAPA 1 · ACLARAR</text>
+				<text x="99" y="111" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">Sedimentación + Tela</text>
+				<text x="99" y="128" text-anchor="middle" font-size="8.7" fill="#334155">• Reposo 12–24 h</text>
+				<text x="99" y="143" text-anchor="middle" font-size="8.7" fill="#334155">• Tela algodón ×4 capas</text>
+				<text x="99" y="158" text-anchor="middle" font-size="8.7" fill="#334155">• Moringa / alumbre</text>
+				<text x="99" y="172" text-anchor="middle" font-size="8.2" fill="#78350f">(si barro &gt; 30 NTU)</text>
+				<rect x="26" y="184" width="146" height="46" rx="5" fill="#ffffff" stroke="#f59e0b" stroke-width="1.1" />
+				<text x="99" y="199" text-anchor="middle" font-size="8.4" font-weight="700" fill="#92400e">QUÉ BLOQUEA:</text>
+				<text x="99" y="213" text-anchor="middle" font-size="8.3" fill="#0f172a">Arena, barro, hojas,</text>
+				<text x="99" y="225" text-anchor="middle" font-size="8.3" fill="#0f172a">larvas y turbidez gruesa</text>
+
+				<line x1="182" y1="152" x2="202" y2="152" stroke="#0284c7" stroke-width="2.4" marker-end="url(#w-arr-blue)" />
+
+				<!-- ETAPA 2: FILTRACIÓN -->
+				<rect x="204" y="64" width="166" height="176" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+				<rect x="204" y="64" width="166" height="30" rx="8" fill="#0284c7" />
+				<text x="287" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ETAPA 2 · FILTRAR</text>
+				<text x="287" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#0c4a6e">BioSand o Cerámica</text>
+				<text x="287" y="128" text-anchor="middle" font-size="8.7" fill="#334155">• BioSand (capa viva)</text>
+				<text x="287" y="143" text-anchor="middle" font-size="8.7" fill="#334155">• Vela cerámica 0,2–0,5 µm</text>
+				<text x="287" y="158" text-anchor="middle" font-size="8.7" fill="#334155">• + Carbón activado</text>
+				<text x="287" y="172" text-anchor="middle" font-size="8.2" fill="#0369a1">(deja agua &lt; 5 NTU)</text>
+				<rect x="214" y="184" width="146" height="46" rx="5" fill="#ffffff" stroke="#38bdf8" stroke-width="1.1" />
+				<text x="287" y="199" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0c4a6e">QUÉ BLOQUEA:</text>
+				<text x="287" y="213" text-anchor="middle" font-size="8.3" fill="#0f172a">99% Protozoos/Giardia,</text>
+				<text x="287" y="225" text-anchor="middle" font-size="8.3" fill="#0f172a">95–99% Bacterias + olor</text>
+
+				<line x1="370" y1="152" x2="390" y2="152" stroke="#0284c7" stroke-width="2.4" marker-end="url(#w-arr-blue)" />
+
+				<!-- ETAPA 3: DESINFECCIÓN -->
+				<rect x="392" y="64" width="166" height="176" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+				<rect x="392" y="64" width="166" height="30" rx="8" fill="#dc2626" />
+				<text x="475" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ETAPA 3 · DESINFECTAR</text>
+				<text x="475" y="111" text-anchor="middle" font-size="9.8" font-weight="700" fill="#991b1b">Hervido / WAPI / SODIS / Cl</text>
+				<text x="475" y="128" text-anchor="middle" font-size="8.7" fill="#334155">• Hervido franco 1 min</text>
+				<text x="475" y="143" text-anchor="middle" font-size="8.7" fill="#334155">• Solar 65 °C + WAPI</text>
+				<text x="475" y="158" text-anchor="middle" font-size="8.7" fill="#334155">• SODIS PET 6 h / 48 h</text>
+				<text x="475" y="172" text-anchor="middle" font-size="8.7" fill="#334155">• Cloro 2 mg/L (30 min)</text>
+				<rect x="402" y="184" width="146" height="46" rx="5" fill="#ffffff" stroke="#f87171" stroke-width="1.1" />
+				<text x="475" y="199" text-anchor="middle" font-size="8.4" font-weight="700" fill="#991b1b">QUÉ INACTIVA:</text>
+				<text x="475" y="213" text-anchor="middle" font-size="8.3" fill="#0f172a">99,99% Virus, bacterias</text>
+				<text x="475" y="225" text-anchor="middle" font-size="8.3" fill="#0f172a">residuales y patógenos</text>
+
+				<line x1="558" y1="152" x2="578" y2="152" stroke="#0284c7" stroke-width="2.4" marker-end="url(#w-arr-blue)" />
+
+				<!-- ETAPA 4: ALMACENAMIENTO SEGURO -->
+				<rect x="580" y="64" width="164" height="176" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+				<rect x="580" y="64" width="164" height="30" rx="8" fill="#15803d" />
+				<text x="662" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">ETAPA 4 · PROTEGER</text>
+				<text x="662" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Recipiente con Grifo</text>
+				<text x="662" y="128" text-anchor="middle" font-size="8.7" fill="#334155">• Tapa cerrada hermética</text>
+				<text x="662" y="143" text-anchor="middle" font-size="8.7" fill="#334155">• Solo servir por grifo</text>
+				<text x="662" y="158" text-anchor="middle" font-size="8.7" fill="#334155">• Sombra / plástico HDPE</text>
+				<text x="662" y="172" text-anchor="middle" font-size="8.2" fill="#166534">(NUNCA meter tazas)</text>
+				<rect x="590" y="184" width="144" height="46" rx="5" fill="#ffffff" stroke="#4ade80" stroke-width="1.1" />
+				<text x="662" y="199" text-anchor="middle" font-size="8.4" font-weight="700" fill="#14532d">QUÉ EVITA:</text>
+				<text x="662" y="213" text-anchor="middle" font-size="8.3" fill="#0f172a">Recontaminación manual,</text>
+				<text x="662" y="225" text-anchor="middle" font-size="8.3" fill="#0f172a">algas y mosquitos Aedes</text>
+
+				<!-- MATRIZ INFERIOR DE PATÓGENOS -->
+				<rect x="16" y="256" width="728" height="128" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="32" y="276" font-size="10.6" font-weight="700" fill="#0f172a">
+					Mapa rápido de protección acumulada (por qué NUNCA saltarse la Etapa 2 ni la Etapa 3):
+				</text>
+
+				<!-- Filas de barras de protección -->
+				<text x="32" y="298" font-size="9" font-weight="700" fill="#334155">Sedimentos / Turbidez</text>
+				<rect x="178" y="286" width="132" height="15" rx="3" fill="#f59e0b" />
+				<text x="244" y="297" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Etapa 1 (70–85%)</text>
+				<rect x="314" y="286" width="150" height="15" rx="3" fill="#0284c7" />
+				<text x="389" y="297" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Etapa 2 (&gt; 99%)</text>
+
+				<text x="32" y="320" font-size="9" font-weight="700" fill="#334155">Protozoos (Giardia/Amebas)</text>
+				<rect x="178" y="308" width="44" height="15" rx="3" fill="#fde68a" />
+				<rect x="226" y="308" width="238" height="15" rx="3" fill="#0284c7" />
+				<text x="345" y="319" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Etapa 2 Cerámica/BioSand (&gt; 99% — resistentes al cloro)</text>
+				<rect x="468" y="308" width="150" height="15" rx="3" fill="#dc2626" />
+				<text x="543" y="319" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Hervido / WAPI (100%)</text>
+
+				<text x="32" y="342" font-size="9" font-weight="700" fill="#334155">Bacterias (E. coli / Cólera)</text>
+				<rect x="226" y="330" width="238" height="15" rx="3" fill="#0284c7" />
+				<text x="345" y="341" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Etapa 2 (95–99%)</text>
+				<rect x="468" y="330" width="256" height="15" rx="3" fill="#dc2626" />
+				<text x="596" y="341" text-anchor="middle" font-size="8" font-weight="700" fill="#ffffff">Etapa 3: Hervido / WAPI / SODIS / Cloro (99,99%)</text>
+
+				<text x="32" y="364" font-size="9" font-weight="700" fill="#991b1b">Virus (Rotavirus / Hep. A)</text>
+				<rect x="226" y="352" width="110" height="15" rx="3" fill="#e2e8f0" />
+				<text x="281" y="363" text-anchor="middle" font-size="7.8" fill="#475569">Filtro: parcial (pasan)</text>
+				<rect x="340" y="352" width="384" height="15" rx="3" fill="#b91c1c" />
+				<text x="532" y="363" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">SOLO la Etapa 3 (Hervido / 65 °C / SODIS / Cloro) garantiza 99,99%</text>
+			</svg>
+			<figcaption>
+				<strong>Tren de Barreras Múltiples:</strong> el barro bloquea el cloro y la luz UV (por eso primero se aclara y filtra); los filtros caseros retienen quistes de <em>Giardia</em> resistentes al cloro, y la desinfección final destruye virus diminutos que atraviesan la arena o cerámica.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'biosand-layers' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-bs-title">
+				<title id="svg-bs-title">
+					Corte transversal acotado de un Filtro BioSand mostrando placa difusora, 5 cm de agua permanente, capa biológica schmutzdecke y capas graduadas de arena y grava
+				</title>
+				<defs>
+					<marker id="bs-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Filtro BioSand — Corte Transversal Acotado (Capas Graduadas y Nivel de Agua)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.3" fill="#475569">
+					El tubo de salida en "U" mantiene automáticamente 5 cm de agua sobre la arena para que la capa biológica viva nunca se seque
+				</text>
+
+				<!-- ENTRADA DE AGUA ARRIBA -->
+				<text x="275" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Entrada agua pre-aclarada (10–20 L por tanda)</text>
+				<line x1="275" y1="70" x2="275" y2="95" stroke="#0284c7" stroke-width="2.6" marker-end="url(#bs-arr)" />
+
+				<!-- CUERPO DEL FILTRO (CONCRETO O TURRIL HDPE 60-120 L) -->
+				<rect x="160" y="88" width="230" height="322" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="2.4" />
+				<!-- Interior hueco -->
+				<rect x="174" y="96" width="202" height="302" fill="#ffffff" stroke="#64748b" stroke-width="1.2" />
+
+				<!-- TAPA SUPERIOR -->
+				<rect x="154" y="80" width="242" height="10" rx="3" fill="#475569" />
+
+				<!-- PLACA DIFUSORA PERFORADA -->
+				<rect x="178" y="106" width="194" height="12" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.2" />
+				<circle cx="204" cy="112" r="2.2" fill="#ffffff" />
+				<circle cx="228" cy="112" r="2.2" fill="#ffffff" />
+				<circle cx="252" cy="112" r="2.2" fill="#ffffff" />
+				<circle cx="276" cy="112" r="2.2" fill="#ffffff" />
+				<circle cx="300" cy="112" r="2.2" fill="#ffffff" />
+				<circle cx="324" cy="112" r="2.2" fill="#ffffff" />
+				<circle cx="348" cy="112" r="2.2" fill="#ffffff" />
+
+				<!-- ZONA DE CARGA TEMPORAL (espacio libre) -->
+				<rect x="175" y="118" width="200" height="30" fill="#f0f9ff" />
+				<text x="275" y="137" text-anchor="middle" font-size="8.5" fill="#0369a1">Cámara de llenado (suaviza el chorro)</text>
+
+				<!-- NIVEL ESTÁTICO DE AGUA (5 cm permanentes) -->
+				<rect x="175" y="148" width="200" height="28" fill="#bae6fd" stroke="#0284c7" stroke-width="1" />
+				<line x1="175" y1="148" x2="375" y2="148" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 3" />
+				<text x="275" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="#0c4a6e">Agua estancada permanente: 5 cm</text>
+
+				<!-- CAPA BIOLÓGICA SCHMUTZDECKE (2 cm) -->
+				<rect x="175" y="176" width="200" height="16" fill="#86efac" stroke="#15803d" stroke-width="1.2" />
+				<text x="275" y="187" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14532d">Capa biológica "Schmutzdecke" (2 cm)</text>
+
+				<!-- ARENA FINA FILTRANTE (50 cm) -->
+				<rect x="175" y="192" width="200" height="136" fill="#fde68a" stroke="#d97706" stroke-width="1.2" />
+				<text x="275" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Arena Fina Filtrante</text>
+				<text x="275" y="263" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">50 cm de espesor</text>
+				<text x="275" y="280" text-anchor="middle" font-size="8.5" fill="#78350f">Grano 0,15 – 0,7 mm (tamizada y lavada)</text>
+				<text x="275" y="295" text-anchor="middle" font-size="8.2" fill="#78350f">Río / construcción sin arcilla ni cal</text>
+
+				<!-- GRAVA FINA DE SEPARACIÓN (5 cm) -->
+				<rect x="175" y="328" width="200" height="32" fill="#cbd5e1" stroke="#475569" stroke-width="1.1" />
+				<text x="275" y="348" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Grava fina (separación): 5 cm · Ø 1–6 mm</text>
+
+				<!-- GRAVA GRUESA DE DRENAJE (5 cm) -->
+				<rect x="175" y="360" width="200" height="37" fill="#94a3b8" stroke="#334155" stroke-width="1.2" />
+				<text x="262" y="382" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Grava gruesa drenaje: 5 cm · Ø 6–12 mm</text>
+
+				<!-- TUBO DE SALIDA EN "U" (SUBIDA INTERNA/EXTERNA A NIVEL DE 5 CM SOBRE ARENA) -->
+				<!-- Colector en fondo dentro de grava gruesa -->
+				<path d="M235,385 L358,385 L358,150 L438,150 L438,166" fill="none" stroke="#0284c7" stroke-width="8" stroke-linejoin="round" />
+				<path d="M235,385 L358,385 L358,150 L438,150 L438,166" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linejoin="round" />
+				<!-- Ranuras del tubo en el fondo -->
+				<line x1="246" y1="381" x2="246" y2="389" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="262" y1="381" x2="262" y2="389" stroke="#0f172a" stroke-width="1.5" />
+				<line x1="278" y1="381" x2="278" y2="389" stroke="#0f172a" stroke-width="1.5" />
+
+				<!-- Gota y Recipiente Seguro receptor -->
+				<line x1="438" y1="170" x2="438" y2="215" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#bs-arr)" />
+				<rect x="404" y="220" width="96" height="86" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+				<text x="452" y="242" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Balde Seguro</text>
+				<text x="452" y="257" text-anchor="middle" font-size="8.6" fill="#166534">Agua filtrada</text>
+				<text x="452" y="272" text-anchor="middle" font-size="8.3" fill="#334155">0,4 – 0,6 L/min</text>
+				<text x="452" y="290" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">→ Desinfectar</text>
+
+				<!-- COTA NIVEL EXACTA -->
+				<line x1="375" y1="148" x2="446" y2="148" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3 2" />
+				<rect x="454" y="128" width="290" height="44" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
+				<text x="466" y="146" font-size="9.2" font-weight="700" fill="#0c4a6e">Nivel exacto del pico de salida = 5 cm sobre arena</text>
+				<text x="466" y="162" font-size="8.4" fill="#334155">Por vasos comunicantes, el agua deja de salir justo a los 5 cm.</text>
+
+				<!-- NOTAS EXPLICATIVAS IZQUIERDA -->
+				<rect x="14" y="102" width="134" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+				<text x="22" y="119" font-size="8.8" font-weight="700" fill="#0f172a">Placa Difusora</text>
+				<text x="22" y="134" font-size="8.2" fill="#334155">Obligatoria: evita que</text>
+				<text x="22" y="147" font-size="8.2" fill="#334155">el chorro haga huecos</text>
+				<text x="22" y="160" font-size="8.2" fill="#334155">y rompa la capa viva.</text>
+
+				<rect x="14" y="186" width="134" height="86" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.1" />
+				<text x="22" y="203" font-size="8.8" font-weight="700" fill="#14532d">Maduración (2–3 sem)</text>
+				<text x="22" y="218" font-size="8.2" fill="#334155">• Usar 1–2 veces/día</text>
+				<text x="22" y="231" font-size="8.2" fill="#334155">• Jamás echar cloro</text>
+				<text x="22" y="244" font-size="8.2" fill="#334155">  dentro del filtro</text>
+				<text x="22" y="257" font-size="8.2" fill="#166534">• Clorar solo DESPUÉS</text>
+
+				<rect x="14" y="286" width="134" height="110" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.1" />
+				<text x="22" y="303" font-size="8.8" font-weight="700" fill="#92400e">Alturas Totales</text>
+				<text x="22" y="320" font-size="8.3" fill="#334155">• Agua fija: 5 cm</text>
+				<text x="22" y="335" font-size="8.3" fill="#334155">• Arena fina: 50 cm</text>
+				<text x="22" y="350" font-size="8.3" fill="#334155">• Grava fina: 5 cm</text>
+				<text x="22" y="365" font-size="8.3" fill="#334155">• Grava gruesa: 5 cm</text>
+				<text x="22" y="383" font-size="8.4" font-weight="700" fill="#0f172a">Total lecho: 60 cm</text>
+
+				<!-- REGLA DE ORO DERECHA INFERIOR -->
+				<rect x="514" y="220" width="230" height="176" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="526" y="240" font-size="9.6" font-weight="700" fill="#0f172a">Reglas clave de operación</text>
+				<text x="526" y="259" font-size="8.4" fill="#334155">1. Si baja de 5 cm la capa viva muere</text>
+				<text x="526" y="272" font-size="8.4" fill="#334155">   por sequía; si supera 7 cm le falta</text>
+				<text x="526" y="285" font-size="8.4" fill="#334155">   oxígeno y se asfixia.</text>
+				<text x="526" y="304" font-size="8.4" fill="#334155">2. Mantenimiento cuando frena el</text>
+				<text x="526" y="317" font-size="8.4" fill="#334155">   flujo: método "remolino suave"</text>
+				<text x="526" y="330" font-size="8.4" fill="#334155">   (swirl &amp; dump) con la mano en los</text>
+				<text x="526" y="343" font-size="8.4" fill="#334155">   primeros 1–2 cm de arena.</text>
+				<text x="526" y="362" font-size="8.4" font-weight="700" fill="#b91c1c">3. NUNCA moverlo una vez cargado</text>
+				<text x="526" y="376" font-size="8.4" fill="#334155">   (pesa 80–120 kg; ideal Escala B).</text>
+			</svg>
+			<figcaption>
+				<strong>Anatomía del Filtro BioSand:</strong> el secreto del rendimiento está en la <em>altura fija de 5 cm de agua</em> controlada por el tubo en U, que oxigena y mantiene viva la biopelícula superior (<em>schmutzdecke</em>) durante años sin repuestos caros.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'diy-first-flush-pvc' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-ff-title">
+				<title id="svg-ff-title">
+					Plano acotado del Desviador de Primeras Lluvias First-Flush en PVC de 4 pulgadas con pelota flotante y purga lenta
+				</title>
+				<defs>
+					<marker id="ff-arr-dirty" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#b45309" />
+					</marker>
+					<marker id="ff-arr-clean" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY — Desviador de Primeras Lluvias (First-Flush) en PVC 4"
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					1 metro de tubo PVC 4" (Ø int. ~102 mm) almacena ~8,1 litros de agua sucia · Costo Bolivia &lt; 180 Bs
+				</text>
+
+				<!-- CANALETA Y MALLA DE HOJAS ARRIBA -->
+				<rect x="110" y="58" width="160" height="24" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.6" />
+				<text x="190" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Canaleta de techo + Malla hojas</text>
+
+				<!-- Bajada vertical hacia Te 4" -->
+				<rect x="172" y="82" width="36" height="46" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" />
+				<line x1="190" y1="86" x2="190" y2="118" stroke="#b45309" stroke-width="2.4" marker-end="url(#ff-arr-dirty)" />
+
+				<!-- TE SANITARIA / PRESIÓN 4" -->
+				<path d="M168,128 L212,128 L212,140 L264,140 L264,178 L212,178 L212,190 L168,190 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+				<text x="190" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Te 4"</text>
+
+				<!-- SALIDA LIMPIA HACIA CISTERNA (DERECHA) -->
+				<rect x="264" y="144" width="166" height="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+				<line x1="278" y1="159" x2="414" y2="159" stroke="#0284c7" stroke-width="2.6" marker-end="url(#ff-arr-clean)" />
+				<text x="346" y="136" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0369a1">Paso 2: Agua limpia hacia Cisterna</text>
+
+				<!-- CISTERNA CERRADA DERECHA -->
+				<rect x="434" y="106" width="142" height="106" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+				<text x="505" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Cisterna Cerrada</text>
+				<text x="505" y="149" text-anchor="middle" font-size="8.8" fill="#1e40af">Opaca (sin algas)</text>
+				<text x="505" y="165" text-anchor="middle" font-size="8.6" fill="#334155">Malla anti-mosquitos</text>
+				<text x="505" y="181" text-anchor="middle" font-size="8.6" fill="#334155">en rebalse y respiradero</text>
+				<text x="505" y="198" text-anchor="middle" font-size="8.5" font-weight="700" fill="#15803d">Libre de ceniza/polvo</text>
+
+				<!-- ASIENTO REDUCTOR + PELOTA FLOTANTE -->
+				<rect x="170" y="190" width="40" height="22" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6" />
+				<text x="158" y="204" text-anchor="end" font-size="8.6" font-weight="700" fill="#0f172a">Asiento cónico /</text>
+				<text x="158" y="216" text-anchor="end" font-size="8.4" fill="#475569">bushing 4"→3"</text>
+
+				<!-- CÁMARA VERTICAL DE DESCARTE PVC 4" -->
+				<rect x="166" y="212" width="48" height="164" fill="#fef3c7" stroke="#1e293b" stroke-width="2" />
+				<!-- Pelota flotante subiendo hasta sellar el asiento -->
+				<circle cx="190" cy="226" r="14" fill="#f97316" stroke="#9a3412" stroke-width="1.8" />
+				<text x="190" y="230" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">BOLA</text>
+
+				<!-- Agua sucia atrapada dentro del tubo vertical -->
+				<rect x="168" y="242" width="44" height="132" fill="#d97706" fill-opacity="0.35" />
+				<text x="190" y="294" text-anchor="middle" font-size="8.6" font-weight="700" fill="#78350f">Agua sucia</text>
+				<text x="190" y="308" text-anchor="middle" font-size="8" fill="#78350f">polvo, hojas,</text>
+				<text x="190" y="320" text-anchor="middle" font-size="8" fill="#78350f">ceniza chaqueo</text>
+				<text x="190" y="332" text-anchor="middle" font-size="8" fill="#78350f">y aves</text>
+
+				<!-- Abrazaderas a la pared -->
+				<rect x="158" y="254" width="64" height="7" rx="2" fill="#475569" />
+				<rect x="158" y="336" width="64" height="7" rx="2" fill="#475569" />
+
+				<!-- TAPÓN ROSCADO INFERIOR DE PURGA + MICRO-ORIFICIO -->
+				<rect x="164" y="376" width="52" height="22" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+				<text x="190" y="391" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffffff">Tapón roscado</text>
+				<!-- Goteo lento de vaciado -->
+				<circle cx="190" cy="404" r="2.2" fill="#0284c7" />
+				<circle cx="190" cy="412" r="2.2" fill="#0284c7" />
+				<circle cx="190" cy="420" r="2.2" fill="#0284c7" />
+				<text x="226" y="390" font-size="8.8" font-weight="700" fill="#0f172a">Tapón de registro 4" + llave o micro-goteo</text>
+				<text x="226" y="405" font-size="8.3" fill="#334155">• Orificio 1–1,5 mm (o llave semiabierta): vacía lento</text>
+				<text x="226" y="419" font-size="8.3" fill="#334155">  en 12–24 h y reinicia el tubo para la próxima lluvia.</text>
+
+				<!-- COTA DE ALTURA DEL TUBO -->
+				<line x1="126" y1="212" x2="126" y2="376" stroke="#334155" stroke-width="1.4" />
+				<line x1="120" y1="212" x2="132" y2="212" stroke="#334155" stroke-width="1.4" />
+				<line x1="120" y1="376" x2="132" y2="376" stroke="#334155" stroke-width="1.4" />
+				<text x="116" y="286" text-anchor="end" font-size="9.5" font-weight="700" fill="#0f172a">Largo L</text>
+				<text x="116" y="300" text-anchor="end" font-size="8.4" fill="#475569">1,5 – 3,0 m</text>
+				<text x="116" y="313" text-anchor="end" font-size="8.2" fill="#b45309">(~8,1 L por m)</text>
+
+				<!-- CAJA EXPLICATIVA DERECHA: FUNCIONAMIENTO Y TABLA RÁPIDA -->
+				<rect x="246" y="226" width="498" height="146" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="260" y="246" font-size="10.2" font-weight="700" fill="#0f172a">Cómo trabaja automáticamente (0 electricidad, 0 sensores):</text>
+				<text x="260" y="265" font-size="8.8" fill="#334155">1. Al empezar a llover, el agua sucia cae por gravedad directo al tubo vertical 4".</text>
+				<text x="260" y="281" font-size="8.8" fill="#334155">2. A medida que se llena, la pelota flotante (Ø 75–85 mm) sube flotando con el agua.</text>
+				<text x="260" y="297" font-size="8.8" fill="#334155">3. Al llenarse, la pelota tapa el asiento reductor: el agua limpia restante fluye a la cisterna.</text>
+				<text x="260" y="313" font-size="8.8" fill="#334155">4. Tras la lluvia, el micro-orificio inferior gotea y vacía el tubo para quedar listo de nuevo.</text>
+				<rect x="260" y="324" width="470" height="36" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+				<text x="270" y="339" font-size="8.6" font-weight="700" fill="#92400e">Regla Llano boliviano (viento + ceniza de chaqueo):</text>
+				<text x="270" y="353" font-size="8.4" fill="#78350f">Descarta 1 L/m² de techo (mínimo) o 2 L/m² tras chaqueo · Ej.: techo 40 m² → 40 L → ~5 m (2 tubos 4" de 2,5 m en paralelo).</text>
+
+				<!-- NOTA SUPERIOR DERECHA -->
+				<rect x="590" y="106" width="154" height="106" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.3" />
+				<text x="667" y="125" text-anchor="middle" font-size="9.4" font-weight="700" fill="#92400e">Purga de lodo</text>
+				<text x="600" y="143" font-size="8.3" fill="#334155">• Abrir el tapón roscado</text>
+				<text x="600" y="157" font-size="8.3" fill="#334155">  cada 2–4 semanas en</text>
+				<text x="600" y="171" font-size="8.3" fill="#334155">  época de lluvia.</text>
+				<text x="600" y="189" font-size="8.3" font-weight="700" fill="#b91c1c">• Obligatorio purgar tras</text>
+				<text x="600" y="202" font-size="8.3" font-weight="700" fill="#b91c1c">  primera lluvia post-chaqueo.</text>
+			</svg>
+			<figcaption>
+				<strong>Desviador First-Flush DIY en PVC 4":</strong> intercepta automáticamente el primer lavado del techo donde se concentra &gt; 80% de la ceniza, polvo y heces de aves, manteniendo tu cisterna limpia todo el año.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'diy-two-bucket-ceramic' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 445" role="img" aria-labelledby="svg-tbc-title">
+				<title id="svg-tbc-title">
+					Plano acotado del Filtro Cerámico y Carbón Activado por gravedad de 2 baldes HDPE alimenticios de 20 litros
+				</title>
+				<defs>
+					<marker id="tb-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="445" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY — Filtro por Gravedad de 2 Baldes (Cerámica + Carbón Activado)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Escala A (Hogar Urbano / Departamento) · 20–40 L/día · 0 electricidad · Costo Bolivia &lt; 220 Bs
+				</text>
+
+				<!-- BALDE SUPERIOR (20 L HDPE #2) -->
+				<!-- Tapa superior -->
+				<rect x="218" y="64" width="214" height="12" rx="4" fill="#334155" />
+				<text x="325" y="58" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">Tapa ajustada (bloquea polvo e insectos)</text>
+
+				<!-- Cuerpo balde superior -->
+				<path d="M226,76 L424,76 L412,216 L238,216 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" />
+				<!-- Nivel agua cruda/pre-aclarada -->
+				<path d="M229,102 L421,102 L412,216 L238,216 Z" fill="#bae6fd" fill-opacity="0.7" />
+				<text x="325" y="96" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0c4a6e">BALDE SUPERIOR (20 L · HDPE #2 / PP #5)</text>
+
+				<!-- DOS VELAS CERÁMICAS CON CARBÓN ACTIVADO -->
+				<!-- Vela 1 -->
+				<rect x="274" y="120" width="26" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+				<rect x="281" y="132" width="12" height="62" rx="5" fill="#334155" />
+				<!-- Base + empaque silicona vela 1 -->
+				<rect x="270" y="204" width="34" height="10" rx="2" fill="#0f766e" />
+				<rect x="280" y="214" width="14" height="18" fill="#64748b" />
+				<rect x="274" y="226" width="26" height="7" rx="2" fill="#0f766e" />
+
+				<!-- Vela 2 -->
+				<rect x="350" y="120" width="26" height="84" rx="12" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+				<rect x="357" y="132" width="12" height="62" rx="5" fill="#334155" />
+				<!-- Base + empaque silicona vela 2 -->
+				<rect x="346" y="204" width="34" height="10" rx="2" fill="#0f766e" />
+				<rect x="356" y="214" width="14" height="18" fill="#64748b" />
+				<rect x="350" y="226" width="26" height="7" rx="2" fill="#0f766e" />
+
+				<!-- TAPA INTERMEDIA PERFORADA (SELLA BALDE INFERIOR) -->
+				<rect x="218" y="216" width="214" height="11" rx="3" fill="#475569" />
+
+				<!-- BALDE INFERIOR (20 L HDPE #2 SELLADO) -->
+				<path d="M226,227 L424,227 L412,386 L238,386 Z" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2" />
+				<!-- Agua filtrada limpia dentro -->
+				<path d="M233,286 L417,286 L412,386 L238,386 Z" fill="#bbf7d0" fill-opacity="0.75" />
+
+				<!-- Gotas filtrando por gravedad -->
+				<line x1="287" y1="235" x2="287" y2="278" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#tb-arr)" />
+				<line x1="363" y1="235" x2="363" y2="278" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#tb-arr)" />
+
+				<text x="325" y="318" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">BALDE INFERIOR SELLADO (20 L)</text>
+				<text x="325" y="335" text-anchor="middle" font-size="8.6" fill="#166534">Almacenamiento seguro libre de polvo</text>
+				<text x="325" y="350" text-anchor="middle" font-size="8.4" fill="#334155">1 vela: ~1 L/h · 2 velas: ~2 L/h</text>
+
+				<!-- GRIFO ALIMENTICIO A 3 CM DEL FONDO -->
+				<rect x="412" y="346" width="34" height="14" rx="3" fill="#0f766e" stroke="#115e59" stroke-width="1.4" />
+				<rect x="438" y="356" width="10" height="16" rx="2" fill="#0f766e" />
+				<rect x="424" y="336" width="12" height="10" rx="2" fill="#14b8a6" />
+
+				<!-- Cota 3 cm del fondo -->
+				<line x1="460" y1="353" x2="460" y2="386" stroke="#0f172a" stroke-width="1.3" />
+				<line x1="454" y1="353" x2="466" y2="353" stroke="#0f172a" stroke-width="1.3" />
+				<line x1="454" y1="386" x2="466" y2="386" stroke="#0f172a" stroke-width="1.3" />
+				<text x="472" y="373" font-size="8.8" font-weight="700" fill="#0f172a">3 cm del fondo</text>
+
+				<!-- BASE ELEVADA (MESA / SOPORTE) -->
+				<rect x="200" y="386" width="250" height="14" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="1.4" />
+				<text x="325" y="396" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">Mesa / soporte firme (para meter jarra bajo el grifo)</text>
+
+				<!-- ANOTACIONES IZQUIERDA -->
+				<rect x="14" y="76" width="186" height="92" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="24" y="95" font-size="9.2" font-weight="700" fill="#0c4a6e">Plástico Seguro Obligatorio</text>
+				<text x="24" y="112" font-size="8.3" fill="#334155">• Buscar triángulo HDPE #2 o PP #5</text>
+				<text x="24" y="126" font-size="8.3" fill="#334155">  (baldes de aceite, miel, yogur</text>
+				<text x="24" y="140" font-size="8.3" fill="#334155">  o alimentos nuevos).</text>
+				<text x="24" y="158" font-size="8.3" font-weight="700" fill="#b91c1c">• PROHIBIDO baldes de pintura o</text>
+				<text x="24" y="170" font-size="8.3" font-weight="700" fill="#b91c1c">  agroquímicos/cloro industrial.</text>
+
+				<rect x="14" y="182" width="186" height="104" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2" />
+				<text x="24" y="201" font-size="9.2" font-weight="700" fill="#14532d">Vela Cerámica + Carbón</text>
+				<text x="24" y="218" font-size="8.3" fill="#334155">• Pared blanca: cerámica 0,2–0,5 µm</text>
+				<text x="24" y="232" font-size="8.3" fill="#334155">• Núcleo oscuro: carbón activado</text>
+				<text x="24" y="246" font-size="8.3" fill="#334155">  (quita cloro, olor y sabor)</text>
+				<text x="24" y="262" font-size="8.3" font-weight="700" fill="#0f766e">• Doble empaque silicona</text>
+				<text x="24" y="276" font-size="8.2" fill="#334155">  arriba + abajo (sellado total)</text>
+
+				<rect x="14" y="298" width="186" height="92" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+				<text x="24" y="317" font-size="9.2" font-weight="700" fill="#92400e">Prueba del Colorante</text>
+				<text x="24" y="334" font-size="8.3" fill="#334155">Antes del primer uso, echa 5 gotas</text>
+				<text x="24" y="348" font-size="8.3" fill="#334155">de colorante alimentario arriba:</text>
+				<text x="24" y="362" font-size="8.3" fill="#15803d" font-weight="700">• Sale transparente = sello OK</text>
+				<text x="24" y="376" font-size="8.3" fill="#b91c1c" font-weight="700">• Sale con color = fuga/grieta</text>
+
+				<!-- ANOTACIONES DERECHA -->
+				<rect x="466" y="76" width="278" height="134" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="478" y="95" font-size="9.6" font-weight="700" fill="#0f172a">Detalles críticos de perforación</text>
+				<text x="478" y="112" font-size="8.4" fill="#334155">1. Perforar fondo del balde superior Y tapa del</text>
+				<text x="478" y="125" font-size="8.4" fill="#334155">   balde inferior alineados (Ø 12–13 mm exacto</text>
+				<text x="478" y="138" font-size="8.4" fill="#334155">   según la rosca de la vela cerámica).</text>
+				<text x="478" y="155" font-size="8.4" fill="#334155">2. Apretar la tuerca plástica SOLO con la mano</text>
+				<text x="478" y="168" font-size="8.4" fill="#334155">   (jamás con llave metálica: raja la cerámica).</text>
+				<text x="478" y="185" font-size="8.4" font-weight="700" fill="#0369a1">3. Respiradero Ø 2 mm arriba del balde inferior</text>
+				<text x="478" y="198" font-size="8.3" fill="#0369a1">   con cinta micropore (evita bloqueo por vacío).</text>
+
+				<rect x="466" y="220" width="278" height="122" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+				<text x="478" y="238" font-size="9.4" font-weight="700" fill="#991b1b">Mantenimiento y cambio de velas</text>
+				<text x="478" y="255" font-size="8.4" fill="#334155">• Cuando baje el flujo, cepilla la vela suavemente</text>
+				<text x="478" y="268" font-size="8.4" fill="#334155">  con esponja limpia y agua filtrada.</text>
+				<text x="478" y="285" font-size="8.4" font-weight="700" fill="#b91c1c">• NUNCA usar jabón, detergente ni lavandina</text>
+				<text x="478" y="298" font-size="8.4" fill="#334155">  sobre la vela (tapan poros y dañan el carbón).</text>
+				<text x="478" y="315" font-size="8.4" fill="#334155">• Reemplazar vela cada 6–12 meses (o si se</text>
+				<text x="478" y="328" font-size="8.4" fill="#334155">  cae/raja o su pared se desgasta demasiado).</text>
+
+				<!-- NOTA PIE DE PLANO -->
+				<rect x="14" y="408" width="732" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+				<text x="380" y="426" text-anchor="middle" font-size="9.3" font-weight="600" fill="#0f172a">
+					Regla de Barreras Múltiples: si la fuente es lluvia o arroyo/pozo dudoso, aplica desinfección final (hervido 1 min, WAPI, SODIS o cloro) al agua filtrada.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Filtro Cerámico + Carbón de 2 Baldes (Escala A):</strong> ocupa apenas 35 × 35 cm en cualquier cocina urbana, entrega agua cristalina sin olor y sin electricidad, y permite probar la integridad del sello en 5 minutos con colorante alimentario.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

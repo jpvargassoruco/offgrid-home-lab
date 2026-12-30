@@ -1,0 +1,443 @@
+---
+---
+
+<div class="calc-box water-planner">
+	<h3>Simulador de Balance Hídrico y Cosecha Pluvial — Llano Boliviano (100% Offline)</h3>
+	<p class="calc-intro">
+		Calcula cuánta agua de lluvia puedes cosechar con tu techo en Santa Cruz, Trinidad o Cobija,
+		compara tu mes pico de lluvias frente a la época seca (julio–agosto), dimensiona tu cisterna
+		cerrada y obtén el tamaño exacto de tu desviador <em>First-Flush</em> en tubo PVC 4".
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-water-preset="emergency">
+			Escala A — Emergencia Urbana (4 pers · 25 L/p/d · 50 m²)
+		</button>
+		<button type="button" class="preset-btn" data-water-preset="urban">
+			Escala A — Casa Urbana Integral (4 pers · 60 L/p/d · 100 m²)
+		</button>
+		<button type="button" class="preset-btn" data-water-preset="rural">
+			Escala B — Quinta / Campo con Huerto (4 pers · 100 L/p/d · 140 m²)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Ciudad del Llano boliviano:</span>
+			<select id="wat-city">
+				<option value="scz" selected>Santa Cruz (~1.300 mm/año)</option>
+				<option value="tdd">Trinidad, Beni (~1.900 mm/año)</option>
+				<option value="cij">Cobija, Pando (~1.800 mm/año)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Área proyectada útil de techo (m²):</span>
+			<input type="number" id="wat-area" min="10" max="600" step="5" value="100" />
+		</label>
+		<label class="calc-field">
+			<span>Material de techo (escorrentía):</span>
+			<select id="wat-material">
+				<option value="0.88" selected>Calamina / Metal / Aluzinc (0,88)</option>
+				<option value="0.82">Teja cerámica (0,82)</option>
+				<option value="0.75">Losa plana de hormigón (0,75)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Número de personas en el hogar:</span>
+			<input type="number" id="wat-people" min="1" max="25" step="1" value="4" />
+		</label>
+		<label class="calc-field">
+			<span>Consumo objetivo (L/persona/día):</span>
+			<input type="number" id="wat-lpd" min="15" max="250" step="5" value="60" />
+		</label>
+		<label class="calc-field">
+			<span>Días de reserva época seca (15–90 d):</span>
+			<input type="number" id="wat-days" min="15" max="90" step="5" value="45" />
+		</label>
+	</div>
+
+	<div class="calc-result" aria-live="polite">
+		<div class="calc-metric">
+			<span class="calc-label">Cosecha anual estimada</span>
+			<strong class="calc-value" id="wat-out-annual">114.400 L/año (114,4 m³)</strong>
+			<span class="calc-sub" id="wat-out-annual-sub">Techo 100 m² × 1.300 mm × coef. 0,88</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Mes pico lluvia vs. mes más seco</span>
+			<strong class="calc-value" id="wat-out-season">18.040 L vs. 3.080 L/mes</strong>
+			<span class="calc-sub" id="wat-out-season-sub">Ene (pico) frente a Jul–Ago (seco)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Demanda anual y cobertura pluvial</span>
+			<strong class="calc-value" id="wat-out-demand">87,6 m³/año (131% cubierto)</strong>
+			<span class="calc-sub" id="wat-out-demand-sub">240 L/día total · ~24 L/día beber/cocinar</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Cisterna recomendada (época seca)</span>
+			<strong class="calc-value" id="wat-out-cistern">10,8 m³ (10.800 L)</strong>
+			<span class="calc-sub" id="wat-out-cistern-sub">Reserva completa para 45 días secos</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Desviador First-Flush (1,5 L/m²)</span>
+			<strong class="calc-value" id="wat-out-ff">150 L por lluvia</strong>
+			<span class="calc-sub" id="wat-out-ff-sub">~18,5 m de PVC 4" (o 1 turril de 200 L)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Autonomía seca / Fuente secundaria</span>
+			<strong class="calc-value" id="wat-out-status">Viable con cisterna adecuada</strong>
+			<span class="calc-sub" id="wat-out-status-sub">Apto Escala A / B con reserva opaca</span>
+		</div>
+	</div>
+
+	<p class="calc-advice" id="wat-verdict" aria-live="polite"></p>
+	<p class="calc-footnote">
+		*Cálculo de tubo PVC 4" (diámetro interno ~101,6 mm ≈ 8,1 L por metro lineal). Si el desviador supera 40–50 L,
+		resulta más económico y compacto usar un bidón/turril vertical de 100–200 L con bola flotante o repartir dos bajantes.
+		Recuerda que solo el 5–10% del consumo total necesita filtración y desinfección potable.
+	</p>
+</div>
+
+<script>
+	interface CityRainData {
+		name: string;
+		annualMm: number;
+		peakMm: number;
+		dryMm: number;
+		peakLabel: string;
+		dryLabel: string;
+	}
+
+	const cityRain: Record<string, CityRainData> = {
+		scz: {
+			name: 'Santa Cruz',
+			annualMm: 1300,
+			peakMm: 205,
+			dryMm: 35,
+			peakLabel: 'Ene',
+			dryLabel: 'Jul–Ago',
+		},
+		tdd: {
+			name: 'Trinidad (Beni)',
+			annualMm: 1900,
+			peakMm: 295,
+			dryMm: 45,
+			peakLabel: 'Ene',
+			dryLabel: 'Jul–Ago',
+		},
+		cij: {
+			name: 'Cobija (Pando)',
+			annualMm: 1800,
+			peakMm: 270,
+			dryMm: 38,
+			peakLabel: 'Ene–Feb',
+			dryLabel: 'Jul',
+		},
+	};
+
+	function fmtInt(n: number): string {
+		return Math.round(n).toLocaleString('es-BO');
+	}
+
+	function fmtDec(n: number, decimals = 1): string {
+		return n.toLocaleString('es-BO', {
+			minimumFractionDigits: decimals,
+			maximumFractionDigits: decimals,
+		});
+	}
+
+	function updateWaterCalculator() {
+		const citySelect = document.getElementById('wat-city') as HTMLSelectElement | null;
+		const areaInput = document.getElementById('wat-area') as HTMLInputElement | null;
+		const matSelect = document.getElementById('wat-material') as HTMLSelectElement | null;
+		const peopleInput = document.getElementById('wat-people') as HTMLInputElement | null;
+		const lpdInput = document.getElementById('wat-lpd') as HTMLInputElement | null;
+		const daysInput = document.getElementById('wat-days') as HTMLInputElement | null;
+
+		const cityKey = citySelect?.value || 'scz';
+		const city = cityRain[cityKey] || cityRain.scz;
+
+		const area = Math.min(600, Math.max(10, parseFloat(areaInput?.value || '100') || 100));
+		const coef = Math.min(0.95, Math.max(0.5, parseFloat(matSelect?.value || '0.88') || 0.88));
+		const people = Math.min(25, Math.max(1, parseInt(peopleInput?.value || '4', 10) || 4));
+		const lpd = Math.min(250, Math.max(15, parseFloat(lpdInput?.value || '60') || 60));
+		const dryDays = Math.min(90, Math.max(15, parseInt(daysInput?.value || '45', 10) || 45));
+
+		// 1. Cosecha anual y mensual (1 mm en 1 m² = 1 L)
+		const annualLiters = area * city.annualMm * coef;
+		const annualM3 = annualLiters / 1000;
+		const peakMonthLiters = area * city.peakMm * coef;
+		const dryMonthLiters = area * city.dryMm * coef;
+
+		// 2. Demanda diaria, mensual y anual
+		const dailyDemandL = people * lpd;
+		const dryMonthDemandL = dailyDemandL * 30;
+		const potableDailyL = Math.max(people * 5, Math.round(dailyDemandL * 0.1));
+		const annualDemandL = dailyDemandL * 365;
+		const annualDemandM3 = annualDemandL / 1000;
+		const coveragePct = Math.round((annualLiters / annualDemandL) * 100);
+
+		// 3. Cisterna recomendada para reserva seca (descontando lluvia conservadora del mes seco proporcional a los días, con piso mínimo de 65% de la demanda seca)
+		const grossDryL = dailyDemandL * dryDays;
+		const dryRainCreditL = (dryMonthLiters / 30) * dryDays * 0.6;
+		const netCisternL = Math.max(Math.round(grossDryL * 0.65), Math.round(grossDryL - dryRainCreditL));
+		// Redondear a múltiplos prácticos de 500 L (0,5 m³)
+		const recCisternL = Math.max(1000, Math.ceil(netCisternL / 500) * 500);
+		const recCisternM3 = recCisternL / 1000;
+		const potableDryReserveL = Math.ceil((potableDailyL * dryDays) / 100) * 100;
+
+		// 4. Desviador First-Flush a 1,5 L/m² y metros equivalentes de tubo PVC 4" (~8,1 L/m)
+		const firstFlushL = Math.round(area * 1.5);
+		const pvc4Meters = firstFlushL / 8.1;
+
+		// Renderizar resultados
+		const annualEl = document.getElementById('wat-out-annual');
+		const annualSubEl = document.getElementById('wat-out-annual-sub');
+		const seasonEl = document.getElementById('wat-out-season');
+		const seasonSubEl = document.getElementById('wat-out-season-sub');
+		const demandEl = document.getElementById('wat-out-demand');
+		const demandSubEl = document.getElementById('wat-out-demand-sub');
+		const cisternEl = document.getElementById('wat-out-cistern');
+		const cisternSubEl = document.getElementById('wat-out-cistern-sub');
+		const ffEl = document.getElementById('wat-out-ff');
+		const ffSubEl = document.getElementById('wat-out-ff-sub');
+		const statusEl = document.getElementById('wat-out-status');
+		const statusSubEl = document.getElementById('wat-out-status-sub');
+		const verdictEl = document.getElementById('wat-verdict');
+
+		if (annualEl) annualEl.textContent = `${fmtInt(annualLiters)} L/año (${fmtDec(annualM3, 1)} m³)`;
+		if (annualSubEl) {
+			annualSubEl.textContent = `Techo ${fmtInt(area)} m² × ${fmtInt(city.annualMm)} mm × coef. ${fmtDec(coef, 2)}`;
+		}
+		if (seasonEl) {
+			seasonEl.textContent = `${fmtInt(peakMonthLiters)} L vs. ${fmtInt(dryMonthLiters)} L/mes`;
+		}
+		if (seasonSubEl) {
+			const ratio = Math.round(peakMonthLiters / Math.max(1, dryMonthLiters));
+			seasonSubEl.textContent = `${city.peakLabel} (pico) vs. ${city.dryLabel} (seco · ${ratio}× menos)`;
+		}
+		if (demandEl) {
+			demandEl.textContent = `${fmtDec(annualDemandM3, 1)} m³/año (${coveragePct}% cubierto)`;
+			demandEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (coveragePct >= 100) {
+				demandEl.classList.add('status-ok');
+			} else if (coveragePct >= 65) {
+				demandEl.classList.add('status-warn');
+			} else {
+				demandEl.classList.add('status-danger');
+			}
+		}
+		if (demandSubEl) {
+			demandSubEl.textContent = `Total: ${fmtInt(dailyDemandL)} L/día · Beber/cocinar (~10%): ${fmtInt(potableDailyL)} L/día`;
+		}
+		if (cisternEl) {
+			cisternEl.textContent = `${fmtDec(recCisternM3, 1)} m³ (${fmtInt(recCisternL)} L)`;
+		}
+		if (cisternSubEl) {
+			cisternSubEl.textContent = `Para ${dryDays} días secos (solo beber/cocinar: ~${fmtInt(potableDryReserveL)} L)`;
+		}
+		if (ffEl) {
+			ffEl.textContent = `${fmtInt(firstFlushL)} L por evento`;
+		}
+		if (ffSubEl) {
+			if (firstFlushL <= 45) {
+				ffSubEl.textContent = `~${fmtDec(pvc4Meters, 1)} m de tubo PVC 4" (fácil en 1 bajante)`;
+			} else {
+				ffSubEl.textContent = `~${fmtDec(pvc4Meters, 1)} m de PVC 4" (o cámara con turril/bidón)`;
+			}
+		}
+
+		// Diagnóstico práctico (status + consejo detallado)
+		const needsWell = coveragePct < 75 || recCisternM3 > 12 || dryMonthDemandL > dryMonthLiters * 2.8;
+		const tightDry = !needsWell && (coveragePct < 105 || recCisternM3 > 5);
+
+		if (statusEl && statusSubEl) {
+			statusEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (coveragePct < 65 || recCisternM3 > 16) {
+				statusEl.classList.add('status-danger');
+				statusEl.textContent = 'Complementar con pozo / red';
+				statusSubEl.textContent = 'Lluvia sola no cierra época seca';
+			} else if (needsWell || tightDry) {
+				statusEl.classList.add('status-warn');
+				statusEl.textContent = 'Cisterna media o pozo de apoyo';
+				statusSubEl.textContent = 'Déficit en Jul–Sep sin reserva amplia';
+			} else {
+				statusEl.classList.add('status-ok');
+				statusEl.textContent = 'Alta autosuficiencia pluvial';
+				statusSubEl.textContent = 'Cubre demanda con cisterna compacta';
+			}
+		}
+
+		if (!verdictEl) return;
+		verdictEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+
+		const notes: string[] = [];
+		if (coveragePct < 65) {
+			verdictEl.classList.add('status-danger');
+			notes.push(
+				`Déficit anual en ${city.name}: tu techo de ${fmtInt(area)} m² solo cubre el ${coveragePct}% de los ${fmtDec(annualDemandM3, 1)} m³/año requeridos. Para operar todo el año necesitas (1) sumar más superficie de techo (galpón/alero), (2) reducir consumo a 40–60 L/p/día separando agua potable (${fmtInt(potableDailyL)} L/día), o (3) complementar en época seca con un pozo protegido + bombeo solar DC (Lección 03).`
+			);
+		} else if (recCisternM3 > 12) {
+			verdictEl.classList.add('status-warn');
+			notes.push(
+				`Tu techo cubre el ${coveragePct}% anual, pero cruzar ${dryDays} días secos a ${fmtInt(dailyDemandL)} L/día exige una cisterna grande (${fmtDec(recCisternM3, 1)} m³). En Escala B (campo) suele ser más económico combinar una cisterna pluvial de 5–10 m³ con un pozo protegido y bombeo solar DC directo para riego y uso general en julio–septiembre.`
+			);
+		} else if (tightDry) {
+			verdictEl.classList.add('status-warn');
+			notes.push(
+				`Balance ajustado para ${city.name} (${coveragePct}% anual): durante lluvias sobra agua (${fmtInt(peakMonthLiters)} L/mes), pero en ${city.dryLabel} baja a ${fmtInt(dryMonthLiters)} L/mes. Con una cisterna cerrada opaca de ${fmtDec(recCisternM3, 1)} m³ (o bajando el consumo seco a modo ahorro de 30–40 L/p/día) cruzarás bien la estación seca.`
+			);
+		} else {
+			verdictEl.classList.add('status-ok');
+			notes.push(
+				`Excelente balance hídrico para ${city.name}: tu techo cubre el ${coveragePct}% de tu demanda anual y la reserva seca recomendada (${fmtDec(recCisternM3, 1)} m³) es muy manejable con tanques tricapa opacos en paralelo o ferrocemento sellado.`
+			);
+		}
+
+		notes.push(
+			`Instala un desviador First-Flush de ~${fmtInt(firstFlushL)} L antes de la cisterna (imprescindible ante polvo y ceniza de chaqueos) y sella el rebose con malla fina anti-Aedes aegypti.`
+		);
+
+		verdictEl.textContent = notes.join(' ');
+	}
+
+	const waterPresets: Record<string, { area: string; people: string; lpd: string; days: string; material: string }> = {
+		emergency: { area: '50', people: '4', lpd: '25', days: '30', material: '0.88' },
+		urban: { area: '100', people: '4', lpd: '60', days: '45', material: '0.88' },
+		rural: { area: '140', people: '4', lpd: '100', days: '60', material: '0.88' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-water-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.waterPreset || 'urban';
+			const p = waterPresets[key];
+			if (!p) return;
+			const ar = document.getElementById('wat-area') as HTMLInputElement | null;
+			const pe = document.getElementById('wat-people') as HTMLInputElement | null;
+			const lp = document.getElementById('wat-lpd') as HTMLInputElement | null;
+			const dy = document.getElementById('wat-days') as HTMLInputElement | null;
+			const mt = document.getElementById('wat-material') as HTMLSelectElement | null;
+			if (ar) ar.value = p.area;
+			if (pe) pe.value = p.people;
+			if (lp) lp.value = p.lpd;
+			if (dy) dy.value = p.days;
+			if (mt) mt.value = p.material;
+			updateWaterCalculator();
+		});
+	});
+
+	['wat-city', 'wat-area', 'wat-material', 'wat-people', 'wat-lpd', 'wat-days'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateWaterCalculator);
+		el?.addEventListener('input', updateWaterCalculator);
+	});
+	updateWaterCalculator();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+	}
+	.preset-btn {
+		appearance: none;
+		padding: 0.35rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+	.preset-btn:hover,
+	.preset-btn:focus-visible {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input[type='number'],
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.02rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-sub {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0.4rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+	}
+	.calc-footnote {
+		margin: 0.35rem 0 0;
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+		line-height: 1.4;
+	}
+</style>

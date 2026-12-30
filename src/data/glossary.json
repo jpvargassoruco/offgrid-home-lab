@@ -680,5 +680,115 @@
     "boliviaNoteEs": "Es obligatorio para cualquier respaldo domiciliario seguro. JAMÁS uses cables improvisados 'macho-macho' enchufados a un tomacorriente de la pared: pueden incendiar la casa o electrocutar a un técnico de CRE/ENDE en el poste.",
     "simpleEn": "Mechanical break-before-make switch isolating home backup power (inverter or generator) from the public grid, preventing lethal backfeeding and equipment destruction.",
     "related": ["proteccion-anti-isla", "generador-respaldo-dualfuel", "inversor-onda-pura", "puesta-a-tierra"]
+  },
+  {
+    "id": "cosecha-agua-lluvia",
+    "termEs": "Cosecha de Agua de Lluvia y Coeficiente de Escorrentía",
+    "termEn": "Rainwater Harvesting & Runoff Coefficient",
+    "category": "water",
+    "simpleEs": "Captación del agua de lluvia que cae sobre un techo limpio hacia canaletas y cisternas cerradas. Cada 1 mm de lluvia sobre 1 m² equivale a 1 litro; el coeficiente de escorrentía (0,80–0,90 en calamina o teja) descuenta pequeñas pérdidas por salpicadura y evaporación.",
+    "analogyEs": "Tu techo es un embudo gigante gratuito que ya pagaste: un techo de 100 m² en Santa Cruz (~1.300 mm/año) recibe más de 100.000 litros aprovechables cada año.",
+    "boliviaNoteEs": "En Santa Cruz, Beni y Pando la lluvia se concentra entre noviembre y marzo; por eso necesitas cisternas cerradas opacas (1–2,5 m³ en casa urbana o 10–30 m³ en el campo) para cruzar la época seca de julio a septiembre.",
+    "simpleEn": "Collecting roof runoff into sealed opaque cisterns: 1 mm of rain over 1 m² equals 1 L, multiplied by a 0.80–0.90 roof runoff efficiency factor.",
+    "related": ["first-flush", "turbidez-ntu", "filtro-biosand", "sodis"]
+  },
+  {
+    "id": "first-flush",
+    "termEs": "Desviador de Primeras Lluvias (First-Flush)",
+    "termEn": "First-Flush Rainwater Diverter",
+    "category": "water",
+    "simpleEs": "Trampa simple en tubería PVC instalada antes de la cisterna que descarta automáticamente los primeros 1 a 2 litros de lluvia por cada m² de techo, donde viene concentrado el polvo, ceniza de chaqueo, hojas y excrementos de aves acumulados durante días secos.",
+    "analogyEs": "Es como enjuagar un vaso antes de llenarlo para beber: los primeros minutos de lluvia lavan el techo y caen en un tubo vertical con pelota flotante; recién el agua limpia pasa al tanque.",
+    "boliviaNoteEs": "En el Llano boliviano es indispensable por el polvo de los vientos del norte y la ceniza de los chaqueos entre agosto y octubre. Se arma por menos de 180 Bs con tubos PVC de 4 pulgadas.",
+    "simpleEn": "A simple PVC standpipe with a floating ball that diverts the dirty initial 1–2 L/m² of roof runoff (dust, ash, bird droppings) away from your drinking cistern.",
+    "related": ["cosecha-agua-lluvia", "turbidez-ntu", "filtro-ceramico-carbon"]
+  },
+  {
+    "id": "bombeo-solar-dc",
+    "termEs": "Bombeo Solar Directo DC y Tanque Elevado por Gravedad",
+    "termEn": "Direct DC Solar Water Pumping & Gravity Tank",
+    "category": "water",
+    "simpleEs": "Sistema que conecta paneles solares directamente a una bomba sumergible o de superficie en corriente continua (12/24/48 V) para llenar un tanque elevado durante las horas de sol, evitando gastar baterías LiFePO4 y entregando presión de agua gratis por gravedad las 24 horas.",
+    "analogyEs": "En vez de guardar electricidad cara en baterías para bombear agua de noche, guardas directamente el agua arriba en un tanque elevado: el agua alta es una 'batería de agua' sin fecha de vencimiento.",
+    "boliviaNoteEs": "Es la mejor solución para quintas y fincas rurales (Escala B) con pozo en Santa Cruz, Beni y Pando; agrega siempre un flotador eléctrico en el tanque y sensor de nivel bajo en el pozo para no quemar la bomba en seco.",
+    "simpleEn": "Solar-direct DC pump filling an elevated storage tank during sunny hours, turning gravity into a durable, battery-free water pressure reserve.",
+    "related": ["altura-dinamica-total-tdh", "lifepo4", "cosecha-agua-lluvia"]
+  },
+  {
+    "id": "altura-dinamica-total-tdh",
+    "termEs": "Altura Dinámica Total (TDH)",
+    "termEn": "Total Dynamic Head (TDH)",
+    "category": "water",
+    "simpleEs": "Altura vertical total equivalente que debe vencer una bomba de agua: suma la profundidad del nivel de agua en el pozo (nivel dinámico bombeando), más la altura del tanque elevado, más las pérdidas por fricción dentro de las tuberías y codos.",
+    "analogyEs": "No importa solo cuán profundo es el pozo: empujar agua por una manguera fina y llena de curvas cuesta esfuerzo extra, como subir una cuesta más empinada.",
+    "boliviaNoteEs": "Al comprar una bomba solar DC en Bolivia verifica su curva caudal vs. TDH: si necesitas subir agua 25 m verticales + 5 m de fricción (30 m TDH), nunca compres una bomba cuya altura máxima sea 30 m (entregará cero litros).",
+    "simpleEn": "Total equivalent vertical lift a pump must overcome: pumping water depth + elevated tank height + pipe friction losses.",
+    "related": ["bombeo-solar-dc", "watt-watthora"]
+  },
+  {
+    "id": "filtro-biosand",
+    "termEs": "Filtro BioSand (Arena Lenta Biológica)",
+    "termEn": "BioSand Filter (Slow Sand Biological Filter)",
+    "category": "water",
+    "simpleEs": "Filtro por gravedad sin electricidad hecho con capas graduadas de grava y arena fina lavada dentro de un recipiente alto (concreto o turril plástico), donde se forma una capa biológica viva natural ('schmutzdecke') en los primeros centímetros de arena que devora bacterias y parásitos.",
+    "analogyEs": "Imita cómo la naturaleza purifica el agua subterránea al filtrarse lentamente por capas de arena y grava, sumando microorganismos benignos en la superficie que eliminan los patógenos.",
+    "boliviaNoteEs": "Ideal para fincas y hogares rurales con uso diario constante (requiere mantener siempre 5 cm de agua sobre la arena y 2–3 semanas de maduración). Remueve > 95% de bacterias y turbidez, pero siempre combínalo con desinfección final (hervido, SODIS o cloro) contra virus.",
+    "simpleEn": "Electricity-free gravity sand filter whose thin biological top layer (schmutzdecke) traps pathogens and turbidity, ideally paired with final disinfection.",
+    "related": ["turbidez-ntu", "filtro-ceramico-carbon", "sodis", "pasteurizacion-solar"]
+  },
+  {
+    "id": "filtro-ceramico-carbon",
+    "termEs": "Filtro Cerámico y Carbón Activado",
+    "termEn": "Ceramic Candle/Pot Filter & Activated Carbon",
+    "category": "water",
+    "simpleEs": "El filtro cerámico usa arcilla micro-porosa (~0,2–0,5 micras) que bloquea físicamente sedimentos, parásitos y bacterias por gravedad sin electricidad; el carbón activado (muchas veces integrado dentro de la vela o como segunda etapa) absorbe cloro, malos olores, sabores y compuestos orgánicos.",
+    "analogyEs": "La cerámica es un colador microscópico que detiene bacterias por tamaño; el carbón activado es una esponja química que atrapa olores y químicos disueltos.",
+    "boliviaNoteEs": "Es el filtro más práctico y compacto para casa urbana (Escala A): dos baldes alimenticios + 1 o 2 velas cerámicas con carbón cuestan 120–220 Bs y filtran 20–40 L/día sin luz ni gas.",
+    "simpleEn": "Microporous gravity ceramic filter (~0.2–0.5 µm) removing turbidity, protozoa, and bacteria, paired with activated carbon to adsorb odors, taste, and organics.",
+    "related": ["turbidez-ntu", "filtro-biosand", "sodis", "pasteurizacion-solar"]
+  },
+  {
+    "id": "sodis",
+    "termEs": "SODIS (Desinfección Solar de Agua en Botellas PET)",
+    "termEn": "SODIS (Solar Water Disinfection)",
+    "category": "water",
+    "simpleEs": "Método validado por la OMS y Eawag/Sandec que desinfecta agua clara (< 30 NTU) exponiéndola al sol directo en botellas plásticas PET transparentes (1–2 L) sobre una superficie reflectante/calamina durante 6 horas de sol pleno (o 2 días seguidos si está nublado), combinando radiación UV-A y calor.",
+    "analogyEs": "La luz ultravioleta del sol rompe el ADN de bacterias, virus y parásitos dentro de la botella transparente, sin gastar ni un gramo de gas ni electricidad.",
+    "boliviaNoteEs": "Funciona excelente en Santa Cruz, Beni y Pando por la alta radiación UV tropical. Regla crítica: el agua debe estar cristalina (si puedes leer letras grandes mirando por la boca de la botella hacia el fondo, sirve; si está turbia, fíltrala primero).",
+    "simpleEn": "WHO/Eawag-validated disinfection exposing clear water (< 30 NTU) in transparent PET bottles to direct sunlight for 6 hours (or 2 cloudy days) using UV-A plus mild heat.",
+    "related": ["turbidez-ntu", "pasteurizacion-solar", "wapi", "filtro-ceramico-carbon"]
+  },
+  {
+    "id": "turbidez-ntu",
+    "termEs": "Turbidez del Agua (NTU) y Principio de Barreras Múltiples",
+    "termEn": "Water Turbidity (NTU) & Multi-Barrier Treatment",
+    "category": "safety",
+    "simpleEs": "La turbidez mide cuán turbia o cargada de partículas está el agua (en unidades NTU). Las partículas de barro esconden microbios y bloquean la luz UV (SODIS) y el cloro. El principio de barreras múltiples nunca confía en un solo paso: primero aclara (sedimentación + filtración) y luego desinfecta (hervido, WAPI, SODIS o cloro).",
+    "analogyEs": "Intentar desinfectar agua turbia con cloro o sol es como intentar limpiar un piso lleno de barro echándole alcohol sin barrer primero.",
+    "boliviaNoteEs": "Regla casera rápida sin laboratorio: si ves claramente una moneda o letras oscuras al fondo de una botella transparente de 1,5 L llena, su turbidez está bajo ~30 NTU y ya es apta para SODIS o cloración segura.",
+    "simpleEn": "Suspended particles (measured in NTU) shield pathogens from UV and chlorine; multi-barrier treatment always clarifies water first (settling/filtration) before final disinfection.",
+    "related": ["filtro-biosand", "filtro-ceramico-carbon", "sodis", "pasteurizacion-solar"]
+  },
+  {
+    "id": "movilidad-electrica-wh-km",
+    "termEs": "Consumo Específico en Movilidad Eléctrica (Wh/km)",
+    "termEn": "Electric Mobility Specific Consumption (Wh/km)",
+    "category": "solar",
+    "simpleEs": "Cantidad de energía eléctrica (en Watt-hora) necesaria para recorrer 1 kilómetro. Una bicicleta eléctrica asistida consume solo 8–18 Wh/km y una moto eléctrica ligera 30–50 Wh/km, frente a 150–220 Wh/km de un auto eléctrico o ~300–450 Wh térmicos/km de una motocicleta a gasolina.",
+    "analogyEs": "Una e-bike consume menos energía para llevarte 20 km al trabajo que lo que gasta una pava eléctrica hirviendo agua para el desayuno.",
+    "boliviaNoteEs": "En ciudades planas del Llano (Santa Cruz, Trinidad, Cobija), recorrer 20 km diarios en e-bike consume apenas ~250–350 Wh/día: menos de 0,35 Bs en red CRE/ENDE o recargable al 100% con un solo panel solar de 450 Wp.",
+    "simpleEn": "Electrical energy used per kilometer: e-bikes draw just 8–18 Wh/km and light e-mopeds 30–50 Wh/km, making solar-charged commuting trivial on flat lowland roads.",
+    "related": ["watt-watthora", "lifepo4", "motor-hub-vs-middrive"]
+  },
+  {
+    "id": "motor-hub-vs-middrive",
+    "termEs": "Motor Hub (en Rueda) vs. Motor Central (Mid-Drive)",
+    "termEn": "Hub Motor vs. Mid-Drive Motor (e-Bikes)",
+    "category": "solar",
+    "simpleEs": "En bicicletas eléctricas y kits DIY existen dos arquitecturas principales: el motor Hub va integrado dentro del eje de la rueda trasera o delantera (económico, simple, no desgasta la cadena) y el motor Mid-Drive va en los pedales aprovechando los cambios de marcha (mejor en subidas y carga pesada, pero más caro).",
+    "analogyEs": "El motor Hub es como alguien empujando directo tu rueda (ideal en terreno plano); el Mid-Drive es como tener piernas biónicas que usan todas las marchas de la bicicleta.",
+    "boliviaNoteEs": "Para el terreno plano del Llano boliviano (Santa Cruz, Beni, Pando), un kit Hub trasero con engranajes (geared hub 350–500 W, 36–48 V) suele ofrecer la mejor relación precio/durabilidad y facilidad de reparación.",
+    "simpleEn": "Hub motors sit inside the wheel axle (simple, affordable, ideal for flat terrain); mid-drive motors power the crankset through the bike's gears (better for steep hills and heavy cargo).",
+    "related": ["movilidad-electrica-wh-km", "lifepo4", "bms-bateria"]
   }
 ]

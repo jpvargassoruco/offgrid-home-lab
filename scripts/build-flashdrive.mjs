@@ -643,12 +643,23 @@ async function main() {
 		let actualBytes;
 		let sourceUsed;
 
+		const localCachePath = path.join(ROOT_DIR, '.cache', 'pdf-library', 'pdfs', item.filename);
+
 		if (await isValidPdfFile(destPath)) {
+			const st = await fsp.stat(destPath);
+			actualBytes = st.size;
+			sourceUsed = 'cache-usb';
+			console.log(
+				`  [${idx + 1}/${selected.length}] OMITIDO (ya verificado %PDF-): ${relFromLib} (${(actualBytes / (1024 * 1024)).toFixed(2)} MB)`
+			);
+		} else if (await isValidPdfFile(localCachePath)) {
+			await fsp.mkdir(path.dirname(destPath), { recursive: true });
+			await fsp.copyFile(localCachePath, destPath);
 			const st = await fsp.stat(destPath);
 			actualBytes = st.size;
 			sourceUsed = 'cache-local';
 			console.log(
-				`  [${idx + 1}/${selected.length}] OMITIDO (ya verificado %PDF-): ${relFromLib} (${(actualBytes / (1024 * 1024)).toFixed(2)} MB)`
+				`  [${idx + 1}/${selected.length}] COPIADO desde caché local: ${relFromLib} (${(actualBytes / (1024 * 1024)).toFixed(2)} MB)`
 			);
 		} else {
 			process.stdout.write(`  [${idx + 1}/${selected.length}] Descargando ${item.filename}... `);

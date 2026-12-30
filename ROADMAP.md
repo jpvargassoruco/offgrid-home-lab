@@ -53,7 +53,7 @@
 
 *Meta práctica:* Consolidar **50+ recursos gratuitos verificados (ES/EN)**, alojar los manuales open-source esenciales en almacenamiento gratuito R2/USB para descarga sin internet externo y asegurar paridad base en inglés.
 
-- [x] Ampliar `src/data/compendium.json` a **50 recursos verificados** (16 locales offline + 34 enlaces profundos HTTP 200 en 7 categorías) y Glosario A–Z a **62 términos**.
+- [x] Ampliar `src/data/compendium.json` a **53 recursos verificados** (19 locales offline + 34 enlaces profundos HTTP 200 en 7 categorías) y Glosario A–Z a **72 términos**.
 - [x] Validación automática en CI (`npm run check:compendium` con verificación de rutas en disco + `pdf-library.json` y `npm run check:links`) + Guía `guia-archivo-offline.mdx` (carpeta en papel, Kiwix `.zim` y respaldo `3-2-1`).
 - [x] **Biblioteca PDF Open-Source (Repo `< 10 MB` + Cloudflare R2 + FlashDrive Autocontenido):** Índice maestro `src/data/pdf-library.json` con **16 PDFs verificados (8 ES + 8 EN, `184,62 MB`)**, bucket gratuito `offgrid-home-lab-pdfs` aprovisionado en Cloudflare R2 (`r2.dev` + CORS + `SHA256SUMS.txt` verificados + workflow Actions listo para `PUBLIC_PDF_BASE_URL`), `ATTRIBUTION_AND_LICENSES.md`, `npm run sync:r2` y `npm run build:flashdrive`.
 - [x] **Mejoras UX/Print P0–P1 aplicadas:** Impresión completa de filtros/calculadoras en `print.css`, contraste WCAG AA oscuro, i18n/breakpoint de Modo Estudio, `aria-live`/`aria-controls`, `data-pagefind-ignore` y `CourseProgress` en `/en/courses/cooking-offgrid/`.
@@ -61,14 +61,14 @@
 
 ---
 
-## Fase 3 — Agua Potable 365 Días, Energía Solar FV + Respaldo y Movilidad (Abr – Ago 2027) · *En curso (Pilar 2 Solar 100% Completo)*
+## Fase 3 — Agua Potable 365 Días, Energía Solar FV + Respaldo y Movilidad (Abr – Ago 2027) · *Completada (100%)*
 
 *Meta práctica:* Garantizar **agua segura todo el año (Pilar 1)** y **autonomía eléctrica tropical escalable (Pilar 2)** tanto en casa urbana como en propiedad rural, más movilidad ligera sin gasolina.
 
 - [x] **Investigación 04 (`#13` — Pilar 2 Solar Tropical y Normativa Bolivia):** Auditoría eléctrica real (`Wh/día` y picos `W` para 3 perfiles), radiación mensual PVGIS/Global Solar Atlas en Santa Cruz/Trinidad/Cobija, derating térmico (`35–40 °C`) y humo de chaqueo (`Ago–Oct`), precios locales Dic 2026 y Generación Distribuida **AETN (DS 4477 / DS 5167 + protección anti-isla)**.
 - [x] **Curso 02 completo (`#14` — 6/6 lecciones Nivel 0 + 2 simuladores offline + 8 diagramas SVG + 2 Guías DIY):** Diseño modular `12 V / 24 V / 48 V`, paneles, MPPT, inversores onda senoidal pura `220 V / 50 Hz`, bancos **LiFePO4** (DIY prismático con BMS + *top balancing* vs. estaciones portátiles), protecciones obligatorias (**SPD DC/AC, puesta a tierra, IP65**), integración eficiente de **generador de respaldo dual-fuel** + cargador AC-DC, plan modular en 3 fases y Guías DIY (*Caja 12 V 100 Ah LiFePO4* y *Tablero IP65 SPD*).
-- [ ] **Curso 03 (`#15` — Pilar 1 Agua Potable Segura Todo el Año: Urbana y Campo):** Balance hídrico bimodal del Llano (lluvias Nov–Mar vs. seca May–Sep), cálculo de techos, desviador de primeras lluvias (*first-flush*), cisternas cerradas anti-mosquitos, **pozos con bombeo solar DC a tanque elevado por gravedad**, captación de arroyo y tren multi-etapa (**sedimentación → filtro BioSand/cerámico + carbón activado → hervido, pasteurización solar WAPI o SODIS**) + Guías DIY offline.
-- [ ] **Investigación 05 (`#16` — Movilidad Ligera sin Gasolina):** Bicicletas eléctricas y de carga, conversión DIY y recarga directa desde el sistema solar domiciliario en ciudades planas y caminos rurales.
+- [x] **Curso 03 completo (`#15` — Pilar 1 Agua Potable 365 Días: 6/6 lecciones + 2 simuladores offline + 8 diagramas SVG + 2 Guías DIY):** Balance hídrico bimodal del Llano (lluvias Nov–Mar vs. seca Jul–Sep), cálculo de techos, **desviador de primeras lluvias (*first-flush*)**, cisternas cerradas anti-mosquitos, **pozos con bombeo solar DC a tanque elevado por gravedad (`TDH`)**, tren multi-etapa (**sedimentación → BioSand / Cerámico + Carbón → Hervido / WAPI / SODIS / Cloración**) y Guías DIY (*First-Flush PVC 4"* y *Filtro Cerámico 2 Baldes + Capas BioSand*).
+- [x] **Investigación 05 (`#16` — Movilidad Eléctrica Ligera sin Gasolina):** Matemática real `Wh/km` y `Bs/100 km`, conversión DIY (*Hub* vs. *Mid-Drive*), *cargo bikes* / remolques, seguridad térmica `LiFePO4` vs. `NMC` a `38 °C`, tropicalización `IP65` y recarga directa desde el sistema solar del Curso 02.
 
 ---
 

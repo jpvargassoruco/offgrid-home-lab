@@ -1302,5 +1302,86 @@
     "llanoRelevance": "high",
     "summaryEs": "Plataforma oficial de la AETN para consultar la normativa vigente de Generación Distribuida en Bolivia, el padrón de empresas instaladoras registradas y los trámites de inyección ante CRE y ENDE.",
     "summaryEn": "Official AETN Bolivia portal for Distributed Generation regulations (DS 4477 / DS 5167), certified installer registry, and CRE/ENDE grid-tie procedures."
+  },
+  {
+    "id": "local-research-movilidad-electrica-llano",
+    "title": "Investigación 05: Movilidad Eléctrica Ligera sin Gasolina en el Llano Boliviano",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/research/05-movilidad-electrica-llano/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "mobility",
+    "subtopics": [
+      "bolivia",
+      "movilidad-electrica",
+      "ebike",
+      "cargo-bike",
+      "carga-solar",
+      "sin-gasolina"
+    ],
+    "format": "Investigación técnica + Costos Bs/100 km + PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Matemática de consumo (Wh/km y Bs cada 100 km) comparando e-bike DIY (Hub vs. Mid-Drive), cargo bike y moto eléctrica frente a gasolina, seguridad térmica LiFePO4 vs. NMC a 38 °C, carga 100% solar y precios Bolivia (Dic 2026). 100% offline.",
+    "summaryEn": "Wh/km and cost per 100 km comparison for DIY e-bikes (Hub vs Mid-Drive), cargo bikes, and light e-mopeds vs gasoline in Bolivia, thermal safety at 38 °C, direct solar charging, and local pricing. 100% offline."
+  },
+  {
+    "id": "local-diy-desviador-first-flush-lluvia",
+    "title": "Guía DIY: Desviador de Primeras Lluvias (First-Flush) en PVC 4\" (< 180 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "water",
+    "subtopics": [
+      "diy",
+      "first-flush",
+      "cosecha-lluvia",
+      "pvc",
+      "agua-potable",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG PVC 4\" + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Construcción paso a paso de un desviador de primeras lluvias en tubo PVC de 4 pulgadas con pelota flotante, tapón de purga y goteo lento para eliminar polvo, ceniza de chaqueo y excrementos antes de la cisterna. 100% offline.",
+    "summaryEn": "Step-by-step build guide for a 4-inch PVC first-flush rainwater diverter with floating ball, purge cap, and slow drip drain to keep roof dust and ash out of your cistern. 100% offline."
+  },
+  {
+    "id": "local-diy-filtro-biosand-y-ceramico",
+    "title": "Guía DIY: Filtro de Agua de 2 Baldes (Cerámica + Carbón < 220 Bs) y Capas BioSand",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "water",
+    "subtopics": [
+      "diy",
+      "filtro-ceramico",
+      "carbon-activado",
+      "biosand",
+      "agua-potable",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Planos SVG + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Armado en 45 min de un filtro por gravedad de 2 baldes grado alimenticio con velas cerámicas + carbón activado (Escala A Urbana) y diseño de capas graduadas de arena/grava para Filtro BioSand rural (Escala B Campo). 100% offline.",
+    "summaryEn": "45-minute build guide for a food-grade two-bucket gravity ceramic + activated carbon water filter (Urban Scale A) plus graded sand/gravel BioSand layers for rural homesteads (Scale B). 100% offline."
   }
 ]

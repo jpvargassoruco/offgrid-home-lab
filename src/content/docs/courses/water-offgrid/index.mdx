@@ -1,0 +1,85 @@
+---
+title: "Curso 03: Agua Potable 365 Días en el Llano Boliviano"
+description: "Ruta práctica de 6 lecciones 100% autocontenidas offline para cosechar agua de lluvia, proteger pozos con bombeo solar DC, filtrar por gravedad, desinfectar y almacenar agua segura en Santa Cruz, Beni y Pando (Escala A Patio + Escala B Campo)."
+sidebar:
+  label: "Introducción y Sílabo"
+  order: 0
+---
+
+import CourseProgress from '../../../../components/CourseProgress.astro';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+
+<PrintButton label="Imprimir Sílabo del Curso 03 (Biblioteca)" />
+
+**Objetivo del curso:** Diseñar, construir y operar un sistema doméstico <Term id="off-grid">Off-Grid</Term> capaz de garantizar **agua potable segura los 365 días del año** bajo la realidad climática del **Llano boliviano (Santa Cruz, Beni y Pando)**: diluvios e inundaciones entre noviembre y marzo, seguidos por sequía, vientos con polvo y ceniza de chaqueos entre julio y octubre.
+
+Este curso cubre dos escalas complementarias con rigor práctico desde cero:
+- **Escala A (Patio / Casa Urbana):** autonomía hídrica compacta ante cortes de red, baja presión o contaminación puntual, combinando <Term id="cosecha-agua-lluvia">cosecha de agua de lluvia</Term> con <Term id="first-flush">desviador First-Flush</Term>, cisterna cerrada opaca anti-*Aedes*, <Term id="filtro-ceramico-carbon">filtro cerámico con carbón activado</Term> y desinfección sin electricidad.
+- **Escala B (Quinta / Campo):** independencia total todo el año integrando cosecha pluvial en galpones/techos grandes, pozo protegido o captación de arroyo/vertiente, <Term id="bombeo-solar-dc">bombeo solar DC directo</Term> a tanque elevado por gravedad (sin desgastar baterías <Term id="lifepo4">LiFePO4</Term>) y <Term id="filtro-biosand">filtro BioSand</Term>.
+
+### ¿Qué lograrás al completar este curso?
+
+- Medir tu consumo real de agua y separar el **`5–10%` potable** (beber y cocinar) del **`90–95%` de uso general y riego**, reduciendo 10 veces el costo y mantenimiento de tu purificación.
+- Calcular tu cosecha pluvial anual y mensual para **Santa Cruz, Trinidad y Cobija**, seleccionando techos seguros, canaletas de alta capacidad, desviador <Term id="first-flush">First-Flush</Term> (`1–2 L/m²`) y cisternas opacas selladas contra algas y mosquitos *Aedes aegypti* (dengue/chikungunya).
+- Proteger pozos y vertientes en el campo respetando la distancia sanitaria `≥ 30 m` aguas arriba, y dimensionar paso a paso un sistema de <Term id="bombeo-solar-dc">bombeo solar DC</Term> calculando correctamente la <Term id="altura-dinamica-total-tdh">Altura Dinámica Total (TDH)</Term>.
+- Construir y mantener trenes de filtración por gravedad sin electricidad (<Term id="filtro-biosand">BioSand</Term> y <Term id="filtro-ceramico-carbon">cerámico + carbón activado</Term>) aplicando el principio de barreras múltiples para derribar la <Term id="turbidez-ntu">turbidez (NTU)</Term>.
+- Dominar 4 métodos validados de desinfección final (hervido eficiente, <Term id="pasteurizacion-solar">pasteurización solar</Term> con <Term id="wapi">WAPI</Term>, <Term id="sodis">SODIS</Term> en botellas PET y cloración exacta por gotas) sin cometer errores tóxicos.
+- Implementar almacenamiento seguro libre de recontaminación y validar el sistema familiar con un **simulacro real de corte total de agua de 72 horas**.
+
+---
+
+## Progreso y Sílabo
+
+<CourseProgress
+	courseId="water-offgrid"
+	lessons={[
+		{
+			id: 'l01',
+			title: 'Lección 01: Balance hídrico en el Llano boliviano, demanda real y regla del 10% potable (con simulador offline)',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/water-offgrid/01-balance-hidrico-llano-y-demanda/',
+		},
+		{
+			id: 'l02',
+			title: 'Lección 02: Cosecha de agua de lluvia, desviador First-Flush y cisternas opacas anti-Aedes',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/water-offgrid/02-cosecha-lluvia-first-flush-cisternas/',
+		},
+		{
+			id: 'l03',
+			title: 'Lección 03: Pozos protegidos, arroyos y bombeo solar DC directo a tanque elevado por gravedad',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/water-offgrid/03-pozos-arroyos-bombeo-solar-dc/',
+		},
+		{
+			id: 'l04',
+			title: 'Lección 04: Tren de filtración por gravedad sin electricidad (BioSand, cerámico y carbón activado)',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/water-offgrid/04-tren-filtracion-biosand-ceramico-carbon/',
+		},
+		{
+			id: 'l05',
+			title: 'Lección 05: Desinfección final segura (hervido eficiente, pasteurización WAPI, SODIS y cloro exacto)',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/water-offgrid/05-desinfeccion-hervido-wapi-sodis-cloro/',
+		},
+		{
+			id: 'l06',
+			title: 'Lección 06: Almacenamiento seguro, control básico de calidad y simulacro de 72 horas sin agua de red',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/water-offgrid/06-almacenamiento-calidad-y-simulacro-agua-72h/',
+		},
+	]}
+/>
+
+---
+
+## Recursos autocontenidos de apoyo
+
+- [Guía DIY (Offline): Desviador de Primeras Lluvias (First-Flush) en PVC 4"](/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/)
+- [Guía DIY (Offline): Filtro de Agua por Gravedad (BioSand y Cerámico + Carbón)](/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/)
+- [Biblioteca PDF Open-Source (Manual FAO Captación de Agua de Lluvia y Manual SODIS Eawag/Sandec)](/offgrid-home-lab/compendium/biblioteca-pdf/)
+- [Glosario Técnico A–Z Imprimible (Biblioteca)](/offgrid-home-lab/glossary/)
+- [Guía de Archivo Offline y Respaldo 3-2-1](/offgrid-home-lab/compendium/guia-archivo-offline/)
+- [Compendio de Recursos Gratuitos Verificados (ES/EN)](/offgrid-home-lab/compendium/)
