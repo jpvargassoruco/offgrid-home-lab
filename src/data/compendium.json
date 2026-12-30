@@ -321,7 +321,7 @@
   },
   {
     "id": "local-biblioteca-pdf",
-    "title": "Biblioteca PDF Open-Source (16 Manuales ES/EN · Cloudflare R2 + FlashDrive)",
+    "title": "Biblioteca PDF Open-Source (23 Manuales ES/EN · Cloudflare R2 + FlashDrive)",
     "organization": "Off-Grid Home Lab (Índice Maestro)",
     "url": "/offgrid-home-lab/compendium/biblioteca-pdf/",
     "isInternal": true,
@@ -344,8 +344,8 @@
     "format": "Catálogo interactivo + Generador FlashDrive CLI",
     "cost": "free",
     "llanoRelevance": "high",
-    "summaryEs": "Índice maestro de 16 manuales PDF open-source verificados (8 ES + 8 EN, 184,6 MB) listos para alojar en Cloudflare R2 (10 GB gratis, 0 egreso) y ensamblar en un FlashDrive 100% autocontenido en 1 comando.",
-    "summaryEn": "Master index of 16 live-verified open-source PDF manuals (8 ES + 8 EN, 184.6 MB) ready for Cloudflare R2 (10 GB free, $0 egress) and 1-command self-contained USB FlashDrive assembly."
+    "summaryEs": "Índice maestro de 23 manuales PDF open-source verificados (10 ES + 13 EN · 73,76 MB Core · 201,23 MB Completo) listos para alojar en Cloudflare R2 (10 GB gratis, 0 egreso) y ensamblar en un FlashDrive 100% autocontenido en 1 comando.",
+    "summaryEn": "Master index of 23 live-verified open-source PDF manuals (10 ES + 13 EN · 73.76 MB Core · 201.23 MB Complete) ready for Cloudflare R2 (10 GB free, $0 egress) and 1-command self-contained USB FlashDrive assembly."
   },
   {
     "id": "appropedia-retained-heat-cooker",
@@ -1396,7 +1396,7 @@
     "languages": [
       "es"
     ],
-    "category": "resilience",
+    "category": "food",
     "subtopics": [
       "diy",
       "deshidratador-solar",
@@ -1423,7 +1423,7 @@
     "languages": [
       "es"
     ],
-    "category": "resilience",
+    "category": "food",
     "subtopics": [
       "diy",
       "granos-hermeticos",
@@ -1504,7 +1504,7 @@
     "languages": [
       "es"
     ],
-    "category": "resilience",
+    "category": "shelter",
     "subtopics": [
       "diy",
       "vivienda-bioclimatica",
@@ -1531,7 +1531,7 @@
     "languages": [
       "es"
     ],
-    "category": "resilience",
+    "category": "shelter",
     "subtopics": [
       "diy",
       "surazo",
@@ -1558,7 +1558,7 @@
     "languages": [
       "es"
     ],
-    "category": "resilience",
+    "category": "comms",
     "subtopics": [
       "diy",
       "meshtastic",
@@ -1585,7 +1585,7 @@
     "languages": [
       "es"
     ],
-    "category": "resilience",
+    "category": "comms",
     "subtopics": [
       "diy",
       "mapas-offline",
@@ -1599,5 +1599,972 @@
     "llanoRelevance": "high",
     "summaryEs": "Configuración completa en celular de respaldo + microSD 64 GB con Organic Maps/OsmAnd (Bolivia completa + waypoints), Kiwix .zim, mapa físico plastificado con brújula, radio AM/FM/SW y tarjeta PACE familiar. 100% offline.",
     "summaryEn": "Complete setup of a backup smartphone + 64 GB microSD with Organic Maps/OsmAnd (all Bolivia + waypoints), Kiwix .zim archives, laminated paper map/compass, AM/FM/SW radio, and family PACE card. 100% offline."
+  },
+  {
+    "id": "local-diy-botiquin-tropical-isotermico-ip65",
+    "title": "Guía DIY: Botiquín Modular Isotérmico IP65 contra Calor y Humedad (~220–350 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "diy",
+      "botiquin",
+      "ip65",
+      "estabilidad-termica",
+      "silica-gel",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG IP65 + Checklist PEPS",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Construcción de un botiquín estanco IP65 con revestimiento aislante reflectivo (10 mm), sílica gel regenerable y termómetro máx/mín para proteger insumos a < 26–28 °C y < 60% HR, con inventario Escala A/B y rotación PEPS semestral. 100% offline.",
+    "summaryEn": "DIY weatherproof IP65 first-aid kit with 10 mm reflective thermal liner, regenerable silica gel, and min/max thermometer to keep supplies below 26–28 °C and 60% RH, including Scale A/B checklists and 6-month FIFO rotation. 100% offline."
+  },
+  {
+    "id": "local-diy-tarjetas-emergencia-sro-dengue-ofidismo",
+    "title": "Guía Imprimible: Estación Medidora de SRO + 4 Tarjetas Rojas Plastificadas (< 40 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "diy",
+      "tarjetas-rojas",
+      "sro-oms",
+      "dengue",
+      "ofidismo",
+      "imprimible"
+    ],
+    "format": "4 Tarjetas Imprimibles A4 + Estación SRO",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "4 láminas compactas listas para imprimir y plastificar: receta exacta SRO OMS (6:1/2), las 7 señales de alarma de dengue y fármacos prohibidos (cero AINEs), protocolo ofídico (cero torniquete/corte/succión) y ficha familiar de evacuación MIST. 100% offline.",
+    "summaryEn": "4 compact printable/laminatable wall cards: exact WHO ORS recipe (6:1/2), 7 dengue warning signs & banned NSAIDs list, snakebite do's and don'ts (zero tourniquet/cuts/suction), and blank family MIST evacuation template. 100% offline."
+  },
+  {
+    "id": "local-diy-camilla-improvisada-y-entablillado-campo",
+    "title": "Guía DIY: Férulas Acolchadas e Inmovilización + Camilla Rural de 2 Varas (< 80 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "diy",
+      "camilla",
+      "ferulas",
+      "inmovilizacion",
+      "trauma-rural",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Planos SVG + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Planos SVG acotados para fabricar férulas modulares acolchadas (verificando pulso distal) y armar en 3 minutos una camilla rural > 120 kg con 2 varas de tacuara/madera (2,20 m) y lona, sacos o camisas abotonadas. 100% offline.",
+    "summaryEn": "Dimensioned SVG plans to build padded modular splints (with distal pulse check) and assemble a > 120 kg two-pole field stretcher (2.20 m bamboo/hardwood poles + tarp, sacks, or buttoned shirts) in 3 minutes. 100% offline."
+  },
+  {
+    "id": "hesperian-nuevo-donde-no-hay-doctor-es",
+    "title": "Hesperian Health Guides: El Nuevo Donde no hay doctor (Serie completa en Español)",
+    "organization": "Hesperian Health Guides",
+    "url": "https://es.hesperian.org/hhg/Donde_no_hay_doctor_Serie",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "salud-comunitaria",
+      "primeros-auxilios",
+      "hesperian",
+      "espanol",
+      "acceso-abierto"
+    ],
+    "format": "Manual médico comunitario abierto (Web)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Edición actualizada en español del manual comunitario más utilizado en zonas rurales del mundo: prevención, primeros auxilios, enfermedades tropicales, higiene y signos de derivación urgente.",
+    "summaryEn": "Updated Spanish edition of the world's most widely used community health handbook covering prevention, first aid, tropical illnesses, sanitation, and urgent referral signs."
+  },
+  {
+    "id": "hesperian-cap3-primeros-auxilios-es",
+    "title": "Hesperian: Nuevo Donde no hay doctor — Capítulo 3: Primeros auxilios",
+    "organization": "Hesperian Health Guides",
+    "url": "https://es.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Cap%C3%ADtulo_3:_Primeros_auxilios",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "primeros-auxilios",
+      "hemorragias",
+      "heridas",
+      "quemaduras",
+      "fracturas"
+    ],
+    "format": "Capítulo ilustrado abierto (Web)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Guía ilustrada paso a paso en español sobre hemorragias, shock, lavado de heridas, quemaduras, fracturas, asfixia, intoxicaciones y mordeduras en comunidades alejadas.",
+    "summaryEn": "Illustrated Spanish step-by-step guide to bleeding control, shock, wound cleansing, burns, fractures, choking, poisoning, and bites in remote communities."
+  },
+  {
+    "id": "hesperian-cap15-diarrea-sro-es",
+    "title": "Hesperian: Nuevo Donde no hay doctor — Capítulo 15: Diarrea, deshidratación y SRO",
+    "organization": "Hesperian Health Guides",
+    "url": "https://es.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Cap%C3%ADtulo_15:_El_dolor_de_barriga,_la_diarrea_y_las_lombrices_intestinales",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "diarrea",
+      "deshidratacion",
+      "sro-oms",
+      "rehidratacion-oral",
+      "pediatria"
+    ],
+    "format": "Capítulo ilustrado abierto (Web)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Evaluación práctica de deshidratación, preparación exacta de suero de rehidratación oral (SRO), alimentación durante la diarrea y señales de peligro que exigen hospital inmediato.",
+    "summaryEn": "Practical dehydration assessment, exact oral rehydration solution (ORS) preparation, feeding during diarrhea, and danger signs requiring immediate hospital care."
+  },
+  {
+    "id": "hesperian-golpe-calor-es",
+    "title": "Hesperian: Calambres, agotamiento y golpe de calor (Primeros auxilios térmicos)",
+    "organization": "Hesperian Health Guides",
+    "url": "https://es.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Calambres_y_agotamiento_por_calor",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "golpe-de-calor",
+      "agotamiento-termico",
+      "enfriamiento",
+      "tropico"
+    ],
+    "format": "Guía clínica comunitaria (Web)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Diferencias claras entre calambres, agotamiento por calor y golpe de calor potencialmente mortal a 35–40 °C, con pasos inmediatos de enfriamiento externo e hidratación segura.",
+    "summaryEn": "Clear distinction between heat cramps, heat exhaustion, and life-threatening heatstroke at 35–40 °C, with immediate external cooling and safe hydration steps."
+  },
+  {
+    "id": "hesperian-salud-ambiental-es",
+    "title": "Hesperian: Guía comunitaria para la salud ambiental (Agua, Mosquitos y Saneamiento)",
+    "organization": "Hesperian Health Guides",
+    "url": "https://es.hesperian.org/hhg/Gu%C3%ADa_comunitaria_para_la_salud_ambiental",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "salud-ambiental",
+      "vectores",
+      "dengue",
+      "agua-segura",
+      "saneamiento"
+    ],
+    "format": "Libro abierto ilustrado (Web)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Conecta la salud familiar con el entorno: control comunitario de mosquitos transmisores de dengue/malaria, protección de fuentes de agua, baños ecológicos y manejo seguro de residuos.",
+    "summaryEn": "Links household health with environmental design: community mosquito control for dengue/malaria, water source protection, ecological sanitation, and safe waste management."
+  },
+  {
+    "id": "hesperian-ch3-first-aid-en",
+    "title": "Hesperian: New Where There Is No Doctor — Chapter 3: First Aid (English Edition)",
+    "organization": "Hesperian Health Guides",
+    "url": "https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Chapter_3:_First_Aid",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "first-aid",
+      "bleeding",
+      "wounds",
+      "burns",
+      "fractures"
+    ],
+    "format": "Open illustrated chapter (Web)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Edición en inglés del capítulo de primeros auxilios de Hesperian: hemorragias, shock, cuidado de heridas, quemaduras, fracturas y estabilización prehospitalaria.",
+    "summaryEn": "English edition of Hesperian's First Aid chapter covering bleeding, shock, wound care, burns, fractures, and austere pre-hospital stabilization."
+  },
+  {
+    "id": "msf-guias-clinicas-es",
+    "title": "Médicos Sin Fronteras (MSF): Guías Clínicas y Terapéuticas + Medicamentos Esenciales (ES)",
+    "organization": "Médicos Sin Fronteras (MSF)",
+    "url": "https://medicalguidelines.msf.org/es",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "msf",
+      "guias-clinicas",
+      "salud-tropical",
+      "app-offline",
+      "emergencias"
+    ],
+    "format": "Portal clínico abierto + App Offline",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Referencia clínica humanitaria de acceso abierto de MSF en español (con app móvil 100% offline): protocolos de medicina tropical, rehidratación, heridas, mordeduras y salud pública de emergencia.",
+    "summaryEn": "Open-access Spanish humanitarian clinical reference from MSF (with 100% offline mobile app) covering tropical medicine, rehydration, wound care, envenoming, and emergency public health."
+  },
+  {
+    "id": "msf-clinical-guidelines-en",
+    "title": "Médecins Sans Frontières (MSF): Clinical Guidelines — Diagnosis and Treatment Manual (EN)",
+    "organization": "Médecins Sans Frontières (MSF)",
+    "url": "https://medicalguidelines.msf.org/en",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "msf",
+      "clinical-guidelines",
+      "tropical-medicine",
+      "offline-app"
+    ],
+    "format": "Open clinical portal + Offline App",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Edición oficial en inglés de las guías médicas de campo de Médicos Sin Fronteras, ideales para consulta de referencia junto a su aplicación offline.",
+    "summaryEn": "Official English field medical guidelines by Médecins Sans Frontières, ideal for austere reference alongside its offline mobile app."
+  },
+  {
+    "id": "ifrc-gfarc-first-aid-guidelines-2020",
+    "title": "IFRC / Cruz Roja (GFARC): Directrices Internacionales de Primeros Auxilios y Reanimación",
+    "organization": "IFRC / Global First Aid Reference Centre",
+    "url": "https://www.globalfirstaidcentre.org/resource/international-first-aid-resuscitation-and-education-guidelines-2020/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "cruz-roja",
+      "ifrc",
+      "primeros-auxilios",
+      "evidencia",
+      "reanimacion"
+    ],
+    "format": "Directrices internacionales basadas en evidencia",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Consenso científico internacional de la Federación Internacional de la Cruz Roja y Media Luna Roja sobre primeros auxilios comunitarios basados en evidencia.",
+    "summaryEn": "Evidence-based international consensus guidelines by the International Federation of Red Cross and Red Crescent Societies on community first aid and resuscitation."
+  },
+  {
+    "id": "who-dengue-es",
+    "title": "OMS / WHO (Español): Dengue y dengue grave — Fase crítica, signos de alarma y AINEs",
+    "organization": "Organización Mundial de la Salud (OMS / WHO)",
+    "url": "https://www.who.int/es/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "dengue",
+      "signos-alarma",
+      "aines",
+      "aedes-aegypti",
+      "oms"
+    ],
+    "format": "Ficha técnica oficial OMS",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Nota descriptiva oficial de la OMS en español sobre dengue y dengue grave: evolución bifásica, signos de alarma en fase crítica, control de Aedes aegypti y contraindicación estricta de AINEs/aspirina.",
+    "summaryEn": "Official WHO Spanish fact sheet on dengue and severe dengue: biphasic course, critical-phase warning signs, Aedes aegypti control, and strict contraindication of NSAIDs/aspirin."
+  },
+  {
+    "id": "who-snakebite-envenoming-es",
+    "title": "OMS / WHO (Español): Envenenamiento por mordeduras de serpiente — Primeros auxilios y antivenenos",
+    "organization": "Organización Mundial de la Salud (OMS / WHO)",
+    "url": "https://www.who.int/es/news-room/fact-sheets/detail/snakebite-envenoming",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "ofidismo",
+      "serpientes",
+      "suero-antiofidico",
+      "primeros-auxilios",
+      "oms"
+    ],
+    "format": "Ficha técnica oficial OMS",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Protocolo basado en evidencia de la OMS para accidentes ofídicos: inmovilización y traslado rápido al hospital con suero antiofídico, evitando torniquetes, cortes o succión.",
+    "summaryEn": "Evidence-based WHO fact sheet on snakebite envenoming emphasizing immobilization and rapid transport to antivenom-equipped hospitals while avoiding tourniquets, cuts, or suction."
+  },
+  {
+    "id": "who-diarrhoeal-disease-es",
+    "title": "OMS / WHO (Español): Enfermedades diarreicas, Sales de Rehidratación Oral (SRO) y Zinc",
+    "organization": "Organización Mundial de la Salud (OMS / WHO)",
+    "url": "https://www.who.int/es/news-room/fact-sheets/detail/diarrhoeal-disease",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "diarrea",
+      "sro-oms",
+      "zinc",
+      "agua-segura",
+      "oms"
+    ],
+    "format": "Ficha técnica oficial OMS",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Guía oficial de la OMS sobre prevención y manejo comunitario de enfermedades diarreicas: agua potable, saneamiento, SRO de baja osmolaridad y suplementación con zinc.",
+    "summaryEn": "Official WHO fact sheet on diarrhoeal disease prevention and management: safe water, sanitation, low-osmolarity ORS, and pediatric zinc supplementation."
+  },
+  {
+    "id": "who-chagas-disease-es",
+    "title": "OMS / WHO (Español): Enfermedad de Chagas — Transmisión vectorial y oral",
+    "organization": "Organización Mundial de la Salud (OMS / WHO)",
+    "url": "https://www.who.int/es/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "chagas",
+      "vinchuca",
+      "transmision-oral",
+      "prevencion",
+      "bolivia"
+    ],
+    "format": "Ficha técnica oficial OMS",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Referencia oficial de la OMS sobre la enfermedad de Chagas (alta relevancia en Bolivia): control de vinchucas en grietas/techos y prevención de transmisión oral en jugos artesanales.",
+    "summaryEn": "Official WHO fact sheet on Chagas disease (highly relevant in Bolivia): triatomine bug control in home crevices/roofs and oral transmission prevention in fresh juices."
+  },
+  {
+    "id": "medlineplus-primeros-auxilios-es",
+    "title": "MedlinePlus (NIH / NLM EE. UU.): Portal de Primeros Auxilios en Español",
+    "organization": "NIH / National Library of Medicine (Dominio Público)",
+    "url": "https://medlineplus.gov/spanish/firstaid.html",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "health",
+    "subtopics": [
+      "primeros-auxilios",
+      "medlineplus",
+      "nih",
+      "dominio-publico",
+      "espanol"
+    ],
+    "format": "Portal médico en dominio público",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Portal en español de la Biblioteca Nacional de Medicina de EE. UU. con fichas claras y confiables sobre botiquines, heridas, quemaduras, picaduras, fracturas y emergencias domésticas.",
+    "summaryEn": "Spanish public-domain portal from the US National Library of Medicine featuring clear, trustworthy guides on first-aid kits, wounds, burns, stings, fractures, and home emergencies."
+  },
+  {
+    "id": "github-help-kit-pwa-offline",
+    "title": "ai-village-agents/help-kit: PWA 100% Offline e Imprimible de Primeros Auxilios Agudos",
+    "organization": "GitHub Open Source (CC0-1.0)",
+    "url": "https://github.com/ai-village-agents/help-kit",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "github",
+      "pwa-offline",
+      "primeros-auxilios",
+      "cc0",
+      "imprimible"
+    ],
+    "format": "Repositorio GitHub (PWA Offline · CC0-1.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Aplicación web progresiva (PWA) de dominio público (CC0-1.0) diseñada para operar 100% sin internet ni rastreadores con tarjetas rápidas de hemorragias, calor, humo, RCP y anafilaxia.",
+    "summaryEn": "Public-domain (CC0-1.0) offline-first printable Progressive Web App providing rapid acute first-aid checklists for bleeding, heat illness, smoke, CPR, and anaphylaxis."
+  },
+  {
+    "id": "kiwix-wikimed-zim-index",
+    "title": "Kiwix WikiMed (.zim): Repositorio Oficial wikipedia_es_medicine_maxi y wikipedia_en_medicine_maxi",
+    "organization": "Kiwix / Wiki Project Med (CC-BY-SA 4.0)",
+    "url": "https://download.kiwix.org/zim/wikipedia/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "kiwix",
+      "zim",
+      "wikimed",
+      "enciclopedia-medica",
+      "offline"
+    ],
+    "format": "Directorio oficial de archivos Kiwix .zim",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Índice permanente oficial de Kiwix para descargar los paquetes médicos completos sin internet `wikipedia_es_medicine_maxi` y `wikipedia_en_medicine_maxi` (CC-BY-SA 4.0) hacia celular o FlashDrive.",
+    "summaryEn": "Official permanent Kiwix directory to download full offline medical encyclopedias `wikipedia_es_medicine_maxi` and `wikipedia_en_medicine_maxi` (CC-BY-SA 4.0) for phones or USB drives."
+  },
+  {
+    "id": "kiwix-zimit-health-emergency-index",
+    "title": "Kiwix Zimit Salud y Emergencias (.zim): medlineplus.gov_es_all, ready.gov_es_all y Low-Tech Magazine",
+    "organization": "Kiwix Zimit Library",
+    "url": "https://download.kiwix.org/zim/zimit/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "kiwix",
+      "zim",
+      "medlineplus",
+      "ready-gov",
+      "lowtech-magazine"
+    ],
+    "format": "Directorio oficial de paquetes Kiwix Zimit .zim",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Índice permanente de Kiwix Zimit que aloja espejos offline completos de `medlineplus.gov_es_all` (~1,6 GB), `ready.gov_es_all` (~1,9 GB) y `solar.lowtechmagazine.com_mul_all` (~668 MB).",
+    "summaryEn": "Permanent Kiwix Zimit index hosting complete offline mirrors of `medlineplus.gov_es_all` (~1.6 GB), `ready.gov_es_all` (~1.9 GB), and `solar.lowtechmagazine.com_mul_all` (~668 MB)."
+  },
+  {
+    "id": "github-meshtastic-firmware",
+    "title": "Meshtastic Firmware (meshtastic/firmware): Código fuente oficial LoRa 915 MHz (GPL-3.0)",
+    "organization": "Meshtastic Project (GitHub)",
+    "url": "https://github.com/meshtastic/firmware",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "meshtastic",
+      "lora-915mhz",
+      "nrf52840",
+      "esp32",
+      "gpl-3"
+    ],
+    "format": "Repositorio GitHub (C++ / PlatformIO · GPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Código fuente oficial del firmware Meshtastic para radios malla LoRa 915 MHz (nRF52840 / ESP32) usadas en comunicaciones familiares y comunitarias sin torres celulares ni internet.",
+    "summaryEn": "Official Meshtastic C++/PlatformIO firmware repository for 915 MHz LoRa mesh nodes (nRF52840 / ESP32) enabling grid-down family and community messaging."
+  },
+  {
+    "id": "github-organic-maps",
+    "title": "Organic Maps (organicmaps/organicmaps): Mapas vectoriales 100% offline de Bolivia (Apache-2.0)",
+    "organization": "Organic Maps (GitHub)",
+    "url": "https://github.com/organicmaps/organicmaps",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "mapas-offline",
+      "openstreetmap",
+      "gps",
+      "bolivia",
+      "apache-2"
+    ],
+    "format": "Repositorio GitHub (Android/iOS/Linux · Apache-2.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Aplicación libre de navegación GPS 100% offline basada en OpenStreetMap sin rastreadores ni anuncios: permite descargar todo Bolivia, marcar hospitales/pozos y rutear en Modo Avión.",
+    "summaryEn": "Privacy-focused open-source offline GPS navigation app built on OpenStreetMap with zero trackers: download all of Bolivia, bookmark hospitals/water points, and route in Airplane Mode."
+  },
+  {
+    "id": "codeberg-comaps",
+    "title": "CoMaps (comaps/comaps): Fork comunitario abierto de mapas offline OpenStreetMap (Codeberg)",
+    "organization": "CoMaps Community (Codeberg)",
+    "url": "https://codeberg.org/comaps/comaps",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "codeberg",
+      "mapas-offline",
+      "openstreetmap",
+      "comaps",
+      "apache-2"
+    ],
+    "format": "Repositorio Codeberg (Apache-2.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Fork comunitario de gobernanza abierta en Codeberg para mapas vectoriales offline ligeros de OpenStreetMap, ideal como alternativa libre en Android/iOS para navegación sin datos móviles.",
+    "summaryEn": "Community-governed open-source fork on Codeberg providing lightweight offline OpenStreetMap vector maps and routing on Android/iOS with zero cellular data."
+  },
+  {
+    "id": "github-osmand",
+    "title": "OsmAnd (osmandapp/OsmAnd): Navegación offline con curvas de nivel y rutas rurales GPX (GPL-3.0)",
+    "organization": "OsmAnd (GitHub)",
+    "url": "https://github.com/osmandapp/OsmAnd",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "osmand",
+      "curvas-de-nivel",
+      "gpx",
+      "mapas-offline",
+      "gpl-3"
+    ],
+    "format": "Repositorio GitHub (Android/iOS · GPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Navegador vectorial offline avanzado para campo y fincas: soporta curvas de nivel topográficas, grabación/importación de trazas GPX de caminos rurales y descarga libre vía F-Droid.",
+    "summaryEn": "Advanced offline vector navigation for rural field use featuring topographic contour lines, GPX track recording/import, and full free builds via F-Droid."
+  },
+  {
+    "id": "github-kiwix-tools",
+    "title": "Kiwix Tools (kiwix/kiwix-tools): Servidor local kiwix-serve para compartir .zim por Wi-Fi (GPL-3.0)",
+    "organization": "Kiwix (GitHub)",
+    "url": "https://github.com/kiwix/kiwix-tools",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "kiwix-serve",
+      "zim",
+      "servidor-local",
+      "wifi-offline",
+      "gpl-3"
+    ],
+    "format": "Repositorio GitHub (CLI / Server · GPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Utilidades ligeras (`kiwix-serve`) para servir archivos `.zim` (Wikipedia, WikiMed, Appropedia, iFixit) desde una Raspberry Pi o laptop vieja hacia todos los celulares de la casa/finca por Wi-Fi local.",
+    "summaryEn": "Lightweight CLI tools (`kiwix-serve`) to serve `.zim` archives (Wikipedia, WikiMed, Appropedia, iFixit) from a Raspberry Pi or spare laptop over local Wi-Fi to every phone on-site."
+  },
+  {
+    "id": "github-chirp-radio",
+    "title": "CHIRP (kk7ds/chirp): Programador multiplataforma abierto para radios VHF/UHF/HF (GPL-3.0)",
+    "organization": "CHIRP Project (GitHub)",
+    "url": "https://github.com/kk7ds/chirp",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "chirp",
+      "radio-vhf",
+      "uhf",
+      "ctcss",
+      "gpl-3"
+    ],
+    "format": "Repositorio GitHub (Python · GPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Herramienta open-source estándar para respaldar y programar canales, frecuencias, desplazamientos de repetidor y tonos CTCSS/DCS en cientos de radios portátiles y móviles VHF/UHF.",
+    "summaryEn": "Standard open-source cross-platform tool to back up and program memory channels, repeater offsets, and CTCSS/DCS tones across hundreds of VHF/UHF handheld and mobile radios."
+  },
+  {
+    "id": "github-reticulum-network",
+    "title": "Reticulum Network Stack (markqvist/Reticulum): Red criptográfica resiliente sobre LoRa y Radio",
+    "organization": "Reticulum Project (GitHub)",
+    "url": "https://github.com/markqvist/Reticulum",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "reticulum",
+      "lora",
+      "rnode",
+      "radio-paquete",
+      "criptografia"
+    ],
+    "format": "Repositorio GitHub (Python · Open Source)",
+    "cost": "free",
+    "llanoRelevance": "medium",
+    "summaryEs": "Pila de red autónoma con cifrado de extremo a extremo capaz de operar sin internet sobre enlaces lentos de largo alcance: LoRa (RNode), radio paquete VHF/HF y enlaces Wi-Fi locales.",
+    "summaryEn": "Cryptography-based autonomous networking stack designed to run with zero internet over low-bandwidth, long-range links including LoRa (RNode), VHF/HF packet radio, and local Wi-Fi."
+  },
+  {
+    "id": "gitlab-briar-messenger",
+    "title": "Briar (briar/briar): Mensajería cifrada P2P offline por Bluetooth y Wi-Fi local (GPL-3.0)",
+    "organization": "Briar Project (GitLab)",
+    "url": "https://code.briarproject.org/briar/briar",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "gitlab",
+      "briar",
+      "p2p",
+      "bluetooth",
+      "wifi-local",
+      "gpl-3"
+    ],
+    "format": "Repositorio GitLab (Android/Desktop · GPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Mensajero cifrado sin servidores centrales que sincroniza mensajes, foros y blogs directamente entre teléfonos cercanos mediante Bluetooth o Wi-Fi local cuando cae internet.",
+    "summaryEn": "Serverless encrypted messenger that syncs messages, forums, and blogs directly between nearby devices over Bluetooth or local Wi-Fi during internet outages."
+  },
+  {
+    "id": "gitlab-fdroid-client",
+    "title": "F-Droid Client (fdroid/fdroidclient): Tienda libre Android con intercambio offline de APKs (GPL-3.0)",
+    "organization": "F-Droid (GitLab)",
+    "url": "https://gitlab.com/fdroid/fdroidclient",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "gitlab",
+      "fdroid",
+      "android",
+      "apk-offline",
+      "software-libre",
+      "gpl-3"
+    ],
+    "format": "Repositorio GitLab (Android · GPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Catálogo de aplicaciones libres verificadas para Android (Organic Maps, OsmAnd, Kiwix, Briar, Trail Sense) con función integrada para compartir APKs offline por Wi-Fi/Bluetooth entre vecinos.",
+    "summaryEn": "Free and open-source Android app catalog (Organic Maps, OsmAnd, Kiwix, Briar, Trail Sense) with built-in offline APK swapping over local Wi-Fi/Bluetooth without Google Play."
+  },
+  {
+    "id": "github-trail-sense",
+    "title": "Trail Sense (kylecorry31/Trail-Sense): Herramientas offline de campo, barómetro e inclinómetro solar (MIT)",
+    "organization": "Trail Sense (GitHub)",
+    "url": "https://github.com/kylecorry31/Trail-Sense",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "comms",
+    "subtopics": [
+      "github",
+      "trail-sense",
+      "brujula",
+      "barometro",
+      "inclinometro-solar",
+      "mit"
+    ],
+    "format": "Repositorio GitHub (Android · MIT)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "App Android 100% offline que usa los sensores del celular: brújula, alerta de tormentas/surazos por barómetro, inclinómetro para orientar paneles solares y balizas GPS sin señal.",
+    "summaryEn": "100% offline Android field toolkit using phone sensors: compass, barometric storm alerts, solar panel tilt/azimuth tool, and offline GPS beacons."
+  },
+  {
+    "id": "codeberg-gadgetbridge",
+    "title": "Gadgetbridge (Freeyourgadget/Gadgetbridge): Monitoreo local de salud y sensores BLE sin nube (AGPL-3.0)",
+    "organization": "Gadgetbridge (Codeberg)",
+    "url": "https://codeberg.org/Freeyourgadget/Gadgetbridge",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "health",
+    "subtopics": [
+      "codeberg",
+      "gadgetbridge",
+      "ble",
+      "sensores-locales",
+      "privacidad",
+      "agpl-3"
+    ],
+    "format": "Repositorio Codeberg (Android · AGPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "medium",
+    "summaryEs": "Aplicación libre Android que registra frecuencia cardíaca, sueño y termómetros/higrómetros BLE locales (ideal para auditar la temperatura del botiquín o casa) con cero conexión a servidores externos.",
+    "summaryEn": "Free Android app logging heart rate, sleep, and local BLE temperature/humidity sensors (great for auditing first-aid kit or indoor temperatures) with zero cloud dependency."
+  },
+  {
+    "id": "github-diybms-v4",
+    "title": "diyBMS v4 (stuartpittaway/diyBMSv4): Hardware y firmware abiertos para bancos LiFePO4",
+    "organization": "diyBMS Project (GitHub)",
+    "url": "https://github.com/stuartpittaway/diyBMSv4",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "github",
+      "bms",
+      "lifepo4",
+      "open-hardware",
+      "balanceo-celdas"
+    ],
+    "format": "Repositorio GitHub (Open Hardware + Firmware)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Sistema modular open-hardware y open-source para monitorear voltaje, temperatura y balanceo celda a celda en bancos estacionarios LiFePO4 solares sin depender de apps cerradas.",
+    "summaryEn": "Modular open-hardware and open-source Battery Management System for cell-level voltage, temperature monitoring, and balancing on stationary solar LiFePO4 banks."
+  },
+  {
+    "id": "github-libresolar-bms-c1",
+    "title": "LibreSolar BMS C1 (LibreSolar/bms-c1): Esquemáticos KiCad open-hardware (CERN-OHL-S-2.0)",
+    "organization": "Libre Solar (GitHub)",
+    "url": "https://github.com/LibreSolar/bms-c1",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "github",
+      "libresolar",
+      "kicad",
+      "bms",
+      "mppt",
+      "cern-ohl"
+    ],
+    "format": "Repositorio GitHub (KiCad Open Hardware · CERN-OHL)",
+    "cost": "free",
+    "llanoRelevance": "medium",
+    "summaryEs": "Diseños electrónicos abiertos en KiCad (licencia CERN-OHL-S-2.0) y firmware Zephyr para BMS LiFePO4 y controladores solares MPPT reparables y auditables a nivel de placa.",
+    "summaryEn": "Open-source KiCad schematics (CERN-OHL-S-2.0) and Zephyr firmware for board-level repairable LiFePO4 BMS units and MPPT solar charge controllers."
+  },
+  {
+    "id": "github-emoncms",
+    "title": "OpenEnergyMonitor / Emoncms (emoncms/emoncms): Monitoreo local solar FV y consumo (AGPL-3.0)",
+    "organization": "OpenEnergyMonitor (GitHub)",
+    "url": "https://github.com/emoncms/emoncms",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "github",
+      "emoncms",
+      "monitoreo-energia",
+      "raspberry-pi",
+      "solar-fv",
+      "agpl-3"
+    ],
+    "format": "Repositorio GitHub (Web/Self-Hosted · AGPL-3.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Plataforma web autoalojable en red local (Raspberry Pi o mini-PC) para graficar generación solar, estado de baterías, consumo eléctrico y temperaturas ambientales sin subir datos a la nube.",
+    "summaryEn": "Self-hosted local web platform (Raspberry Pi or mini-PC) for logging and graphing solar PV generation, battery telemetry, load profiles, and temperatures with zero cloud lock-in."
+  },
+  {
+    "id": "github-farmos",
+    "title": "farmOS (farmOS/farmOS): Bitácora agroecológica open-source para fincas y huertos (GPL-2.0)",
+    "organization": "farmOS Community (GitHub)",
+    "url": "https://github.com/farmOS/farmOS",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "category": "food",
+    "subtopics": [
+      "github",
+      "farmos",
+      "agroecologia",
+      "finca",
+      "semillas",
+      "gpl-2"
+    ],
+    "format": "Repositorio GitHub (Self-Hosted · GPL-2.0)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Sistema abierto autoalojable para llevar registro histórico de camas elevadas, siembras, cosechas, lluvias, compost/biol, semillas y crianza menor en quintas o fincas del Trópico.",
+    "summaryEn": "Open-source self-hosted farm management platform for tracking raised beds, plantings, harvests, rainfall, compost/biol logs, seeds, and small livestock."
+  },
+  {
+    "id": "kiwix-ifixit-zim-index",
+    "title": "Kiwix iFixit Español (.zim): Guías de reparación electrónica y herramientas 100% offline",
+    "organization": "Kiwix / iFixit (CC-BY-NC-SA 3.0)",
+    "url": "https://download.kiwix.org/zim/ifixit/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "kiwix",
+      "zim",
+      "ifixit",
+      "reparacion",
+      "mantenimiento",
+      "offline"
+    ],
+    "format": "Directorio oficial de archivos Kiwix .zim",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Índice permanente de Kiwix para descargar `ifixit_es_all` y `ifixit_en_all` (miles de manuales ilustrados de reparación de equipos, electrónica y herramientas) listos para usar sin internet.",
+    "summaryEn": "Permanent Kiwix index to download `ifixit_es_all` and `ifixit_en_all` (thousands of illustrated repair guides for electronics, appliances, and tools) for 100% offline use."
   }
 ]

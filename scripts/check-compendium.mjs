@@ -18,7 +18,19 @@ if (!Array.isArray(items) || items.length === 0) {
 	process.exit(1);
 }
 
-const allowedCategories = new Set(['cooking', 'biogas', 'solar', 'mobility', 'water', 'bolivia', 'resilience']);
+const allowedCategories = new Set([
+	'cooking',
+	'biogas',
+	'solar',
+	'mobility',
+	'water',
+	'food',
+	'shelter',
+	'comms',
+	'health',
+	'bolivia',
+	'resilience',
+]);
 const allowedAvailability = new Set(['offline-local', 'online-external']);
 const seenIds = new Set();
 const seenUrls = new Set();
@@ -92,7 +104,7 @@ if (fs.existsSync(pdfPath)) {
 	} else {
 		const seenPdfIds = new Set();
 		const seenFiles = new Set();
-		const allowedPillars = new Set(['cooking', 'biogas', 'solar', 'water', 'food', 'shelter', 'sanitation', 'comms']);
+		const allowedPillars = new Set(['cooking', 'biogas', 'solar', 'water', 'food', 'shelter', 'sanitation', 'comms', 'health']);
 		const allowedTiers = new Set(['core', 'heavy']);
 		for (const pdf of pdfs) {
 			const pfx = `[pdf:${pdf.id || 'sin-id'}]`;

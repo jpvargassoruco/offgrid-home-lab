@@ -1,0 +1,608 @@
+---
+---
+
+<div class="calc-box health-rehydration-planner">
+	<h3>Simulador Offline: Calculadora OMS de SRO + Semáforo de Evacuación</h3>
+	<p class="calc-intro">
+		Herramienta educativa 100% offline basada en guías públicas OMS/OPS para calcular volúmenes
+		orientativos de <strong>Suero de Rehidratación Oral (SRO)</strong> y verificar banderas rojas de
+		evacuación urgente. <strong>No realiza diagnóstico ni sustituye atención médica profesional.</strong>
+	</p>
+
+	<!-- MÓDULO A: CALCULADORA OMS DE SRO Y AGUA SEGURA -->
+	<section class="health-module" aria-labelledby="hr-mod-a-title">
+		<h4 id="hr-mod-a-title" class="module-heading">
+			Módulo A — Calculadora OMS de SRO y Reserva de Agua Segura (24 h)
+		</h4>
+
+		<div class="preset-bar" role="group" aria-label="Escenarios rápidos de hidratación oral">
+			<span class="preset-label">Escenarios rápidos:</span>
+			<button type="button" class="preset-btn" data-hr-preset="child-plan-a">
+				1. Niño 15 kg — Plan A OMS
+			</button>
+			<button type="button" class="preset-btn" data-hr-preset="adult-plan-b">
+				2. Adulto 70 kg — Plan B Inicial
+			</button>
+			<button type="button" class="preset-btn" data-hr-preset="heat-work">
+				3. Trabajo en Calor 38 °C
+			</button>
+		</div>
+
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Grupo etario:</span>
+				<select id="hr-age-group">
+					<option value="infant">Lactante (&lt; 2 años)</option>
+					<option value="child" selected>Niño (2–9 años)</option>
+					<option value="adult">Adolescente / Adulto (10–64 años)</option>
+					<option value="senior">Adulto Mayor (≥ 65 años)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Peso aproximado (5–110 kg):</span>
+				<input type="number" id="hr-weight" min="5" max="110" step="1" value="15" />
+			</label>
+			<label class="calc-field">
+				<span>Escenario de hidratación:</span>
+				<select id="hr-scenario">
+					<option value="plan-a" selected>Plan A OMS: diarrea sin deshidratación</option>
+					<option value="plan-b">Plan B OMS inicial: sed intensa / deshidratación leve-moderada</option>
+					<option value="heat">Estrés térmico / sudoración extrema (35–40 °C)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Presentación disponible:</span>
+				<select id="hr-formula">
+					<option value="sachet" selected>Sobres SRO OMS estándar (1 L · 245 mOsm/L)</option>
+					<option value="rescue">Emergencia sin sobres (6 cdtas. azúcar + 1/2 cdta. sal)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result" aria-live="polite">
+			<div class="calc-metric">
+				<span class="calc-label">Volumen orientativo de SRO</span>
+				<strong class="calc-value" id="hr-dose-main">100–200 mL</strong>
+				<span class="calc-sub" id="hr-dose-sub">Después de cada deposición líquida (Plan A OMS)</span>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Agua segura necesaria en 24 h (Curso 03)</span>
+				<strong class="calc-value calc-value-sm" id="hr-water-24h">1,5 – 2,0 L / 24 h</strong>
+				<span class="calc-sub" id="hr-sachets-sub">2 sobres SRO OMS de 1 L (descartar sobrante a las 24 h)</span>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Preparación y ritmo seguro</span>
+				<strong class="calc-value calc-value-sm" id="hr-prep-main">1 sobre en 1,0 L exacto</strong>
+				<span class="calc-sub" id="hr-prep-sub">A pequeños sorbos con taza o cuchara (si vomita: 1 cdta. c/ 1–2 min)</span>
+			</div>
+		</div>
+
+		<div class="calc-advice" id="hr-ors-advice" aria-live="polite"></div>
+	</section>
+
+	<!-- MÓDULO B: SEMÁFORO DE BANDERAS ROJAS DE EVACUACIÓN -->
+	<section class="health-module health-module-triage" aria-labelledby="hr-mod-b-title">
+		<h4 id="hr-mod-b-title" class="module-heading">
+			Módulo B — Semáforo de Banderas Rojas de Evacuación Urgente (OMS/OPS)
+		</h4>
+		<p class="triage-desc">
+			Marca cualquier signo objetivo presente en la persona. <strong>Con una sola casilla marcada</strong>,
+			el cuadro supera el manejo doméstico y exige evacuación médica urgente:
+		</p>
+
+		<div class="redflag-grid" role="group" aria-label="Lista de verificación de banderas rojas">
+			<label class="redflag-item">
+				<input type="checkbox" class="hr-redflag" value="vomiting" />
+				<span>
+					<strong>Vómitos persistentes</strong> (≥ 3 en 1 h) o incapacidad total de beber / retener líquidos.
+				</span>
+			</label>
+			<label class="redflag-item">
+				<input type="checkbox" class="hr-redflag" value="neuro" />
+				<span>
+					<strong>Letargo, confusión, desmayo</strong>, somnolencia anormal o convulsiones.
+				</span>
+			</label>
+			<label class="redflag-item">
+				<input type="checkbox" class="hr-redflag" value="abdomen" />
+				<span>
+					<strong>Dolor abdominal intenso y continuo</strong> (especialmente al bajar la fiebre en sospecha de dengue).
+				</span>
+			</label>
+			<label class="redflag-item">
+				<input type="checkbox" class="hr-redflag" value="bleeding" />
+				<span>
+					<strong>Sangrado de encías o nariz</strong>, vómito oscuro ("borra de café") o heces negras / con sangre.
+				</span>
+			</label>
+			<label class="redflag-item">
+				<input type="checkbox" class="hr-redflag" value="snake-airway" />
+				<span>
+					<strong>Mordedura de serpiente</strong> o dificultad respiratoria / hinchazón de labios, lengua o garganta (anafilaxia).
+				</span>
+			</label>
+			<label class="redflag-item">
+				<input type="checkbox" class="hr-redflag" value="heat-infant" />
+				<span>
+					<strong>Golpe de calor (&gt; 40 °C con confusión)</strong> o lactante con ojos muy hundidos, sin lágrimas o fiebre alta.
+				</span>
+			</label>
+		</div>
+
+		<div class="triage-actions print-hide">
+			<button type="button" class="preset-btn" id="hr-clear-flags">
+				Limpiar casillas de banderas rojas
+			</button>
+		</div>
+
+		<div class="calc-result" aria-live="polite">
+			<div class="calc-metric triage-banner-metric">
+				<span class="calc-label">Estado del Semáforo de Evacuación</span>
+				<strong class="calc-value calc-value-sm status-ok" id="hr-triage-status">
+					VERDE · 0 banderas rojas marcadas (mantener vigilancia activa)
+				</strong>
+				<span class="calc-sub" id="hr-triage-sub">
+					Reevaluar cada 2–4 horas. Si el estado empeora o aparecen signos amarillos, consultar en el día.
+				</span>
+			</div>
+		</div>
+
+		<div class="calc-advice advice-ok" id="hr-triage-advice" aria-live="polite"></div>
+	</section>
+</div>
+
+<script>
+	function fmtComma(val: number, dec = 1): string {
+		return val.toFixed(dec).replace('.', ',');
+	}
+
+	function updateOrsCalculator() {
+		const ageEl = document.getElementById('hr-age-group') as HTMLSelectElement | null;
+		const weightEl = document.getElementById('hr-weight') as HTMLInputElement | null;
+		const scenarioEl = document.getElementById('hr-scenario') as HTMLSelectElement | null;
+		const formulaEl = document.getElementById('hr-formula') as HTMLSelectElement | null;
+
+		const ageGroup = ageEl?.value || 'child';
+		const weight = Math.min(110, Math.max(5, parseFloat(weightEl?.value || '15') || 15));
+		const scenario = scenarioEl?.value || 'plan-a';
+		const formula = formulaEl?.value || 'sachet';
+
+		let doseMain = '';
+		let doseSub = '';
+		let liters24h = 2.0;
+		let state: 'ok' | 'warn' = 'ok';
+
+		if (scenario === 'plan-a') {
+			state = 'ok';
+			if (ageGroup === 'infant') {
+				doseMain = '50 – 100 mL / deposición';
+				doseSub = 'Plan A OMS (< 2 años): ofrecer con cuchara tras cada evacuación + lactancia continua';
+				liters24h = 1.0;
+			} else if (ageGroup === 'child') {
+				doseMain = '100 – 200 mL / deposición';
+				doseSub = 'Plan A OMS (2–9 años): ofrecer en taza tras cada evacuación líquida';
+				liters24h = Math.max(1.0, Math.min(2.0, Math.round((weight * 0.08) * 2) / 2));
+			} else {
+				doseMain = '200 – 400 mL / deposición';
+				doseSub = 'Plan A OMS (≥ 10 años / adulto): beber a libre demanda tras cada evacuación';
+				liters24h = Math.max(2.0, Math.min(3.5, Math.round((weight * 0.04) * 2) / 2));
+			}
+		} else if (scenario === 'plan-b') {
+			state = 'warn';
+			const planB4h = Math.round(weight * 75);
+			const perHour = Math.round(planB4h / 4);
+			doseMain = `${planB4h} mL en 4 horas`;
+			doseSub = `Plan B OMS (${weight} kg × 75 mL ≈ ${perHour} mL/h) mientras se gestiona evaluación clínica`;
+			liters24h = Math.max(1.0, Math.ceil((planB4h / 1000) * 1.5));
+		} else {
+			state = 'ok';
+			const hourlyMl = ageGroup === 'infant' ? 120 : ageGroup === 'child' ? 250 : 750;
+			doseMain = `${hourlyMl} mL / hora activa`;
+			doseSub =
+				ageGroup === 'adult' || ageGroup === 'senior'
+					? '250 mL cada 20 min bajo sombra/trabajo a 35–40 °C (no superar 1 L/h)'
+					: 'Pequeños sorbos frecuentes en sombra ventilada; vigilar orina clara';
+			liters24h = ageGroup === 'infant' ? 1.0 : ageGroup === 'child' ? 2.0 : 4.0;
+		}
+
+		const batches = Math.max(1, Math.ceil(liters24h));
+		const prepMain =
+			formula === 'sachet'
+				? `${batches} sobre(s) SRO OMS × 1,0 L`
+				: `Por 1 L: 6 cdtas. azúcar + 1/2 cdta. sal`;
+		const prepSub =
+			formula === 'sachet'
+				? 'Disolver 1 sobre completo en 1,0 L exacto de agua segura (Curso 03). Descartar a las 24 h.'
+				: 'Cucharaditas RASAS (5 mL) en 1,0 L exacto. Probar: menos salado que lágrimas. Descartar a las 24 h.';
+
+		const doseMainEl = document.getElementById('hr-dose-main');
+		const doseSubEl = document.getElementById('hr-dose-sub');
+		const waterEl = document.getElementById('hr-water-24h');
+		const sachetsEl = document.getElementById('hr-sachets-sub');
+		const prepMainEl = document.getElementById('hr-prep-main');
+		const prepSubEl = document.getElementById('hr-prep-sub');
+		const adviceEl = document.getElementById('hr-ors-advice');
+
+		const statusClass = state === 'warn' ? 'status-warn' : 'status-ok';
+		const adviceClass = state === 'warn' ? 'advice-warn' : 'advice-ok';
+
+		if (doseMainEl) {
+			doseMainEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			doseMainEl.classList.add(statusClass);
+			doseMainEl.textContent = doseMain;
+		}
+		if (doseSubEl) doseSubEl.textContent = doseSub;
+		if (waterEl) {
+			waterEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			waterEl.classList.add(statusClass);
+			waterEl.textContent = `${fmtComma(liters24h, 1)} L de agua segura / 24 h`;
+		}
+		if (sachetsEl) {
+			sachetsEl.textContent =
+				formula === 'sachet'
+					? `Prepara ${batches} L en tandas de 1 L · Descartar cada jarra a las 24 h`
+					: `Total 24 h (${batches} L): ${batches * 6} cdtas. rasas azúcar + ${fmtComma(batches * 0.5, 1)} cdtas. rasas sal`;
+		}
+		if (prepMainEl) prepMainEl.textContent = prepMain;
+		if (prepSubEl) prepSubEl.textContent = prepSub;
+
+		if (adviceEl) {
+			adviceEl.classList.remove('advice-ok', 'advice-warn', 'advice-danger');
+			adviceEl.classList.add(adviceClass);
+
+			const tips: string[] = [];
+			if (ageGroup === 'infant') {
+				tips.push(
+					'<strong>Prioridad en lactantes (&lt; 2 años):</strong> los bebés se deshidratan muy rápido. Mantén lactancia materna a libre demanda y consulta en el día a un centro de salud.',
+				);
+			}
+			if (scenario === 'plan-b') {
+				tips.push(
+					'<strong>Plan B OMS (4 horas):</strong> ofrece sorbos constantes y reevalúa al terminar las 4 horas. Si persiste sed intensa, boca muy seca, escasa orina o no tolera la vía oral, acude a atención médica.',
+				);
+			} else if (scenario === 'heat') {
+				tips.push(
+					'<strong>Estrés térmico en el Llano (35–40 °C):</strong> alterna agua segura y SRO diluido, programa descansos de 15 min a la sombra cada hora y evita tareas pesadas en techo entre 11:00 y 15:30 h.',
+				);
+			} else {
+				tips.push(
+					'<strong>Plan A OMS:</strong> continúa alimentación habitual en porciones pequeñas (arroz, plátano maduro, sopas) y jamás des refrescos azucarados ni antidiarreicos de venta libre a niños.',
+				);
+			}
+			if (formula === 'rescue') {
+				tips.push(
+					'<strong>Cuidado con la fórmula de rescate:</strong> mide SIEMPRE cucharaditas rasas (niveladas con un cuchillo). El exceso de sal es peligroso; reemplaza por sobres comerciales SRO OMS (2–4 Bs) apenas puedas.',
+				);
+			}
+			tips.push(
+				'<strong>Regla de agua segura y 24 horas:</strong> usa solo agua hervida 1 min, filtrada o clorada (Curso 03), anota la hora en la jarra y <strong>descarta cualquier sobrante a las 24 h</strong>.',
+			);
+
+			adviceEl.innerHTML =
+				'<strong>Guía segura de preparación y administración:</strong>' +
+				`<ul class="hr-rec-list">${tips.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+		}
+	}
+
+	function updateRedFlags() {
+		const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('.hr-redflag'));
+		const active = checkboxes.filter((cb) => cb.checked).map((cb) => cb.value);
+
+		const statusEl = document.getElementById('hr-triage-status');
+		const subEl = document.getElementById('hr-triage-sub');
+		const adviceEl = document.getElementById('hr-triage-advice');
+
+		if (active.length === 0) {
+			if (statusEl) {
+				statusEl.classList.remove('status-warn', 'status-danger');
+				statusEl.classList.add('status-ok');
+				statusEl.textContent = 'VERDE · 0 banderas rojas marcadas (mantener vigilancia activa)';
+			}
+			if (subEl) {
+				subEl.textContent =
+					'No hay señales críticas marcadas en este momento. Reevalúa cada 2–4 horas (especialmente durante 48 h al bajar la fiebre en sospecha de dengue).';
+			}
+			if (adviceEl) {
+				adviceEl.classList.remove('advice-warn', 'advice-danger');
+				adviceEl.classList.add('advice-ok');
+				adviceEl.innerHTML =
+					'<strong>Vigilancia domiciliaria responsable:</strong> hidrata con SRO seguro, evita ibuprofeno/aspirina/AINEs ante cualquier fiebre en zona de dengue, y ten lista tu ruta de evacuación diurna si aparecen signos amarillos (fiebre &gt; 48 h, diarrea que no cede, herida enrojecida o empeoramiento progresivo).';
+			}
+			return;
+		}
+
+		if (statusEl) {
+			statusEl.classList.remove('status-ok', 'status-warn');
+			statusEl.classList.add('status-danger');
+			statusEl.textContent = `ROJO · EVACUACIÓN MÉDICA URGENTE (${active.length} bandera${active.length > 1 ? 's' : ''} roja${active.length > 1 ? 's' : ''})`;
+		}
+		if (subEl) {
+			subEl.textContent =
+				'NO manejar solo en casa ni esperar a la madrugada. Activa tu Plan de Evacuación y traslada de inmediato al centro de salud con capacidad resolutiva.';
+		}
+
+		const steps: string[] = [
+			'<strong>Activa el traslado ahora mismo:</strong> avisa por teléfono, Meshtastic o radio VHF/HF usando el formato MIST (edad, síntoma principal, hora de inicio y coordenadas GPS).',
+		];
+		if (active.includes('vomiting') || active.includes('neuro')) {
+			steps.push(
+				'<strong>Protege la vía aérea:</strong> si hay vómitos o somnolencia/confusión, coloca a la persona en <strong>posición lateral de seguridad</strong> y NO fuerces líquidos por boca si no está 100% despierta y lúcida.',
+			);
+		}
+		if (active.includes('abdomen') || active.includes('bleeding')) {
+			steps.push(
+				'<strong>Sospecha de Dengue con signos de alarma / sangrado:</strong> prohibido administrar ibuprofeno, aspirina, diclofenaco o inyecciones intramusculares. Traslada sentado o recostado con hidratación oral solo si está consciente y no vomita.',
+			);
+		}
+		if (active.includes('snake-airway')) {
+			steps.push(
+				'<strong>Ofidismo o anafilaxia:</strong> en mordedura de serpiente mantén reposo absoluto, retira anillos/botas, inmoviliza holgado y traslada a hospital con <strong>suero antiofídico</strong> (NUNCA torniquete, cortes ni succión). En anafilaxia, si la persona tiene adrenalina prescrita, aplicarla y evacuar de inmediato.',
+			);
+		}
+		if (active.includes('heat-infant')) {
+			steps.push(
+				'<strong>Golpe de calor / lactante crítico:</strong> en golpe de calor enfría activamente de inmediato con agua fresca abundante sobre piel/axilas/cuello y viento continuo mientras evacuas. En lactantes críticos, traslado inmediato manteniendo abrigo seco y lactancia si succiona.',
+			);
+		}
+
+		if (adviceEl) {
+			adviceEl.classList.remove('advice-ok', 'advice-warn');
+			adviceEl.classList.add('advice-danger');
+			adviceEl.innerHTML =
+				'<strong>SOPORTE SEGURO DURANTE LA EVACUACIÓN (NO SUSTITUYE AL HOSPITAL):</strong>' +
+				`<ul class="hr-rec-list">${steps.map((s) => `<li>${s}</li>`).join('')}</ul>`;
+		}
+	}
+
+	const HR_PRESETS: Record<
+		string,
+		{ ageGroup: string; weight: number; scenario: string; formula: string }
+	> = {
+		'child-plan-a': {
+			ageGroup: 'child',
+			weight: 15,
+			scenario: 'plan-a',
+			formula: 'sachet',
+		},
+		'adult-plan-b': {
+			ageGroup: 'adult',
+			weight: 70,
+			scenario: 'plan-b',
+			formula: 'sachet',
+		},
+		'heat-work': {
+			ageGroup: 'adult',
+			weight: 75,
+			scenario: 'heat',
+			formula: 'sachet',
+		},
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-hr-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.hrPreset || 'child-plan-a';
+			const p = HR_PRESETS[key];
+			if (!p) return;
+			const ageEl = document.getElementById('hr-age-group') as HTMLSelectElement | null;
+			const weightEl = document.getElementById('hr-weight') as HTMLInputElement | null;
+			const scenarioEl = document.getElementById('hr-scenario') as HTMLSelectElement | null;
+			const formulaEl = document.getElementById('hr-formula') as HTMLSelectElement | null;
+			if (ageEl) ageEl.value = p.ageGroup;
+			if (weightEl) weightEl.value = String(p.weight);
+			if (scenarioEl) scenarioEl.value = p.scenario;
+			if (formulaEl) formulaEl.value = p.formula;
+			updateOrsCalculator();
+		});
+	});
+
+	['hr-age-group', 'hr-weight', 'hr-scenario', 'hr-formula'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateOrsCalculator);
+		el?.addEventListener('change', updateOrsCalculator);
+	});
+
+	document.querySelectorAll<HTMLInputElement>('.hr-redflag').forEach((cb) => {
+		cb.addEventListener('change', updateRedFlags);
+	});
+
+	document.getElementById('hr-clear-flags')?.addEventListener('click', () => {
+		document.querySelectorAll<HTMLInputElement>('.hr-redflag').forEach((cb) => {
+			cb.checked = false;
+		});
+		updateRedFlags();
+	});
+
+	updateOrsCalculator();
+	updateRedFlags();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.health-module {
+		margin-top: 1.1rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sl-color-gray-5);
+	}
+	.module-heading {
+		margin: 0 0 0.6rem;
+		font-size: 1rem;
+		color: var(--sl-color-text);
+	}
+	.triage-desc {
+		font-size: 0.88rem;
+		color: var(--sl-color-gray-2);
+		margin: 0 0 0.75rem;
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0.65rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		margin-right: 0.2rem;
+	}
+	.preset-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		border-radius: 999px;
+		padding: 0.34rem 0.75rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.preset-btn:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.9rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.redflag-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+		gap: 0.6rem;
+		margin: 0.75rem 0;
+	}
+	.redflag-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.55rem;
+		padding: 0.65rem 0.75rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		font-size: 0.85rem;
+		line-height: 1.38;
+		cursor: pointer;
+	}
+	.redflag-item input[type='checkbox'] {
+		margin-top: 0.2rem;
+		accent-color: #dc2626;
+		width: 1rem;
+		height: 1rem;
+		flex-shrink: 0;
+	}
+	.triage-actions {
+		margin: 0.5rem 0 0.75rem;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.75rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.triage-banner-metric {
+		grid-column: 1 / -1;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.12rem;
+		color: var(--sl-color-text-accent);
+		line-height: 1.25;
+	}
+	.calc-value-sm {
+		font-size: 0.92rem;
+		line-height: 1.35;
+	}
+	.calc-sub {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.35;
+	}
+	.status-ok {
+		color: #15803d;
+	}
+	.status-warn {
+		color: #b45309;
+	}
+	.status-danger {
+		color: #dc2626;
+	}
+	:global([data-theme='dark']) .status-ok {
+		color: #4ade80;
+	}
+	:global([data-theme='dark']) .status-warn {
+		color: #fbbf24;
+	}
+	:global([data-theme='dark']) .status-danger {
+		color: #f87171;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.85rem 0.95rem;
+		border-left: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+		border-radius: 0 0.45rem 0.45rem 0;
+	}
+	.calc-advice.advice-ok {
+		border-left-color: #15803d;
+	}
+	.calc-advice.advice-warn {
+		border-left-color: #d97706;
+	}
+	.calc-advice.advice-danger {
+		border-left-color: #dc2626;
+	}
+	.calc-advice :global(.hr-rec-list) {
+		margin: 0.45rem 0 0;
+		padding-left: 1.15rem;
+	}
+	.calc-advice :global(.hr-rec-list li) {
+		margin-bottom: 0.35rem;
+	}
+</style>

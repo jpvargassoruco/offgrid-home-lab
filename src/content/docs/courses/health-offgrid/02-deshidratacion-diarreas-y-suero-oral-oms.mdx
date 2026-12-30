@@ -1,0 +1,110 @@
+---
+title: "Lección 02: Deshidratación, Diarreas y Suero de Rehidratación Oral (SRO OMS)"
+description: "Fisiología práctica del cotransporte sodio-glucosa, evaluación de signos de deshidratación, preparación exacta del Suero de Rehidratación Oral estándar OMS (245 mOsm/L) y fórmula de rescate 6 cdtas. azúcar : 1/2 cdta. sal en 1 L de agua segura del Curso 03, Planes A y B OMS y simulador interactivo offline."
+sidebar:
+  label: "02. Deshidratación y Suero Oral OMS"
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import HealthOffgridDiagrams from '../../../../components/diagrams/HealthOffgridDiagrams.astro';
+import HealthRehydrationTriagePlanner from '../../../../components/HealthRehydrationTriagePlanner.astro';
+
+<Aside type="caution" title="Aviso Clínico y Ético — Primeros Auxilios Prehospitalarios">
+	Esta lección enseña rehidratación oral comunitaria según guías públicas de la <strong>OMS/OPS</strong>, <strong>Hesperian</strong> y <strong>CICR/IFRC</strong>. <strong>No sustituye evaluación, diagnóstico ni prescripción médica.</strong> No se indican antibióticos ni antidiarreicos. Si la persona no puede beber, vomita de forma persistente, presenta sangre en las heces o letargo, <strong>evacua de inmediato</strong>.
+</Aside>
+
+<PrintButton label="Imprimir / Guardar Lección 02 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 35–40 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Conexión clave:** Todo el esfuerzo del **[Curso 03: Agua Segura 365d](/offgrid-home-lab/courses/water-offgrid/)** se multiplica aquí: cuando llega una diarrea aguda o un día de `40 °C`, la combinación de agua potabilizada y <Term id="suero-rehidratacion-oral-sro">Sales de Rehidratación Oral (SRO)</Term> es una de las intervenciones que más vidas ha salvado en la historia humana.
+
+---
+
+## 1. Por qué el agua sola no basta: el cotransporte sodio-glucosa
+
+Durante una diarrea aguda (viral, bacteriana o alimentaria), el intestino pierde rápidamente agua, sodio, potasio y bicarbonato. Si la persona bebe únicamente agua pura, una gran parte atraviesa el intestino irritado sin absorberse bien y no repone las sales esenciales.
+
+La solución descubierta por la fisiología moderna es simple y extraordinaria: en la pared del intestino delgado existe una "puerta" molecular llamada **cotransportador sodio-glucosa (`SGLT1`)** que **sigue funcionando incluso durante una diarrea severa**. Cuando el agua contiene la proporción exacta de **glucosa y sodio (`245 mOsm/L` en el estándar OMS actual de baja osmolaridad)**, la glucosa abre la puerta para que entre el sodio, y el agua sigue al sodio por ósmosis directamente hacia la sangre.
+
+---
+
+## 2. Evaluación rápida del nivel de deshidratación (OMS)
+
+Observa estos signos objetivos cada `2–4 horas` (especialmente en niños pequeños y adultos mayores, que se deshidratan mucho más rápido):
+
+| Signo observado | **Sin signos de deshidratación** (Plan A) | **Deshidratación leve a moderada** (Plan B inicial + consulta) | **Deshidratación grave / Shock** (EVACUACIÓN URGENTE) |
+| :--- | :--- | :--- | :--- |
+| **Estado general** | Alerta, activo, responde normal | Inquieto, irritable, decaído | **Letárgico, muy somnoliento, confuso o inconsciente** |
+| **Ojos y lágrimas** | Normales, llora con lágrimas | Algo hundidos, pocas lágrimas | **Muy hundidos y secos, sin lágrimas** |
+| **Sed / capacidad de beber** | Bebe normal, sin sed excesiva | **Bebe con avidez, sed intensa** | **Bebe mal o es incapaz de beber / vomita todo** |
+| **Boca, lengua y orina** | Húmedas; orina clara normal | Boca seca; orina oscura o escasa | **Boca muy seca; sin orinar por `> 6–8 h`** |
+| **Pliegue cutáneo (abdomen)** | Vuelve de inmediato (`< 1 s`) | Vuelve lentamente (`1–2 s`) | **Vuelve muy lentamente (`> 2 s`)** |
+
+---
+
+## 3. Preparación exacta del SRO OMS y fórmula de rescate `6 : 1/2`
+
+La **primera opción SIEMPRE** son los **sobres comerciales de SRO OMS de baja osmolaridad (`245 mOsm/L`)**, disponibles por `2–4 Bs` en cualquier farmacia o posta de salud en Bolivia, porque además de sodio y glucosa contienen **potasio y citrato** en dosis exactas.
+
+Solo si estás aislado sin sobres comerciales (bloqueo, finca remota o noche de tormenta), aplica la **fórmula de rescate medida con precisión**: **`1,0 L` de agua potabilizada (Curso 03) + `6` cucharaditas RASAS (`5 mL`) de azúcar + `1/2` cucharadita RASA (`2,5 mL`) de sal común**.
+
+<HealthOffgridDiagrams diagram="ors-preparation-who" />
+
+### Reglas operativas innegociables al preparar y administrar SRO
+1. **Agua segura obligatoria (Curso 03):** Usa únicamente agua hervida `1 min` y enfriada, filtrada (BioSand/cerámica) o correctamente clorada. Jamás prepares SRO con agua cruda de pozo, río o lluvia sin tratar.
+2. **Medición exacta (nunca "a ojo"):** En la fórmula de rescate, nivela cada cucharadita pasando el borde recto de un cuchillo. Prueba una gota antes de dársela a un niño: **debe saber menos salado que las lágrimas**.
+3. **Ritmo de administración:** Ofrece en taza o con cuchara a pequeños sorbos. Si la persona vomita, **espera `10 minutos`** y reinicia dando **`1 cucharadita cada 1–2 minutos`** (sorbos lentos casi siempre se toleran sin volver a vomitar).
+4. **Lactancia y alimentación:** **Nunca suspendas la lactancia materna** durante la diarrea. En niños mayores y adultos, continúa ofreciendo comidas suaves y fraccionadas (arroz cocido, plátano maduro, sopas suaves) apenas toleren líquidos.
+5. **Descarte obligatorio a las `24 horas`:** En el calor del Llano boliviano (`30–38 °C`), el suero preparado se contamina con bacterias rápidamente. Anota la hora en la jarra, mantenla tapada en el sitio más fresco y **descarta cualquier sobrante al cumplirse `24 h`**.
+
+---
+
+## 4. Planes A y B OMS + Simulador Offline de SRO y Banderas Rojas
+
+- **Plan A OMS (Prevenir deshidratación en casa):** Ofrecer SRO después de cada deposición líquida (`50–100 mL` en `< 2 años`; `100–200 mL` en `2–9 años`; `200–400 mL` a libre demanda en `≥ 10 años` y adultos), continuar alimentación habitual y lavar manos con agua y jabón (*Tippy-Tap*, Curso 05).
+- **Plan B OMS inicial (Deshidratación leve-moderada):** Administrar **`75 mL × peso en kg`** repartidos a sorbos constantes durante **`4 horas`** mientras gestionas evaluación en el centro de salud (donde el personal médico evalúa además el suplemento de **zinc pediátrico** según protocolo nacional).
+
+Utiliza el siguiente **Simulador 100% Offline** para estimar volúmenes seguros y verificar si existe alguna **Bandera Roja** que obligue a evacuar de inmediato:
+
+<HealthRehydrationTriagePlanner />
+
+---
+
+<Aside type="danger" title="Qué NUNCA hacer ante diarrea aguda o deshidratación">
+	<ul>
+		<li><strong>NUNCA pongas sal colmada ni prepares suero "al cálculo":</strong> una solución demasiado salada provoca hipernatremia severa, empeora la diarrea y puede causar convulsiones en niños pequeños.</li>
+		<li><strong>NUNCA reemplaces el SRO con gaseosas, jugos azucarados ni bebidas energéticas:</strong> su altísima concentración de azúcar extrae más agua hacia el intestino por efecto osmótico y agrava la deshidratación.</li>
+		<li><strong>NUNCA des antidiarreicos (como loperamida) a niños ni automediques antibióticos:</strong> frenar el intestino en una infección retiene toxinas y bacterias; los antibióticos solo los indica un médico ante disentería u otros cuadros específicos.</li>
+		<li><strong>NUNCA hiervas el SRO después de mezclarlo:</strong> la evaporación concentra peligrosamente las sales. Hierve y enfría el agua <em>antes</em> de agregar el sobre.</li>
+	</ul>
+</Aside>
+
+---
+
+## 5. Signos Amarillos vs. Signos Rojos en Diarrea y Deshidratación
+
+| Nivel de alerta | Signos objetivos | Acción obligatoria |
+| :--- | :--- | :--- |
+| **Signos Amarillos (Consultar en el día)** | Diarrea acuosa que no mejora tras `24–48 h`; sed intensa que requiere Plan B; fiebre moderada persistente; lactante `< 2 años` o adulto mayor con varias deposiciones líquidas; orina escasa u oscura. | Mantener SRO continuo a sorbos pequeños y acudir a consulta médica en horario diurno. |
+| **Signos Rojos (EVACUACIÓN URGENTE)** | **Vómitos persistentes (`≥ 3` en 1 h) o incapacidad de beber; letargo, somnolencia anormal, confusión o convulsiones; ojos muy hundidos sin lágrimas; pliegue cutáneo lento (`> 2 s`); sangre en las heces o heces negras; falta de orina por `> 6–8 h`.** | **Evacuación médica inmediata para hidratación supervisada / intravenosa.** No esperar a la mañana siguiente. |
+
+---
+
+## 6. Siguiente paso
+
+Ahora que dominas la hidratación oral y el semáforo de evacuación, imprime la **Tarjeta 1 (SRO)** desde la **[Guía Imprimible de 4 Tarjetas Rojas](/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/)** y avanza a la **[Lección 03: Hemorragias, Heridas en Clima Húmedo, Quemaduras y Fracturas](/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'suero-rehidratacion-oral-sro',
+		'triaje-pas-cabcde',
+		'golpe-de-calor-termorregulacion',
+		'signos-alarma-dengue',
+		'aines-contraindicacion-dengue',
+	]}
+/>

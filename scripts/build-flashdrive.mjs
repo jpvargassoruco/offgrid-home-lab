@@ -8,7 +8,7 @@
  *
  * Options:
  *   --out <path>        Destination directory (default: ./flashdrive-dist)
- *   --pack core|all     PDF bundle: "core" (12 PDFs, 57.15 MB) or "all" (16 PDFs, 184.62 MB)
+ *   --pack core|all     PDF bundle: "core" (19 PDFs, 73.76 MB) or "all" (23 PDFs, 201.23 MB)
  *   --r2-base <url>     Optional R2/S3 public base URL (falls back to PUBLIC_PDF_BASE_URL, then mirrorUrl)
  *   --skip-build        Use existing dist/ without running `npm run build`
  *   --dry-run           Validate manifest, check dist/, print exact plan & tree, exit 0 without downloading
@@ -41,6 +41,7 @@ const VALID_PILLARS = new Set([
 	'shelter',
 	'sanitation',
 	'comms',
+	'health',
 ]);
 
 const PILLAR_TITLES = {
@@ -52,6 +53,7 @@ const PILLAR_TITLES = {
 	shelter: 'Vivienda Bioclimática Tropical',
 	sanitation: 'Saneamiento Ecológico (UDDT)',
 	comms: 'Comunicaciones y Radio de Emergencia',
+	health: 'Salud Tropical y Primeros Auxilios',
 };
 
 function printHelp() {
@@ -62,7 +64,7 @@ Uso:
 
 Opciones:
   --out <ruta>        Carpeta destino (por defecto: ./flashdrive-dist)
-  --pack core|all     Paquete de PDFs: "core" (12 PDFs · 57,15 MB) o "all" (16 PDFs · 184,62 MB)
+  --pack core|all     Paquete de PDFs: "core" (19 PDFs · 73,76 MB) o "all" (23 PDFs · 201,23 MB)
   --r2-base <url>     URL base de Cloudflare R2 / S3 (opcional; si falla usa mirrorUrl oficial)
   --skip-build        Usa dist/ existente sin ejecutar "npm run build"
   --dry-run           Valida manifiesto, verifica dist/ e imprime plan y árbol sin descargar nada
@@ -468,8 +470,8 @@ function generateOfflineHtml({ pack, generatedAt, bundledItems, totalBytes, site
       <strong>Cómo usar este FlashDrive sin internet:</strong>
       <ul>
         <li><strong>Manuales PDF (abajo):</strong> haz clic en cualquier botón <em>Abrir PDF local</em>; funcionan directo desde el pendrive sin servidor ni conexión.</li>
-        <li><strong>Sitio web interactivo completo (${siteIncluded ? 'incluido en sitio-web/' : 'no incluido'}):</strong> para usar las calculadoras, el glosario emergente y el buscador offline Pagefind, inicia un servidor local en la carpeta <code>sitio-web/</code>:<br/>
-          <code>python3 -m http.server 8080 --directory sitio-web</code> (luego abre <code>http://localhost:8080/</code> en tu navegador) o <code>npx serve sitio-web</code>.</li>
+        <li><strong>Sitio web interactivo completo (${siteIncluded ? 'incluido en sitio-web/offgrid-home-lab/' : 'no incluido'}):</strong> para usar las calculadoras, el glosario emergente y el buscador offline Pagefind, inicia un servidor local en la carpeta <code>sitio-web/</code>:<br/>
+          <code>python3 -m http.server 8080 --directory sitio-web</code> (luego abre <code>http://localhost:8080/</code>, que redirige automáticamente a <code>/offgrid-home-lab/</code>) o <code>npx serve sitio-web</code>.</li>
         <li><strong>Verificación de integridad y licencias:</strong> consulta <a href="library/SHA256SUMS.txt">library/SHA256SUMS.txt</a> y <a href="library/ATTRIBUTION_AND_LICENSES.md">library/ATTRIBUTION_AND_LICENSES.md</a>.</li>
       </ul>
     </section>
@@ -495,7 +497,8 @@ Paquete PDF: ${pack.toUpperCase()} (${bundledItems.length} manuales verificados 
 ------------------------------
   ABRIR_OFFLINE.html                 -> Abre este archivo con doble clic en cualquier navegador.
   README_EMERGENCIA.txt              -> Esta guía en texto plano (legible sin navegador).
-  sitio-web/                         -> Sitio web estático completo (cursos, guías DIY, SVGs, Pagefind).
+  sitio-web/index.html               -> Redirección automática a /offgrid-home-lab/ al servir localmente.
+  sitio-web/offgrid-home-lab/        -> Sitio web estático completo (cursos, guías DIY, SVGs, Pagefind; entrada: sitio-web/offgrid-home-lab/index.html).
   library/pdfs/<pilar>/<archivo>.pdf -> Manuales técnicos open-source ordenados por pilar.
   library/SHA256SUMS.txt             -> Checksums SHA-256 para verificar que ningún PDF se corrompió.
   library/ATTRIBUTION_AND_LICENSES.md -> Licencias y atribución legal de cada manual de terceros.
@@ -514,10 +517,11 @@ Paquete PDF: ${pack.toUpperCase()} (${bundledItems.length} manuales verificados 
   Opción A (Python 3 — incluido en Linux/macOS):
     cd <ruta-del-pendrive>
     python3 -m http.server 8080 --directory sitio-web
-    Luego abre: http://localhost:8080/
+    Luego abre: http://localhost:8080/  (redirige automáticamente a /offgrid-home-lab/)
 
   Opción B (Node.js):
     npx serve sitio-web
+    Luego abre la URL local mostrada en pantalla (redirige a /offgrid-home-lab/).
 
 4. VERIFICAR INTEGRIDAD DE LOS PDFs (SHA-256)
 ---------------------------------------------
@@ -572,6 +576,8 @@ async function main() {
 		console.log('├── ABRIR_OFFLINE.html');
 		console.log('├── README_EMERGENCIA.txt');
 		console.log(`├── sitio-web/  (${distStats.exists ? `${(distStats.bytes / (1024 * 1024)).toFixed(2)} MB actuales` : 'se compilará con npm run build'})`);
+		console.log('│   ├── index.html  (redirección automática a /offgrid-home-lab/)');
+		console.log('│   └── offgrid-home-lab/  (sitio estático completo con ruta base /offgrid-home-lab/)');
 		console.log('└── library/');
 		console.log('    ├── ATTRIBUTION_AND_LICENSES.md');
 		console.log('    ├── SHA256SUMS.txt');
@@ -616,11 +622,28 @@ async function main() {
 		console.log('\n[1/5] Usando dist/ existente...');
 	}
 
-	// 2. Copy dist/ to <out>/sitio-web/
+	// 2. Copy dist/ to <out>/sitio-web/offgrid-home-lab/ + root redirect index.html
 	const siteOutDir = path.join(opts.outDir, 'sitio-web');
-	console.log(`[2/5] Copiando sitio estático hacia ${siteOutDir}...`);
-	await fsp.mkdir(opts.outDir, { recursive: true });
-	await fsp.cp(DIST_DIR, siteOutDir, { recursive: true, force: true });
+	const siteBaseOutDir = path.join(siteOutDir, 'offgrid-home-lab');
+	console.log(`[2/5] Copiando sitio estático hacia ${siteBaseOutDir}...`);
+	await fsp.mkdir(siteBaseOutDir, { recursive: true });
+	await fsp.cp(DIST_DIR, siteBaseOutDir, { recursive: true, force: true });
+	await fsp.writeFile(
+		path.join(siteOutDir, 'index.html'),
+		`<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content="0; url=/offgrid-home-lab/" />
+  <title>Off-Grid Home Lab — Redirigiendo...</title>
+</head>
+<body>
+  <p>Abriendo Off-Grid Home Lab… Si no redirige automáticamente, haz clic en <a href="/offgrid-home-lab/">/offgrid-home-lab/</a>.</p>
+</body>
+</html>
+`,
+		'utf8'
+	);
 
 	// 3. Copy ATTRIBUTION_AND_LICENSES.md
 	const libOutDir = path.join(opts.outDir, 'library');

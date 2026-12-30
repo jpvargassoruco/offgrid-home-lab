@@ -12,7 +12,7 @@ const rawR2Base = (import.meta.env.PUBLIC_PDF_BASE_URL || '').trim().replace(/\/
 const hasR2 = rawR2Base.length > 0;
 
 const pillarLabels: Record<string, { es: string; en: string }> = {
-	all: { es: 'Todos los pilares (8)', en: 'All pillars (8)' },
+	all: { es: 'Todos los pilares (9)', en: 'All pillars (9)' },
 	cooking: { es: 'Cocción y Biomasa', en: 'Cooking & Biomass' },
 	biogas: { es: 'Biogás y Biodigestores', en: 'Biogas & Biodigesters' },
 	solar: { es: 'Energía Solar FV y Baterías', en: 'Solar PV & Storage' },
@@ -21,6 +21,7 @@ const pillarLabels: Record<string, { es: string; en: string }> = {
 	shelter: { es: 'Vivienda Bioclimática', en: 'Bioclimatic Shelter' },
 	sanitation: { es: 'Saneamiento Ecológico', en: 'Ecological Sanitation' },
 	comms: { es: 'Comunicaciones y Radio', en: 'Comms & Emergency Radio' },
+	health: { es: 'Salud y Primeros Auxilios', en: 'Health & First Aid' },
 };
 
 const pageLabels: Record<string, { es: string; en: string }> = {
@@ -40,6 +41,50 @@ const pageLabels: Record<string, { es: string; en: string }> = {
 		es: 'Course 01 (EN)',
 		en: 'Course 01 Overview',
 	},
+	'/offgrid-home-lab/courses/solar-offgrid/': {
+		es: 'Curso 02 · Energía Solar Off-Grid',
+		en: 'Course 02 · Off-Grid Solar',
+	},
+	'/offgrid-home-lab/courses/water-offgrid/': {
+		es: 'Curso 03 · Agua Potable 365d',
+		en: 'Course 03 · Safe Water 365d',
+	},
+	'/offgrid-home-lab/courses/water-offgrid/05-desinfeccion-hervido-wapi-sodis-cloro/': {
+		es: 'Curso 03 · L05 Hervido, WAPI, SODIS y Cloro',
+		en: 'Course 03 · L05 Boil, WAPI, SODIS & Chlorine',
+	},
+	'/offgrid-home-lab/courses/food-offgrid/': {
+		es: 'Curso 04 · Alimentos y Conservación',
+		en: 'Course 04 · Food & Preservation',
+	},
+	'/offgrid-home-lab/courses/sanitation-offgrid/': {
+		es: 'Curso 05 · Saneamiento Ecológico',
+		en: 'Course 05 · Ecological Sanitation',
+	},
+	'/offgrid-home-lab/courses/shelter-offgrid/': {
+		es: 'Curso 06 · Vivienda Bioclimática',
+		en: 'Course 06 · Passive Tropical Shelter',
+	},
+	'/offgrid-home-lab/courses/comms-offgrid/': {
+		es: 'Curso 07 · Comunicaciones Offline',
+		en: 'Course 07 · Offline Communications',
+	},
+	'/offgrid-home-lab/courses/health-offgrid/': {
+		es: 'Curso 08 · Salud y Primeros Auxilios',
+		en: 'Course 08 · Tropical Health & First Aid',
+	},
+	'/offgrid-home-lab/courses/health-offgrid/01-botiquin-tropical-conservacion-y-limites-eticos/': {
+		es: 'Curso 08 · L01 Botiquín Tropical y PAS',
+		en: 'Course 08 · L01 Tropical First-Aid Kit & PAS',
+	},
+	'/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/': {
+		es: 'Curso 08 · L03 Trauma, Heridas y Fracturas',
+		en: 'Course 08 · L03 Trauma, Wounds & Fractures',
+	},
+	'/offgrid-home-lab/courses/health-offgrid/04-dengue-vectores-llano-golpe-calor-y-surazos/': {
+		es: 'Curso 08 · L04 Dengue, Calor y Surazos',
+		en: 'Course 08 · L04 Dengue, Heatstroke & Surazos',
+	},
 	'/offgrid-home-lab/research/02-estufa-cohete-vs-tlud/': {
 		es: 'Investigación 02: Cohete vs TLUD',
 		en: 'Research 02: Rocket vs TLUD',
@@ -47,6 +92,10 @@ const pageLabels: Record<string, { es: string; en: string }> = {
 	'/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/': {
 		es: 'Investigación 03: Viabilidad Biogás',
 		en: 'Research 03: Biogas Viability',
+	},
+	'/offgrid-home-lab/research/04-energia-solar-llano-aetn/': {
+		es: 'Investigación 04: Solar Tropical y AETN',
+		en: 'Research 04: Tropical Solar & AETN',
 	},
 	'/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/': {
 		es: 'DIY Estufa Cohete 16 Ladrillos',
@@ -59,6 +108,66 @@ const pageLabels: Record<string, { es: string; en: string }> = {
 	'/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/': {
 		es: 'DIY Biodigestor Tambor 200 L',
 		en: 'DIY 200 L Drum Biodigester',
+	},
+	'/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/': {
+		es: 'DIY Caja Energía 12 V LiFePO4',
+		en: 'DIY 12 V LiFePO4 Power Box',
+	},
+	'/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/': {
+		es: 'DIY Tablero Solar IP65 SPD',
+		en: 'DIY IP65 Solar SPD Box',
+	},
+	'/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/': {
+		es: 'DIY Desviador First-Flush PVC 4"',
+		en: 'DIY 4" PVC First-Flush Diverter',
+	},
+	'/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/': {
+		es: 'DIY Filtro Cerámico y BioSand',
+		en: 'DIY Ceramic & BioSand Filter',
+	},
+	'/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/': {
+		es: 'DIY Deshidratador Solar Indirecto',
+		en: 'DIY Indirect Solar Dryer',
+	},
+	'/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/': {
+		es: 'DIY Granos y Semillas Herméticos',
+		en: 'DIY Hermetic Grains & Seeds',
+	},
+	'/offgrid-home-lab/compendium/diy-bano-seco-uddt/': {
+		es: 'DIY Baño Seco UDDT',
+		en: 'DIY UDDT Dry Toilet',
+	},
+	'/offgrid-home-lab/compendium/diy-trampa-grasas-biofiltro-platanos/': {
+		es: 'DIY Trampa Grasas + Biofiltro Plátanos',
+		en: 'DIY Grease Trap & Banana Biofilter',
+	},
+	'/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/': {
+		es: 'DIY Techo Ventilado y Barrera Radiante',
+		en: 'DIY Ventilated Cool Roof',
+	},
+	'/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/': {
+		es: 'DIY Mosquitera y Cierre Anti-Surazo',
+		en: 'DIY Mosquito Screen & Surazo Shutter',
+	},
+	'/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/': {
+		es: 'DIY Nodo Solar Meshtastic IP65',
+		en: 'DIY Solar Meshtastic IP65 Node',
+	},
+	'/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/': {
+		es: 'DIY Kit Navegación Offline Bolivia',
+		en: 'DIY Offline Bolivia Nav Kit',
+	},
+	'/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/': {
+		es: 'DIY Botiquín Isotérmico IP65',
+		en: 'DIY Insulated IP65 First-Aid Kit',
+	},
+	'/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/': {
+		es: 'DIY Tarjetas Rojas SRO/Dengue/Ofidismo',
+		en: 'DIY ORS/Dengue/Snakebite Red Cards',
+	},
+	'/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/': {
+		es: 'DIY Camilla y Férulas de Campo',
+		en: 'DIY Field Splints & Stretcher',
 	},
 	'/offgrid-home-lab/compendium/guia-archivo-offline/': {
 		es: 'Guía Archivo Offline 3-2-1',
@@ -96,11 +205,17 @@ function getPageLabel(path: string): string {
 <div class="pdf-lib-app" data-lang={lang}>
 	<div class="pdf-summary-bar">
 		<div class="pdf-stat pdf-stat-core">
-			<span class="pdf-stat-label">{isEn ? 'Core Pack (12 PDFs)' : 'Paquete Core (12 PDFs)'}</span>
+			<span class="pdf-stat-label">
+				{isEn ? `Core Pack (${coreItems.length} PDFs)` : `Paquete Core (${coreItems.length} PDFs)`}
+			</span>
 			<strong>{formatMB(coreTotalMB)}</strong>
 		</div>
 		<div class="pdf-stat pdf-stat-all">
-			<span class="pdf-stat-label">{isEn ? 'Complete Pack (16 PDFs)' : 'Paquete Completo (16 PDFs)'}</span>
+			<span class="pdf-stat-label">
+				{isEn
+					? `Complete Pack (${pdfLibrary.length} PDFs)`
+					: `Paquete Completo (${pdfLibrary.length} PDFs)`}
+			</span>
 			<strong>{formatMB(allTotalMB)}</strong>
 		</div>
 		<div class="pdf-stat">
@@ -162,7 +277,7 @@ function getPageLabel(path: string): string {
 		</select>
 	</div>
 
-	<p class="pdf-count" id="pdf-count" aria-live="polite">
+	<p class="pdf-count print-hide" id="pdf-count" aria-live="polite">
 		{isEn
 			? `Showing ${pdfLibrary.length} of ${pdfLibrary.length} verified PDFs · Selection total: ${formatMB(allTotalMB)}`
 			: `Mostrando ${pdfLibrary.length} de ${pdfLibrary.length} PDFs verificados · Peso de selección: ${formatMB(allTotalMB)}`}

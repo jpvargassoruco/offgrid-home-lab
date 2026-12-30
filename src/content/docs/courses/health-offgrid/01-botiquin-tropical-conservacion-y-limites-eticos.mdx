@@ -1,0 +1,123 @@
+---
+title: "Lección 01: Triaje PAS/C-ABCDE, Botiquín Tropical y Estabilidad Térmica"
+description: "Límites éticos de los primeros auxilios comunitarios, protocolo de respuesta PAS y C-ABCDE, inventario modular de botiquín Escala A Urbana y Escala B Campo con precios en Bolivia (Dic 2026), conservación pasiva bajo 28 °C y 60% HR, cadena de frío solar DC para termolábiles y práctica LAB-018."
+sidebar:
+  label: "01. Botiquín Tropical y Límites Éticos"
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import HealthOffgridDiagrams from '../../../../components/diagrams/HealthOffgridDiagrams.astro';
+
+<Aside type="caution" title="Aviso Clínico y Ético — Primeros Auxilios Prehospitalarios">
+	Esta lección ofrece educación comunitaria basada en guías públicas (<strong>OMS/OPS</strong>, <strong>Hesperian</strong> y <strong>CICR/IFRC</strong>). <strong>No sustituye diagnóstico, prescripción ni atención médica profesional.</strong> No incluye prescripción de antibióticos sistémicos, corticoides ni medicamentos de receta controlada. Ante cualquier signo de gravedad, prioriza la evacuación médica temprana.
+</Aside>
+
+<PrintButton label="Imprimir / Guardar Lección 01 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Principio rector:** En el trópico boliviano, un botiquín mal guardado bajo un techo de calamina a `42 °C` y `85%` de humedad se arruina silenciosamente antes de ser usado; y una respuesta sin orden convierte al rescatista en la segunda víctima.
+
+---
+
+## 1. Límites éticos y secuencia universal: `PAS` y `C-ABCDE`
+
+Antes de abrir cualquier caja de primeros auxilios, la familia debe dominar el orden universal **<Term id="triaje-pas-cabcde">PAS y C-ABCDE</Term>** (estándar CICR / IFRC). Su propósito es evitar que los nervios te hagan atender un raspón menor mientras ignoras un cable electrificado o una hemorragia mortal.
+
+### Fase 1 — Regla `PAS` (Escena segura primero)
+1. **P — Proteger:** Evalúa riesgos durante `5–10 segundos` antes de acercarte. ¿Hay cables caídos sobre agua de lluvia, fuga de GLP, humo de brasero, tráfico o la serpiente sigue junto al herido? Corta energía, ventila o retira el peligro primero.
+2. **A — Avisar:** Si hay alguien más, asígnale una orden directa (*"Tú, llama al hospital/ambulancia o envía el mensaje por radio con nuestra ubicación"*). Si estás solo, controla primero una hemorragia masiva o vía aérea obstruida y avisa inmediatamente después.
+3. **S — Socorrer:** Evalúa a la persona siguiendo la prioridad vital `C-ABCDE`.
+
+### Fase 2 — Evaluación primaria `C-ABCDE` (de lo que mata más rápido a lo más lento)
+
+| Letra | Qué revisas en segundos | Acción inmediata de primeros auxilios |
+| :---: | :--- | :--- |
+| **C** | **Hemorragia externa catastrófica** (chorro arterial o charco creciente) | Presión directa firme con gasa/tela limpia (`≥ 10 min`) o torniquete de trauma solo en extremidad exanguinante. |
+| **A** | **Vía Aérea (*Airway*)** — ¿Habla o emite sonidos claros? | Si responde hablando, su vía aérea está permeable. Si está inconsciente y vomita, posición lateral de seguridad. |
+| **B** | **Respiración (*Breathing*)** — ¿Sube el pecho sin ahogo ni silbidos? | Aflojar ropa apretada, sentar semi-incorporado si hay falta de aire, vigilar signos de <Term id="anafilaxia-adrenalina">anafilaxia</Term>. |
+| **C** | **Circulación y shock** — Piel fría/pálida, sudor pegajoso, mareo | Acostar a la persona, abrigar suavemente para evitar pérdida de calor, no dar líquidos si está semiinconsciente. |
+| **D** | **Déficit neurológico** — ¿Despierto, confuso, somnoliento? | Verificar si responde a voz y dolor suave; confusión o convulsiones son bandera roja de evacuación inmediata. |
+| **E** | **Exposición y temperatura** — Fiebre, <Term id="golpe-de-calor-termorregulacion">golpe de calor</Term> o <Term id="hipotermia-por-surazo">surazo</Term> | Revisar lesiones ocultas sin enfriar al herido; corregir calor extremo o ropa mojada fría de inmediato. |
+
+---
+
+## 2. Botiquín Modular Tropical: Escala A (Urbana) y Escala B (Campo)
+
+En vez de acumular frascos vencidos en una bolsa de plástico, el botiquín del Llano se organiza en **4 módulos rotulados** dentro de una caja rígida hermética. Los precios reflejan referencias de farmacias y ferreterías en Bolivia (**diciembre 2026**).
+
+| Módulo | Insumos esenciales (Escala A: Casa Urbana) | Refuerzo obligatorio (Escala B: Quinta / Campo) | Costo aprox. (Bs) |
+| :--- | :--- | :--- | :---: |
+| **1. Hemorragias y Trauma** | `4` pares guantes nitrilo, `10` sobres gasas estériles, `2` vendas elásticas (`10 cm`), `2` vendas gasa, esparadrapo/cinta hipoalergénica | `+` `2` apósitos compresivos grandes, `1` torniquete de trauma ancho certificado (`≥ 3,8 cm`, tipo CAT/SOF-T) + marcador indeleble | `70 – 110 Bs` (A) / `240 – 360 Bs` (B) |
+| **2. Lavado e Infecciones** | `2` jeringas `20 mL` **sin aguja**, `1` frasco solución salina `0,9%` (`500 mL`), jabón neutro líquido, clorhexidina `2%` o povidona yodada | `+` `2` frascos solución salina (`500 mL`), `2` jeringas `50 mL` sin aguja, gasas extra en bolsas herméticas con cierre | `45 – 75 Bs` (A) / `95 – 140 Bs` (B) |
+| **3. SRO y Fiebre** | `10` sobres <Term id="suero-rehidratacion-oral-sro">SRO OMS</Term> (`245 mOsm/L`), cuchara medidora `5 mL`, botella graduada `1 L`, termómetro clínico digital | `+` `20` sobres SRO OMS, `2` pilas de repuesto LR41/CR2032, sales de respaldo en frasco seco + tarjetas plastificadas | `45 – 70 Bs` (A) / `85 – 120 Bs` (B) |
+| **4. Instrumentos y Evacuación** | Tijera punta roma, pinza para astillas, linterna frontal LED, libreta + lápiz, ficha médica familiar | `+` manta térmica aluminizada (surazo/shock), férulas acolchadas pre-cortadas, lupa pequeña, silbato | `60 – 95 Bs` (A) / `130 – 230 Bs` (B) |
+| **Total estimado** | **Escala A completa (sin caja IP65):** `~220 – 350 Bs` | **Escala B completa (con torniquete y refuerzos):** `~550 – 850 Bs` | — |
+
+> **Sobre analgésicos / antipiréticos de venta libre:** Cada familia debe consultar con su médico o farmacéutico qué analgésico básico (como paracetamol/acetaminofén) es seguro para sus integrantes y su peso, respetando siempre las dosis máximas diarias. En zonas endémicas de dengue del oriente boliviano **no almacenes como opción de primera línea "antigripales compuestos" con aspirina, ibuprofeno o diclofenaco**, porque en una emergencia nocturna inducen errores peligrosos.
+
+---
+
+## 3. Estabilidad térmica y humedad en el Llano (`35–40 °C` y `85% HR`)
+
+La mayoría de los insumos farmacéuticos se prueban para **<Term id="estabilidad-termica-botiquin">estabilidad térmica</Term>** entre `15 °C` y `25 °C` (máximo `30 °C` en Zona Climática IVb OMS) y humedad relativa `< 60% HR`. En Santa Cruz, Beni o Pando:
+- Un cuarto de calamina sin cielo raso alcanza `40–45 °C` a las `15:00 h`; la guantera de una camioneta al sol supera los `55 °C`. A esas temperaturas los antisépticos pierden potencia, los adhesivos de las cintas se derriten y las tabletas se degradan químicamente aunque la fecha impresa diga 2028.
+- La humedad ambiental del `80–90%` endurece los sobres de SRO, despega los empaques estériles de gasas y promueve hongos.
+
+<HealthOffgridDiagrams diagram="insulated-firstaid-ip65" />
+
+### Tres reglas físicas para mantener tu botiquín bajo `28 °C` y `< 55% HR`
+1. **Ubicación pasiva (Curso 06):** Guarda la caja en la habitación más fresca y sombreada de la casa (junto a un muro interior orientado al **Sur o Este**, nunca en el baño húmedo, nunca junto a la cocina ni en el muro Oeste que recibe sol de la tarde).
+2. **Envolvente isotérmica IP65:** Una caja rígida de color claro con junta EPDM, forrada por dentro con espuma aluminizada de `10 mm` y `2` sobres de sílica gel de `50 g`, amortigua las puntas vespertinas en `6–8 °C` y mantiene el interior seco. Sigue el plano paso a paso en la **[Guía DIY: Botiquín Tropical Isotérmico IP65](/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/)**.
+3. **Medicamentos termolábiles (`2–8 °C`, ej. insulina o biológicos):** Jamás los guardes en el botiquín ambiental. Si un familiar depende de medicación refrigerada, integra un **refrigerador solar DC eficiente** (Curso 02) con respaldo LiFePO4 o un termo térmico con geles fríos verificados con termómetro digital (evitando siempre la congelación directa a `0 °C`, que destruye la insulina).
+
+---
+
+<Aside type="danger" title="Qué NUNCA hacer con tu botiquín comunitario">
+	<ul>
+		<li><strong>NUNCA guardes antibióticos sobrantes ni corticoides para automedicación:</strong> tomar antibióticos sin diagnóstico no cura virus (como el dengue o la mayoría de diarreas), enmascara cuadros quirúrgicos como apendicitis y genera resistencia bacteriana.</li>
+		<li><strong>NUNCA almacenes el botiquín en el baño, cocina o vehículo al sol:</strong> el vapor y el calor degradan gasas estériles, termómetros y sobres SRO en pocas semanas.</li>
+		<li><strong>NUNCA acumules remedios caseros no estériles (kerosene, ajo, café, manteca) junto a insumos médicos:</strong> contaminan heridas y empeoran quemaduras o mordeduras.</li>
+	</ul>
+</Aside>
+
+---
+
+## 4. Práctica Guiada `LAB-018`: Auditoría Térmica y Armado de Botiquín Tropical
+
+Registra los resultados de esta práctica en tu **[Bitácora de Laboratorio](/offgrid-home-lab/lab/)**:
+
+1. **Mapa térmico doméstico (48 horas):** Coloca un termómetro digital máx/mín en el lugar donde hoy guardas tus medicamentos (por ejemplo, baño o estante alto) durante 2 días calurosos y anota la temperatura máxima alcanzada.
+2. **Reubicación y caja aislada:** Traslada el termómetro dentro de tu caja rígida con junta hermética y espuma reflectiva en el punto más fresco de la vivienda (muro Sur/Este interior) y compara la reducción de temperatura máxima (`meta: < 28 °C`).
+3. **Limpieza y rotación PEPS (*Primero en Expirar, Primero en Salir*):** Retira todo frasco vencido, sin etiqueta, humedecido o de receta sobrante (llévalo a un punto de disposición segura de farmacia; no lo tires a pozos ni cursos de agua).
+4. **Etiquetado de los 4 módulos:** Organiza tus insumos en bolsas herméticas transparentes rotuladas (`1. Hemorragias`, `2. Lavado`, `3. SRO/Fiebre`, `4. Instrumentos`), coloca tus tarjetas plastificadas arriba y agenda en tu calendario las dos revisiones anuales: **1 de enero** y **1 de julio**.
+
+---
+
+## 5. Señales de Consulta vs. Evacuación Urgente (Regla General)
+
+| Nivel de alerta | Signos objetivos (ejemplos generales) | Acción recomendada |
+| :--- | :--- | :--- |
+| **Signos Amarillos (Consultar en el día)** | Fiebre persistente `> 48 h` sin signos de alarma; herida superficial que comienza a enrojecerse o doler más; diarrea que no cede tras `24 h` con SRO; niño o adulto mayor con decaimiento leve. | Consultar en el centro de salud durante horario diurno antes de que anochezca o empeore el clima. |
+| **Signos Rojos (EVACUAR AHORA MISMO)** | Hemorragia activa que no cede; dificultad para respirar o hinchazón de labios/lengua; confusión, desmayo o convulsiones; dolor abdominal intenso continuo; mordedura de serpiente; fiebre con sangrado de mucosas. | **Evacuación médica urgente inmediata.** Aplicar soporte vital básico (`C-ABCDE`) durante el traslado y avisar por teléfono o radio. |
+
+---
+
+## 6. Siguiente paso
+
+Con tu botiquín protegido del calor y la humedad tropical, en la **[Lección 02: Deshidratación, Diarreas y Suero de Rehidratación Oral (SRO OMS)](/offgrid-home-lab/courses/health-offgrid/02-deshidratacion-diarreas-y-suero-oral-oms/)** dominarás el protocolo más efectivo de la salud pública mundial para evitar muertes por deshidratación en niños y adultos.
+
+---
+
+<LessonGlossary
+	ids={[
+		'triaje-pas-cabcde',
+		'estabilidad-termica-botiquin',
+		'suero-rehidratacion-oral-sro',
+		'aines-contraindicacion-dengue',
+		'presion-directa-hemorragia',
+		'anafilaxia-adrenalina',
+	]}
+/>

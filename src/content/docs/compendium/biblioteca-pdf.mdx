@@ -1,6 +1,6 @@
 ---
-title: "Biblioteca PDF (16 Manuales Open-Source · R2 + FlashDrive)"
-description: Catálogo maestro verificado de 16 manuales técnicos open-source (8 ES + 8 EN, 184,62 MB) con repositorio Git ultraliviano (< 10 MB), soporte agnóstico para Cloudflare R2 (0 USD egreso) y generador de FlashDrive USB 100% autocontenido.
+title: "Biblioteca PDF (23 Manuales Open-Source · R2 + FlashDrive)"
+description: Catálogo maestro verificado de 23 manuales técnicos open-source (10 ES + 13 EN, 201,23 MB) con repositorio Git ultraliviano (< 10 MB), soporte agnóstico para Cloudflare R2 (0 USD egreso) y generador de FlashDrive USB 100% autocontenido.
 sidebar:
   label: "Biblioteca PDF (R2 + FlashDrive)"
   order: 10
@@ -13,7 +13,7 @@ import PdfLibraryCatalog from '../../../components/PdfLibraryCatalog.astro';
 
 <PrintButton label="Imprimir Catálogo de Biblioteca PDF y Comandos FlashDrive" />
 
-**Resumen:** **16 manuales técnicos open-source verificados en vivo (`HTTP 200`, cabecera `%PDF-`)** cubriendo los 8 pilares de autosustentabilidad (**8 en Español + 8 en Inglés** · **`57,15 MB`** Paquete Core · **`184,62 MB`** Paquete Completo).
+**Resumen:** **23 manuales técnicos open-source verificados en vivo (`HTTP 200`, cabecera `%PDF-`)** cubriendo los 9 ejes/pilares de autosustentabilidad (**10 en Español + 13 en Inglés** · **`73,76 MB`** Paquete Core · **`201,23 MB`** Paquete Completo).
 
 ---
 
@@ -22,16 +22,16 @@ import PdfLibraryCatalog from '../../../components/PdfLibraryCatalog.astro';
 En lugar de guardar 60–185 MB de archivos binarios `.pdf` dentro del repositorio Git (lo que ralentiza `git clone` en conexiones móviles de Bolivia y arriesga límites de Git LFS), **Off-Grid Home Lab** usa una arquitectura limpia de 3 piezas para respaldo <Term id="off-grid" /> bajo la regla <Term id="respaldo-3-2-1" />:
 
 1. **Repositorio Git Ultraliviano (`< 10 MB` permanente):** solo versiona el índice maestro verificado (`src/data/pdf-library.json`), el aviso legal de licencias y los scripts CLI.
-2. **Almacenamiento Agnóstico S3 / Cloudflare R2 (`10 GB` gratis · `0 USD` de egreso ilimitado):** puedes subir los 16 PDFs a tu propio bucket **Cloudflare R2** (o cualquier servidor S3/MinIO) y definir `PUBLIC_PDF_BASE_URL` en el build. Si no hay bucket configurado, cada botón descarga automáticamente desde el **espejo institucional oficial verificado**.
+2. **Almacenamiento Agnóstico S3 / Cloudflare R2 (`10 GB` gratis · `0 USD` de egreso ilimitado):** puedes subir los 23 PDFs a tu propio bucket **Cloudflare R2** (o cualquier servidor S3/MinIO) y definir `PUBLIC_PDF_BASE_URL` en el build. Si no hay bucket configurado, cada botón descarga automáticamente desde el **espejo institucional oficial verificado**.
 3. **Generador de FlashDrive USB Autocontenido (`scripts/build-flashdrive.mjs`):** con **un solo comando** crea en tu pendrive una biblioteca de emergencia completa con el sitio web compilado (`sitio-web/`), los PDFs verificados con `SHA256SUMS.txt`, las licencias y un índice `ABRIR_OFFLINE.html` que funciona sin internet ni servidor.
 
-> **Aviso legal y separación de licencias:** Los 16 manuales pertenecen a sus instituciones originales (Dominio Público Federal EE. UU., `CC-BY-SA 3.0`, `CC-BY-NC-SA 3.0 IGO` FAO, `CC-BY-NC-ND 3.0` IKIAM/RedBioLAC y Acceso Abierto institucional). Revisa el detalle completo en [Atribución y Licencias de Terceros (`ATTRIBUTION_AND_LICENSES.md`)](/offgrid-home-lab/library/ATTRIBUTION_AND_LICENSES.md).
+> **Aviso legal y separación de licencias:** Los 23 manuales pertenecen a sus instituciones originales (Dominio Público Federal EE. UU., `CC-BY-SA 3.0`, `CC-BY-NC-SA 3.0 IGO` FAO, `CC-BY-NC-ND 3.0` IKIAM/RedBioLAC y Acceso Abierto institucional/humanitario CICR). Revisa el detalle completo en [Atribución y Licencias de Terceros (`ATTRIBUTION_AND_LICENSES.md`)](/offgrid-home-lab/library/ATTRIBUTION_AND_LICENSES.md).
 
 ---
 
-## Catálogo Interactivo de los 16 Manuales Verificados
+## Catálogo Interactivo de los 23 Manuales Verificados
 
-Usa los filtros para explorar por **idioma (ES / EN)**, **pilar técnico** o **paquete de descarga** (**Core Esencial `57,15 MB`** vs. **Tratados Pesados `127,47 MB`**):
+Usa los filtros para explorar por **idioma (ES / EN)**, **pilar técnico** o **paquete de descarga** (**Core Esencial `73,76 MB`** vs. **Tratados Pesados `127,47 MB`**):
 
 <PdfLibraryCatalog />
 
@@ -39,7 +39,7 @@ Usa los filtros para explorar por **idioma (ES / EN)**, **pilar técnico** o **p
 
 ## Cómo Generar tu FlashDrive USB 100% Autocontenido (1 Comando)
 
-Mientras tengas Wi-Fi en casa, conecta un pendrive (cualquier memoria de `1 GB` o más sobra para todo el sitio + los 16 PDFs; si además agregarás enciclopedias <Term id="kiwix-zim" />, usa `32–64 GB`) y ejecuta desde la carpeta del repositorio:
+Mientras tengas Wi-Fi en casa, conecta un pendrive (cualquier memoria de `1 GB` o más sobra para todo el sitio + los 23 PDFs; si además agregarás enciclopedias <Term id="kiwix-zim" />, usa `32–64 GB`) y ejecuta desde la carpeta del repositorio:
 
 ### 1. Vista previa segura sin descargar nada (`--dry-run`)
 
@@ -49,7 +49,7 @@ npm run build:flashdrive -- --dry-run
 node scripts/build-flashdrive.mjs --dry-run
 ```
 
-### 2. Construir FlashDrive con Paquete Core (12 PDFs · `57,15 MB` + sitio web)
+### 2. Construir FlashDrive con Paquete Core (19 PDFs · `73,76 MB` + sitio web)
 
 ```bash
 npm run build:flashdrive -- --out /media/tu-pendrive/OffGrid_Lab --pack core
@@ -57,7 +57,7 @@ npm run build:flashdrive -- --out /media/tu-pendrive/OffGrid_Lab --pack core
 node scripts/build-flashdrive.mjs --out /media/tu-pendrive/OffGrid_Lab --pack core
 ```
 
-### 3. Construir FlashDrive Completo (16 PDFs · `184,62 MB` + sitio web)
+### 3. Construir FlashDrive Completo (23 PDFs · `201,23 MB` + sitio web)
 
 ```bash
 npm run build:flashdrive -- --out /media/tu-pendrive/OffGrid_Lab --pack all
@@ -70,7 +70,7 @@ node scripts/build-flashdrive.mjs --out /media/tu-pendrive/OffGrid_Lab --pack al
 | Bandera CLI | Efecto práctico |
 | :--- | :--- |
 | `--out <ruta>` | Carpeta destino del pendrive (por defecto `./flashdrive-dist`). |
-| `--pack core\|all` | `core` descarga los 12 manuales esenciales (`57,15 MB`); `all` incluye los 4 tratados pesados (`184,62 MB`). |
+| `--pack core\|all` | `core` descarga los 19 manuales esenciales (`73,76 MB`); `all` incluye los 4 tratados pesados (`201,23 MB`). |
 | `--r2-base <url>` | Descarga primero desde tu bucket Cloudflare R2 / S3 (o usa `PUBLIC_PDF_BASE_URL`) con fallback automático al espejo oficial. |
 | `--skip-build` | Reutiliza una carpeta `dist/` ya compilada sin volver a ejecutar `npm run build`. |
 | `--dry-run` | Valida el manifiesto, calcula tamaños y muestra el árbol resultante sin escribir ni descargar archivos. |
@@ -81,9 +81,9 @@ node scripts/build-flashdrive.mjs --out /media/tu-pendrive/OffGrid_Lab --pack al
 OffGrid_Lab/
 ├── ABRIR_OFFLINE.html                  (Ábrelo con doble clic: índice completo sin internet)
 ├── README_EMERGENCIA.txt               (Instrucciones en texto plano legibles hasta en Bloc de Notas)
-├── sitio-web/                          (Copia completa de dist/: cursos, guías DIY, SVGs y Pagefind)
+├── sitio-web/                          (Copia en sitio-web/offgrid-home-lab/ + index.html de redirección local)
 └── library/
-    ├── ATTRIBUTION_AND_LICENSES.md     (Atribución legal y licencias de los 16 PDFs)
+    ├── ATTRIBUTION_AND_LICENSES.md     (Atribución legal y licencias de los 23 PDFs)
     ├── SHA256SUMS.txt                  (Huellas criptográficas para verificar integridad de cada PDF)
     ├── manifest.json                   (Inventario estructurado con hashes y rutas locales)
     └── pdfs/<pilar>/<archivo>.pdf      (PDFs verificados ordenados por pilar técnico)
@@ -96,10 +96,10 @@ OffGrid_Lab/
 El bucket gratuito del proyecto (**`offgrid-home-lab-pdfs`**) ya está creado con dominio público habilitado (`https://pub-35c13a4d811044788c523691d76c116f.r2.dev`, `10 GB` gratis y `0 USD` de egreso). Para poblarlo o sincronizar actualizaciones desde tu caché local:
 
 ```bash
-# 1. Descargar y verificar los 16 PDFs en .cache/pdf-library/ (ignorado por Git) + generar SHA-256
+# 1. Descargar y verificar los 23 PDFs en .cache/pdf-library/ (ignorado por Git) + generar SHA-256
 npm run sync:r2
 
-# 2. Subir los 16 PDFs con AWS CLI v2 usando un R2 API Token (Object Read & Write)
+# 2. Subir los 23 PDFs con AWS CLI v2 usando un R2 API Token (Object Read & Write)
 AWS_ACCESS_KEY_ID="<R2_ACCESS_KEY_ID>" \
 AWS_SECRET_ACCESS_KEY="<R2_SECRET_ACCESS_KEY>" \
 AWS_DEFAULT_REGION="auto" \

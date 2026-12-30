@@ -1,0 +1,146 @@
+---
+title: "Lección 06: Plan de Evacuación Médica, Reporte por Radio (MIST) y Simulacro LAB-019"
+description: "Cierre operativo del Curso 08 (Pilar 7): mapa familiar de tiempos reales en época seca vs. lluvias hacia hospitales SEDES con suero antiofídico, waypoints offline en Organic Maps/OsmAnd, reporte médico breve MIST por Meshtastic/VHF/HF/SOS satelital, ficha médica plastificada, integración de los 7 Pilares y simulacro LAB-019."
+sidebar:
+  label: "06. Evacuación, Radio y LAB-019"
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 06 y Plan de Evacuación en PDF" />
+
+<Aside type="caution" title="Aviso Clínico y Ético — Educación Comunitaria Prehospitalaria">
+Este material tiene fines estrictamente educativos sobre prevención comunitaria, planificación familiar y primeros auxilios prehospitalarios basados en guías públicas de **OMS/OPS, Hesperian y CICR/IFRC**. **NO sustituye diagnóstico, receta ni atención médica o de enfermería profesional.** El propósito de este plan es **acortar el tiempo real de llegada a un centro de salud resolutivo** y transmitir información clara a los equipos de emergencia.
+</Aside>
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Cierre del Curso 08 (Pilar 7):** En el campo o en un barrio bloqueado del oriente boliviano, la diferencia entre un susto y una tragedia suele depender de **decidir la evacuación temprano** (cuando todavía hay luz y camino transitable) y de tener ya verificados los hospitales, rutas alternas, coordenadas GPS y fichas médicas **antes** de que ocurra la emergencia.
+
+---
+
+## 1. Mapa Familiar de Evacuación: Época Seca vs. Época de Lluvias
+
+Un error frecuente en Santa Cruz, Beni y Pando es calcular distancias solo con el tiempo de verano en carretera seca. Entre noviembre y abril, una quebrada crecida, un puente anegado o un barro profundo pueden **triplicar o quintuplicar** el tiempo real hasta el hospital.
+
+### Completa tu tabla de `3` escalones de atención (verificar presencialmente o por teléfono 1 vez al año)
+
+| Escalón de atención | Qué resuelve realmente | Hospital / Posta más cercana (completar) | Tiempo época seca | Tiempo época lluvias / paro |
+| :--- | :--- | :--- | :---: | :---: |
+| **Nivel 1 — Posta / Centro de Salud local** | Curación inicial, prueba rápida de malaria, hidratación oral/IV básica, estabilización y referencia | `_________________________` | `___ min` | `___ min / h` |
+| **Nivel 2 — Hospital Municipal / Segundo Nivel** | Emergencias `24 h`, laboratorio (hemograma dengue), trauma moderado, **verificar si cuenta con stock vigente de suero antiofídico SEDES** | `_________________________` | `___ min` | `___ h` |
+| **Nivel 3 — Hospital de Referencia Departamental (Tercer Nivel)** | Dengue grave/UCI, cirugía mayor, quemaduras extensas, **banco de suero antiofídico polivalente/específico SEDES** | `_________________________` | `___ h` | `___ h` |
+
+### Waypoints obligatorios en tus **<Term id="mapas-vectoriales-offline">Mapas Vectoriales Offline</Term>** (Conexión Curso 07)
+Abre **Organic Maps** u **OsmAnd** (configurados en el Curso 07) y guarda una carpeta de marcadores llamada **`00-SALUD-EVACUACION`** con:
+1. Los `3` centros de salud de la tabla anterior (con teléfono anotado en la descripción del marcador).
+2. **Ruta Primaria** y **Ruta Alterna de Lluvias** (evitando vados inundables o puntos de bloqueo urbano).
+3. **Punto de Transferencia / Helipuerto / Cancha abierta** más cercano a tu finca (si estás en Escala B remota en Beni, Pando o Chiquitanía).
+4. **Estación de combustible / Carga solar** más cercana en la ruta de salida.
+
+> **Regla de la Ventana Temprana en el Llano:** Si a las `15:00` notas un signo amarillo que empeora o el primer signo rojo (dolor abdominal continuo en dengue, mordedura de serpiente, herida profunda), **evacua con luz de día**. Esperar "a ver si mejora en la noche" te expone a conducir con tormenta, caminos cortados y guardias saturadas.
+
+---
+
+## 2. Reporte Médico Breve por Radio o Satelital: Formato **`MIST`**
+
+Cuando pides apoyo médico o coordinas recepción hospitalaria mediante **<Term id="lora-meshtastic">Meshtastic</Term>** (mensajes cortos `< 200` caracteres), **<Term id="radio-vhf-uhf">radio VHF/UHF</Term>**, **HF** o **<Term id="mensajero-satelital-sos">mensajero satelital SOS</Term>**, los nervios hacen dar rodeos largos que consumen batería y confunden al receptor. Usa siempre el estándar internacional **`MIST`** + ubicación GPS:
+
+| Letra | Significado | Qué decir exactamente (breve y objetivo) | Ejemplo real de campo (`< 180` caracteres) |
+| :---: | :--- | :--- | :--- |
+| **M** | **Mecanismo / Motivo** + Edad/Sexo | Qué pasó y hora exacta (`HH:MM`) | `M: Varón 34a, mordedura serpiente pie der. 14:20` |
+| **I** | **Injuria / Lesión o Síntoma principal** | Dónde duele, sangra o hincha (sin diagnosticar) | `I: Hinchazón rápida tobillo y dolor intenso` |
+| **S** | **Signos vitales básicos (`AVDI`)** | **A**lerta / responde a **V**oz / **D**olor / **I**nconsciente + respiración | `S: Alerta, respira bien, pulso rápido, sin vómitos` |
+| **T** | **Tratamiento prehospitalario aplicado** | Qué hiciste hasta ahora + alergias conocidas | `T: Reposo, sin torniquete, férula holgada. Sin alergias` |
+| **GPS** | **Ubicación y ETA (llegada estimada)** | Coordenadas decimales (`-17.xxxx, -63.xxxx`) + vehículo | `GPS: -17.7833, -63.1821. Saliendo en 4x4, ETA 75 min` |
+
+<Aside type="danger" title="Qué NUNCA hacer al reportar una emergencia médica por radio">
+- **NUNCA transmitas datos bancarios ni direcciones exactas de casa vacía** en canales VHF/UHF abiertos: envía coordenadas del punto de encuentro o del tramo de carretera y usa tu **canal cifrado Meshtastic** para coordinación familiar.
+- **NUNCA exageres ni minimices síntomas:** reporta solo hechos observables (*"vomita 4 veces en 1 hora"*, *"no despierta al llamarlo"*) para que el equipo médico prepare los recursos exactos.
+</Aside>
+
+---
+
+## 3. Ficha Médica Individual Plastificada (1 por Integrante)
+
+Cuando alguien pierde la conciencia o llega en shock a emergencias, un familiar nervioso suele olvidar la dosis de medicación crónica o una alergia grave. Imprime una ficha tamaño bolsillo para cada integrante (en la billetera + copia dentro del botiquín):
+
+| Campo de la Ficha Médica Familiar | Dato a completar a mano con marcador indeleble |
+| :--- | :--- |
+| **Nombre completo y fecha de nacimiento** | `_____________________________________________` |
+| **Grupo sanguíneo y factor Rh** | `________` · **CI:** `_______________________` |
+| **Alergias graves (medicamentos, abejas, alimentos)** | `_____________________________________________` |
+| **Enfermedades crónicas y medicación diaria (nombre + dosis)** | `_____________________________________________` |
+| **Última vacuna antitetánica (año)** | `________` · **Seguro / Caja:** `____________` |
+| **Contacto de emergencia #1 y #2 (con código de ciudad)** | `_____________________________________________` |
+
+---
+
+## 4. Integración de los 7 Pilares: Salud como Resultado del Sistema Completo
+
+La salud **<Term id="off-grid">off-grid</Term>** no depende solo de un botiquín: es el resultado directo de cómo funcionan juntos los **7 Pilares** de `offgrid-home-lab`:
+
+| Pilar integrado | Cómo protege directamente la salud de tu familia |
+| :--- | :--- |
+| **Pilar 1 — Cocción Limpia (Curso 01)** | Elimina humo interior (EPOC/neumonía infantil), evita incendios y eleva el **leñero `20 cm`** lejos de serpientes y vinchucas |
+| **Pilar 2 — Energía Solar DC (Curso 02)** | Mantiene refrigeración solar `2–8 °C` para insulina/termolábiles, ventilación ante olas de calor e iluminación nocturna segura |
+| **Pilar 3 — Agua Segura 365d (Curso 03)** | Entrega agua potable hervida/filtrada obligatoria para preparar **SRO**, irrigar heridas y cortar diarreas en origen |
+| **Pilar 4 — Alimentos Inocuos (Curso 04)** | Previene botulismo (`pH 4,6`), aflatoxinas (`< 12%`) e intoxicaciones en apagones (Regla `4–6 h`) |
+| **Pilar 5 — Saneamiento Ecológico (Curso 05)** | Baño seco UDDT y **biofiltro subsuperficial** cortan la ruta fecal-oral y eliminan criaderos de *Aedes aegypti* |
+| **Pilar 6 — Vivienda Bioclimática (Curso 06)** | Mallas `≤ 1 mm` anti-vectores, cuarto interior fresco (`< 28 °C`) para **<Term id="estabilidad-termica-botiquin">estabilidad térmica del botiquín</Term>** y cierre Sur anti-hipotermia |
+| **Pilar 7 — Comunicaciones + Salud (Cursos 07–08)** | Mapas offline con hospitales SEDES, reporte **`MIST`** por radio/satélite, **<Term id="triaje-pas-cabcde">triaje PAS/C-ABCDE</Term>** y evacuación temprana |
+
+---
+
+## 5. Protocolo Práctico **`LAB-019`**: Simulacro Familiar de Evacuación Médica y Revisión de Tarjetas Rojas
+
+Al igual que un extintor que nunca se revisa, un botiquín y un plan de evacuación solo funcionan si toda la familia los prueba en frío. Dedica **`90 minutos`** un fin de semana a ejecutar **`LAB-019`** y registra los hallazgos en tu **[Bitácora de Laboratorio](/offgrid-home-lab/lab/)**:
+
+### Secuencia de 5 estaciones del simulacro (`90 minutos`)
+1. **Estación 1 — Verificación térmica y de caducidades del botiquín (`15 min`):**
+   - Lee el termómetro máx/mín dentro de tu **Botiquín Isotérmico IP65** (¿superó `30 °C`?). Revisa fechas de vencimiento de sobres SRO, gasas, antisépticos y regenera la sílica gel si cambió de color.
+2. **Estación 2 — Prueba cronometrada de SRO y Tarjetas Rojas (`15 min`):**
+   - Un miembro de la familia (que NO sea quien armó el botiquín) debe localizar la **Tarjeta Roja #1**, medir `1 L` de agua segura y demostrar la preparación exacta de un sobre SRO (o la fórmula de rescate `6 : 1/2` con cucharas medidoras).
+   - Pregunta rápida oral a todos: *"¿Qué medicamentos están PROHIBIDOS si alguien tiene fiebre con sospecha de dengue?"* y *"¿Se pone torniquete si muerde una yoperojobobo?"* (respuesta obligatoria: **NO**).
+3. **Estación 3 — Entablillado seguro y prueba de camilla (`20 min`):**
+   - Aplica una férula acolchada de antebrazo o pierna siguiendo la **[Guía DIY Camilla y Entablillado](/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/)**, verificando pulso/relleno capilar distal antes y después.
+   - Si estás en Escala B, arma la camilla de `2` varas en `< 3 minutos` y haz la **prueba obligatoria de carga** con un voluntario sano antes de levantar al paciente simulado.
+4. **Estación 4 — Activación de ruta offline y mensaje `MIST` (`20 min`):**
+   - Con los celulares en **Modo Avión**, abre **Organic Maps / OsmAnd**, selecciona el hospital de referencia SEDES de tu carpeta `00-SALUD-EVACUACION` y calcula la ruta alterna de lluvias.
+   - Redacta y transmite un mensaje **`MIST`** de prueba (usando el prefijo `"SIMULACRO LAB-019"`) por tu canal privado **Meshtastic** o en papel para la ventana VHF 3-3-3.
+5. **Estación 5 — Cierre y corrección inmediata (`20 min`):**
+   - Revisa que cada integrante lleve su **Ficha Médica plastificada**, que las **4 Tarjetas Rojas** estén visibles en botiquín y cocina, y anota en tu Bitácora qué faltó comprar, actualizar o entrenar.
+
+### Checklist de aprobación de `LAB-019`
+- ¿Confirmaste por teléfono o visita cuál es el hospital SEDES más cercano con **suero antiofídico vigente**?
+- ¿Tienes guardados los waypoints de hospitales y rutas alternas de lluvias en tus mapas offline y en la Tarjeta Roja #4?
+- ¿Toda la familia sabe recitar las **prohibiciones críticas** (cero AINEs en dengue, cero torniquete/cortes/succión en serpientes, cero braseros adentro en *surazos*)?
+- ¿Tu **<Term id="respaldo-3-2-1">Respaldo Offline 3-2-1</Term>** incluye las 3 Guías DIY de Salud de abajo y los manuales médicos open-source de la Biblioteca PDF?
+
+---
+
+### Guías DIY e Imprimibles del Curso 08 para tu Carpeta Offline
+
+- **[Guía DIY (Offline): Botiquín Modular Isotérmico IP65 contra Calor y Humedad](/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/)**
+- **[Guía Imprimible (Offline): 4 Tarjetas Rojas de Emergencia (SRO, Dengue, Ofidismo y Evacuación)](/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/)**
+- **[Guía DIY (Offline): Férulas Acolchadas y Camilla Rural de 2 Varas (`> 120 kg`)](/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/)**
+- **[Biblioteca PDF Open-Source (Manuales OMS/OPS, Hesperian y Primeros Auxilios)](/offgrid-home-lab/compendium/biblioteca-pdf/)**
+
+---
+
+<LessonGlossary
+	ids={[
+		'triaje-pas-cabcde',
+		'estabilidad-termica-botiquin',
+		'mapas-vectoriales-offline',
+		'lora-meshtastic',
+		'radio-vhf-uhf',
+		'mensajero-satelital-sos',
+		'respaldo-3-2-1',
+		'off-grid',
+		'suero-rehidratacion-oral-sro',
+		'accidente-ofidico-bothrops',
+	]}
+/>

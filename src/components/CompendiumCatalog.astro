@@ -15,6 +15,10 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 	solar: { es: 'Energía Solar FV', en: 'Solar PV' },
 	mobility: { es: 'Movilidad sin gasolina', en: 'Gas-free Mobility' },
 	water: { es: 'Agua y Saneamiento', en: 'Water & Sanitation' },
+	food: { es: 'Alimentos y Conservación', en: 'Food & Preservation' },
+	shelter: { es: 'Vivienda Bioclimática', en: 'Passive Shelter' },
+	comms: { es: 'Comunicaciones Offline', en: 'Offline Comms' },
+	health: { es: 'Salud y Primeros Auxilios', en: 'Health & First Aid' },
 	bolivia: { es: 'Contexto Bolivia', en: 'Bolivia Context' },
 	resilience: { es: 'Resiliencia / Baja Tech', en: 'Resilience / Low-Tech' },
 };
@@ -33,7 +37,7 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 		</span>
 	</div>
 
-	<div class="compendium-controls">
+	<div class="compendium-controls print-hide">
 		<input
 			type="search"
 			id="comp-search"
@@ -62,7 +66,7 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 		</select>
 	</div>
 
-	<p class="comp-count" id="comp-count">
+	<p class="comp-count print-hide" id="comp-count">
 		{isEn ? `Showing ${sources.length} free resources` : `Mostrando ${sources.length} recursos gratuitos`}
 	</p>
 

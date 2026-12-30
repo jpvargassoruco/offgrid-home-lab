@@ -1,9 +1,9 @@
-# Hoja de Ruta Maestra v2.0 — Off-Grid Home Lab (2026–2028+)
+# Hoja de Ruta Maestra v2.1 — Off-Grid Home Lab (2026–2028+)
 
-**Objetivo central:** Alcanzar resiliencia energética y autosustentabilidad integral en el **Llano / Trópico boliviano (Santa Cruz, Beni, Pando)** mediante una ruta progresiva de **doble escala** ante escenarios de escasez o encarecimiento de GLP, combustibles líquidos, cortes eléctricos o caída de telecomunicaciones:
+**Objetivo central:** Alcanzar resiliencia energética y autosustentabilidad integral en el **Llano / Trópico boliviano (Santa Cruz, Beni, Pando)** mediante una ruta progresiva de **doble escala** ante escenarios de escasez o encarecimiento de GLP, combustibles líquidos, cortes eléctricos, brotes sanitarios o caída de telecomunicaciones:
 
 - **Escala A — Casa Urbana / Periurbana con Patio o Terraza:** soluciones compactas, de bajo costo y mínimo humo compatibles con vecinos cercanos y redes intermitentes.
-- **Escala B — Propiedad en el Campo / Quinta o Finca Autosuficiente:** autonomía completa todo el año (época seca vs. época de lluvias y *surazos*) integrando los **6 Pilares Fundamentales de Autosuficiencia Off-Grid**.
+- **Escala B — Propiedad en el Campo / Quinta o Finca Autosuficiente:** autonomía completa todo el año (época seca vs. época de lluvias y *surazos*) integrando los **7 Pilares Fundamentales de Autosuficiencia Off-Grid** (**8 Cursos completos · 22 Guías DIY · 97 Recursos · 23 PDFs · 108 Términos Bilingües**).
 
 **Principios rectores:**
 1. **Arquitectura circular y redundante:** nunca depender de una sola fuente; conectar residuos, agua, energía y alimentos en ciclos cerrados donde el subproducto de un sistema alimenta al siguiente.
@@ -13,7 +13,7 @@
 
 ---
 
-## Mapa de los 6 Pilares × Doble Escala (Urbana vs. Campo)
+## Mapa de los 7 Pilares × Doble Escala (Urbana vs. Campo)
 
 | Pilar Off-Grid | Escala A: Casa con Patio | Escala B: Propiedad en el Campo | Fase principal |
 | :--- | :--- | :--- | :--- |
@@ -23,6 +23,7 @@
 | **4. Vivienda y Clima** | Sombra en patio/oeste, techo reflectivo y ventilación cruzada | Diseño bioclimático pasivo: galerías `1,5–2 m`, techo ventilado, pilotes y cierre contra *surazos* | **Fase 5** |
 | **5. Saneamiento e Higiene** | Regla `> 65 °C`, descarte `4–6 h` en apagón, control de mosquitos | Baño seco UDDT o séptico seguro, trampa de grasas + biofiltro de plátanos e inocuidad estricta | **Fase 4** |
 | **6. Comunicaciones** | Kiwix + este sitio offline (`3-2-1`) + mapas offline Bolivia + radio | Organic Maps/OsmAnd, nodo solar LoRa/Meshtastic, radios VHF/UHF/HF y mensajero satelital SOS | **Fase 2 y 5** |
+| **7. Salud Tropical** | Botiquín isotérmico IP65, SRO OMS (`6:1/2`), tarjetas rojas dengue (cero AINEs) | Trauma/hemorragias, irrigación de heridas, protocolo ofídico (*Bothrops*), camilla y evacuación `MIST` | **Fase 5 (v2.1)** |
 
 ---
 
@@ -53,11 +54,11 @@
 
 *Meta práctica:* Consolidar **50+ recursos gratuitos verificados (ES/EN)**, alojar los manuales open-source esenciales en almacenamiento gratuito R2/USB para descarga sin internet externo y asegurar paridad base en inglés.
 
-- [x] Ampliar `src/data/compendium.json` a **57 recursos verificados** (23 locales offline + 34 enlaces profundos HTTP 200 en 7 categorías) y Glosario A–Z a **84 términos bilingües completos**.
+- [x] Ampliar `src/data/compendium.json` a **97 recursos verificados** (30 locales offline + 67 enlaces profundos HTTP 200 incluyendo repositorios GitHub/GitLab/Codeberg y Kiwix `.zim`) y Glosario A–Z a **108 términos bilingües completos**.
 - [x] Validación automática en CI (`npm run check:compendium` con verificación de rutas en disco + `pdf-library.json` y `npm run check:links`) + Guía `guia-archivo-offline.mdx` (carpeta en papel, Kiwix `.zim` y respaldo `3-2-1`).
-- [x] **Biblioteca PDF Open-Source (Repo `< 10 MB` + Cloudflare R2 + FlashDrive Autocontenido):** Índice maestro `src/data/pdf-library.json` con **16 PDFs verificados (8 ES + 8 EN, `184,62 MB`)**, bucket gratuito `offgrid-home-lab-pdfs` aprovisionado en Cloudflare R2 (`r2.dev` + CORS + `SHA256SUMS.txt` verificados + workflow Actions listo para `PUBLIC_PDF_BASE_URL`), `ATTRIBUTION_AND_LICENSES.md`, `npm run sync:r2` y `npm run build:flashdrive`.
-- [x] **Mejoras UX/Print P0–P1 aplicadas:** Impresión completa de filtros/calculadoras en `print.css`, contraste WCAG AA oscuro, i18n/breakpoint de Modo Estudio, `aria-live`/`aria-controls`, `data-pagefind-ignore` y `CourseProgress` en `/en/courses/cooking-offgrid/`.
-- [x] **Paridad EN completada (`#11`):** Publicado `/en/roadmap`, portada `/en/` actualizada y `analogyEn` / `boliviaNoteEn` completados en **84/84 términos** del glosario (renderizados en `Term.astro` y `GlossaryDirectory.astro`).
+- [x] **Biblioteca PDF Open-Source (Repo `< 10 MB` + Cloudflare R2 + FlashDrive Autocontenido):** Índice maestro `src/data/pdf-library.json` con **23 PDFs verificados (10 ES + 13 EN · `73,76 MB` Core · `201,23 MB` Completo)**, bucket gratuito `offgrid-home-lab-pdfs` aprovisionado en Cloudflare R2 (`r2.dev` + CORS + `SHA256SUMS.txt` verificados + workflow Actions listo para `PUBLIC_PDF_BASE_URL`), `ATTRIBUTION_AND_LICENSES.md`, `npm run sync:r2` y `npm run build:flashdrive` (con fix de ruta base `/offgrid-home-lab/`).
+- [x] **Mejoras UX/Print P0–P1 aplicadas (Auditorías 001 y 002):** Impresión completa de filtros/calculadoras en `print.css`, contraste WCAG AA oscuro, i18n/breakpoint de Modo Estudio, `aria-live`/`aria-controls`, `data-pagefind-ignore` y `CourseProgress` en `/en/courses/cooking-offgrid/`.
+- [x] **Paridad EN completada (`#11`):** Publicado `/en/roadmap`, portada `/en/` actualizada y `analogyEn` / `boliviaNoteEn` completados en **108/108 términos** del glosario (renderizados en `Term.astro` y `GlossaryDirectory.astro`).
 
 ---
 
@@ -86,20 +87,21 @@
 
 ---
 
-## Fase 5 — Vivienda Bioclimática Pasiva y Comunicaciones Off-Grid (Ene – May 2028) · *Completada (100%)*
+## Fase 5 (v2.1) — Vivienda Bioclimática, Comunicaciones Off-Grid y Salud Tropical (Ene – May 2028) · *Completada (100%)*
 
-*Meta práctica:* Asegurar habitabilidad térmica pasiva sin depender de aire acondicionado (**Pilar 4**) y coordinación/navegación autónoma cuando caen las redes celulares e internet (**Pilar 6**).
+*Meta práctica:* Asegurar habitabilidad térmica pasiva sin depender de aire acondicionado (**Pilar 4**), coordinación/navegación autónoma cuando caen las redes (**Pilar 6**) y primeros auxilios/prevención prehospitalaria en el Trópico boliviano (**Pilar 7**).
 
 - [x] **Curso 06 completo (`#19` — Pilar 4 Vivienda Bioclimática y Clima Pasivo para el Llano: 6/6 lecciones + `ShelterPassivePlanner` + 4 SVG + 2 Guías DIY):** Física pasiva antes de climatización mecánica, orientación Este–Oeste, **galerías/verandas profundas (`1,5–2 m`)**, techos reflectivos con cámara de aire ventilada y barrera radiante (*DIY `~35–65 Bs/m²`*), ventilación cruzada con malla mosquitera integral, elevación sobre pilotes/zócalo contra inundaciones y *turiro*, y **cerramiento Sur contra *surazos*** (*DIY `< 180 Bs/ventana`*).
 - [x] **Curso 07 completo (`#20` — Pilar 6 Comunicaciones, Navegación y Conocimiento sin Torres: 6/6 lecciones + `CommsLinkPlanner` + 4 SVG + 2 Guías DIY):** Cartografía vectorial 100% offline de Bolivia (**Organic Maps / OsmAnd** + brújula y mapa físico plastificado + Kiwix `.zim` — *DIY `< 200 Bs`*), plan familiar **PACE**, despliegue de **red malla LoRa / Meshtastic (`915 MHz`)** con **nodo repetidor solar IP65** (*DIY `~450–680 Bs`*), radios de dos vías (**VHF/UHF** y fundamentos **HF NVIS** con normativa ATT Bolivia) y mensajeros satelitales SOS.
+- [x] **Curso 08 completo (Pilar 7 Salud Comunitaria y Primeros Auxilios en el Trópico Boliviano: 6/6 lecciones + `HealthRehydrationTriagePlanner` + 4 SVG + 3 Guías DIY):** Botiquín isotérmico IP65 (`< 26–28 °C`), **SRO estándar OMS (`6:1/2`)**, control de hemorragias e irrigación de heridas en humedad tropical, dengue (signos de alarma y prohibición estricta de AINEs), golpe de calor vs. *surazo*, protocolo ofídico (*Bothrops*, cero torniquete/corte/succión) y plan de evacuación médica con reporte `MIST` (`LAB-018` y `LAB-019`).
 
 ---
 
-## Fase 6 — Simulacros Operativos (Urbano y Campo) y Manual Maestro Offline (Jun – Dic 2028)
+## Fase 6 — Simulacros Operativos (Urbano y Campo) y Manual Maestro Offline v2.1 (Jun – Dic 2028)
 
-*Meta práctica:* Estresar todos los sistemas integrados en condiciones reales antes de cualquier crisis prolongada.
+*Meta práctica:* Estresar todos los sistemas integrados (**7 Pilares**) en condiciones reales antes de cualquier crisis prolongada.
 
 - [ ] **Simulacro Urbano 1 (Cocción):** 7 días continuos cocinando con **0 GLP** combinando Olla Bruja, Sol, Biomasa limpia y/o EPC.
-- [ ] **Simulacro Urbano 2 (Apagón Integral 72 h):** Corte eléctrico simulado aplicando respaldo LiFePO4, protocolo sanitario de heladera (`< 4–6 h`), potabilización de agua y enlace por radio/malla offline.
-- [ ] **Simulacro Rural / Campo 3 (7 Días 6 Pilares):** Operación autónoma integral documentando balance real de agua (lluvia/pozo filtrado), energía solar + generador, cocina/conservación, baño seco/aguas grises y red Meshtastic/VHF.
-- [ ] Publicar el **Manual Maestro Integrado de Autosuficiencia para el Llano Boliviano — Edición Casa con Patio y Propiedad en el Campo (v2.0)** compilado e imprimible 100% offline.
+- [ ] **Simulacro Urbano 2 (Apagón Integral 72 h):** Corte eléctrico simulado aplicando respaldo LiFePO4, protocolo sanitario de heladera (`< 4–6 h`), potabilización de agua, botiquín IP65 (`LAB-018`) y enlace por radio/malla offline.
+- [ ] **Simulacro Rural / Campo 3 (7 Días 7 Pilares + Evacuación `LAB-019`):** Operación autónoma integral documentando balance real de agua (lluvia/pozo filtrado), energía solar + generador, cocina/conservación, baño seco/aguas grises, red Meshtastic/VHF y protocolo de evacuación médica.
+- [ ] Publicar el **Manual Maestro Integrado de Autosuficiencia para el Llano Boliviano — Edición Casa con Patio y Propiedad en el Campo (v2.1)** y el **FlashDrive Maestro v2.1 (23 PDFs + 8 Cursos)** verificado 100% en Modo Avión.

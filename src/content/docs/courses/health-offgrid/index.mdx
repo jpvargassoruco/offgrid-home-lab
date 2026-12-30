@@ -1,0 +1,94 @@
+---
+title: "Curso 08: Salud Comunitaria, Primeros Auxilios y Prevención en el Trópico Boliviano"
+description: "Ruta práctica de 6 lecciones 100% autocontenidas offline de educación comunitaria en primeros auxilios prehospitalarios y prevención tropical para Santa Cruz, Beni y Pando: botiquín isotérmico IP65, Suero de Rehidratación Oral OMS, hemorragias y heridas en 85% HR, dengue sin AINEs, accidentes ofídicos y plan familiar de evacuación médica."
+sidebar:
+  label: "Introducción y Sílabo"
+  order: 0
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import CourseProgress from '../../../../components/CourseProgress.astro';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+
+<Aside type="caution" title="Aviso Clínico y Ético Obligatorio — Alcance Prehospitalario">
+	Este curso constituye <strong>educación comunitaria de prevención y primeros auxilios prehospitalarios</strong> basada en guías públicas abiertas de la <strong>OMS/OPS</strong>, <strong>Hesperian Health Guides</strong> y la <strong>Cruz Roja / CICR / IFRC</strong>. <strong>NO sustituye diagnóstico, prescripción ni atención médica o de enfermería profesional.</strong> En ninguna lección se prescriben antibióticos sistémicos, corticoides ni fármacos de receta controlada. Ante cualquier bandera roja o duda clínica, la prioridad absoluta es la <strong>evacuación médica temprana</strong>.
+</Aside>
+
+<PrintButton label="Imprimir Sílabo del Curso 08 (Biblioteca)" />
+
+**Objetivo del curso:** Preparar a familias de **Santa Cruz, Beni, Pando y valles cálidos de Bolivia** como **primeros respondedores informados y prudentes** cuando ocurre una emergencia médica doméstica o rural durante un paro, una epidemia de dengue, una tormenta tropical o en una finca ubicada a `3–12 horas` de un hospital. El enfoque integra la regla de oro ***"Primero no dañar"*** con el reconocimiento temprano de señales de evacuación.
+
+Este curso trabaja en **dos escalas complementarias**:
+- **Escala A (Casa Urbana / Periurbana):** autonomía prehospitalaria de `72 h – 7 días` ante epidemias de dengue, cortes de luz o bloqueos viales; botiquín modular protegido del calor (`< 28 °C`), sobres de <Term id="suero-rehidratacion-oral-sro">Suero de Rehidratación Oral (SRO)</Term>, manejo seguro de fiebres sin <Term id="aines-contraindicacion-dengue">AINEs</Term> y protocolo de evacuación rápida.
+- **Escala B (Propiedad en el Campo / Finca Rural):** estabilización prolongada lejos de ambulancias; control de hemorragias por machete/herramientas (<Term id="presion-directa-hemorragia">presión directa y torniquete de trauma</Term>), <Term id="irrigacion-heridas-tropical">irrigación abundante de heridas</Term> en `85% HR`, manejo correcto de <Term id="accidente-ofidico-bothrops">accidentes ofídicos</Term> y coordinación de traslado por radio o mensajero satelital (Curso 07).
+
+---
+
+### Cómo conecta el Pilar 7 (Salud) con los otros 6 Pilares
+
+| Pilar / Curso previo | Prevención primaria ya integrada en tu hogar | Qué resuelve este Curso 08 cuando ocurre la emergencia |
+| :--- | :--- | :--- |
+| **Curso 01 (Cocina) y Curso 04 (Alimentos)** | Inactivación de toxinas, frío de emergencia y seguridad con vapor/fuego | Manejo correcto de quemaduras (agua corriente `15–20 min`) y diarreas alimentarias |
+| **Curso 02 (Energía Solar FV)** | Refrigeración solar DC `12/24 V` estable durante apagones | Conservación a `2–8 °C` de medicamentos termolábiles (ej. insulina) y luz frontal para curaciones |
+| **Curso 03 (Agua Segura 365d)** | Hervido `1 min`, WAPI `65 °C`, BioSand, cerámica y cloración `2 mg/L` | Base obligatoria de agua potabilizada para preparar **SRO OMS** e irrigar heridas |
+| **Curso 05 (Saneamiento)** | Biofiltro sin charcos (*Aedes*), baño seco UDDT y lavado *Tippy-Tap* | Cortar el ciclo fecal-oral y deshidratación aguda en niños y adultos mayores |
+| **Curso 06 (Vivienda Bioclimática)** | Cuarto fresco ventilado, mallas `≤ 1 mm` y cerramiento Sur | Proteger la <Term id="estabilidad-termica-botiquin">estabilidad térmica del botiquín</Term>, prevenir <Term id="golpe-de-calor-termorregulacion">golpe de calor</Term> e <Term id="hipotermia-por-surazo">hipotermia por surazo</Term> |
+| **Curso 07 (Comunicaciones)** | Mapas offline con hospitales, WikiMed `.zim`, Meshtastic y VHF/HF | Reporte médico estructurado (`MIST`) y evacuación temprana con coordenadas GPS |
+
+---
+
+## Progreso y Sílabo
+
+<CourseProgress
+	courseId="health-offgrid"
+	lessons={[
+		{
+			id: 'l01',
+			title: 'Lección 01: Triaje PAS y C-ABCDE, Botiquín Modular (Escala A y B), Estabilidad Térmica a 35–40 °C y Práctica LAB-018',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/health-offgrid/01-botiquin-tropical-conservacion-y-limites-eticos/',
+		},
+		{
+			id: 'l02',
+			title: 'Lección 02: Deshidratación Aguda, Diarreas y Suero de Rehidratación Oral (SRO Estándar OMS) — incluye Simulador Offline',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/health-offgrid/02-deshidratacion-diarreas-y-suero-oral-oms/',
+		},
+		{
+			id: 'l03',
+			title: 'Lección 03: Hemorragias (C-ABCDE), Irrigación de Heridas en Humedad Tropical, Quemaduras y Fracturas',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/',
+		},
+		{
+			id: 'l04',
+			title: 'Lección 04: Dengue (Curva Bifásica y Cero AINEs), Malaria, Chagas, Golpe de Calor e Hipotermia por Surazo',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/health-offgrid/04-dengue-vectores-llano-golpe-calor-y-surazos/',
+		},
+		{
+			id: 'l05',
+			title: 'Lección 05: Accidentes Ofídicos (Bothrops, Cascabel, Coral), Picaduras Ponzoñosas y Anafilaxia en Campo',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/health-offgrid/05-mordeduras-serpientes-y-picaduras-ponzonosas/',
+		},
+		{
+			id: 'l06',
+			title: 'Lección 06: Plan Familiar de Evacuación Médica, Reporte por Radio (MIST), Ficha Plastificada y Simulacro LAB-019',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/health-offgrid/06-plan-evacuacion-medica-radio-y-simulacro-salud/',
+		},
+	]}
+/>
+
+---
+
+## Guías DIY, Listas Imprimibles y Biblioteca PDF de Salud
+
+- [Guía DIY (Offline): Botiquín Tropical Isotérmico IP65 contra Calor y Humedad (~220–350 Bs Escala A / ~550–850 Bs Escala B)](/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/)
+- [Guía Imprimible (Offline): Estación Medidora de SRO + 4 Tarjetas Rojas Plastificadas (SRO, Dengue, Ofidismo y Evacuación)](/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/)
+- [Guía DIY (Offline): Férulas Acolchadas e Inmovilización + Camilla Rural de 2 Varas (< 80 Bs)](/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/)
+- [Biblioteca PDF Open-Source (incluye Manuales de Primeros Auxilios CICR, TC 4-02.1, OMS/OPS y guías Hesperian)](/offgrid-home-lab/compendium/biblioteca-pdf/)
+- [Compendio de Recursos Gratuitos Verificados (incluye Hesperian, WikiMed .zim y OPS/OMS)](/offgrid-home-lab/compendium/)
+- [Glosario Técnico A–Z Imprimible (Biblioteca)](/offgrid-home-lab/glossary/)

@@ -247,6 +247,11 @@ export default defineConfig({
 							translations: { en: 'Course 07: Off-Grid Comms & Navigation' },
 							items: [{ autogenerate: { directory: 'courses/comms-offgrid' } }],
 						},
+						{
+							label: 'Curso 08: Salud y Primeros Auxilios (Llano)',
+							translations: { en: 'Course 08: Tropical Health & First Aid' },
+							items: [{ autogenerate: { directory: 'courses/health-offgrid' } }],
+						},
 					],
 				},
 				{

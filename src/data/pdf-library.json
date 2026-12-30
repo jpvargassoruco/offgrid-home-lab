@@ -106,9 +106,9 @@
     "r2Key": "pdfs/giz-guia-instalacion-sfd-es.pdf",
     "mirrorUrl": "https://energypedia.info/images/0/0b/Gu%C3%ADa_de_instalaci%C3%B3n_de_SFD_-_2013.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/courses/cooking-offgrid/06-coccion-electrica-y-plan-anual/",
-      "/offgrid-home-lab/compendium/"
+      "/offgrid-home-lab/courses/solar-offgrid/",
+      "/offgrid-home-lab/research/04-energia-solar-llano-aetn/",
+      "/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/"
     ],
     "summaryEs": "Guía práctica ilustrada en español para dimensionar, cablear, proteger y mantener sistemas solares fotovoltaicos aislados (paneles, regulador, banco de baterías, calibres de cable y puesta a tierra).",
     "summaryEn": "Illustrated Spanish field guide for sizing, wiring, protecting, and maintaining off-grid Solar Home Systems (PV modules, charge controllers, batteries, wire gauges, and grounding).",
@@ -129,9 +129,9 @@
     "r2Key": "pdfs/nrel-pv-storage-om-best-practices-73822-en.pdf",
     "mirrorUrl": "https://docs.nlr.gov/docs/fy19osti/73822.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/courses/cooking-offgrid/06-coccion-electrica-y-plan-anual/",
-      "/offgrid-home-lab/compendium/"
+      "/offgrid-home-lab/courses/solar-offgrid/",
+      "/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/",
+      "/offgrid-home-lab/courses/cooking-offgrid/06-coccion-electrica-y-plan-anual/"
     ],
     "summaryEs": "Estándar técnico de NREL y Sandia sobre operación, mantenimiento preventivo, seguridad eléctrica DC/AC, protecciones SPD y gestión térmica de bancos de baterías solares.",
     "summaryEn": "Authoritative NREL/Sandia engineering guide on PV and battery energy storage O&M, DC/AC electrical safety, surge protection, thermal management, and preventive maintenance checklists.",
@@ -152,9 +152,9 @@
     "r2Key": "pdfs/fao-captacion-agua-lluvia-i3247s-es.pdf",
     "mirrorUrl": "https://openknowledge.fao.org/server/api/core/bitstreams/74ed2270-a914-48e1-a744-c27788fe9f36/content",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/",
-      "/offgrid-home-lab/compendium/guia-archivo-offline/"
+      "/offgrid-home-lab/courses/water-offgrid/",
+      "/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/",
+      "/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/"
     ],
     "summaryEs": "Manual técnico de referencia en español con fórmulas de captación en techos, desviadores de primeras lluvias (first-flush), filtros de arena/grava y construcción de cisternas de ferrocemento.",
     "summaryEn": "Reference Spanish engineering manual with rooftop rainwater harvesting formulas, first-flush diverters, sand/gravel pre-filters, and ferrocement cistern construction guides.",
@@ -175,8 +175,9 @@
     "r2Key": "pdfs/inti-susana-saneamiento-seco-orina-es.pdf",
     "mirrorUrl": "https://www.susana.org/_resources/documents/default/3-2583-7-1466149548.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/"
+      "/offgrid-home-lab/courses/sanitation-offgrid/",
+      "/offgrid-home-lab/compendium/diy-bano-seco-uddt/",
+      "/offgrid-home-lab/compendium/diy-trampa-grasas-biofiltro-platanos/"
     ],
     "summaryEs": "Manual práctico con planos constructivos para baños secos ecológicos con separación de orina (UDDT) de doble cámara, mezclas secantes (ceniza/aserrín/biocarbón) y seguridad sanitaria en terrenos con napa alta.",
     "summaryEn": "Practical Spanish construction handbook for Urine-Diverting Dry Toilets (UDDT), alternating twin-vault designs, desiccant mixes (ash/sawdust/biochar), and pathogen safety in high-water-table areas.",
@@ -197,8 +198,9 @@
     "r2Key": "pdfs/usda-home-canning-guide01-principles-en.pdf",
     "mirrorUrl": "https://nchfp.uga.edu/papers/guide/GUIDE01_HomeCan_rev0715.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/"
+      "/offgrid-home-lab/courses/food-offgrid/",
+      "/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/",
+      "/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/"
     ],
     "summaryEs": "Referencia científica definitiva sobre conservación segura de alimentos en frascos: límite estricto de acidez (pH 4,6), prevención de Clostridium botulinum, baño de agua hirviendo vs. olla enlatadora de presión y ajustes por altitud.",
     "summaryEn": "Definitive USDA scientific guide to safe home food preservation: pH 4.6 acidity boundary, Clostridium botulinum prevention, boiling-water vs. pressure canning, and altitude adjustments.",
@@ -219,8 +221,9 @@
     "r2Key": "pdfs/conavi-vivienda-bioclimatica-calido-es.pdf",
     "mirrorUrl": "https://www.gob.mx/cms/uploads/attachment/file/496218/CriteriosTecnicosParaUnaViviendaAdecuada.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/"
+      "/offgrid-home-lab/courses/shelter-offgrid/",
+      "/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/",
+      "/offgrid-home-lab/compendium/diy-cerramiento-surazo-mosquitera/"
     ],
     "summaryEs": "Guía bioclimática detallada en español con estrategias pasivas directamente aplicables al Trópico boliviano: orientación solar, aleros profundos, ventilación cruzada, cubiertas frías ventiladas y control térmico sin aire acondicionado.",
     "summaryEn": "Detailed Spanish bioclimatic housing guide directly applicable to tropical lowlands: solar orientation, deep overhangs, cross-ventilation, ventilated cool roofs, and passive thermal comfort.",
@@ -241,8 +244,9 @@
     "r2Key": "pdfs/cisa-auxfog-auxiliary-comms-en.pdf",
     "mirrorUrl": "https://www.cisa.gov/sites/default/files/publications/AUXFOG%2520June%25202016%2520-%2520508%2520Reviewed%2520-%2520Final%2520%25282-16-17%2529.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/guia-archivo-offline/"
+      "/offgrid-home-lab/courses/comms-offgrid/",
+      "/offgrid-home-lab/compendium/diy-nodo-solar-meshtastic-ip65/",
+      "/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/"
     ],
     "summaryEs": "Guía de campo de comunicaciones de emergencia sin torres celulares: operación HF/VHF/UHF, armado de antenas de campo, alimentación con baterías solares, propagación y protocolos de mensajes de emergencia.",
     "summaryEn": "Field operations handbook for grid-down auxiliary radio communications: HF/VHF/UHF setup, field antennas, battery/solar power, propagation basics, and emergency message protocols.",
@@ -263,7 +267,8 @@
     "r2Key": "pdfs/cisa-nifog-2-02-radio-interop-en.pdf",
     "mirrorUrl": "https://www.cisa.gov/sites/default/files/2024-12/NIFOG%202.02_508%20FINAL%20VERSION%2012%2003%202024.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
+      "/offgrid-home-lab/courses/comms-offgrid/",
+      "/offgrid-home-lab/compendium/diy-kit-navegacion-offline-bolivia/",
       "/offgrid-home-lab/compendium/guia-archivo-offline/"
     ],
     "summaryEs": "Manual de referencia técnica de radio VHF/UHF/700-800 MHz (edición dic 2024): tablas de tonos CTCSS/DCS, programación de repetidores, conectores RF, pérdidas en cable coaxial y planificación de redes de emergencia.",
@@ -308,8 +313,8 @@
     "r2Key": "pdfs/unhabitat-sustainable-building-tropical-climates-en.pdf",
     "mirrorUrl": "https://unhabitat.org/sites/default/files/download-manager-files/Sustainable%20Building%20Design%20for%20Tropical%20Climates_1.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/"
+      "/offgrid-home-lab/courses/shelter-offgrid/",
+      "/offgrid-home-lab/compendium/diy-techo-ventilado-barrera-radiante/"
     ],
     "summaryEs": "Tratado de ingeniería bioclimática tropical (> 400 páginas) publicado por ONU-Hábitat: física térmica de envolventes, sombreado solar, ventilación natural en climas cálidos húmedos, iluminación natural y materiales locales.",
     "summaryEn": "Comprehensive 400+ page UN-Habitat treatise on tropical bioclimatic architecture: building envelope physics, solar shading geometry, natural ventilation in warm-humid climates, daylighting, and low-energy materials.",
@@ -330,9 +335,9 @@
     "r2Key": "pdfs/fao-una-huerta-para-todos-i3846s-es.pdf",
     "mirrorUrl": "https://openknowledge.fao.org/server/api/core/bitstreams/a7b544d0-a107-4616-a05e-f88a2de6a7ce/content",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/",
-      "/offgrid-home-lab/compendium/guia-archivo-offline/"
+      "/offgrid-home-lab/courses/food-offgrid/",
+      "/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/",
+      "/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/"
     ],
     "summaryEs": "Manual ilustrado completo en español para producir alimentos orgánicos en patio o finca: preparación de camas elevadas, compostaje, rotación de cultivos, control ecológico de plagas y guardado de semillas.",
     "summaryEn": "Complete illustrated Spanish self-instruction manual for home and farm organic food production: raised beds, composting, crop rotation, ecological pest control, and seed saving.",
@@ -353,12 +358,168 @@
     "r2Key": "pdfs/eawag-sandec-sodis-manual-2016-en.pdf",
     "mirrorUrl": "https://www.sodis.ch/methode/anwendung/ausbildungsmaterial/dokumente_material/sodismanual_2016.pdf",
     "linkedPages": [
-      "/offgrid-home-lab/roadmap/",
-      "/offgrid-home-lab/compendium/",
-      "/offgrid-home-lab/compendium/guia-archivo-offline/"
+      "/offgrid-home-lab/courses/water-offgrid/05-desinfeccion-hervido-wapi-sodis-cloro/",
+      "/offgrid-home-lab/courses/water-offgrid/",
+      "/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/"
     ],
     "summaryEs": "Manual maestro ilustrado de Eawag/Sandec sobre desinfección solar de agua (SODIS) mediante radiación UV-A y calor en botellas PET: prefiltración por turbidez, tiempos según nubosidad, inactivación de patógenos y protocolos de campo.",
     "summaryEn": "Master illustrated handbook by Eawag/Sandec on Solar Water Disinfection (SODIS) via UV-A and thermal synergy in PET bottles: turbidity pre-treatment, exposure times under clouds, pathogen inactivation, and field deployment.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "cicr-primeros-auxilios-conflictos-es",
+    "filename": "cicr-primeros-auxilios-conflictos-es.pdf",
+    "title": "Primeros Auxilios en Conflictos Armados y Otras Situaciones de Violencia",
+    "organization": "CICR (Comité Internacional de la Cruz Roja)",
+    "language": "es",
+    "pillar": "health",
+    "tier": "core",
+    "sizeMB": 3.63,
+    "license": "Acceso Abierto Humanitario CICR (uso educativo no comercial)",
+    "licenseUrl": "https://www.icrc.org/es",
+    "attribution": "Comité Internacional de la Cruz Roja (CICR). Primeros auxilios en conflictos armados y otras situaciones de violencia (icrc_003_0870). Acceso abierto humanitario; redistribuido íntegramente sin modificaciones con fines educativos no comerciales.",
+    "r2Key": "pdfs/cicr-primeros-auxilios-conflictos-es.pdf",
+    "mirrorUrl": "https://www.icrc.org/es/doc/assets/files/other/icrc_003_0870.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/health-offgrid/",
+      "/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/",
+      "/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/"
+    ],
+    "summaryEs": "Manual de referencia en español de la Cruz Roja Internacional para primeros auxilios en entornos remotos o sin hospital inmediato: evaluación de seguridad de la escena, control de hemorragias, shock, fracturas, quemaduras y transporte seguro de heridos.",
+    "summaryEn": "Spanish International Red Cross field handbook for first aid in remote or austere settings: scene safety, hemorrhage control, shock management, fractures, burns, and safe casualty transport.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "icrc-first-aid-armed-conflicts-en",
+    "filename": "icrc-first-aid-armed-conflicts-en.pdf",
+    "title": "First Aid in Armed Conflicts and Other Situations of Violence",
+    "organization": "ICRC (International Committee of the Red Cross)",
+    "language": "en",
+    "pillar": "health",
+    "tier": "core",
+    "sizeMB": 5.37,
+    "license": "ICRC Humanitarian Open Access (non-commercial unmodified)",
+    "licenseUrl": "https://www.icrc.org/en",
+    "attribution": "International Committee of the Red Cross (ICRC). First Aid in Armed Conflicts and Other Situations of Violence (icrc-002-0870). Humanitarian open-access release; redistributed unmodified for non-commercial educational use.",
+    "r2Key": "pdfs/icrc-first-aid-armed-conflicts-en.pdf",
+    "mirrorUrl": "https://www.icrc.org/eng/assets/files/other/icrc-002-0870.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/health-offgrid/",
+      "/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/"
+    ],
+    "summaryEs": "Edición oficial en inglés del manual humanitario del CICR con ilustraciones claras paso a paso sobre evaluación primaria, hemorragias, heridas, quemaduras, inmovilización y evacuación prehospitalaria.",
+    "summaryEn": "Official English ICRC humanitarian handbook with clear step-by-step illustrations on primary assessment, bleeding control, wound care, burns, splinting, and pre-hospital evacuation.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "us-army-tc-4-02-1-first-aid-en",
+    "filename": "us-army-tc-4-02-1-first-aid-en.pdf",
+    "title": "TC 4-02.1 First Aid (Change 2, 120 pages)",
+    "organization": "US Department of the Army",
+    "language": "en",
+    "pillar": "health",
+    "tier": "core",
+    "sizeMB": 1.55,
+    "license": "Public Domain (17 U.S.C. § 105)",
+    "licenseUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "attribution": "US Department of the Army. Training Circular TC 4-02.1 First Aid (Change 2). US Government Work (Public Domain); inclusion does not imply agency endorsement.",
+    "r2Key": "pdfs/us-army-tc-4-02-1-first-aid-en.pdf",
+    "mirrorUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/TC_4-02.1_First_Aid_%28Change_2%2C_ARN14135-TC_4-02.1-002-WEB-3%29.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/",
+      "/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/"
+    ],
+    "summaryEs": "Circular técnica actualizada de primeros auxilios de campo en dominio público: control de hemorragias graves, vía aérea, shock, fracturas, estrés térmico (calor/frío) y mordeduras en terreno rural.",
+    "summaryEn": "Updated public-domain field first-aid training circular covering severe bleeding control, airway, shock, fractures, heat/cold injuries, and bites in austere environments.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "us-army-fm-4-25-11-first-aid-en",
+    "filename": "us-army-fm-4-25-11-first-aid-en.pdf",
+    "title": "FM 4-25.11 (FM 21-11) First Aid (Change 1, 227 pages)",
+    "organization": "US Army / Navy / Air Force",
+    "language": "en",
+    "pillar": "health",
+    "tier": "core",
+    "sizeMB": 2.50,
+    "license": "Public Domain (17 U.S.C. § 105)",
+    "licenseUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "attribution": "US Department of the Army, Navy, and Air Force. Field Manual FM 4-25.11 (FM 21-11) First Aid (Change 1). US Government Work (Public Domain); inclusion does not imply agency endorsement.",
+    "r2Key": "pdfs/us-army-fm-4-25-11-first-aid-en.pdf",
+    "mirrorUrl": "https://upload.wikimedia.org/wikipedia/commons/0/01/FM_4-25.11_%28FM_21-11%29_First_Aid_%28Change_1%29.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/health-offgrid/03-hemorragias-heridas-quemaduras-y-fracturas/",
+      "/offgrid-home-lab/compendium/diy-camilla-improvisada-y-entablillado-campo/"
+    ],
+    "summaryEs": "Manual clásico ilustrado de primeros auxilios de campo (227 págs.): vendajes, entablillado improvisado, armado de camillas de dos varas, traslado manual de heridos y manejo de emergencias ambientales.",
+    "summaryEn": "Classic illustrated 227-page field first-aid manual detailing bandaging, improvised splinting, two-pole litter construction, manual carries, and environmental injury care.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "osha-3317-workplace-first-aid-en",
+    "filename": "osha-3317-workplace-first-aid-en.pdf",
+    "title": "Best Practices Guide: Fundamentals of a Workplace First-Aid Program (OSHA 3317)",
+    "organization": "US Department of Labor / OSHA",
+    "language": "en",
+    "pillar": "health",
+    "tier": "core",
+    "sizeMB": 0.16,
+    "license": "Public Domain (17 U.S.C. § 105)",
+    "licenseUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "attribution": "US Department of Labor, Occupational Safety and Health Administration (OSHA 3317). US Government Work (Public Domain); inclusion does not imply agency endorsement.",
+    "r2Key": "pdfs/osha-3317-workplace-first-aid-en.pdf",
+    "mirrorUrl": "https://www.osha.gov/sites/default/files/publications/OSHA3317first-aid.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/health-offgrid/01-botiquin-tropical-conservacion-y-limites-eticos/",
+      "/offgrid-home-lab/compendium/diy-botiquin-tropical-isotermico-ip65/"
+    ],
+    "summaryEs": "Guía concisa y estructurada de OSHA sobre diseño, dotación mínima, inspección periódica y gestión de botiquines de primeros auxilios y protocolos de respuesta inicial.",
+    "summaryEn": "Concise OSHA best-practices guide for designing, stocking, inspecting, and managing first-aid kits and initial emergency response procedures.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "osha-4305-prevent-heat-illness-en",
+    "filename": "osha-4305-prevent-heat-illness-en.pdf",
+    "title": "Prevent Heat Illness at Work (OSHA 4305)",
+    "organization": "US Department of Labor / OSHA",
+    "language": "en",
+    "pillar": "health",
+    "tier": "core",
+    "sizeMB": 0.18,
+    "license": "Public Domain (17 U.S.C. § 105)",
+    "licenseUrl": "https://www.copyright.gov/title17/92chap1.html#105",
+    "attribution": "US Department of Labor, Occupational Safety and Health Administration (OSHA 4305). US Government Work (Public Domain); inclusion does not imply agency endorsement.",
+    "r2Key": "pdfs/osha-4305-prevent-heat-illness-en.pdf",
+    "mirrorUrl": "https://www.osha.gov/sites/default/files/publications/OSHA4305.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/health-offgrid/04-dengue-vectores-llano-golpe-calor-y-surazos/",
+      "/offgrid-home-lab/compendium/diy-tarjetas-emergencia-sro-dengue-ofidismo/"
+    ],
+    "summaryEs": "Hoja técnica rápida de OSHA para diferenciar agotamiento por calor vs. golpe de calor letal, aplicar enfriamiento externo inmediato y prevenir accidentes térmicos al trabajar a 35–40 °C.",
+    "summaryEn": "Quick-reference OSHA sheet distinguishing heat exhaustion from life-threatening heatstroke, rapid external cooling actions, and heat-safety work planning.",
+    "verifiedAt": "2026-12-30"
+  },
+  {
+    "id": "eawag-sandec-guia-sodis-es",
+    "filename": "eawag-sandec-guia-sodis-es.pdf",
+    "title": "Desinfección Solar del Agua — Guía de Aplicación SODIS (Edición Oficial en Español, 88 págs.)",
+    "organization": "Eawag / Sandec (Instituto Federal Suizo de Ciencia y Tecnología Acuática)",
+    "language": "es",
+    "pillar": "water",
+    "tier": "core",
+    "sizeMB": 3.22,
+    "license": "Eawag / Sandec Open Access",
+    "licenseUrl": "https://www.sodis.ch/methode/anwendung/ausbildungsmaterial/index_ES.html",
+    "attribution": "Meierhofer, R. & Wegelin, M. — Eawag / Sandec. Desinfección Solar del Agua: Guía de Aplicación SODIS (manual_s.pdf). Publicación técnica de acceso abierto; redistribuida íntegramente sin modificaciones.",
+    "r2Key": "pdfs/eawag-sandec-guia-sodis-es.pdf",
+    "mirrorUrl": "https://www.sodis.ch/methode/anwendung/ausbildungsmaterial/dokumente_material/manual_s.pdf",
+    "linkedPages": [
+      "/offgrid-home-lab/courses/water-offgrid/05-desinfeccion-hervido-wapi-sodis-cloro/",
+      "/offgrid-home-lab/courses/water-offgrid/",
+      "/offgrid-home-lab/compendium/diy-filtro-biosand-y-ceramico/"
+    ],
+    "summaryEs": "Guía práctica oficial de Eawag/Sandec en español (88 págs., validada en Bolivia) sobre desinfección solar SODIS en botellas PET transparentes: prueba de turbidez, tiempos bajo sol o nubes, aireación y protocolos comunitarios.",
+    "summaryEn": "Official Spanish Eawag/Sandec practical guide (88 pages, field-validated in Bolivia) on Solar Water Disinfection (SODIS) in clear PET bottles: turbidity check, exposure times, oxygenation, and field protocols.",
     "verifiedAt": "2026-12-30"
   }
 ]
