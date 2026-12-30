@@ -54,16 +54,18 @@ const popupId = `term-pop-${entry.id}-${Math.random().toString(36).slice(2, 7)}`
 			{isEn ? entry.simpleEn : entry.simpleEs}
 		</span>
 		{
-			!isEn && (
+			(isEn ? entry.analogyEn : entry.analogyEs) && (
 				<span class="term-popup-analogy">
-					<strong>Analogía:</strong> {entry.analogyEs}
+					<strong>{isEn ? 'Analogy:' : 'Analogía:'}</strong>{' '}
+					{isEn ? entry.analogyEn : entry.analogyEs}
 				</span>
 			)
 		}
 		{
-			!isEn && (
+			(isEn ? entry.boliviaNoteEn : entry.boliviaNoteEs) && (
 				<span class="term-popup-bolivia">
-					<strong>En el Llano boliviano:</strong> {entry.boliviaNoteEs}
+					<strong>{isEn ? "In Bolivia's lowlands:" : 'En el Llano boliviano:'}</strong>{' '}
+					{isEn ? entry.boliviaNoteEn : entry.boliviaNoteEs}
 				</span>
 			)
 		}

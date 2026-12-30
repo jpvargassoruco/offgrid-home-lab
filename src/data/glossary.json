@@ -8,6 +8,8 @@
     "analogyEs": "Es como guardar aire comprimido en un spray: dentro de la garrafa está líquido por la presión, y al abrir la válvula sale como gas inflamable.",
     "boliviaNoteEs": "En Bolivia el precio está subvencionado, pero depende de importaciones y distribución en camiones; cualquier escasez o corte afecta de inmediato la cocina diaria.",
     "simpleEn": "Pressurized propane/butane cooking fuel sold in 10 kg domestic cylinders (garrafas) across Bolivia.",
+    "analogyEn": "Like compressed air inside an aerosol can: under pressure inside the cylinder it stays liquid, and when you open the valve it comes out as flammable gas.",
+    "boliviaNoteEn": "In Bolivia the price is subsidized, but supply depends on imports and truck distribution; any shortage or disruption immediately hits daily cooking.",
     "related": ["olla-bruja", "horno-solar", "estufa-cohete"]
   },
   {
@@ -19,6 +21,8 @@
     "analogyEs": "Como una cabaña autosuficiente que produce su propia luz con paneles solares y cocina sin necesidad de conectarse a postes ni cañerías externas.",
     "boliviaNoteEs": "No significa vivir aislado en el monte: puedes vivir en ciudad (Santa Cruz, Trinidad, Cobija) y tener respaldo off-grid en tu patio para seguir funcionando si falla el gas o la luz.",
     "simpleEn": "Self-reliant household systems that operate independently of municipal power, gas pipelines, or continuous fuel supply.",
+    "analogyEn": "Like a self-sufficient cabin that generates its own electricity with solar panels and cooks without needing utility poles or gas lines.",
+    "boliviaNoteEn": "It does not mean moving deep into the forest: you can live in a city (Santa Cruz, Trinidad, Cobija) and keep off-grid backup in your yard so your household keeps running when gas or power fails.",
     "related": ["glp", "lifepo4", "mppt"]
   },
   {
@@ -30,6 +34,8 @@
     "analogyEs": "Funciona igual que un termo de café gigante: el termo no calienta el café, pero impide que el calor escape durante horas.",
     "boliviaNoteEs": "Es la solución #1 para empezar en el Llano: cuesta menos de 50 Bs hacerla en casa, ahorra 50–75% de combustible en arroz/sopas/frijoles y evita calentar la casa en días de 35 °C.",
     "simpleEn": "An insulated box or bag that traps heat around a boiling pot so food finishes cooking slowly with zero extra fuel.",
+    "analogyEn": "Works just like a giant coffee thermos: the thermos does not heat the coffee, it simply stops heat from escaping for hours.",
+    "boliviaNoteEn": "The #1 starting solution in Bolivia's lowlands: costs under 50 Bs to build at home, saves 50–75% of fuel on rice, soups, and beans, and avoids heating up the kitchen on 35 °C days.",
     "related": ["zona-peligro-alimentos", "glp", "horno-solar"]
   },
   {
@@ -41,6 +47,8 @@
     "analogyEs": "Piensa en lo caliente que se pone el interior de un auto estacionado al sol con las ventanas cerradas: el horno solar aprovecha ese mismo fenómeno, multiplicado con reflectores y aislamiento.",
     "boliviaNoteEs": "En Santa Cruz, Beni y Pando funciona excelente en época seca (mayo–septiembre) en patio soleado, pero requiere respaldo en días nublados o lluviosos de noviembre a marzo.",
     "simpleEn": "A fuel-free cooker using reflective panels, insulation, and a dark pot under glass to trap solar heat at 95–150 °C.",
+    "analogyEn": "Think of how hot the inside of a parked car gets in the sun with the windows rolled up: a solar box cooker harnesses that same effect, amplified with reflectors and insulation.",
+    "boliviaNoteEn": "In Santa Cruz, Beni, and Pando it performs great during the dry season (May–September) in a sunny yard, but needs backup during cloudy or rainy days from November to March.",
     "related": ["efecto-invernadero", "mylar", "olla-bruja"]
   },
   {
@@ -52,6 +60,8 @@
     "analogyEs": "El vidrio actúa como una puerta de un solo sentido: deja entrar la luz solar sin problema, pero encierra el calor adentro.",
     "boliviaNoteEs": "Un vidrio común de ventana de 4 mm (de cualquier vidriería local) funciona perfecto; si dejas 1 cm de cámara de aire entre dos vidrios, el horno sube 15–25 °C extra.",
     "simpleEn": "Sunlight passes through glass, warms a matte-black pot inside, and turns into infrared heat trapped behind the glass.",
+    "analogyEn": "Glass acts like a one-way door: it lets sunlight stream in easily, then traps the resulting heat inside.",
+    "boliviaNoteEn": "Ordinary 4 mm window glass (from any local glazier) works great; leaving a 1 cm air gap between two panes raises oven temperature by an extra 15–25 °C.",
     "related": ["horno-solar", "mylar", "pasteurizacion-solar"]
   },
   {
@@ -63,6 +73,8 @@
     "analogyEs": "Es como un espejo flexible, liviano e irrompible que se puede pegar sobre cartón o madera.",
     "boliviaNoteEs": "Si no consigues Mylar en ferretería, sirve papel aluminio grueso pegado bien liso (sin arrugas) con cola blanca sobre cartón, o el lado plateado de bolsas de café/snacks limpias.",
     "simpleEn": "Highly reflective metallized film (similar to emergency blankets) that bounces 90–95% of sunlight into a solar cooker.",
+    "analogyEn": "Like a flexible, lightweight, shatterproof mirror that you can glue onto cardboard or wood.",
+    "boliviaNoteEn": "If you cannot find Mylar at a hardware store, heavy-duty aluminum foil glued smoothly (wrinkle-free) with white glue onto cardboard—or the clean silver interior of coffee/snack pouches—works well.",
     "related": ["horno-solar", "efecto-invernadero"]
   },
   {
@@ -74,6 +86,8 @@
     "analogyEs": "Es el mismo proceso térmico que hace segura la leche pasteurizada, pero usando solo el sol en un horno solar.",
     "boliviaNoteEs": "En una emergencia sin gas ni agua potable en el Llano, tu horno solar de caja puede pasteurizar 3–4 litros de agua en 1–2 horas de sol.",
     "simpleEn": "Heating water to at least 65 °C for 6 minutes using solar heat to kill waterborne pathogens without needing a full 100 °C boil.",
+    "analogyEn": "It is the same thermal process that makes pasteurized milk safe, using only sunlight inside a solar cooker.",
+    "boliviaNoteEn": "During an emergency without gas or safe tap water in Bolivia's lowlands, a solar box cooker can pasteurize 3–4 liters of water in 1–2 hours of direct sun.",
     "related": ["horno-solar", "zona-peligro-alimentos"]
   },
   {
@@ -85,6 +99,8 @@
     "analogyEs": "Si un fogón abierto es como quemar leña en medio del viento perdiendo el 80% del calor, una estufa cohete es como un soplete vertical que concentra casi todo el calor justo debajo de la olla.",
     "boliviaNoteEs": "Ideal para patio techado en el Llano como respaldo para época de lluvias; usa 60–80% menos madera que un fogón tradicional y funciona con ramas secas de poda.",
     "simpleEn": "An insulated L-shaped biomass stove that creates strong draft and high combustion temperatures using small dry twigs with minimal smoke.",
+    "analogyEn": "If an open fire is like burning wood in the wind and losing 80% of the heat, a rocket stove acts like a vertical blowtorch concentrating almost all heat right under the pot.",
+    "boliviaNoteEn": "Ideal for a covered patio in the lowlands as rainy-season backup; uses 60–80% less wood than an open hearth and runs on small dry pruning twigs.",
     "related": ["tlud", "biomasa", "ladrillo-refractario"]
   },
   {
@@ -96,6 +112,8 @@
     "analogyEs": "El ladrillo común es como una taza normal; el refractario aislante es como una fuente de horno gruesa hecha para fuego directo.",
     "boliviaNoteEs": "Para empezar hoy en Santa Cruz/Beni/Pando puedes armar tu Estufa Cohete en seco con 16 ladrillos adobito macizos (~2–3 Bs c/u) y reemplazar solo los 4 del núcleo por refractarios si la usas a diario.",
     "simpleEn": "Heat-resistant bricks engineered for direct flame (> 1,000 °C); common solid clay bricks work well for low-cost DIY prototypes.",
+    "analogyEn": "Common clay brick is like an everyday ceramic mug; insulating firebrick is like a thick oven dish built for direct flame.",
+    "boliviaNoteEn": "To get started today in Santa Cruz, Beni, or Pando, you can dry-stack a Rocket Stove with 16 solid common clay bricks (adobito, ~2–3 Bs each) and swap only the 4 inner core bricks for firebricks if used daily.",
     "related": ["estufa-cohete", "biomasa"]
   },
   {
@@ -107,6 +125,8 @@
     "analogyEs": "En vez de quemar la leña de golpe como una fogata, la estufa 'cocina' la leña en una lata interior para extraer su gas invisible y quema ese gas como si fuera una hornalla.",
     "boliviaNoteEs": "Gran opción para patio urbano/periurbano porque produce casi cero humo frente a los vecinos y al terminar deja biocarbón útil para abonar el patio o reutilizar como brasa.",
     "simpleEn": "A double-walled top-lit biomass stove that gasifies dry wood into clean-burning wood gas and leaves behind charcoal (biochar).",
+    "analogyEn": "Instead of burning all the wood at once like a campfire, the stove 'cooks' wood inside an inner can to extract invisible wood gas and burns that gas like a clean stove burner.",
+    "boliviaNoteEn": "A great fit for urban and peri-urban yards because it produces virtually zero smoke for neighbors and leaves behind useful biochar to enrich yard soil or reuse as embers.",
     "related": ["aire-primario-secundario", "pirolisis", "biocarbon", "estufa-cohete"]
   },
   {
@@ -118,6 +138,8 @@
     "analogyEs": "El aire primario es el acelerador bajo que 'fabrica' el gas; el aire secundario es el mezclador de oxígeno caliente que lo enciende como un mechero azul limpio.",
     "boliviaNoteEs": "Si una TLUD casera echa humo, casi siempre faltan orificios de aire secundario arriba o la leña está húmeda.",
     "simpleEn": "Split airflow in a TLUD: limited primary air below drives pyrolysis gas generation, while preheated secondary air above burns that gas cleanly.",
+    "analogyEn": "Primary air is the lower throttle that 'manufactures' wood gas; secondary air is the hot oxygen mixer that ignites it into a clean blue-orange burner flame.",
+    "boliviaNoteEn": "If a DIY TLUD stove smokes, it almost always needs more upper secondary-air holes or drier firewood.",
     "related": ["tlud", "pirolisis", "biomasa"]
   },
   {
@@ -129,6 +151,8 @@
     "analogyEs": "Es lo que ocurre cuando ves salir gas brillante alrededor de un leño muy caliente antes de que se vuelva ceniza: la madera 'suda' gas combustible.",
     "boliviaNoteEs": "Es el principio que permite a las estufas TLUD cocinar limpio en patio usando restos secos de poda, cáscaras duras o pellets.",
     "simpleEn": "Thermal decomposition of dry biomass under low-oxygen heat, releasing burnable wood gas and leaving solid char.",
+    "analogyEn": "It is what happens when you see bright gas flames dancing off a very hot log before it turns to ash: the wood is 'sweating' flammable gas.",
+    "boliviaNoteEn": "This principle lets TLUD stoves cook cleanly in a yard using dry pruning twigs, hard nutshells, or pellets.",
     "related": ["tlud", "biocarbon", "biomasa"]
   },
   {
@@ -140,6 +164,8 @@
     "analogyEs": "Es como una esponja microscópica de carbono que retiene agua y nutrientes en la tierra del huerto.",
     "boliviaNoteEs": "Si apagas tu estufa TLUD al terminar la llama de gas (sin dejar que se vuelva ceniza), acumulas carbón gratuito para parrilladas, emergencias o para mejorar la tierra del patio.",
     "simpleEn": "Porous charcoal byproduct of clean pyrolysis, usable either as backup cooking fuel or as a soil amendment.",
+    "analogyEn": "Like a microscopic carbon sponge that holds water and nutrients in garden soil.",
+    "boliviaNoteEn": "If you quench your TLUD stove as soon as the gas flame dies down (before it burns to ash), you accumulate free charcoal for grilling, emergencies, or improving yard soil.",
     "related": ["tlud", "pirolisis", "biol"]
   },
   {
@@ -151,6 +177,8 @@
     "analogyEs": "Intentar quemar leña húmeda es como intentar hervir agua sobre una esponja mojada: la mitad del fuego se gasta evaporando agua y eso genera humo denso.",
     "boliviaNoteEs": "En el clima húmedo de Santa Cruz, Beni y Pando es clave guardar ramas cortadas (2–4 cm de grosor) bajo techo y con ventilación para que estén listas cuando llueva.",
     "simpleEn": "Plant-based fuel such as dry twigs, pruning wood, or pellets; keeping moisture below 20% is essential for smokeless combustion.",
+    "analogyEn": "Trying to burn wet firewood is like trying to boil water over a soaked sponge: half the fire is wasted boiling off water, creating thick smoke.",
+    "boliviaNoteEn": "In the humid climate of Santa Cruz, Beni, and Pando, storing cut branches (2–4 cm thick) under a roof with good airflow is essential so dry fuel is ready when rain arrives.",
     "related": ["estufa-cohete", "tlud"]
   },
   {
@@ -162,6 +190,8 @@
     "analogyEs": "Es como un estómago gigante de vaca hecho de plástico resistente: come residuos orgánicos húmedos cada día y produce gas inflamable y abono líquido.",
     "boliviaNoteEs": "En el Llano funciona mucho más rápido que en el Altiplano gracias al calor natural, pero requiere suficiente carga diaria de materia orgánica (solo sobras de cocina rinden poco tiempo de llama).",
     "simpleEn": "An airtight chamber where anaerobic bacteria convert organic waste and water into methane-rich biogas for cooking and liquid fertilizer.",
+    "analogyEn": "Like a giant cow's stomach made of tough plastic: it eats wet organic waste every day and outputs flammable gas plus liquid fertilizer.",
+    "boliviaNoteEn": "In Bolivia's lowlands it digests much faster than in the Altiplano thanks to warm ambient heat, though it requires enough daily organic feedstock (kitchen scraps alone yield little flame time).",
     "related": ["digestion-mesofilica", "biol", "glp"]
   },
   {
@@ -173,6 +203,8 @@
     "analogyEs": "Las bacterias del biogás son como levadura de pan: si hace mucho frío se duermen y trabajan lento; en ambiente tibio (25–35 °C) trabajan a toda máquina.",
     "boliviaNoteEs": "Es la gran ventaja climática de Santa Cruz, Beni y Pando: no necesitas construir invernaderos ni calefactores caros para que un biodigestor produzca gas todo el año.",
     "simpleEn": "Oxygen-free bacterial breakdown of organic matter operating optimally at warm ambient temperatures (25–38 °C).",
+    "analogyEn": "Biogas bacteria behave like bread yeast: in the cold they go sluggish and slow down; in a warm environment (25–35 °C) they work at full speed.",
+    "boliviaNoteEn": "This is the big climatic advantage of Santa Cruz, Beni, and Pando: you do not need expensive greenhouses or heaters for a biodigester to produce gas year-round.",
     "related": ["biodigestor", "biol"]
   },
   {
@@ -184,6 +216,8 @@
     "analogyEs": "Es el 'compost líquido' listo para absorberse por las raíces de plantas frutales y huertos.",
     "boliviaNoteEs": "Si tienes jardín, árboles frutales o huerto en el patio, el biol aprovecha el 100% de los residuos sin malos olores.",
     "simpleEn": "Nutrient-rich liquid effluent produced by a biodigester, used diluted as an organic garden fertilizer.",
+    "analogyEn": "It is ready-to-absorb 'liquid compost' for fruit trees and vegetable garden roots.",
+    "boliviaNoteEn": "If you have a garden, fruit trees, or patio beds, biol recycles 100% of your organic waste without foul odors.",
     "related": ["biodigestor", "biocarbon"]
   },
   {
@@ -195,6 +229,8 @@
     "analogyEs": "En lugar de calentar toda la cocina con fuego para recién calentar la olla, convierte directamente el fondo de la olla en el elemento calefactor.",
     "boliviaNoteEs": "Excelente cuando hay electricidad de red (CRE/ENDE) y no hay gas; requiere ollas donde se pegue un imán. En sistema 100% solar off-grid exige baterías e inversor grandes por sus picos de 1.500–2.000 W.",
     "simpleEn": "Electric stove using electromagnetism to heat ferromagnetic cookware directly at ~70–85% thermal efficiency.",
+    "analogyEn": "Instead of heating the whole stove with flame just to warm the pot, it turns the pot's own metal base into the heating element.",
+    "boliviaNoteEn": "Great when grid power (CRE/ENDE) is up and LPG is out; requires magnet-compatible cookware. On 100% off-grid solar, its 1,500–2,000 W spikes demand large inverters and batteries.",
     "related": ["olla-presion-electrica", "watt-watthora", "lifepo4"]
   },
   {
@@ -206,6 +242,8 @@
     "analogyEs": "Combina una olla a presión clásica con una olla bruja automática: calienta rápido al inicio y luego apenas gasta electricidad para terminar.",
     "boliviaNoteEs": "Mucho más amigable con sistemas solares pequeños que una cocina de inducción (suele consumir 700–1.000 W por pocos minutos y ~0,25–0,40 kWh por comida completa).",
     "simpleEn": "Insulated, sealed electric cooker that cooks rapidly under pressure and cycles power off, using far less energy than open burners.",
+    "analogyEn": "Combines a classic pressure cooker with an automatic haybox: heats fast at the start, then uses minimal electricity to finish cooking.",
+    "boliviaNoteEn": "Far friendlier to small solar systems than an induction cooktop (typically drawing 700–1,000 W for a few minutes and ~0.25–0.40 kWh per full meal).",
     "related": ["cocina-induccion", "olla-bruja", "watt-watthora"]
   },
   {
@@ -217,6 +255,8 @@
     "analogyEs": "Es la 'temperatura cómoda' para las bacterias: por debajo de 5 °C (heladera) casi no crecen, y por encima de 65 °C se mueren o no pueden reproducirse.",
     "boliviaNoteEs": "Regla de oro al usar olla bruja u horno solar: la comida debe entrar hirviendo (100 °C) y mantenerse sobre 65 °C hasta servir. Un termómetro digital barato (~30–50 Bs) garantiza seguridad total.",
     "simpleEn": "Temperature band (5–60 °C) where foodborne bacteria multiply rapidly; retained-heat and solar-cooked foods should stay above 65 °C.",
+    "analogyEn": "It is bacteria's 'comfort zone': below 5 °C (in a fridge) they barely grow, and above 65 °C they die or cannot reproduce.",
+    "boliviaNoteEn": "Golden rule for hayboxes and solar ovens: food must go in at a rolling boil (100 °C) and stay above 65 °C until served. An inexpensive digital thermometer (~30–50 Bs) guarantees total safety.",
     "related": ["olla-bruja", "horno-solar", "pasteurizacion-solar"]
   },
   {
@@ -228,6 +268,8 @@
     "analogyEs": "Piensa en agua llenando un tanque: los Watts (W) son el grosor del chorro de la manguera; los Watt-hora (Wh) son los litros totales de agua que caben en el tanque (tu batería).",
     "boliviaNoteEs": "Una cocina de 1.500 W encendida 0,5 horas consume 750 Wh. Entender esta diferencia evita comprar baterías o inversores subdimensionados.",
     "simpleEn": "Watts (W) measure instantaneous power draw, while Watt-hours (Wh) measure total energy consumed or stored over time.",
+    "analogyEn": "Think of filling a water tank: Watts (W) are how thick the hose stream is; Watt-hours (Wh) are the total liters of water the tank (your battery) holds.",
+    "boliviaNoteEn": "A 1,500 W burner running for 0.5 hours uses 750 Wh. Mastering this distinction prevents buying undersized batteries or inverters.",
     "related": ["lifepo4", "mppt", "cocina-induccion"]
   },
   {
@@ -239,6 +281,8 @@
     "analogyEs": "Frente a una batería clásica de auto/plomo (que dura 1–2 años si la descargas mucho), una LiFePO4 es una maratonista que aguanta miles de ciclos profundos.",
     "boliviaNoteEs": "En el calor del Llano (35–40 °C en verano), instálala siempre en un lugar sombreado y ventilado: el calor excesivo acorta la vida de cualquier batería.",
     "simpleEn": "Safe, long-life lithium battery chemistry (3,000–6,000 cycles) ideal for daily off-grid solar storage.",
+    "analogyEn": "Compared with a classic car/lead-acid battery (which lasts 1–2 years under deep cycling), a LiFePO4 battery is a marathon runner built for thousands of deep cycles.",
+    "boliviaNoteEn": "In the lowland heat (35–40 °C in summer), always install it in a shaded, ventilated spot—excessive heat shortens any battery's lifespan.",
     "related": ["mppt", "watt-watthora", "spd"]
   },
   {
@@ -250,6 +294,8 @@
     "analogyEs": "Funciona como una caja de cambios automática de bicicleta: siempre busca el cambio óptimo según cuánta luz haya para entregar la máxima potencia a la batería.",
     "boliviaNoteEs": "Muy recomendable en el Llano porque rinde mejor en días parcialmente nublados de época de lluvias y compensa la caída de voltaje de paneles calientes.",
     "simpleEn": "Smart charge controller (Maximum Power Point Tracking) that harvests up to 25–30% more solar power than basic PWM controllers.",
+    "analogyEn": "Works like an automatic bicycle transmission: it constantly shifts to the optimal gear for current sunlight conditions to deliver maximum power to the battery.",
+    "boliviaNoteEn": "Strongly recommended in the lowlands because it performs better on partly cloudy rainy-season days and compensates for voltage drop in hot solar panels.",
     "related": ["lifepo4", "watt-watthora", "spd"]
   },
   {
@@ -261,6 +307,8 @@
     "analogyEs": "El SPD es un pararrayos interno para tus equipos solares; IP65 es un impermeable sellado para la electrónica expuesta en el patio o techo.",
     "boliviaNoteEs": "Obligatorios en Santa Cruz, Beni y Pando por las fuertes tormentas eléctricas y lluvias torrenciales de verano.",
     "simpleEn": "SPDs divert lightning-induced voltage surges safely to ground; IP65 enclosures protect outdoor solar gear from dust and heavy rain.",
+    "analogyEn": "An SPD is an internal lightning arrester for your solar electronics; IP65 is a sealed raincoat for gear exposed in the yard or on the roof.",
+    "boliviaNoteEn": "Essential in Santa Cruz, Beni, and Pando due to intense summer lightning storms and torrential rain.",
     "related": ["lifepo4", "mppt", "off-grid"]
   },
   {
@@ -272,6 +320,8 @@
     "analogyEs": "Es lo que sientes cuando agarras el mango metálico de una sartén caliente: el fuego está lejos, pero el calor viajó por contacto a través del metal hasta tu mano.",
     "boliviaNoteEs": "En una olla bruja, nunca apoyes la olla caliente directo sobre el piso, cerámica o una caja sin base aislante: pon siempre 8–10 cm de aislante + un disco de cartón o madera fina debajo.",
     "simpleEn": "Heat transfer through direct physical contact across a solid material, moving from a hot pot into colder surfaces beneath or around it.",
+    "analogyEn": "It is what you feel when you grab the bare metal handle of a hot skillet: the flame is far away, yet heat traveled by direct contact through the metal to your hand.",
+    "boliviaNoteEn": "In a haybox, never set a hot pot directly on tile, floor, or an uninsulated box bottom: always place 8–10 cm of insulation plus a cardboard or thin wood trivet underneath.",
     "related": ["conveccion", "radiacion-termica", "aire-atrapado", "olla-bruja"]
   },
   {
@@ -283,6 +333,8 @@
     "analogyEs": "Es la razón por la que soplas una sopa caliente para enfriarla rápido: estás renovando el aire frío alrededor de la superficie caliente.",
     "boliviaNoteEs": "Si tu caja de olla bruja queda demasiado grande y hay huecos de aire vacíos alrededor de la olla, ese aire circula por dentro (convección) y enfría tu comida mucho antes.",
     "simpleEn": "Heat loss carried away by moving air currents around a hot pot; large air gaps inside a haybox allow internal air circulation that cools food faster.",
+    "analogyEn": "It is why blowing on hot soup cools it quickly: you keep replacing warm air with cooler air around the hot surface.",
+    "boliviaNoteEn": "If your haybox is too big and leaves empty air pockets around the pot, air circulates inside (convection) and cools your meal much sooner.",
     "related": ["conduccion-termica", "aire-atrapado", "olla-bruja"]
   },
   {
@@ -294,6 +346,8 @@
     "analogyEs": "Es el calor que sientes en la cara al acercarte a unas brasas o a una olla hirviendo sin llegar a tocarlas.",
     "boliviaNoteEs": "Forrar el interior del nido de tu olla bruja con papel aluminio o una lámina reflectante (lado brillante hacia la olla) rebota parte de esta radiación de vuelta hacia la comida.",
     "simpleEn": "Invisible infrared heat waves emitted by any hot object into its surroundings, reduced by reflective foil liners facing the pot.",
+    "analogyEn": "It is the warmth you feel on your face near glowing embers or a boiling pot without ever touching them.",
+    "boliviaNoteEn": "Lining the inside of your haybox nest with aluminum foil or reflective film (shiny side facing the pot) bounces part of this infrared radiation right back into the food.",
     "related": ["conduccion-termica", "conveccion", "mylar", "olla-bruja"]
   },
   {
@@ -305,6 +359,8 @@
     "analogyEs": "Es lo mismo que pasa cuando sales mojado de la ducha y sientes frío instantáneo: al evaporarse las gotas de tu piel, te roban calor corporal muy rápido.",
     "boliviaNoteEs": "Regla #1 en la olla bruja: tapa bien ajustada y PROHIBIDO abrir para 'espiar'. Destapar 10 segundos deja escapar vapor y tumba la temperatura 10–15 °C de golpe.",
     "simpleEn": "Turning liquid water into escaping steam consumes huge latent heat energy; a tight lid and never peeking prevent sudden 10–15 °C drops.",
+    "analogyEn": "Just like stepping wet out of a shower and feeling instant chill: as droplets evaporate off your skin, they steal body heat rapidly.",
+    "boliviaNoteEn": "Rule #1 in a haybox: use a snug lid and NEVER peek. Opening the lid for 10 seconds lets steam escape and drops pot temperature by 10–15 °C immediately.",
     "related": ["olla-bruja", "masa-termica", "zona-peligro-alimentos"]
   },
   {
@@ -316,6 +372,8 @@
     "analogyEs": "Una taza pequeña de té hirviendo se enfría en 10 minutos, mientras que una olla grande de 4 litros de sopa sigue caliente mucho más tiempo aunque ambas empiecen a 100 °C.",
     "boliviaNoteEs": "Una olla llena al 75–85% conserva el calor horas; una olla gigante con apenas 2 dedos de arroz se enfría rápido y puede caer en la zona de peligro (< 60 °C). Usa siempre la olla más justa para tu receta.",
     "simpleEn": "The ability of a volume of food and water to store heat energy; fuller pots (75–85%) cool much more slowly than half-empty large pots.",
+    "analogyEn": "A small cup of boiling tea cools in 10 minutes, while a 4-liter pot of soup stays hot far longer even though both started at 100 °C.",
+    "boliviaNoteEn": "A pot filled 75–85% full retains heat for hours; a giant pot with just two fingers of rice cools rapidly and can slip into the danger zone (< 60 °C). Always pick the smallest pot that fits your recipe.",
     "related": ["olla-bruja", "evaporacion-calor-latente", "zona-peligro-alimentos"]
   },
   {
@@ -327,6 +385,8 @@
     "analogyEs": "Es el secreto de una chamarra acolchada de invierno: no te abriga la tela fina por fuera, sino el aire quieto atrapado en el relleno esponjoso de adentro.",
     "boliviaNoteEs": "Dos enemigos destruyen el aire atrapado: aplastar demasiado el relleno (se va el aire) o mojarlo con derrames (el agua reemplaza el aire y conduce 24 veces más calor). Seca siempre al sol si se humedece.",
     "simpleEn": "Still air immobilized inside tiny cells or fibers resists heat flow; compressing or wetting insulation ruins its dead-air pockets.",
+    "analogyEn": "It is the secret of a puffy winter jacket: the thin outer fabric does not keep you warm—the still air trapped inside the fluffy fill does.",
+    "boliviaNoteEn": "Two enemies ruin trapped air: over-compressing the fill (squeezing out air) or getting it wet from spills (water replaces air and conducts 24× more heat). Always sun-dry it if damp.",
     "related": ["conduccion-termica", "conveccion", "olla-bruja"]
   },
   {
@@ -338,6 +398,8 @@
     "analogyEs": "Es una defensa natural de la semilla cruda que solo se desactiva con un 'golpe' real de agua hirviendo sostenido, no con agua tibia.",
     "boliviaNoteEs": "Solución 100% segura y fácil: remoja los porotos/frijoles 8–12 horas, bota el agua de remojo, pon agua limpia y hiérvelos con fuerza al menos 15–20 minutos antes de meter la olla a la olla bruja.",
     "simpleEn": "A natural toxin in raw red/kidney beans deactivated completely by soaking, discarding soak water, and vigorously boiling at 100 °C for at least 10–15 minutes before slow thermal retention.",
+    "analogyEn": "It is a natural raw-seed defense that only breaks down with a real sustained rolling boil, never with merely warm water.",
+    "boliviaNoteEn": "100% safe and easy fix: soak dry beans 8–12 hours, discard the soak water, add fresh water, and boil vigorously for at least 15–20 minutes before placing the pot into the haybox.",
     "related": ["zona-peligro-alimentos", "olla-bruja"]
   },
   {
@@ -349,6 +411,8 @@
     "analogyEs": "Es como un parasol reflectante de parabrisas de auto doblado alrededor de tu olla para concentrar varios soles a la vez.",
     "boliviaNoteEs": "Cuesta menos de 30 Bs hacerla en 1 hora con cartón reciclado y alcanza 95–125 °C: ideal para arroz, sopas, pollo y pasteurizar agua en días despejados de Santa Cruz, Beni y Pando.",
     "simpleEn": "A low-cost foldable cardboard-and-foil reflector panel that concentrates sunlight onto a dark pot inside a clear oven bag (95–125 °C).",
+    "analogyEn": "Like a reflective car windshield sunshade folded around your pot to focus several suns onto it at once.",
+    "boliviaNoteEn": "Costs under 30 Bs to make in 1 hour from recycled cardboard and reaches 95–125 °C—ideal for rice, soups, chicken, and pasteurizing water on clear days in Santa Cruz, Beni, and Pando.",
     "related": ["horno-solar", "bolsa-hornear-pead", "mylar", "pasteurizacion-solar"]
   },
   {
@@ -360,6 +424,8 @@
     "analogyEs": "Es como una lupa gigante hecha de espejos: concentra muchísima energía en un punto, por eso calienta tan rápido como una hornalla fuerte.",
     "boliviaNoteEs": "Aunque es muy rápida, exige girarla cada 15–20 min, usar gafas oscuras para no dañar la vista con el brillo y cuidar niños/mascotas. Para empezar en casa suele convenir antes una CooKit o un Horno de Caja.",
     "simpleEn": "A curved mirrored dish that focuses sunlight into a tight focal point (180–260 °C) for rapid boiling and frying, requiring frequent tracking and eye protection.",
+    "analogyEn": "Like a giant magnifying glass built out of mirrors: it packs huge energy into one spot, heating as fast as a strong stove burner.",
+    "boliviaNoteEn": "Although very fast, it requires repositioning every 15–20 min, wearing sunglasses against glare, and keeping kids/pets clear. Most homes do better starting with a CooKit or Solar Box Cooker first.",
     "related": ["horno-solar", "cocina-solar-panel", "radiacion-directa-difusa"]
   },
   {
@@ -371,6 +437,8 @@
     "analogyEs": "El sol no cruza el cielo siempre por el mismo camino: en invierno se inclina hacia el Norte como un foco bajo; en verano sube justo encima de tu cabeza.",
     "boliviaNoteEs": "Por eso en época seca (May–Sep) debes apuntar tu cocina solar al Norte e inclinar el reflector; en verano (Nov–Ene) el sol entra casi vertical y la tapa reflectora se abre más.",
     "simpleEn": "The sun's elevation angle above the horizon; across Bolivia's tropical lowlands (11°–18° S), noon sun sits to the North in May–Sep and nearly overhead/South in Nov–Jan.",
+    "analogyEn": "The sun does not follow the exact same path all year: in winter it tilts toward the North like a low spotlight; in summer it climbs almost straight overhead.",
+    "boliviaNoteEn": "That is why during the dry season (May–Sep) you aim your solar cooker North and tilt the reflector, while in summer (Nov–Jan) the sun shines nearly straight down so the reflector lid opens wider.",
     "related": ["horno-solar", "cocina-solar-panel", "radiacion-directa-difusa"]
   },
   {
@@ -382,6 +450,8 @@
     "analogyEs": "La radiación directa es como una linterna enfocada; la difusa es como la luz suave de una pantalla blanca nublada.",
     "boliviaNoteEs": "Las cocinas solares necesitan radiación directa (regla rápida: si tu mano sobre el suelo NO hace sombra nítida, el horno solar no alcanzará temperatura de cocción y conviene usar tu estufa cohete/TLUD).",
     "simpleEn": "Direct sunlight casts crisp shadows and powers solar cookers effectively; diffuse light through clouds or smoke scatters energy and prevents reflectors from focusing heat.",
+    "analogyEn": "Direct radiation is like a focused flashlight beam; diffuse radiation is like the soft glow of a cloudy white screen.",
+    "boliviaNoteEn": "Solar cookers require direct sunlight (quick test: if your hand does NOT cast a sharp shadow on the ground, a solar oven will not reach cooking temperature—switch to your rocket/TLUD stove).",
     "related": ["horno-solar", "cocina-solar-panel", "latitud-altura-solar"]
   },
   {
@@ -393,6 +463,8 @@
     "analogyEs": "Es la 'ventana de vidrio' liviana de la cocina CooKit: sin ella, cualquier brisa del patio enfría la olla más rápido de lo que el sol la calienta.",
     "boliviaNoteEs": "Las bolsas para hornear pavo/pollo (resisten hasta 200 °C) se consiguen en supermercados por 5–15 Bs y duran 15–30 usos; alternativa permanente sin plástico: un bol o fuente grande de vidrio Pyrex transparente invertido sobre la olla.",
     "simpleEn": "A heat-resistant clear oven bag (or inverted glass bowl) surrounding the dark pot in a panel cooker to trap infrared heat and block wind.",
+    "analogyEn": "It is the lightweight 'glass window' of a CooKit panel cooker: without it, any yard breeze cools the pot faster than the sun can heat it.",
+    "boliviaNoteEn": "Supermarket oven roasting bags (rated to 200 °C) cost 5–15 Bs and last 15–30 uses; for a permanent plastic-free alternative, invert a large clear Pyrex glass bowl over the pot.",
     "related": ["cocina-solar-panel", "efecto-invernadero", "conveccion"]
   },
   {
@@ -404,6 +476,8 @@
     "analogyEs": "Es un 'termómetro mecánico sin pilas' que nunca se descalibra: si la cera bajó, el agua ya está libre de patógenos.",
     "boliviaNoteEs": "Si no tienes WAPI comercial, un termómetro digital de cocina (~35 Bs) cumple la misma función verificando que el agua supere 65 °C por al menos 6 minutos.",
     "simpleEn": "A simple battery-free wax tube placed in solar-heated water; once the wax melts at ~65–69 °C, the water is safely pasteurized.",
+    "analogyEn": "It is a battery-free mechanical thermometer that never loses calibration: once the wax drops to the bottom, the water is pathogen-free.",
+    "boliviaNoteEn": "If you do not have a commercial WAPI, an inexpensive digital kitchen thermometer (~35 Bs) does the same job by confirming the water exceeds 65 °C for at least 6 minutes.",
     "related": ["pasteurizacion-solar", "horno-solar", "zona-peligro-alimentos"]
   },
   {
@@ -415,6 +489,8 @@
     "analogyEs": "Funciona como una aspiradora natural impulsada por calor: cuanto más caliente y bien aislada es la chimenea interna, más fuerte sopla el oxígeno hacia las brasas sin usar ventiladores ni electricidad.",
     "boliviaNoteEs": "Es el motor de la Estufa Cohete de 16 ladrillos: por eso la chimenea interna debe medir 2,5 a 3 veces el ancho del túnel (~30–35 cm) y mantenerse sin rendijas.",
     "simpleEn": "Upward buoyant flow of hot gases inside an insulated vertical riser that naturally draws fresh oxygen into the fire below without electric fans.",
+    "analogyEn": "Acts like a heat-powered natural vacuum: the hotter and better insulated the inner chimney, the harder it pulls fresh oxygen into the embers with zero fans or electricity.",
+    "boliviaNoteEn": "This is the engine of the 16-brick Rocket Stove, which is why the internal chimney riser should be 2.5 to 3 times the tunnel width (~30–35 cm) and sealed tight against air leaks.",
     "related": ["estufa-cohete", "combustion-completa", "conveccion"]
   },
   {
@@ -426,6 +502,8 @@
     "analogyEs": "El humo negro o blanco espeso NO es un desperdicio inevitable: es combustible a medio quemar escapándose al aire por falta de temperatura o de aire bien mezclado.",
     "boliviaNoteEs": "En patios urbanos con vecinos cerca, lograr combustión completa (madera seca < 20% + cámara caliente + aire secundario en TLUD o tiro fuerte en Cohete) elimina casi por completo las molestias por humo.",
     "simpleEn": "High-temperature (> 650 °C) oxygen-rich burning converts wood gas cleanly into heat with minimal smoke; cool or starved fires waste fuel as smoke, soot, and CO.",
+    "analogyEn": "Thick black or white smoke is NOT inevitable waste—it is unburned fuel escaping into the air because the fire is too cool or starved of properly mixed air.",
+    "boliviaNoteEn": "In urban yards with close neighbors, achieving complete combustion (dry wood < 20% + hot core + secondary air in a TLUD or strong draft in a Rocket Stove) virtually eliminates smoke complaints.",
     "related": ["efecto-chimenea", "monoxido-carbono", "aire-primario-secundario", "biomasa"]
   },
   {
@@ -437,6 +515,8 @@
     "analogyEs": "Es un enemigo silencioso porque no se ve como el humo ni pica en los ojos; incluso brasas rojas sin humo siguen liberando CO.",
     "boliviaNoteEs": "Regla de seguridad absoluta: las estufas Cohete, TLUD y cualquier brasero de biocarbón se operan EXCLUSIVAMENTE en patio abierto o bajo alero/galería completamente ventilada, jamás dentro de una habitación cerrada.",
     "simpleEn": "A colorless, odorless, potentially lethal toxic gas emitted by biomass, charcoal, and gas fires—always operate biomass stoves outdoors or under an open ventilated overhang.",
+    "analogyEn": "A silent threat because you cannot see it like smoke and it does not sting your eyes; even smokeless glowing embers still emit CO.",
+    "boliviaNoteEn": "Absolute safety rule: Rocket stoves, TLUDs, and any charcoal/biochar brazier must be operated EXCLUSIVELY outdoors in an open yard or under a fully open ventilated overhang—never inside a closed room.",
     "related": ["combustion-completa", "estufa-cohete", "tlud"]
   },
   {
@@ -448,6 +528,8 @@
     "analogyEs": "Quemar leña húmeda es como intentar acelerar un auto con el freno de mano puesto: gastas el doble de madera, la llama queda fría y llenas el patio de humo blanco.",
     "boliviaNoteEs": "En la humedad del Trópico (Santa Cruz, Beni, Pando), rajar las ramas a 2–4 cm de grosor y guardarlas bajo techo ventilado 3–6 semanas baja su humedad por debajo del 20% antes de que lleguen las lluvias.",
     "simpleEn": "Energy delivered per kg of wood fuel (~4.3 kWh/kg when dry at < 20% moisture); wet wood wastes heat boiling off water and generates heavy smoke.",
+    "analogyEn": "Burning damp firewood is like flooring a car with the handbrake on: you burn twice the wood, get a weak flame, and fill the yard with white smoke.",
+    "boliviaNoteEn": "In the humid tropics (Santa Cruz, Beni, Pando), splitting branches to 2–4 cm thickness and seasoning them under a ventilated roof for 3–6 weeks brings moisture below 20% before the rainy season hits.",
     "related": ["biomasa", "lenero-seco", "combustion-completa"]
   },
   {
@@ -459,6 +541,8 @@
     "analogyEs": "Es la 'despensa seca' de tu combustible de emergencia: sin ella, en la primera semana de lluvia tropical no tendrás leña seca para encender sin humo.",
     "boliviaNoteEs": "En el Llano nunca envuelvas la leña fresca en lona plástica hermética por los 4 lados: la humedad atrapada genera hongos y pudre la madera. Siempre techo impermeable arriba + piso elevado + costados con corriente de aire.",
     "simpleEn": "An elevated, roofed, open-sided rack that sheds tropical rain while letting cross-breezes season cut branches below 20% moisture without mold.",
+    "analogyEn": "It is the 'dry pantry' for your emergency cooking fuel: without it, the very first week of tropical rain leaves you with no dry wood for smokeless ignition.",
+    "boliviaNoteEn": "In Bolivia's lowlands never wrap fresh wood tightly on all four sides in plastic tarps—trapped moisture breeds mold and rots the wood. Always use a waterproof roof overhead, an elevated floor, and open breezy sides.",
     "related": ["biomasa", "poder-calorifico", "estufa-cohete", "tlud"]
   },
   {
@@ -470,6 +554,8 @@
     "analogyEs": "Es como el tiempo de digestión en el estómago: en el calor del Llano (25–35 °C) el biodigestor digiere en 20–30 días, mientras que en el frío del Altiplano tarda 60–90 días.",
     "boliviaNoteEs": "Gracias al TRH corto del Llano boliviano (20–30 días), un biodigestor en Santa Cruz, Beni o Pando puede ser 2 a 3 veces más pequeño y barato que uno en La Paz o Oruro para producir la misma cantidad de gas.",
     "simpleEn": "Average number of days organic slurry stays inside a biodigester before exiting as digestate; warm lowlands cut HRT to 20–30 days vs 60–90 days in cold highlands.",
+    "analogyEn": "Like digestion time in a stomach: in the warmth of Bolivia's lowlands (25–35 °C) a biodigester digests slurry in 20–30 days, whereas in the cold Altiplano it takes 60–90 days.",
+    "boliviaNoteEn": "Thanks to the short lowland HRT (20–30 days), a biodigester in Santa Cruz, Beni, or Pando can be 2 to 3 times smaller and cheaper than one in La Paz or Oruro for the same gas output.",
     "related": ["biodigestor", "digestion-mesofilica", "biol"]
   },
   {
@@ -481,6 +567,8 @@
     "analogyEs": "El filtro de viruta de hierro actúa como un imán químico de azufre: atrapa el olor y la corrosión oxidando la esponja metálica (que se cambia cada pocos meses) y deja pasar biogás limpio.",
     "boliviaNoteEs": "En cualquier ferretería o mercado de Bolivia consigues esponjas de viruta de hierro/acero (sin jabón) por 5–10 Bs para armar un filtro DIY en tubería PVC de 2 pulgadas.",
     "simpleEn": "Corrosive, rotten-egg-smelling trace gas in raw biogas removed cheaply by passing gas through a PVC cartridge packed with soap-free steel wool (iron oxide scrubbing).",
+    "analogyEn": "The iron-wool filter acts like a chemical magnet for sulfur: it traps the rotten-egg smell and corrosion by rusting the steel wool (swapped every few months) while letting clean biogas through.",
+    "boliviaNoteEn": "At any Bolivian hardware store or market you can buy soap-free steel-wool scouring pads for 5–10 Bs to assemble a DIY scrubber inside a 2-inch PVC pipe.",
     "related": ["biodigestor", "trampa-agua-biogas", "monoxido-carbono"]
   },
   {
@@ -492,6 +580,8 @@
     "analogyEs": "Es como un desagüe inteligente en la parte más baja de la manguera: deja salir las gotas de agua sin dejar escapar el gas.",
     "boliviaNoteEs": "En el clima cálido y húmedo del Llano el biogás sale saturado de vapor; sin trampa de agua la manguera se tapona en pocos días y la llama parpadea o se apaga.",
     "simpleEn": "A low-point T-junction immersed in water along the biogas line that drains condensed moisture and acts as a simple overpressure safety relief.",
+    "analogyEn": "Like a smart drain at the lowest dip in the hose: it lets water droplets escape without letting gas leak out.",
+    "boliviaNoteEn": "In the warm, humid lowlands biogas leaves the digester saturated with moisture; without a water trap the hose clogs within days and the stove flame flickers or dies.",
     "related": ["biodigestor", "acido-sulfhidrico", "presion-gas-agua"]
   },
   {
@@ -503,6 +593,8 @@
     "analogyEs": "Es como dar una dieta balanceada a las bacterias: solo restos de cocina ácidos pueden 'indigestar' el biodigestor; mezclados con estiércol producen gas estable y abundante.",
     "boliviaNoteEs": "Nunca metas aceites en exceso, cítricos masivos, cloro/detergentes ni restos leñosos duros: matan o bloquean las bacterias metanogénicas.",
     "simpleEn": "Biodegradable input material fed daily into a digester; co-digesting animal manure with shredded food scraps balances pH and boosts methane yield.",
+    "analogyEn": "Like feeding bacteria a balanced diet: acidic food scraps alone can give the digester 'indigestion,' while mixing them with manure produces steady, abundant gas.",
+    "boliviaNoteEn": "Never feed excess cooking oil, heavy citrus loads, bleach/detergents, or woody stems—they kill or stall methane-producing bacteria.",
     "related": ["biodigestor", "digestion-mesofilica", "tiempo-retencion-hidraulico"]
   },
   {
@@ -514,6 +606,8 @@
     "analogyEs": "Es la fuerza suave que empuja el gas desde la bolsa hacia la hornalla: si soplas por un sorbete sumergido 10 cm en un vaso de agua, esa es exactamente la presión de un biodigestor doméstico.",
     "boliviaNoteEs": "Por su baja presión, el biogás NO sirve en una cocina de GLP sin modificar: hay que agrandar ligeramente el inyector (chiclé) o usar un quemador específico para biogás.",
     "simpleEn": "Low-pressure measurement unit (typically 8–20 cm H₂O) used for household biogas, measurable with a transparent U-tube water manometer.",
+    "analogyEn": "It is the gentle push driving gas from the bag to the burner: if you blow through a straw submerged 10 cm in a glass of water, that is the exact pressure of a household biodigester.",
+    "boliviaNoteEn": "Because of its low pressure, biogas will NOT run properly on an unmodified LPG stove—you must slightly enlarge the jet nozzle (orifice) or use a dedicated biogas burner.",
     "related": ["biodigestor", "trampa-agua-biogas", "glp"]
   },
   {
@@ -525,6 +619,8 @@
     "analogyEs": "La potencia pico es el ancho de la puerta que necesitas para meter un mueble (tu inversor); la energía en kWh es cuánto espacio ocupa adentro de la casa (tu batería).",
     "boliviaNoteEs": "En Bolivia con red eléctrica (CRE/ENDE), 0,35 kWh para cocinar un almuerzo en olla de presión eléctrica cuesta menos de 0,35–0,50 Bs; en un sistema 100% solar, bajar el pico de 2.000 W a 800 W ahorra cientos de dólares en inversor y baterías.",
     "simpleEn": "Peak Watts dictate inverter capacity while total kWh per meal dictates battery storage—explaining why 800 W electric pressure cookers fit small off-grid solar systems far better than 2,000 W cooktops.",
+    "analogyEn": "Peak power is how wide the doorway must be to bring in furniture (your inverter); energy in kWh is how much floor space it takes inside the room (your battery).",
+    "boliviaNoteEn": "On Bolivia's grid (CRE/ENDE), 0.35 kWh to cook lunch in an electric pressure cooker costs under 0.35–0.50 Bs; on 100% solar, cutting peak load from 2,000 W to 800 W saves hundreds of dollars in inverter and battery costs.",
     "related": ["watt-watthora", "olla-presion-electrica", "cocina-induccion", "inversor-onda-pura"]
   },
   {
@@ -536,6 +632,8 @@
     "analogyEs": "Es un traductor eléctrico de alta precisión: un inversor barato de 'onda modificada' habla a los gritos y daña placas electrónicas sensibles; uno de onda pura entrega electricidad suave y limpia.",
     "boliviaNoteEs": "En Bolivia la red doméstica es de 220–230 V y 50 Hz; al comprar inversor solar verifica siempre que sea Onda Pura 220 V / 50 Hz y con potencia continua 25% superior a tu equipo de cocción.",
     "simpleEn": "Electronic converter turning DC battery power into clean 220 V / 50 Hz AC identical to grid power, required for induction cooktops, digital pressure cookers, and refrigerators.",
+    "analogyEn": "A high-precision electrical translator: a cheap 'modified sine' inverter shouts roughly and damages sensitive circuit boards, whereas a pure sine wave inverter delivers smooth, clean electricity.",
+    "boliviaNoteEn": "Bolivia's household grid runs at 220–230 V and 50 Hz; when buying a solar inverter always verify Pure Sine Wave 220 V / 50 Hz with continuous output at least 25% above your cooking load.",
     "related": ["factor-potencia-pico", "lifepo4", "mppt", "cocina-induccion"]
   },
   {
@@ -547,6 +645,8 @@
     "analogyEs": "Igual que no usas paraguas en invierno seco ni abrigo grueso a 36 °C, en cocina resiliente eliges la herramienta más barata y cómoda para el clima de hoy.",
     "boliviaNoteEs": "En Santa Cruz, Beni y Pando la matriz estacional reduce entre 75% y 95% el uso de garrafas de GLP durante todo el año sin sufrir en semanas lluviosas.",
     "simpleEn": "A year-round household playbook switching smoothly between solar cookers (dry season), clean dry-biomass stoves (rainy season), efficient electric appliances, and haybox heat retention every day.",
+    "analogyEn": "Just as you don't carry an umbrella in dry winter or wear a heavy coat at 36 °C, resilient cooking chooses whichever tool is cheapest and most comfortable for today's weather.",
+    "boliviaNoteEn": "In Santa Cruz, Beni, and Pando a seasonal matrix cuts LPG cylinder consumption by 75% to 95% year-round without struggling during rainy weeks.",
     "related": ["olla-bruja", "horno-solar", "estufa-cohete", "tlud", "glp"]
   },
   {
@@ -558,6 +658,8 @@
     "analogyEs": "Es como tener copia de las llaves de tu casa en tu bolsillo, en un cajón seguro y otra con un familiar de confianza.",
     "boliviaNoteEs": "En una contingencia con cortes de internet y electricidad, una carpeta impresa en papel con tus guías DIY + un pendrive/teléfono cargado con PDFs y este sitio guardado te garantiza acceso total.",
     "simpleEn": "Resilience rule: keep 3 copies of critical manuals across 2 distinct media (e.g., laptop + USB/microSD or printed binder) with 1 offsite/cloud copy.",
+    "analogyEn": "Like keeping house keys in your pocket, in a safe drawer, and with a trusted relative.",
+    "boliviaNoteEn": "During an internet and power outage, a printed paper binder of your DIY guides plus a USB flash drive or charged phone holding PDFs and this offline site guarantees uninterrupted access.",
     "related": ["kiwix-zim", "off-grid"]
   },
   {
@@ -569,6 +671,8 @@
     "analogyEs": "Es como meter una biblioteca universitaria entera dentro de una tarjeta microSD de tu celular y poder buscar en ella aunque se caigan todas las antenas.",
     "boliviaNoteEs": "Puedes descargar Kiwix gratis mientras tienes Wi-Fi y guardar Appropedia (~1–2 GB) y Wikipedia Médica/Práctica en tu teléfono o laptop para consultas de emergencia en el Llano.",
     "simpleEn": "Free open-source offline reader for compressed .zim archives (Wikipedia, Appropedia, medical & appropriate-technology manuals) on phones or laptops without internet.",
+    "analogyEn": "Like fitting an entire university library onto your phone's microSD card and searching it even when every cell tower is down.",
+    "boliviaNoteEn": "Download Kiwix for free while on Wi-Fi and store Appropedia (~1–2 GB) plus Practical/Medical Wikipedia on your phone or laptop for emergency reference across Bolivia's lowlands.",
     "related": ["respaldo-3-2-1", "off-grid"]
   },
   {
@@ -580,6 +684,8 @@
     "analogyEs": "Aunque haya 11 horas de luz de día, el sol temprano y el de la tarde son débiles; las HSP condensan toda esa luz variable en un número equivalente de 'horas de sol pleno de mediodía'.",
     "boliviaNoteEs": "En el Llano boliviano (Santa Cruz, Trinidad, Cobija) las HSP oscilan aproximadamente entre 4,8–5,8 en meses despejados y caen a 3,2–4,0 en los peores meses de lluvia o humo denso de chaqueo. Siempre dimensiona con el peor mes si quieres autonomía real.",
     "simpleEn": "Equivalent daily hours of full standard sunlight (1,000 W/m²); multiplying panel Watts by PSH gives raw daily Watt-hours before system losses.",
+    "analogyEn": "Even with 11 hours of daylight, early morning and late afternoon sun are weak; PSH compresses all that varying light into an equivalent number of 'full midday sun hours.'",
+    "boliviaNoteEn": "In Bolivia's lowlands (Santa Cruz, Trinidad, Cobija) PSH ranges roughly from 4.8–5.8 in clear months down to 3.2–4.0 during the cloudiest rainy months or dense slash-and-burn smoke. Always size for the worst month if you want true autonomy.",
     "related": ["derating-termico", "watt-watthora", "mppt", "radiacion-directa-difusa"]
   },
   {
@@ -591,6 +697,8 @@
     "analogyEs": "Un panel solar ama la luz brillante, pero NO le gusta el calor excesivo: a 38 °C de aire en Santa Cruz trabaja acalorado y rinde menos de lo que dice su etiqueta de fábrica.",
     "boliviaNoteEs": "En el Llano suma además el polvo y el humo de chaqueo (agosto–octubre): aplica siempre un factor realista de 0,72–0,78 (22–28% de pérdidas totales) y deja 10–15 cm de ventilación debajo de los paneles.",
     "simpleEn": "Output drop caused by high solar cell temperatures (60–65 °C in tropical sun) plus dust and smoke haze, reducing real-world PV yield by 15–28% below nameplate Watts.",
+    "analogyEn": "A solar panel loves bright light, but it HATES excessive heat: in 38 °C Santa Cruz air it runs overheated and delivers less power than its factory sticker claims.",
+    "boliviaNoteEn": "In the lowlands also factor in dust and agricultural smoke haze (August–October): always apply a realistic 0.72–0.78 derating factor (22–28% total losses) and leave a 10–15 cm ventilation gap beneath the panels.",
     "related": ["hsp-horas-sol-pico", "mppt", "lifepo4"]
   },
   {
@@ -602,6 +710,8 @@
     "analogyEs": "Es como tener un medidor bidireccional que gira hacia adelante cuando compras luz de noche y hacia atrás (descontando crédito) cuando tus paneles producen de sobra al mediodía.",
     "boliviaNoteEs": "Un sistema puro de Generación Distribuida (on-grid) ahorra en la factura de CRE/ENDE, pero por seguridad (protección anti-isla) SE APAGA si se corta la luz del barrio. Para tener respaldo ante apagones necesitas baterías e inversor híbrido u off-grid.",
     "simpleEn": "Bolivia's AETN regulatory framework (DS 4477 / DS 5167) allowing grid-tied residential solar installations to export surplus power for utility bill credits.",
+    "analogyEn": "Like a two-way meter that spins forward when you buy power at night and backward (building bill credits) when your panels produce surplus at midday.",
+    "boliviaNoteEn": "A pure grid-tied Distributed Generation setup lowers your CRE/ENDE bill, but for safety (anti-islanding protection) it SHUTS OFF during neighborhood blackouts. For real outage backup you need batteries and a hybrid or off-grid inverter.",
     "related": ["proteccion-anti-isla", "off-grid", "inversor-onda-pura"]
   },
   {
@@ -613,6 +723,8 @@
     "analogyEs": "Es un freno de emergencia automático: si la calle se queda sin luz, tu inversor on-grid se desconecta por completo para no enviar corriente hacia los postes donde hay gente trabajando.",
     "boliviaNoteEs": "Es la razón #1 por la que mucha gente compra paneles 'conectados a red' y luego descubre sorprendida que se queda a oscuras durante un apagón. Si buscas resiliencia real, necesitas modo off-grid o inversor híbrido con transferencia aislada.",
     "simpleEn": "Mandatory safety shutoff on grid-tied inverters that halts solar output during utility outages to protect lineworkers, leaving standard on-grid homes without backup power.",
+    "analogyEn": "An automatic emergency brake: if the street loses power, your grid-tied inverter disconnects completely so it cannot energize lines where utility crews are working.",
+    "boliviaNoteEn": "This is the #1 reason people install 'grid-tied' panels and are shocked to lose power during a blackout. For genuine resilience you need off-grid mode or a hybrid inverter with isolated backup transfer.",
     "related": ["generacion-distribuida-aetn", "transfer-switch", "off-grid"]
   },
   {
@@ -624,6 +736,8 @@
     "analogyEs": "Si tienes un tanque de agua de 100 litros, en plomo-ácido solo puedes usar 50 litros antes de arruinar el tanque; en LiFePO4 puedes usar 80 a 90 litros todos los días durante 10 años.",
     "boliviaNoteEs": "Por eso una batería LiFePO4 de 100 Ah entrega casi la misma energía útil real (1.024 Wh útiles) que DOS baterías pesadas de plomo/AGM de 100 Ah (~1.200 Wh útiles), costando mucho menos por ciclo de vida.",
     "simpleEn": "Percentage of a battery's rated capacity safely usable per cycle: ~50% for lead-acid/AGM versus 80–90% for LiFePO4.",
+    "analogyEn": "Out of a 100-liter water tank, lead-acid lets you use only 50 liters before ruining the tank; LiFePO4 lets you use 80 to 90 liters every single day for 10 years.",
+    "boliviaNoteEn": "That is why a single 100 Ah LiFePO4 battery yields nearly the same usable energy (~1,024 Wh usable) as TWO heavy 100 Ah lead-acid/AGM batteries (~1,200 Wh usable), at a far lower cost per lifecycle.",
     "related": ["lifepo4", "bms-bateria", "watt-watthora"]
   },
   {
@@ -635,6 +749,8 @@
     "analogyEs": "Es el 'ángel guardián' y director de orquesta dentro de tu batería de litio: impide que una sola celda se dañe y protege toda tu inversión.",
     "boliviaNoteEs": "Nunca compres ni armes un banco LiFePO4 sin un BMS adecuado (ej. JK, Daly o JBD con sensor de temperatura y balanceo activo/pasivo), especialmente en el calor del Llano (35–40 °C).",
     "simpleEn": "Electronic protection board monitoring every lithium cell's voltage, current, and temperature to prevent overcharge, over-discharge, shorts, and cell imbalance.",
+    "analogyEn": "The 'guardian angel' and conductor inside your lithium battery: it stops a single cell from failing and safeguards your entire investment.",
+    "boliviaNoteEn": "Never buy or assemble a LiFePO4 bank without a proper BMS (e.g., JK, Daly, or JBD with temperature sensing and balancing), especially in 35–40 °C lowland heat.",
     "related": ["lifepo4", "profundidad-descarga-dod", "calibre-cable-awg"]
   },
   {
@@ -646,6 +762,8 @@
     "analogyEs": "Es igual que una cañería de agua: intentar empujar un caudal enorme (100 Amperios en 12 V) por una manguera delgada genera fricción, calor y casi no llega presión al final.",
     "boliviaNoteEs": "Mantén siempre la caída de tensión por debajo del 3% y usa cable solar certificado con doble aislación UV (4–6 mm²) en techo, y cable grueso de cobre puro (no aluminio bañado CCA) entre batería e inversor.",
     "simpleEn": "Copper conductor thickness (lower AWG = thicker wire) required to carry high DC currents safely with less than 3% voltage drop and zero overheating.",
+    "analogyEn": "Just like a water pipe: forcing a huge flow (100 Amps at 12 V) through a skinny hose creates friction, heat, and barely any pressure at the far end.",
+    "boliviaNoteEn": "Always keep voltage drop under 3%, use UV-rated double-insulated solar cable (4–6 mm²) on the roof, and run heavy pure-copper wire (never copper-clad aluminum, CCA) between battery and inverter.",
     "related": ["watt-watthora", "lifepo4", "inversor-onda-pura", "spd"]
   },
   {
@@ -657,6 +775,8 @@
     "analogyEs": "Es un desagüe de emergencia hacia la tierra: sin ese desagüe, un protector SPD no tiene adónde desviar el pico de un rayo y el golpe atraviesa tus equipos.",
     "boliviaNoteEs": "En tormentas eléctricas de Santa Cruz, Beni y Pando una jabalina de cobre de 1,5–2,4 m con conector de bronce y cable verde-amarillo de 10–16 mm² cuesta ~120–220 Bs y puede salvar miles de bolivianos en electrónica solar.",
     "simpleEn": "Low-resistance copper ground rod buried in moist soil giving SPDs and metallic frames a safe path to divert lightning surges and electrical faults.",
+    "analogyEn": "An emergency drain into the earth: without that drain, an SPD has nowhere to divert a lightning surge and the strike passes straight through your gear.",
+    "boliviaNoteEn": "During lightning storms in Santa Cruz, Beni, and Pando, a 1.5–2.4 m copper ground rod with a bronze clamp and 10–16 mm² green-yellow wire costs ~120–220 Bs and can save thousands of bolivianos in solar electronics.",
     "related": ["spd", "calibre-cable-awg", "off-grid"]
   },
   {
@@ -668,6 +788,8 @@
     "analogyEs": "En lugar de comprar una batería gigante carísima solo para 10 días nublados al año, usas el generador como un 'cargador turbo ocasional' que trabaja 2 horas al día y luego se apaga.",
     "boliviaNoteEs": "En Bolivia, un modelo dual-fuel permite elegir entre gasolina o garrafa de GLP según qué combustible esté disponible. Operar SIEMPRE al aire libre a más de 6 metros de ventanas por riesgo letal de monóxido de carbono (CO).",
     "simpleEn": "Portable backup generator running on gasoline or LPG/biogas, operated briefly (2–3 h) via a dedicated AC-DC charger to top up LiFePO4 banks during extended rainy spells.",
+    "analogyEn": "Instead of buying an oversized, expensive battery bank just for 10 overcast days a year, you use the generator as an 'occasional turbo-charger' that runs 2 hours a day and then shuts off.",
+    "boliviaNoteEn": "In Bolivia, a dual-fuel unit lets you switch between gasoline and a 10 kg LPG cylinder depending on what is available. ALWAYS run it outdoors at least 6 meters from windows due to lethal carbon monoxide (CO) risk.",
     "related": ["monoxido-carbono", "transfer-switch", "lifepo4", "glp"]
   },
   {
@@ -679,6 +801,8 @@
     "analogyEs": "Es un desvío ferroviario mecánico: el tren puede ir por la vía A o por la vía B, pero es físicamente imposible que choque contra ambas vías a la vez.",
     "boliviaNoteEs": "Es obligatorio para cualquier respaldo domiciliario seguro. JAMÁS uses cables improvisados 'macho-macho' enchufados a un tomacorriente de la pared: pueden incendiar la casa o electrocutar a un técnico de CRE/ENDE en el poste.",
     "simpleEn": "Mechanical break-before-make switch isolating home backup power (inverter or generator) from the public grid, preventing lethal backfeeding and equipment destruction.",
+    "analogyEn": "A mechanical railway track switch: the train can run on Track A or Track B, making it physically impossible to collide on both tracks at once.",
+    "boliviaNoteEn": "Mandatory for any safe home backup setup. NEVER use improvised 'male-to-male' suicide cords plugged into a wall outlet—they can burn down your house or electrocute a CRE/ENDE lineworker on the pole.",
     "related": ["proteccion-anti-isla", "generador-respaldo-dualfuel", "inversor-onda-pura", "puesta-a-tierra"]
   },
   {
@@ -690,6 +814,8 @@
     "analogyEs": "Tu techo es un embudo gigante gratuito que ya pagaste: un techo de 100 m² en Santa Cruz (~1.300 mm/año) recibe más de 100.000 litros aprovechables cada año.",
     "boliviaNoteEs": "En Santa Cruz, Beni y Pando la lluvia se concentra entre noviembre y marzo; por eso necesitas cisternas cerradas opacas (1–2,5 m³ en casa urbana o 10–30 m³ en el campo) para cruzar la época seca de julio a septiembre.",
     "simpleEn": "Collecting roof runoff into sealed opaque cisterns: 1 mm of rain over 1 m² equals 1 L, multiplied by a 0.80–0.90 roof runoff efficiency factor.",
+    "analogyEn": "Your roof is a giant free funnel you already paid for: a 100 m² roof in Santa Cruz (~1,300 mm/year) captures over 100,000 usable liters every year.",
+    "boliviaNoteEn": "In Santa Cruz, Beni, and Pando rainfall peaks between November and March, so opaque sealed cisterns (1–2.5 m³ for an urban house or 10–30 m³ on a rural homestead) are essential to bridge the July–September dry season.",
     "related": ["first-flush", "turbidez-ntu", "filtro-biosand", "sodis"]
   },
   {
@@ -701,6 +827,8 @@
     "analogyEs": "Es como enjuagar un vaso antes de llenarlo para beber: los primeros minutos de lluvia lavan el techo y caen en un tubo vertical con pelota flotante; recién el agua limpia pasa al tanque.",
     "boliviaNoteEs": "En el Llano boliviano es indispensable por el polvo de los vientos del norte y la ceniza de los chaqueos entre agosto y octubre. Se arma por menos de 180 Bs con tubos PVC de 4 pulgadas.",
     "simpleEn": "A simple PVC standpipe with a floating ball that diverts the dirty initial 1–2 L/m² of roof runoff (dust, ash, bird droppings) away from your drinking cistern.",
+    "analogyEn": "Like rinsing a drinking glass before filling it: the first minutes of rain wash the roof into a vertical pipe with a floating ball, and only clean water passes into the tank.",
+    "boliviaNoteEn": "Indispensable in Bolivia's lowlands because of northern-wind dust and agricultural burn ash from August to October. Builds for under 180 Bs using 4-inch PVC pipe.",
     "related": ["cosecha-agua-lluvia", "turbidez-ntu", "filtro-ceramico-carbon"]
   },
   {
@@ -712,6 +840,8 @@
     "analogyEs": "En vez de guardar electricidad cara en baterías para bombear agua de noche, guardas directamente el agua arriba en un tanque elevado: el agua alta es una 'batería de agua' sin fecha de vencimiento.",
     "boliviaNoteEs": "Es la mejor solución para quintas y fincas rurales (Escala B) con pozo en Santa Cruz, Beni y Pando; agrega siempre un flotador eléctrico en el tanque y sensor de nivel bajo en el pozo para no quemar la bomba en seco.",
     "simpleEn": "Solar-direct DC pump filling an elevated storage tank during sunny hours, turning gravity into a durable, battery-free water pressure reserve.",
+    "analogyEn": "Instead of storing costly electricity in batteries to pump water at night, you store water itself up high in an elevated tank—elevated water is a 'water battery' with no expiration date.",
+    "boliviaNoteEn": "The best fit for rural homesteads and farms (Scale B) with wells across Santa Cruz, Beni, and Pando; always add a tank float switch and low-well dry-run sensor so the pump never burns out.",
     "related": ["altura-dinamica-total-tdh", "lifepo4", "cosecha-agua-lluvia"]
   },
   {
@@ -723,6 +853,8 @@
     "analogyEs": "No importa solo cuán profundo es el pozo: empujar agua por una manguera fina y llena de curvas cuesta esfuerzo extra, como subir una cuesta más empinada.",
     "boliviaNoteEs": "Al comprar una bomba solar DC en Bolivia verifica su curva caudal vs. TDH: si necesitas subir agua 25 m verticales + 5 m de fricción (30 m TDH), nunca compres una bomba cuya altura máxima sea 30 m (entregará cero litros).",
     "simpleEn": "Total equivalent vertical lift a pump must overcome: pumping water depth + elevated tank height + pipe friction losses.",
+    "analogyEn": "It is not only about how deep the well is: pushing water through a narrow, bend-filled hose takes extra effort, just like climbing a steeper hill.",
+    "boliviaNoteEn": "When buying a DC solar pump in Bolivia check its flow-vs-TDH curve: if you need 25 m vertical lift plus 5 m friction (30 m TDH), never buy a pump rated for 30 m max head (it will deliver zero liters).",
     "related": ["bombeo-solar-dc", "watt-watthora"]
   },
   {
@@ -734,6 +866,8 @@
     "analogyEs": "Imita cómo la naturaleza purifica el agua subterránea al filtrarse lentamente por capas de arena y grava, sumando microorganismos benignos en la superficie que eliminan los patógenos.",
     "boliviaNoteEs": "Ideal para fincas y hogares rurales con uso diario constante (requiere mantener siempre 5 cm de agua sobre la arena y 2–3 semanas de maduración). Remueve > 95% de bacterias y turbidez, pero siempre combínalo con desinfección final (hervido, SODIS o cloro) contra virus.",
     "simpleEn": "Electricity-free gravity sand filter whose thin biological top layer (schmutzdecke) traps pathogens and turbidity, ideally paired with final disinfection.",
+    "analogyEn": "Mimics how nature purifies groundwater as it percolates slowly through sand and gravel layers, aided by benign surface microbes that consume pathogens.",
+    "boliviaNoteEn": "Ideal for rural farms and homes with consistent daily water flow (requires keeping 5 cm of standing water over the sand and 2–3 weeks to mature). Removes > 95% of bacteria and turbidity, but always pair with final disinfection (boiling, SODIS, or chlorine) against viruses.",
     "related": ["turbidez-ntu", "filtro-ceramico-carbon", "sodis", "pasteurizacion-solar"]
   },
   {
@@ -745,6 +879,8 @@
     "analogyEs": "La cerámica es un colador microscópico que detiene bacterias por tamaño; el carbón activado es una esponja química que atrapa olores y químicos disueltos.",
     "boliviaNoteEs": "Es el filtro más práctico y compacto para casa urbana (Escala A): dos baldes alimenticios + 1 o 2 velas cerámicas con carbón cuestan 120–220 Bs y filtran 20–40 L/día sin luz ni gas.",
     "simpleEn": "Microporous gravity ceramic filter (~0.2–0.5 µm) removing turbidity, protozoa, and bacteria, paired with activated carbon to adsorb odors, taste, and organics.",
+    "analogyEn": "The ceramic candle is a microscopic sieve stopping bacteria by size; activated carbon is a chemical sponge trapping odors and dissolved compounds.",
+    "boliviaNoteEn": "The most practical, compact filter for an urban home (Scale A): two food-grade buckets plus 1 or 2 carbon-core ceramic candles cost 120–220 Bs and filter 20–40 L/day with zero power or gas.",
     "related": ["turbidez-ntu", "filtro-biosand", "sodis", "pasteurizacion-solar"]
   },
   {
@@ -756,6 +892,8 @@
     "analogyEs": "La luz ultravioleta del sol rompe el ADN de bacterias, virus y parásitos dentro de la botella transparente, sin gastar ni un gramo de gas ni electricidad.",
     "boliviaNoteEs": "Funciona excelente en Santa Cruz, Beni y Pando por la alta radiación UV tropical. Regla crítica: el agua debe estar cristalina (si puedes leer letras grandes mirando por la boca de la botella hacia el fondo, sirve; si está turbia, fíltrala primero).",
     "simpleEn": "WHO/Eawag-validated disinfection exposing clear water (< 30 NTU) in transparent PET bottles to direct sunlight for 6 hours (or 2 cloudy days) using UV-A plus mild heat.",
+    "analogyEn": "Solar ultraviolet light breaks apart the DNA of bacteria, viruses, and parasites inside the clear bottle without burning a gram of gas or electricity.",
+    "boliviaNoteEn": "Works brilliantly in Santa Cruz, Beni, and Pando thanks to intense tropical UV radiation. Critical rule: water must be clear (if you can read large print looking down through the bottle neck to the bottom, it passes; if cloudy, filter first).",
     "related": ["turbidez-ntu", "pasteurizacion-solar", "wapi", "filtro-ceramico-carbon"]
   },
   {
@@ -767,6 +905,8 @@
     "analogyEs": "Intentar desinfectar agua turbia con cloro o sol es como intentar limpiar un piso lleno de barro echándole alcohol sin barrer primero.",
     "boliviaNoteEs": "Regla casera rápida sin laboratorio: si ves claramente una moneda o letras oscuras al fondo de una botella transparente de 1,5 L llena, su turbidez está bajo ~30 NTU y ya es apta para SODIS o cloración segura.",
     "simpleEn": "Suspended particles (measured in NTU) shield pathogens from UV and chlorine; multi-barrier treatment always clarifies water first (settling/filtration) before final disinfection.",
+    "analogyEn": "Trying to disinfect muddy water with chlorine or sunlight is like spraying rubbing alcohol onto a mud-caked floor without sweeping first.",
+    "boliviaNoteEn": "Quick lab-free home check: if you can clearly read dark lettering or see a coin at the bottom of a full clear 1.5 L bottle, turbidity is below ~30 NTU and safe for SODIS or chlorination.",
     "related": ["filtro-biosand", "filtro-ceramico-carbon", "sodis", "pasteurizacion-solar"]
   },
   {
@@ -778,6 +918,8 @@
     "analogyEs": "Una e-bike consume menos energía para llevarte 20 km al trabajo que lo que gasta una pava eléctrica hirviendo agua para el desayuno.",
     "boliviaNoteEs": "En ciudades planas del Llano (Santa Cruz, Trinidad, Cobija), recorrer 20 km diarios en e-bike consume apenas ~250–350 Wh/día: menos de 0,35 Bs en red CRE/ENDE o recargable al 100% con un solo panel solar de 450 Wp.",
     "simpleEn": "Electrical energy used per kilometer: e-bikes draw just 8–18 Wh/km and light e-mopeds 30–50 Wh/km, making solar-charged commuting trivial on flat lowland roads.",
+    "analogyEn": "An e-bike uses less electricity to carry you 20 km to work than an electric kettle uses to boil water for breakfast.",
+    "boliviaNoteEn": "In flat lowland cities (Santa Cruz, Trinidad, Cobija), a 20 km daily e-bike commute takes only ~250–350 Wh/day—under 0.35 Bs on the CRE/ENDE grid, or 100% rechargeable from a single 450 Wp solar panel.",
     "related": ["watt-watthora", "lifepo4", "motor-hub-vs-middrive"]
   },
   {
@@ -789,6 +931,164 @@
     "analogyEs": "El motor Hub es como alguien empujando directo tu rueda (ideal en terreno plano); el Mid-Drive es como tener piernas biónicas que usan todas las marchas de la bicicleta.",
     "boliviaNoteEs": "Para el terreno plano del Llano boliviano (Santa Cruz, Beni, Pando), un kit Hub trasero con engranajes (geared hub 350–500 W, 36–48 V) suele ofrecer la mejor relación precio/durabilidad y facilidad de reparación.",
     "simpleEn": "Hub motors sit inside the wheel axle (simple, affordable, ideal for flat terrain); mid-drive motors power the crankset through the bike's gears (better for steep hills and heavy cargo).",
+    "analogyEn": "A hub motor is like someone pushing directly on your wheel (ideal on flat roads); a mid-drive is like bionic legs leveraging all the bicycle's gears.",
+    "boliviaNoteEn": "For the flat terrain of Bolivia's lowlands (Santa Cruz, Beni, Pando), a rear geared hub kit (350–500 W, 36–48 V) usually delivers the best value, durability, and ease of repair.",
     "related": ["movilidad-electrica-wh-km", "lifepo4", "bms-bateria"]
+  },
+  {
+    "id": "cama-elevada-drenada",
+    "termEs": "Cama Elevada Drenada (Huerto Tropical)",
+    "termEn": "Drained Raised Garden Bed (Tropical)",
+    "category": "resilience",
+    "simpleEs": "Bancal de cultivo elevado 30 a 40 cm sobre el nivel del suelo natural, relleno de tierra suelta con compost y materia orgánica para que el agua de las lluvias torrenciales escurra rápido y las raíces no se pudran por encharcamiento.",
+    "analogyEs": "Es como poner tus plantas en una 'tarima fértil' con buen desagüe: aunque el patio se encharque en un diluvio de verano, las raíces siguen respirando.",
+    "boliviaNoteEs": "En Santa Cruz, Beni y Pando un aguacero puede descargar 80–120 mm en una sola tarde; elevar las camas 30–40 cm con bordes de madera tratada, ladrillo o caña tacuara evita perder el huerto entero.",
+    "simpleEn": "A garden bed raised 30–40 cm above ground filled with loose compost-rich soil so tropical downpours drain rapidly without rotting plant roots.",
+    "analogyEn": "Like putting your crops on a well-drained fertile stage: even if the yard puddles during a summer downpour, roots keep breathing.",
+    "boliviaNoteEn": "In Santa Cruz, Beni, and Pando a single storm can drop 80–120 mm of rain; raising beds 30–40 cm with brick, timber, or bamboo keeps crops alive.",
+    "related": ["terra-preta-tropical", "biocarbon", "biol"]
+  },
+  {
+    "id": "terra-preta-tropical",
+    "termEs": "Terra Preta Tropical (Biocarbón + Compost + Biol)",
+    "termEn": "Tropical Terra Preta (Charged Biochar + Compost + Biol)",
+    "category": "resilience",
+    "simpleEs": "Suelo negro ultra-fértil inspirado en técnicas ancestrales amazónicas que se fabrica 'cargando' biocarbón molido (cosechado de tu estufa TLUD) con compost y biol de biodigestor para retener nutrientes y humedad por décadas.",
+    "analogyEs": "El biocarbón puro es una esponja seca y vacía; al remojarlo en biol y mezclarlo con compost se convierte en un hotel permanente de microbios y abono que las lluvias tropicales no logran lavar.",
+    "boliviaNoteEs": "En los suelos arenosos o lavados del Llano y Amazonía boliviana, mezclar 10–15% de biocarbón cargado en tus camas elevadas duplica la retención de fertilidad sin comprar fertilizantes químicos.",
+    "simpleEn": "Dark, long-lasting fertile tropical soil created by charging crushed TLUD biochar with compost and liquid biol so heavy rains cannot leach nutrients away.",
+    "analogyEn": "Raw biochar is an empty dry sponge; soaking it in biol and compost turns it into a permanent microbial reservoir that tropical downpours cannot wash out.",
+    "boliviaNoteEn": "On sandy or leached lowland soils across Santa Cruz, Beni, and Pando, mixing 10–15% charged biochar into raised beds dramatically boosts long-term fertility.",
+    "related": ["biocarbon", "biol", "cama-elevada-drenada", "tlud"]
+  },
+  {
+    "id": "deshidratador-solar-indirecto",
+    "termEs": "Deshidratador Solar Indirecto",
+    "termEn": "Indirect Solar Food Dryer",
+    "category": "cooking",
+    "simpleEs": "Secador solar de dos partes: un colector negro cubierto de vidrio calienta aire limpio a 45–60 °C y ese aire caliente sube por convección a través de bandejas de alimentos a la sombra y protegidos con malla mosquitera.",
+    "analogyEs": "A diferencia de secar fruta al sol directo (donde los rayos UV destruyen vitaminas y las moscas se posan), aquí el sol solo calienta el aire y ese viento tibio seca los alimentos a la sombra e higiénicamente.",
+    "boliviaNoteEs": "Perfecto en el Llano (especialmente mayo–octubre) para conservar charque, plátano maduro, mango, piña, yuca/chivé, tomate y hierbas sin usar freezer ni electricidad.",
+    "simpleEn": "A two-part dryer where a glazed solar collector heats airflow to 45–60 °C and channels it through shaded, screened food trays without UV damage or insects.",
+    "analogyEn": "Unlike open sun-drying where flies land and UV degrades nutrients, sunlight only heats clean air that rises gently through shaded trays.",
+    "boliviaNoteEn": "Ideal in Bolivia's lowlands (especially May–October) to preserve charque jerky, plantain, mango, yuca, tomatoes, and herbs with zero electricity.",
+    "related": ["efecto-invernadero", "conveccion", "sellado-hermetico-granos"]
+  },
+  {
+    "id": "envasado-canning-ph-46",
+    "termEs": "Envasado Seguro (Home Canning) y Frontera del pH 4,6",
+    "termEn": "Safe Home Canning & the pH 4.6 Boundary",
+    "category": "safety",
+    "simpleEs": "Conservación de alimentos en frascos de vidrio sellados al vacío por calor. La frontera crítica es el pH 4,6: alimentos ácidos (pH ≤ 4,6 como frutas, mermeladas y encurtidos en vinagre) son seguros a baño María (100 °C), mientras que alimentos poco ácidos (pH > 4,6 como carnes, frijoles, choclo y verduras) EXIGEN olla de presión con manómetro a 116–121 °C.",
+    "analogyEs": "La acidez fuerte (pH ≤ 4,6) actúa como un candado químico contra las esporas del botulismo; sin esa acidez, el agua hirviendo a 100 °C NO alcanza y necesitas calor bajo presión (116–121 °C).",
+    "boliviaNoteEs": "Nunca hagas conservas caseras de carne, porotos o verduras solo hirviendo frascos en olla común: en el calor del Llano el riesgo de botulismo es mortal. Sin olla de presión con manómetro, conserva esos alimentos secándolos, fermentándolos o en grano seco.",
+    "simpleEn": "Vacuum-jar heat preservation governed by pH 4.6: high-acid foods (pH ≤ 4.6) are safe in boiling water baths (100 °C), while low-acid foods (meats, beans, vegetables) strictly require pressure canning at 116–121 °C.",
+    "analogyEn": "Strong acidity (pH ≤ 4.6) chemically locks out botulism spores; without it, 100 °C boiling is not hot enough and pressurized steam (116–121 °C) is mandatory.",
+    "boliviaNoteEn": "Never water-bath can meats, beans, or vegetables in a regular pot; without a gauge pressure canner, preserve low-acid foods by drying, fermenting, or dry hermetic storage.",
+    "related": ["botulismo-clostridium", "fermentacion-lactica", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "botulismo-clostridium",
+    "termEs": "Botulismo (Clostridium botulinum)",
+    "termEn": "Botulism (Clostridium botulinum)",
+    "category": "safety",
+    "simpleEs": "Intoxicación gravísima y potencialmente mortal causada por una toxina invisible y SIN olor ni sabor que produce la bacteria Clostridium botulinum cuando sus esporas sobreviven dentro de conservas poco ácidas (pH > 4,6) cerradas sin oxígeno a temperatura ambiente.",
+    "analogyEs": "Sus esporas son semillas blindadas que resisten 100 °C; si encierras comida sin ácido al vacío sin presión (116–121 °C), despiertan en silencio sin cambiar el olor del frasco.",
+    "boliviaNoteEs": "Regla de oro de seguridad: descarta SIN PROBAR cualquier frasco o lata abombada, con tapa floja, espuma o líquido turbio. Sigue siempre recetas validadas de la guía USDA de nuestra Biblioteca PDF.",
+    "simpleEn": "A severe, potentially fatal poisoning caused by an odorless, tasteless toxin produced when Clostridium botulinum spores germinate inside oxygen-free, low-acid (pH > 4.6) preserves.",
+    "analogyEn": "Its spores wear heatproof armor that survives 100 °C boiling; trapped without oxygen or acidity, they awaken silently without making the jar smell spoiled.",
+    "boliviaNoteEn": "Golden safety rule: discard WITHOUT TASTING any bulging lid, unsealed jar, or spurting preserve, and follow only tested USDA recipes from our PDF Library.",
+    "related": ["envasado-canning-ph-46", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "fermentacion-lactica",
+    "termEs": "Fermentación Láctica (Lactofermentación)",
+    "termEn": "Lactic Acid Fermentation (Lacto-Fermentation)",
+    "category": "cooking",
+    "simpleEs": "Método ancestral sin electricidad ni gas que usa sal (2–5% del peso) y ausencia de aire (vegetales sumergidos en salmuera) para que bacterias benéficas produzcan ácido láctico, bajando el pH por debajo de 4,5 y conservando verduras durante semanas o meses.",
+    "analogyEs": "Es contratar un ejército de bacterias amigas (las mismas del yogur y chucrut) alimentadas con sal para acidificar el frasco e impedir que entren bacterias dañinas.",
+    "boliviaNoteEs": "En el calor del Llano (28–35 °C) la fermentación avanza 2 a 3 veces más rápido que en climas fríos (3–5 días en vez de 2 semanas): usa el lugar más fresco de la casa, sal sin yodo/antiaglomerantes y mantén todo sumergido bajo la salmuera.",
+    "simpleEn": "Energy-free preservation using 2–5% salt brine and full submersion so beneficial Lactobacillus bacteria lower pH below 4.5, preserving vegetables safely.",
+    "analogyEn": "Hiring friendly bacteria (like yogurt or sauerkraut cultures) with salt so they rapidly acidify the jar and crowd out spoilage microbes.",
+    "boliviaNoteEn": "In Bolivia's 28–35 °C lowlands fermentation finishes 2–3× faster (3–5 days); place jars in the coolest shaded corner and keep solids fully submerged under brine.",
+    "related": ["envasado-canning-ph-46", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "sellado-hermetico-granos",
+    "termEs": "Sellado Hermético de Granos (HDPE, PET y Mylar + O₂)",
+    "termEn": "Hermetic Dry Grain Storage (HDPE, PET & Mylar + O₂)",
+    "category": "resilience",
+    "simpleEs": "Almacenamiento de alimentos secos (< 12% de humedad como arroz, frejol, maíz, lenteja y chivé) dentro de envases rígidos o bolsas metalizadas completamente sellados al aire, impidiendo el ingreso de humedad ambiental y asfixiando gorgojos y larvas sin usar venenos químicos.",
+    "analogyEs": "Al quitar el oxígeno y sellar la humedad afuera, los granos entran en 'hibernación seca' y ningún insecto ni moho puede sobrevivir adentro.",
+    "boliviaNoteEs": "En la humedad del 75–90% de Santa Cruz, Beni y Pando, una bolsa abierta de arroz o poroto se llena de gorgojos en 3 semanas; bien seco y sellado en botellas PET limpias o bidones HDPE #2 dura 2 a 5+ años.",
+    "simpleEn": "Storing dry staples (< 12% moisture like rice, beans, corn, and yuca flour) in airtight HDPE drums, dry PET bottles, or Mylar bags with oxygen absorbers to suffocate weevils and block humidity.",
+    "analogyEn": "Removing oxygen and locking out damp air puts dry grains into dry hibernation where neither pests nor mold can survive.",
+    "boliviaNoteEn": "In 75–90% lowland humidity open sacks get infested within weeks; properly dried staples sealed in clean PET bottles or HDPE #2 buckets stay safe for 2–5+ years.",
+    "related": ["aflatoxinas-micotoxinas", "deshidratador-solar-indirecto"]
+  },
+  {
+    "id": "aflatoxinas-micotoxinas",
+    "termEs": "Aflatoxinas y Micotoxinas (Moho en Granos Húmedos)",
+    "termEn": "Aflatoxins & Mycotoxins (Mold in Damp Grains)",
+    "category": "safety",
+    "simpleEs": "Toxinas químicas muy peligrosas para el hígado producidas por ciertos hongos (como Aspergillus) cuando maíz, maní, frejol o harinas se guardan húmedos (> 13–14% de agua) en climas cálidos y húmedos. NO se destruyen hirviendo ni cocinando.",
+    "analogyEs": "Aunque cocines o laves un grano con moho verde/amarillo, la toxina invisible que ya soltó el hongo resiste el fuego como una piedra.",
+    "boliviaNoteEs": "En el Trópico boliviano nunca guardes granos tibios ni húmedos en envases cerrados: verifica que estén bien secos (crujen al morder o pasan la prueba de la sal), guárdalos en sombra fresca y descarta cualquier lote con olor a moho.",
+    "simpleEn": "Heat-stable liver toxins produced by molds (such as Aspergillus) on corn, peanuts, or beans stored above ~13% moisture in warm humid air—cooking does NOT destroy them.",
+    "analogyEn": "Even boiling moldy grain cannot remove the chemical toxin the fungus already left behind inside the kernel.",
+    "boliviaNoteEn": "In Bolivia's humid lowlands never seal damp or warm grains; dry them below 12% moisture, store in cool shade, and discard any musty or moldy batch.",
+    "related": ["sellado-hermetico-granos", "zona-peligro-alimentos"]
+  },
+  {
+    "id": "bano-seco-uddt",
+    "termEs": "Baño Seco con Separación de Orina (UDDT)",
+    "termEn": "Urine-Diverting Dry Toilet (UDDT)",
+    "category": "resilience",
+    "simpleEs": "Sanitario ecológico sin agua que separa desde el asiento la orina (líquida, casi estéril) de las heces sólidas, cubriendo estas últimas tras cada uso con aserrín, ceniza o tierra seca dentro de una cámara ventilada para deshidratarlas sin olor ni contaminación de pozos.",
+    "analogyEs": "El mal olor de una letrina clásica nace al mezclar agua/orina con materia fecal; al mantenerlos separados y secos, el olor desaparece y el residuo se higieniza solo en 6–12 meses.",
+    "boliviaNoteEs": "Es la solución sanitaria más segura para fincas con napa freática alta o zonas inundables de Santa Cruz, Beni y Pando (donde un pozo ciego contamina el agua de bebida). Manual completo INTI/SuSanA disponible en nuestra Biblioteca PDF.",
+    "simpleEn": "Waterless ecological toilet separating urine at the seat from solid feces, which are covered with dry ash/sawdust in ventilated dual chambers for odorless, pathogen-safe dehydration.",
+    "analogyEn": "Pit latrine odors happen when urine and water mix with feces; keeping them separate and dry eliminates odor and sanitizes solids in 6–12 months.",
+    "boliviaNoteEn": "The safest sanitation option for high water tables or flood-prone areas of Santa Cruz, Beni, and Pando where pit latrines contaminate wells (see the INTI/SuSanA manual in our PDF Library).",
+    "related": ["aguas-grises-biofiltro", "trampa-de-grasas", "cosecha-agua-lluvia"]
+  },
+  {
+    "id": "aguas-grises-biofiltro",
+    "termEs": "Aguas Grises y Biofiltro Subsuperficial (Círculo de Plátanos)",
+    "termEn": "Greywater & Subsurface Biofilter (Banana Circle)",
+    "category": "water",
+    "simpleEs": "Las aguas grises son el agua usada de ducha, lavamanos, lavado de ropa y cocina (SIN inodoro ni aguas negras). Tras retener grasas, se conducen bajo tierra hacia un lecho de grava y materia orgánica rodeado de plátanos o cañas que absorben el agua y nutrientes sin dejar charcos en superficie.",
+    "analogyEs": "Es una planta de tratamiento natural subterránea: las raíces sedientas del plátano beben el agua filtrada por debajo mientras producen fruta y cero charcos para mosquitos.",
+    "boliviaNoteEs": "En el Llano es vital que las aguas grises NUNCA queden estancadas al aire libre para evitar criaderos de Aedes aegypti (dengue, zika, chikungunya) y usar jabones biodegradables sin exceso de cloro ni sodio.",
+    "simpleEn": "Household wastewater from showers, sinks, and laundry (excluding toilets), diverted underground after grease trapping into a gravel-and-mulch banana circle that absorbs water with zero surface puddles.",
+    "analogyEn": "An underground living treatment bed: thirsty banana roots drink filtered greywater below ground, producing fruit while leaving zero standing water for mosquitoes.",
+    "boliviaNoteEn": "In Bolivia's lowlands greywater must stay strictly subsurface to prevent Aedes aegypti (dengue) breeding, paired with low-sodium biodegradable soaps.",
+    "related": ["trampa-de-grasas", "bano-seco-uddt", "cosecha-agua-lluvia"]
+  },
+  {
+    "id": "trampa-de-grasas",
+    "termEs": "Trampa de Grasas (Pre-filtro de Aguas Grises)",
+    "termEn": "Grease Trap (Greywater Pre-Filter)",
+    "category": "water",
+    "simpleEs": "Caja o balde hermético con deflectores internos instalado a la salida del lavaplatos donde el agua de cocina se enfría brevemente: los aceites y grasas flotan arriba, los restos sólidos caen al fondo y solo el agua intermedia limpia continúa hacia el biofiltro.",
+    "analogyEs": "Funciona como una pequeña aduana hidráulica: atrapa la grasa antes de que tape las tuberías y forme una costra impermeable en la tierra de tu jardín.",
+    "boliviaNoteEs": "Se construye en casa por menos de 120 Bs con un balde HDPE con tapa y codos/tes de PVC de 2 pulgadas; se limpia sacando la nata superficial cada 2–4 semanas (al compost seco o basura).",
+    "simpleEn": "A baffled inline container below the kitchen sink where warm wash water slows so oils float to the top and solids settle, sending clearer water to the greywater biofilter.",
+    "analogyEn": "A hydraulic checkpoint catching cooking oils before they clog pipes and seal garden soil.",
+    "boliviaNoteEn": "Easily built DIY for under 120 Bs with a lidded HDPE bucket and 2-inch PVC tees; skim the floating grease layer every 2–4 weeks.",
+    "related": ["aguas-grises-biofiltro", "bano-seco-uddt"]
+  },
+  {
+    "id": "regla-apagon-4-6-horas",
+    "termEs": "Regla de Apagón Eléctrico (4–6 Horas en Heladera)",
+    "termEn": "Power Outage Food-Safety Rule (4–6 Hours)",
+    "category": "safety",
+    "simpleEs": "Norma crítica de inocuidad ante cortes de luz: una heladera cerrada conserva frío seguro (< 5 °C) solo unas 4 horas (máximo 4–6 h en clima muy cálido si no se abre). Pasado ese límite por encima de 5 °C, carnes crudas, pescados, lácteos frescos, huevos y comidas cocidas deben descartarse para evitar intoxicaciones graves.",
+    "analogyEs": "Las toxinas de bacterias como Staphylococcus aureus pueden formarse en horas de calor tropical dentro de una heladera apagada y NO desaparecen aunque vuelvas a recalentar la comida.",
+    "boliviaNoteEs": "En Santa Cruz, Beni y Pando con 32–38 °C ambiente, el interior de la heladera sube rápido si se abre: mantenla sellada, cocina o sala/ahúma las carnes críticas ANTES de cumplir 4 horas, y usa un termómetro interno barato para no adivinar.",
+    "simpleEn": "Critical blackout safety rule: a closed fridge stays below 5 °C for roughly 4 hours (max 4–6 h unopened); perishable meats, dairy, eggs, and cooked leftovers held above 5 °C longer must be discarded.",
+    "analogyEn": "Heat-resistant bacterial toxins can build up inside a warm unpowered fridge within hours and will NOT be destroyed by reheating later.",
+    "boliviaNoteEn": "At 32–38 °C ambient in Bolivia's lowlands keep doors shut, cook or cure perishable meats BEFORE hour 4, and verify temperature with an inexpensive fridge thermometer.",
+    "related": ["zona-peligro-alimentos", "olla-bruja", "deshidratador-solar-indirecto"]
   }
 ]

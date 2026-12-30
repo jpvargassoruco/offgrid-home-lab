@@ -17,6 +17,7 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 	cooking: { es: 'Cocción sin gas', en: 'Gas-free cooking' },
 	biogas: { es: 'Biogás / Biodigestores', en: 'Biogas / Biodigesters' },
 	solar: { es: 'Electricidad Solar', en: 'Solar Power' },
+	water: { es: 'Agua y Saneamiento', en: 'Water & Sanitation' },
 	safety: { es: 'Seguridad Alimentaria', en: 'Food Safety' },
 	resilience: { es: 'Resiliencia Off-Grid', en: 'Off-Grid Resilience' },
 };
@@ -55,7 +56,7 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 					id={item.id}
 					class="glossary-entry-card"
 					data-category={item.category}
-					data-search={`${item.termEs} ${item.termEn} ${item.simpleEs} ${item.analogyEs} ${item.boliviaNoteEs} ${item.simpleEn}`.toLowerCase()}
+					data-search={`${item.termEs} ${item.termEn} ${item.simpleEs} ${item.analogyEs} ${item.boliviaNoteEs} ${item.simpleEn} ${item.analogyEn ?? ''} ${item.boliviaNoteEn ?? ''}`.toLowerCase()}
 				>
 					<div class="gloss-card-top">
 						<h3>{isEn ? item.termEn : item.termEs}</h3>
@@ -66,14 +67,18 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 						<strong>{isEn ? 'In plain words:' : 'En palabras simples:'}</strong>{' '}
 						{isEn ? item.simpleEn : item.simpleEs}
 					</p>
-					{!isEn && (
+					{(isEn ? item.analogyEn : item.analogyEs) && (
 						<p class="gloss-box">
-							<strong>Analogía cotidiana:</strong> {item.analogyEs}
+							<strong>{isEn ? 'Everyday analogy:' : 'Analogía cotidiana:'}</strong>{' '}
+							{isEn ? item.analogyEn : item.analogyEs}
 						</p>
 					)}
-					{!isEn && (
+					{(isEn ? item.boliviaNoteEn : item.boliviaNoteEs) && (
 						<p class="gloss-box gloss-bolivia">
-							<strong>Nota práctica (Llano boliviano):</strong> {item.boliviaNoteEs}
+							<strong>
+								{isEn ? "In Bolivia's lowlands:" : 'Nota práctica (Llano boliviano):'}
+							</strong>{' '}
+							{isEn ? item.boliviaNoteEn : item.boliviaNoteEs}
 						</p>
 					)}
 					{item.related.length > 0 && (

@@ -1,0 +1,555 @@
+---
+interface Props {
+	diagram:
+		| 'uddt-double-chamber'
+		| 'greywater-banana-circle'
+		| 'diy-grease-trap'
+		| 'power-outage-4-6h-timeline';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'uddt-double-chamber' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 450" role="img" aria-labelledby="svg-uddt-title">
+				<title id="svg-uddt-title">
+					Corte transversal de un Baño Seco Ecológico UDDT de Doble Cámara elevado sobre el suelo con separación de orina y ventilación solar
+				</title>
+				<defs>
+					<marker id="uddt-arr-y" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#ca8a04" />
+					</marker>
+					<marker id="uddt-arr-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="450" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Baño Seco Ecológico UDDT de Doble Cámara (Elevado contra Inundaciones)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Separar orina + material secante + tubo negro ventilado = 0 olor, 0 moscas y 0 contaminación de pozos en el Llano
+				</text>
+
+				<!-- TECHO INCLINADO DE LA CASETA -->
+				<polygon points="150,94 496,68 496,80 150,106" fill="#475569" stroke="#1e293b" stroke-width="1.6" />
+
+				<!-- TUBO DE VENTILACIÓN NEGRO (TIRO TÉRMICO + MALLA MOSQUITERA ARRIBA) -->
+				<rect x="440" y="54" width="22" height="176" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+				<!-- Sombrerete y malla mosquitera -->
+				<path d="M430,54 L472,54 L466,46 L436,46 Z" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
+				<line x1="440" y1="54" x2="462" y2="54" stroke="#f59e0b" stroke-width="3" stroke-dasharray="2 2" />
+				<!-- Flechas tiro ascendente -->
+				<line x1="451" y1="168" x2="451" y2="112" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3" />
+				<polygon points="446,114 451,103 456,114" fill="#38bdf8" />
+
+				<!-- PAREDES DE LA CASETA SUPERIOR -->
+				<rect x="172" y="100" width="280" height="132" fill="#ffffff" stroke="#334155" stroke-width="2" />
+				<!-- Ventana con malla -->
+				<rect x="188" y="118" width="46" height="32" rx="3" fill="#e0f2fe" stroke="#64748b" stroke-width="1.3" />
+				<line x1="211" y1="118" x2="211" y2="150" stroke="#64748b" stroke-width="1" />
+				<line x1="188" y1="134" x2="234" y2="134" stroke="#64748b" stroke-width="1" />
+				<text x="211" y="162" text-anchor="middle" font-size="8" fill="#475569">Ventilación</text>
+
+				<!-- ASIENTO SEPARADOR DE ORINA SOBRE CÁMARA A -->
+				<rect x="242" y="176" width="84" height="56" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" />
+				<!-- Embudo delantero de orina -->
+				<path d="M248,176 L278,176 L272,202 L254,202 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+				<text x="263" y="191" text-anchor="middle" font-size="7.2" font-weight="700" fill="#854d0e">Orina</text>
+				<!-- Caída trasera de sólidos -->
+				<rect x="284" y="176" width="36" height="56" fill="#d6d3d1" stroke="#57534e" stroke-width="1.3" />
+				<text x="302" y="206" text-anchor="middle" font-size="7.2" font-weight="700" fill="#44403c">Sólidos</text>
+				<!-- Tapa del inodoro -->
+				<rect x="238" y="169" width="92" height="8" rx="3" fill="#0f766e" />
+
+				<!-- BALDE DE MATERIAL SECANTE EN LA CASETA -->
+				<rect x="352" y="186" width="54" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+				<text x="379" y="204" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400e">Secante</text>
+				<text x="379" y="216" text-anchor="middle" font-size="7.2" fill="#78350f">Aserrín +</text>
+				<text x="379" y="225" text-anchor="middle" font-size="7.2" fill="#78350f">ceniza/cal</text>
+
+				<!-- LOSA INTERMEDIA ELEVADA -->
+				<rect x="156" y="232" width="316" height="14" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.6" />
+
+				<!-- BÓVEDAS ELEVADAS (DOBLE CÁMARA A Y B) -->
+				<!-- Cámara A (EN USO) -->
+				<rect x="172" y="246" width="142" height="114" fill="#fffbeb" stroke="#334155" stroke-width="2" />
+				<rect x="172" y="246" width="142" height="22" fill="#d97706" />
+				<text x="243" y="261" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">CÁMARA A · EN USO</text>
+				<!-- Pila seca en Cámara A -->
+				<path d="M188,358 Q243,294 298,358 Z" fill="#a16207" fill-opacity="0.72" stroke="#713f12" stroke-width="1.4" />
+				<text x="243" y="330" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">Heces + Secante</text>
+				<text x="243" y="344" text-anchor="middle" font-size="7.6" fill="#fef3c7">(1 taza por uso)</text>
+				<text x="243" y="284" text-anchor="middle" font-size="8" fill="#92400e">Se llena en 6–12 meses</text>
+
+				<!-- Muro divisor central -->
+				<rect x="314" y="246" width="12" height="114" fill="#64748b" stroke="#1e293b" stroke-width="1.5" />
+
+				<!-- Cámara B (SELLADA EN REPOSO) -->
+				<rect x="326" y="246" width="126" height="114" fill="#f0fdf4" stroke="#334155" stroke-width="2" />
+				<rect x="326" y="246" width="126" height="22" fill="#15803d" />
+				<text x="389" y="261" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">CÁMARA B · REPOSO</text>
+				<!-- Compuerta sellada arriba de Cámara B -->
+				<rect x="356" y="232" width="60" height="14" fill="#15803d" stroke="#14532d" stroke-width="1.4" />
+				<!-- Compost maduro deshidratado -->
+				<path d="M338,358 Q389,296 440,358 Z" fill="#78350f" fill-opacity="0.78" stroke="#451a03" stroke-width="1.4" />
+				<text x="389" y="332" text-anchor="middle" font-size="8.2" font-weight="700" fill="#ffffff">Deshidratación</text>
+				<text x="389" y="345" text-anchor="middle" font-size="7.8" fill="#dcfce7">6–12 meses sellada</text>
+				<text x="389" y="284" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">Compost seguro (árboles)</text>
+
+				<!-- LOSA BASE IMPERMEABLE ELEVADA SOBRE EL TERRENO -->
+				<rect x="148" y="360" width="336" height="18" rx="3" fill="#475569" stroke="#0f172a" stroke-width="1.6" />
+				<text x="316" y="372" text-anchor="middle" font-size="8.4" font-weight="700" fill="#ffffff">
+					Losa de concreto impermeable (+15 a +40 cm sobre cota máxima de inundación)
+				</text>
+
+				<!-- TERRENO NATURAL Y NAPA FREÁTICA -->
+				<rect x="16" y="378" width="728" height="24" fill="#d6d3d1" />
+				<text x="380" y="394" text-anchor="middle" font-size="8.6" font-weight="700" fill="#44403c">
+					Nivel del suelo natural (0 excavación profunda · apto para suelos arenosos y zonas inundables de Beni/Pando/Santa Cruz)
+				</text>
+				<rect x="16" y="402" width="728" height="34" rx="5" fill="#dbeafe" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5 3" />
+				<text x="380" y="423" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0c4a6e">
+					Napa freática alta PROTEGIDA (100% aislada — sin lixiviados hacia pozos de agua)
+				</text>
+
+				<!-- MANGUERA DE ORINA HACIA BIDÓN / INFILTRACIÓN (IZQUIERDA) -->
+				<path d="M262,202 L262,222 L120,222 L120,282" fill="none" stroke="#eab308" stroke-width="6" stroke-linejoin="round" />
+				<line x1="200" y1="222" x2="152" y2="222" stroke="#854d0e" stroke-width="1.8" marker-end="url(#uddt-arr-y)" />
+
+				<!-- BIDÓN HERMÉTICO DE ORINA -->
+				<rect x="76" y="282" width="84" height="84" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" />
+				<rect x="106" y="274" width="24" height="10" rx="2" fill="#854d0e" />
+				<text x="118" y="306" text-anchor="middle" font-size="9.2" font-weight="700" fill="#854d0e">Bidón 20 L</text>
+				<text x="118" y="321" text-anchor="middle" font-size="8.2" fill="#713f12">Orina pura</text>
+				<text x="118" y="335" text-anchor="middle" font-size="7.8" fill="#713f12">Sellado (sin olor)</text>
+				<text x="118" y="352" text-anchor="middle" font-size="7.9" font-weight="700" fill="#15803d">Diluir 1:10 riego</text>
+
+				<!-- ANOTACIONES LATERALES DERECHA -->
+				<rect x="494" y="64" width="250" height="88" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="506" y="83" font-size="9.5" font-weight="700" fill="#0f172a">1. Tubo negro PVC 4" + Malla</text>
+				<text x="506" y="100" font-size="8.4" fill="#334155">• Pintado negro al sol: calienta el aire</text>
+				<text x="506" y="114" font-size="8.4" fill="#334155">  y succiona humedad/olores hacia arriba.</text>
+				<text x="506" y="130" font-size="8.4" font-weight="700" fill="#b45309">• Malla fina arriba: atrapa y bloquea</text>
+				<text x="506" y="143" font-size="8.4" font-weight="700" fill="#b45309">  moscas al 100%.</text>
+
+				<rect x="494" y="164" width="250" height="92" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.3" />
+				<text x="506" y="183" font-size="9.5" font-weight="700" fill="#14532d">2. Ciclo alternado (6–12 meses)</text>
+				<text x="506" y="200" font-size="8.4" fill="#334155">• Al llenarse A, se sella y se muda el</text>
+				<text x="506" y="214" font-size="8.4" fill="#334155">  asiento sobre B.</text>
+				<text x="506" y="230" font-size="8.4" fill="#334155">• Tras 6–12 meses secos + pH alto</text>
+				<text x="506" y="244" font-size="8.4" fill="#166534">  (ceniza/cal), se vacía por compuerta trasera.</text>
+
+				<rect x="494" y="268" width="250" height="86" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" />
+				<text x="506" y="287" font-size="9.4" font-weight="700" fill="#991b1b">3. Reglas innegociables UDDT</text>
+				<text x="506" y="304" font-size="8.4" fill="#334155">• NUNCA echar agua dentro de la cámara.</text>
+				<text x="506" y="319" font-size="8.4" fill="#334155">• Siempre cubrir sólidos con secante.</text>
+				<text x="506" y="334" font-size="8.4" fill="#334155">• Compuertas traseras pintadas negro</text>
+				<text x="506" y="347" font-size="8.4" fill="#334155">  al sol aceleran el secado tropical.</text>
+
+				<!-- NOTA IZQUIERDA SUPERIOR -->
+				<rect x="16" y="106" width="142" height="92" rx="7" fill="#fffbeb" stroke="#ca8a04" stroke-width="1.2" />
+				<text x="26" y="124" font-size="9" font-weight="700" fill="#854d0e">Por qué separar</text>
+				<text x="26" y="140" font-size="8.2" fill="#334155">• Orina = 80% del</text>
+				<text x="26" y="153" font-size="8.2" fill="#334155">  nitrógeno y volumen.</text>
+				<text x="26" y="168" font-size="8.2" fill="#334155">• Casi estéril; si se</text>
+				<text x="26" y="181" font-size="8.2" fill="#334155">  mezcla con heces</text>
+				<text x="26" y="193" font-size="8.2" font-weight="700" fill="#b91c1c">  produce amoniaco.</text>
+			</svg>
+			<figcaption>
+				<strong>Baño Seco UDDT de Doble Cámara:</strong> al construirse sobre una losa elevada y mantener la orina separada, protege completamente las napas freáticas someras del Llano boliviano y elimina moscas y malos olores sin gastar una gota de agua.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'greywater-banana-circle' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-gbc-title">
+				<title id="svg-gbc-title">
+					Corte de un sistema de aguas grises con trampa de grasas y biofiltro subsuperficial Círculo de Plátanos sin charcos superficiales
+				</title>
+				<defs>
+					<marker id="gbc-arr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Aguas Grises + Trampa de Grasas + Círculo de Plátanos (100% Subsuperficial)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Cero charcos visibles en superficie = Cero criaderos de mosquitos Aedes aegypti (dengue/zika/chikungunya)
+				</text>
+
+				<!-- CASA: DUCHA + LAVAPLATOS + LAVANDERÍA (IZQUIERDA) -->
+				<rect x="18" y="68" width="142" height="114" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+				<text x="89" y="88" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0c4a6e">SOLO Aguas Grises</text>
+				<text x="89" y="106" text-anchor="middle" font-size="8.6" fill="#334155">• Ducha y lavamanos</text>
+				<text x="89" y="121" text-anchor="middle" font-size="8.6" fill="#334155">• Lavaplatos cocina</text>
+				<text x="89" y="136" text-anchor="middle" font-size="8.6" fill="#334155">• Lavado de ropa</text>
+				<rect x="28" y="148" width="122" height="24" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.1" />
+				<text x="89" y="164" text-anchor="middle" font-size="8.1" font-weight="700" fill="#991b1b">SIN inodoro / aguas negras</text>
+
+				<!-- TUBERÍA PVC 2" CON PENDIENTE 2% HACIA TRAMPA -->
+				<path d="M160,152 L196,152 L196,216 L216,216" fill="none" stroke="#0284c7" stroke-width="7" stroke-linejoin="round" />
+				<line x1="166" y1="152" x2="188" y2="152" stroke="#ffffff" stroke-width="2" marker-end="url(#gbc-arr-b)" />
+
+				<!-- TRAMPA DE GRASAS ENTERRADA / SEMIELEVADA -->
+				<rect x="216" y="192" width="104" height="92" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+				<rect x="212" y="184" width="112" height="10" rx="3" fill="#475569" />
+				<text x="268" y="178" text-anchor="middle" font-size="8.6" font-weight="700" fill="#92400e">Trampa de Grasas</text>
+				<!-- Capa grasa flotante -->
+				<rect x="218" y="206" width="100" height="14" fill="#f59e0b" fill-opacity="0.7" />
+				<text x="268" y="216" text-anchor="middle" font-size="7.4" font-weight="700" fill="#78350f">Grasa flotando</text>
+				<!-- Agua intermedia -->
+				<rect x="218" y="220" width="100" height="44" fill="#bae6fd" fill-opacity="0.75" />
+				<text x="268" y="246" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0c4a6e">Agua intermedia</text>
+				<!-- Sedimentos -->
+				<rect x="218" y="264" width="100" height="18" fill="#a8a29e" />
+				<text x="268" y="276" text-anchor="middle" font-size="7.3" font-weight="700" fill="#ffffff">Restos sólidos</text>
+
+				<!-- TUBERÍA SUBTERRÁNEA PVC 2" AL CÍRCULO DE PLÁTANOS -->
+				<path d="M320,234 L436,244" fill="none" stroke="#0284c7" stroke-width="8" />
+				<line x1="334" y1="235" x2="404" y2="241" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#gbc-arr-b)" />
+				<text x="376" y="224" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0369a1">Pendiente 2% bajo tierra</text>
+
+				<!-- NIVEL DEL SUELO NATURAL -->
+				<line x1="16" y1="234" x2="216" y2="234" stroke="#78350f" stroke-width="2.4" />
+				<line x1="320" y1="234" x2="394" y2="234" stroke="#78350f" stroke-width="2.4" />
+				<line x1="704" y1="234" x2="744" y2="234" stroke="#78350f" stroke-width="2.4" />
+
+				<!-- BORDE DE TIERRA ELEVADO (BERMA) PARA PLANTAR PLÁTANOS -->
+				<!-- Berma izquierda -->
+				<path d="M388,234 Q426,188 462,234 Z" fill="#a16207" fill-opacity="0.65" stroke="#78350f" stroke-width="1.6" />
+				<!-- Berma derecha -->
+				<path d="M636,234 Q672,188 710,234 Z" fill="#a16207" fill-opacity="0.65" stroke="#78350f" stroke-width="1.6" />
+
+				<!-- PLANTAS DE PLÁTANO / BANANO EN EL ANILLO EXTERIOR (4–6 PLANTAS) -->
+				<!-- Planta izquierda -->
+				<rect x="420" y="138" width="12" height="68" rx="4" fill="#15803d" />
+				<path d="M426,142 Q378,108 358,136 Q390,148 426,148 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.2" />
+				<path d="M426,138 Q402,84 422,74 Q436,104 430,140 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.2" />
+				<path d="M430,142 Q472,102 496,124 Q464,146 430,148 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.2" />
+
+				<!-- Planta derecha -->
+				<rect x="668" y="138" width="12" height="68" rx="4" fill="#15803d" />
+				<path d="M674,142 Q626,108 606,136 Q638,148 674,148 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.2" />
+				<path d="M674,138 Q664,84 684,74 Q692,104 678,140 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.2" />
+				<path d="M678,142 Q718,104 740,126 Q708,146 678,148 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.2" />
+
+				<!-- Etiqueta anillo vegetal -->
+				<rect x="488" y="64" width="160" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.4" />
+				<text x="568" y="82" text-anchor="middle" font-size="9.2" font-weight="700" fill="#14532d">Anillo de 4–6 Plátanos</text>
+				<text x="568" y="96" text-anchor="middle" font-size="8.1" fill="#166534">+ caña / papaya / taro</text>
+				<text x="568" y="109" text-anchor="middle" font-size="7.9" fill="#334155">Evapotranspiran 40–100+ L/día</text>
+
+				<!-- FOSO SUBSUPERFICIAL EN CUENCO (Ø 1,5–2,0 m × 0,8–1,0 m) -->
+				<path d="M446,234 L652,234 Q640,356 549,356 Q458,356 446,234 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+
+				<!-- Capa superior seca: Mantillo / Hojas secas (SECO = 0 MOSQUITOS) -->
+				<path d="M448,234 L650,234 L646,262 L452,262 Z" fill="#d97706" fill-opacity="0.45" />
+				<text x="549" y="251" text-anchor="middle" font-size="8.6" font-weight="700" fill="#78350f">
+					Capa superior SECA: hojas, paja y mulch (20–30 cm)
+				</text>
+
+				<!-- Capa media: Ramas, troncos gruesos y carbón -->
+				<path d="M452,262 L646,262 L632,306 L466,306 Z" fill="#a8a29e" fill-opacity="0.55" />
+				<text x="549" y="282" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e293b">
+					Ramas gruesas + grava media (zona de aireación)
+				</text>
+				<text x="549" y="296" text-anchor="middle" font-size="8" fill="#0369a1">
+					Nivel máximo del agua SIEMPRE debajo de esta capa
+				</text>
+
+				<!-- Capa fondo: Grava / Piedra bola + infiltración a raíces -->
+				<path d="M466,306 L632,306 Q614,354 549,354 Q484,354 466,306 Z" fill="#7dd3fc" fill-opacity="0.65" />
+				<text x="549" y="330" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0c4a6e">
+					Grava gruesa + absorción radicular
+				</text>
+
+				<!-- Raíces absorbiendo desde las bermas hacia el foso -->
+				<path d="M426,208 Q444,274 484,322" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4 2" />
+				<path d="M674,208 Q656,274 614,322" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4 2" />
+
+				<!-- COTAS DEL FOSO -->
+				<line x1="446" y1="374" x2="652" y2="374" stroke="#0f172a" stroke-width="1.4" />
+				<line x1="446" y1="368" x2="446" y2="380" stroke="#0f172a" stroke-width="1.4" />
+				<line x1="652" y1="368" x2="652" y2="380" stroke="#0f172a" stroke-width="1.4" />
+				<text x="549" y="390" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">
+					Diámetro Ø 1,5 – 2,2 m · Profundidad 0,8 – 1,0 m
+				</text>
+
+				<!-- CAJA RESUMEN INFERIOR IZQUIERDA -->
+				<rect x="18" y="302" width="388" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="32" y="322" font-size="9.8" font-weight="700" fill="#0f172a">Reglas sanitarias obligatorias para el Llano:</text>
+				<text x="32" y="341" font-size="8.5" fill="#334155">1. Usar jabones biodegradables (sin exceso de sodio, boro ni cloro).</text>
+				<text x="32" y="357" font-size="8.5" fill="#334155">2. NUNCA regar hortalizas de hoja cruda (lechuga) con aguas grises:</text>
+				<text x="32" y="370" font-size="8.5" fill="#15803d" font-weight="700">   solo frutales altos (plátano, papaya, cítricos) donde el fruto no toca el agua.</text>
+				<text x="32" y="388" font-size="8.5" fill="#334155">3. Mantener ≥ 15–30 m de distancia de pozos de agua potable.</text>
+				<text x="32" y="406" font-size="8.5" font-weight="700" fill="#b91c1c">4. Si aparece agua en superficie: agrandar foso o añadir mulch/ramas.</text>
+			</svg>
+			<figcaption>
+				<strong>Biofiltro Círculo de Plátanos (Banana Circle):</strong> transforma 100–350 L/día de aguas grises domésticas en fruta y sombra tropical mientras mantiene el agua estrictamente bajo tierra, evitando olores y criaderos de mosquitos.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'diy-grease-trap' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 440" role="img" aria-labelledby="svg-gt-title">
+				<title id="svg-gt-title">
+					Plano acotado de la Trampa de Grasas DIY en balde HDPE de 20 a 40 litros con tubería PVC de 2 pulgadas en Te sumergida y tapa hermética removible
+				</title>
+				<defs>
+					<marker id="gt-arr-in" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#b45309" />
+					</marker>
+					<marker id="gt-arr-out" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+						<path d="M0,0 L7,3.5 L0,7 Z" fill="#0284c7" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="440" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano DIY Acotado — Trampa de Grasas en Balde/Caja HDPE (20–40 L)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Tubería PVC sanitaria 2" (50 mm) · Sin electricidad · Tapa hermética removible para limpieza mensual · Costo &lt; 120 Bs
+				</text>
+
+				<!-- CUERPO DEL BALDE / CAJA HDPE 20-40 L -->
+				<!-- Tapa hermética removible -->
+				<rect x="176" y="78" width="338" height="16" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+				<text x="345" y="70" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0f172a">
+					Tapa hermética removible (bloquea olores y mosquitos · abrir 1 vez/mes)
+				</text>
+
+				<!-- Recipiente HDPE -->
+				<rect x="186" y="94" width="318" height="258" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.4" />
+
+				<!-- ZONA DE AIRE SUPERIOR -->
+				<rect x="188" y="96" width="314" height="54" fill="#f8fafc" />
+				<text x="345" y="122" text-anchor="middle" font-size="8.6" fill="#64748b">Cámara libre superior (5–8 cm sobre nivel de salida)</text>
+
+				<!-- CAPA DE GRASA Y ACEITES FLOTANDO (ARRIBA) -->
+				<rect x="188" y="150" width="314" height="36" fill="#fcd34d" stroke="#d97706" stroke-width="1.2" />
+				<text x="345" y="171" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">
+					CAPA DE GRASA Y ACEITE FLOTANTE (se retira con espumadera)
+				</text>
+
+				<!-- ZONA INTERMEDIA DE CALMA (AGUA LIMPIA CLARIFICADA) -->
+				<rect x="188" y="186" width="314" height="112" fill="#e0f2fe" stroke="#0284c7" stroke-width="1" />
+				<text x="345" y="238" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0c4a6e">
+					ZONA DE CALMA (Agua intermedia limpia)
+				</text>
+				<text x="345" y="255" text-anchor="middle" font-size="8.4" fill="#0369a1">
+					Tiempo de reposo: la grasa sube y la comida pesada baja
+				</text>
+
+				<!-- CAPA INFERIOR DE SEDIMENTOS SÓLIDOS -->
+				<rect x="188" y="298" width="314" height="52" fill="#a8a29e" stroke="#57534e" stroke-width="1.2" />
+				<text x="345" y="328" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">
+					SEDIMENTOS SÓLIDOS (arroz, café, migas · limpiar cada 2–4 sem)
+				</text>
+
+				<!-- ENTRADA PVC 2" EN "T" SUMERGIDA (IZQUIERDA — 3 CM MÁS ALTA QUE LA SALIDA) -->
+				<!-- Tubo entrante izquierdo -->
+				<rect x="52" y="128" width="176" height="24" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<line x1="64" y1="140" x2="154" y2="140" stroke="#b45309" stroke-width="2.6" marker-end="url(#gt-arr-in)" />
+				<text x="112" y="118" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">Entrada PVC 2"</text>
+				<text x="112" y="166" text-anchor="middle" font-size="8.1" fill="#475569">Desde lavaplatos</text>
+				<text x="112" y="179" text-anchor="middle" font-size="7.9" fill="#475569">(con colador de malla)</text>
+
+				<!-- Te entrada interior (abierta arriba para inspección/destape, baja 10-12 cm) -->
+				<rect x="218" y="110" width="24" height="122" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<!-- Flecha saliendo abajo de la Te entrada -->
+				<line x1="230" y1="210" x2="230" y2="246" stroke="#b45309" stroke-width="2.2" marker-end="url(#gt-arr-in)" />
+
+				<!-- Empaque entrada -->
+				<rect x="180" y="124" width="12" height="32" rx="2" fill="#0f766e" />
+
+				<!-- SALIDA PVC 2" EN "T" INVERTIDA TOMANDO AGUA INTERMEDIA (DERECHA — 3 CM MÁS BAJA) -->
+				<!-- Te salida interior (abierta arriba para evitar sifón, baja hasta 10 cm del fondo) -->
+				<rect x="448" y="118" width="24" height="168" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<!-- Flecha subiendo agua limpia desde zona intermedia -->
+				<line x1="460" y1="274" x2="460" y2="226" stroke="#0284c7" stroke-width="2.2" marker-end="url(#gt-arr-out)" />
+				<!-- Tubo saliente derecho -->
+				<rect x="462" y="152" width="174" height="24" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+				<line x1="518" y1="164" x2="616" y2="164" stroke="#0284c7" stroke-width="2.6" marker-end="url(#gt-arr-out)" />
+				<!-- Empaque salida -->
+				<rect x="498" y="148" width="12" height="32" rx="2" fill="#0f766e" />
+
+				<text x="576" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">Salida PVC 2" (3 cm más baja)</text>
+				<text x="576" y="191" text-anchor="middle" font-size="8.2" fill="#15803d" font-weight="700">→ Hacia Biofiltro / Plátanos</text>
+
+				<!-- COTA DESNIVEL 3 CM ENTRE ENTRADA Y SALIDA -->
+				<line x1="530" y1="140" x2="720" y2="140" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2" />
+				<line x1="654" y1="140" x2="654" y2="164" stroke="#dc2626" stroke-width="1.6" />
+				<text x="662" y="156" font-size="8.4" font-weight="700" fill="#dc2626">Δ 3–5 cm</text>
+
+				<!-- COTA MARGEN FONDO (10 cm) -->
+				<line x1="484" y1="286" x2="484" y2="352" stroke="#0f172a" stroke-width="1.3" />
+				<line x1="478" y1="286" x2="490" y2="286" stroke="#0f172a" stroke-width="1.3" />
+				<line x1="478" y1="352" x2="490" y2="352" stroke="#0f172a" stroke-width="1.3" />
+				<text x="518" y="324" font-size="8.4" font-weight="700" fill="#0f172a">~8–10 cm libre</text>
+				<text x="518" y="337" font-size="7.8" fill="#475569">sobre sedimentos</text>
+
+				<!-- NOTAS LATERALES DERECHA INFERIOR -->
+				<rect x="526" y="210" width="218" height="96" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+				<text x="536" y="228" font-size="9" font-weight="700" fill="#92400e">Por qué usar "T" abierta arriba</text>
+				<text x="536" y="245" font-size="8.2" fill="#334155">1. En la salida evita el efecto sifón</text>
+				<text x="536" y="258" font-size="8.2" fill="#334155">   (si usas codo cerrado se vacía todo).</text>
+				<text x="536" y="274" font-size="8.2" fill="#334155">2. Permite destapar con un palo si</text>
+				<text x="536" y="287" font-size="8.2" fill="#334155">   se junta grasa dura adentro.</text>
+
+				<!-- PIE INSTRUCTIVO INFERIOR -->
+				<rect x="16" y="366" width="728" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="30" y="386" font-size="9.4" font-weight="700" fill="#0f172a">
+					Protocolo de limpieza mensual (5 minutos, sin obstrucciones):
+				</text>
+				<text x="30" y="403" font-size="8.4" fill="#334155">
+					• Abrir tapa, raspar la capa superficial de grasa sólida con espumadera/pala vieja y echarla a bolsa de basura o compost caliente (NO al desagüe).
+				</text>
+				<text x="30" y="418" font-size="8.4" fill="#334155">
+					• Extraer el lodo del fondo con un vaso viejo y verificar que las bocas de las dos "T" PVC 2" queden despejadas. Volver a cerrar herméticamente.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Trampa de Grasas DIY en PVC 2":</strong> un simple desnivel de 3–5 cm y dos "T" sanitarias abiertas por arriba separan aceites y restos de comida por densidad sin partes móviles, protegiendo tu biofiltro por años.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'power-outage-4-6h-timeline' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 420" role="img" aria-labelledby="svg-po-title">
+				<title id="svg-po-title">
+					Línea de tiempo de inocuidad alimentaria durante un apagón eléctrico en el Trópico (32–38 °C): regla crítica de 4 a 6 horas en heladera y 24 a 48 horas en freezer
+				</title>
+
+				<rect x="0" y="0" width="760" height="420" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Apagón Eléctrico en el Trópico (32–38 °C) — Línea de Tiempo de Inocuidad
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Zona de Peligro Bacteriano: 5 °C – 60 °C · Las toxinas bacterianas NO se destruyen recalentando la comida
+				</text>
+
+				<!-- SECCIÓN 1: HELADERA (REFRIGERADOR) -->
+				<text x="24" y="72" font-size="11" font-weight="700" fill="#0f172a">
+					A. HELADERA / REFRIGERADOR (puerta estrictamente CERRADA)
+				</text>
+
+				<!-- Barra 0-4h (Zona de rescate) -->
+				<rect x="24" y="84" width="232" height="74" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+				<rect x="24" y="84" width="232" height="22" rx="7" fill="#15803d" />
+				<text x="140" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">0 – 4 HORAS · ZONA DE RESCATE</text>
+				<text x="140" y="119" text-anchor="middle" font-size="8.6" font-weight="700" fill="#14532d">Interior &lt; 5 °C (si no se abre)</text>
+				<text x="140" y="134" text-anchor="middle" font-size="8.2" fill="#334155">Planifica 1 sola apertura breve para</text>
+				<text x="140" y="147" text-anchor="middle" font-size="8.2" fill="#334155">sacar carnes y cocinar/salar antes de h 4</text>
+
+				<!-- Barra 4-6h (Límite crítico) -->
+				<rect x="264" y="84" width="194" height="74" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+				<rect x="264" y="84" width="194" height="22" rx="7" fill="#d97706" />
+				<text x="361" y="99" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">4 – 6 HORAS · LÍMITE CRÍTICO</text>
+				<text x="361" y="119" text-anchor="middle" font-size="8.6" font-weight="700" fill="#92400e">Sube a &gt; 5 °C en clima 35 °C</text>
+				<text x="361" y="134" text-anchor="middle" font-size="8.2" fill="#334155">Medir con termómetro: si supera</text>
+				<text x="361" y="147" text-anchor="middle" font-size="8.2" fill="#92400e" font-weight="700">5 °C por &gt; 2 h → DESCARTE</text>
+
+				<!-- Barra > 6h (Descarte obligatorio) -->
+				<rect x="466" y="84" width="270" height="74" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+				<rect x="466" y="84" width="270" height="22" rx="7" fill="#dc2626" />
+				<text x="601" y="99" text-anchor="middle" font-size="9.4" font-weight="700" fill="#ffffff">&gt; 6 HORAS SIN FRÍO · DESCARTE OBLIGATORIO</text>
+				<text x="601" y="119" text-anchor="middle" font-size="8.6" font-weight="700" fill="#991b1b">BOTAR carnes, pescados, lácteos y sobras</text>
+				<text x="601" y="134" text-anchor="middle" font-size="8.2" fill="#334155">Aunque "no huela mal" puede tener toxinas</text>
+				<text x="601" y="147" text-anchor="middle" font-size="8.2" fill="#7f1d1d" font-weight="700">termoestables. Solo se salvan alimentos estables.</text>
+
+				<!-- SECCIÓN 2: FREEZER / CONGELADOR -->
+				<text x="24" y="186" font-size="11" font-weight="700" fill="#0f172a">
+					B. FREEZER / CONGELADOR (puerta sellada · botellas de hielo aumentan la masa térmica)
+				</text>
+
+				<!-- Escala horizontal 0 a 48h -->
+				<line x1="24" y1="204" x2="736" y2="204" stroke="#94a3b8" stroke-width="2" />
+				<circle cx="24" cy="204" r="4" fill="#0f172a" />
+				<text x="24" y="219" font-size="8.4" font-weight="700" fill="#334155">0 h</text>
+				<circle cx="202" cy="204" r="4" fill="#0f172a" />
+				<text x="202" y="219" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">12 h</text>
+				<circle cx="380" cy="204" r="4" fill="#d97706" />
+				<text x="380" y="219" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b45309">24 h</text>
+				<circle cx="558" cy="204" r="4" fill="#0f172a" />
+				<text x="558" y="219" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">36 h</text>
+				<circle cx="736" cy="204" r="4" fill="#0284c7" />
+				<text x="736" y="219" text-anchor="end" font-size="8.8" font-weight="700" fill="#0369a1">48 h</text>
+
+				<!-- Barra Freezer Medio Lleno (24 h) -->
+				<rect x="24" y="232" width="356" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+				<text x="202" y="253" text-anchor="middle" font-size="9.2" font-weight="700" fill="#92400e">
+					Freezer MEDIO LLENO (cerrado): ~24 horas seguro (≤ 0 °C)
+				</text>
+				<rect x="384" y="232" width="352" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 2" />
+				<text x="560" y="253" text-anchor="middle" font-size="8.8" font-weight="700" fill="#991b1b">
+					Descongelación rápida → evaluar cristales de hielo o descartar
+				</text>
+
+				<!-- Barra Freezer Lleno con Hielo (48 h) -->
+				<rect x="24" y="274" width="712" height="34" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+				<text x="380" y="295" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0c4a6e">
+					Freezer LLENO (o rellenado con botellas PET congeladas): hasta 48 horas seguro (≤ 0 °C)
+				</text>
+
+				<!-- CAJAS INFERIORES: QUÉ SE BOTA VS QUÉ SE SALVA -->
+				<rect x="24" y="322" width="350" height="84" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+				<text x="38" y="341" font-size="9.4" font-weight="700" fill="#991b1b">
+					❌ BOTAR si pasó &gt; 4–6 h sobre 5 °C (NO probar ni hervir):
+				</text>
+				<text x="38" y="358" font-size="8.4" fill="#334155">• Carne cruda o cocida (res, pollo, cerdo, pescado, embutidos).</text>
+				<text x="38" y="373" font-size="8.4" fill="#334155">• Leche, yogur, queso fresco/blando, crema, mayonesa abierta.</text>
+				<text x="38" y="388" font-size="8.4" fill="#334155">• Huevos refrigerados, arroz/fideos/sopas cocidas, salsas caseras.</text>
+
+				<rect x="386" y="322" width="350" height="84" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4" />
+				<text x="400" y="341" font-size="9.4" font-weight="700" fill="#14532d">
+					✅ SE SALVAN (si no presentan moho ni olor agrio):
+				</text>
+				<text x="400" y="358" font-size="8.4" fill="#334155">• Frutas y verduras enteras sin cortar, hierbas frescas, pan.</text>
+				<text x="400" y="373" font-size="8.4" fill="#334155">• Quesos duros maduros, mantequilla, margarina, mermeladas.</text>
+				<text x="400" y="388" font-size="8.4" fill="#334155">• Kétchup, mostaza, vinagre, encurtidos ácidos y enlatados sellados.</text>
+			</svg>
+			<figcaption>
+				<strong>Regla de Apagón 4–6 h en el Trópico:</strong> cada vez que abres la heladera a 35 °C pierdes ~30–45 min de autonomía térmica. Cuando dudes si un perecedero superó 5 °C más de 2 horas: <em>en caso de duda, descártalo</em>.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

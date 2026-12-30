@@ -1,0 +1,124 @@
+---
+title: "Lección 06: Integración Estacional en el Llano, Sinergia Térmica y Simulacro 7 Días (LAB-012)"
+description: "Integra huerto tropical, deshidratado solar, fermentación y despensa hermética a lo largo de las estaciones del Llano boliviano; combina tus granos secos con la Olla Bruja y Horno Solar del Curso 01, arma tu despensa modular 30 a 90 días y ejecuta el protocolo práctico LAB-012 de 7 días sin supermercado ni heladera."
+sidebar:
+  label: "06. Integración y Simulacro 7 Días"
+  order: 6
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 06 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Cierre del Curso 04:** Conecta el huerto, la conservación sin electricidad y la despensa hermética con tus sistemas de cocción del **Curso 01**, planifica tu inversión en **3 escalones (`30 → 90 días`)** y valida todo en casa con el protocolo **`LAB-012`**.
+
+> **La verdad incómoda de cualquier despensa de emergencia:** Guardar `60 kg` de arroz, frejol y maíz secos no alimenta a nadie si no tienes **agua potable (Curso 03)** y **un método para cocinarlos sin depender de la garrafa de gas ni de la red eléctrica (Curso 01)**. En esta lección cerramos el círculo completo de resiliencia alimentaria doméstica.
+
+---
+
+## 1. Calendario anual integrado para el Llano boliviano
+
+En Santa Cruz, Beni y Pando el clima marca con claridad cuándo conviene deshidratar al sol, cuándo llenar la despensa y cuándo apoyarse en fermentos y camas drenadas:
+
+| Estación en el Llano | Condiciones climáticas | Producción y huerto | Conservación prioritaria | Gestión de despensa |
+| :--- | :--- | :--- | :--- | :--- |
+| **Época Seca (May – Sep)** | Sol abundante, humedad más baja (`55–70% HR`), surazos frescos y precios bajos en cosecha | Cosecha fuerte de tomate, verduras de hoja, zanahoria, yuca, camote y siembra protegida | **Temporada estrella del <Term id="deshidratador-solar-indirecto">Deshidratador Solar Indirecto</Term>** (charque, plátano, mango, tomate, yuca) + baño María seguro (`pH ≤ 4,6`) | Secar y sellar lotes grandes de granos en botellas PET, bidones `HDPE #2` y Mylar + `O₂` |
+| **Transición / Calor Seco (Oct)** | Calor alto (`34–40 °C`), vientos del norte y humo de chaqueos | Preparación de **<Term id="cama-elevada-drenada">camas elevadas drenadas</Term>** con **<Term id="terra-preta-tropical">Terra Preta</Term>** y acolchado (*mulch*) grueso | Últimos lotes de secado solar antes de las lluvias; preparar drenajes y sombreado (`malla 50%`) | Revisión general de etiquetas PEPS, sellos de bidones y refuerzo anti-roedores antes de lluvias |
+| **Época de Lluvias (Nov – Mar)** | Lluvias intensas (`80–95% HR`), tormentas eléctricas y cortes de luz frecuentes | Cultivos tropicales resistentes al agua (yuca, plátano, camote, caupí/cumanda, hierbas en camas altas) | **<Term id="fermentacion-lactica">Fermentación láctica</Term>** rápida (`3–5 días`, `0` sol y `0` gas) + aplicación estricta de la **<Term id="regla-apagon-4-6-horas">regla de apagón 4–6 horas</Term>** | Consumo rotativo PEPS de conservas y granos sellados; **evitar** abrir bidones grandes en días de lluvia húmeda |
+| **Post-lluvias (Abr)** | Baja gradual de humedad y lluvias espaciadas | Renovación de compost, carga de biocarbón con biol y almácigos de invierno | Reinicio de pruebas térmicas del deshidratador solar y limpieza de frascos | Auditoría semestral de stock (aceite, harinas y chivé de rotación `6–12 meses`) |
+
+---
+
+## 2. Sinergia total con el Curso 01: cocinar granos secos gastando mínimo combustible
+
+Los frijoles, porotos, garbanzos y maíz duro son la base más barata y duradera de una despensa off-grid, pero hervirlos de forma tradicional en hornalla abierta devora media garrafa al mes. Al combinar tu despensa del Curso 04 con los equipos del **Curso 01**, reduces el gasto energético entre **`60%` y `100%`**:
+
+| Alimento seco de tu despensa | Preparación previa obligatoria | Equipo recomendado (Curso 01) | Ahorro real vs. hornalla abierta | Nota crítica de seguridad |
+| :--- | :--- | :--- | :---: | :--- |
+| **Frejol / poroto seco** | Remojo `8–12 h` (descartar agua de remojo) + agua limpia | Hervor franco **`15–20 min`** en Estufa Cohete/GLP → **`3–4 h`** en **<Term id="olla-bruja">Olla Bruja</Term>** | **`~70%`** menos combustible | El hervor previo de `15–20 min` a `100 °C` es **OBLIGATORIO** para neutralizar la **<Term id="fitohemaglutinina">fitohemaglutinina</Term>** |
+| **Arroz blanco o lentejas** | Lavar bien (lenteja opcional remojo `2 h`) | Hervor `3–5 min` → **`45–60 min`** en **<Term id="olla-bruja">Olla Bruja</Term>** (o `1,5 h` directo en **<Term id="horno-solar">Horno Solar</Term>**) | **`65–100%`** menos combustible | Confirmar temperatura `> 65 °C` al servir (fuera de la **<Term id="zona-peligro-alimentos">zona de peligro</Term>**) |
+| **Fruta / verdura deshidratada o charque** | Rehidratar `20–40 min` en agua tibia/caliente | Guiso o sopa en **<Term id="horno-solar">Horno Solar</Term>** (días despejados) o **<Term id="estufa-cohete">Estufa Cohete</Term>** + Olla Bruja (días nublados) | **`75–100%`** menos combustible | Usa el agua de rehidratación en el mismo caldo para no perder vitaminas ni sabor |
+| **Yuca / maíz / verduras de patio** | Lavado y corte parejo | **<Term id="tlud">Estufa TLUD</Term>** en patio techado → deja **biocarbón** gratis al final | **`~65%`** menos leña + abono gratis | El biocarbón residual vuelve directo a tu **<Term id="terra-preta-tropical">Terra Preta</Term>** en el huerto |
+
+---
+
+## 3. Presupuesto modular en Bolivia (`30 → 90 días`, Dic 2026)
+
+No compres `90 días` de comida de golpe en una sola tarde: te descapitaliza y hace que todo venza el mismo mes. Aplica la **regla de la "compra espejo"** (cada vez que compras `1 kg` de arroz, frejol o aceite para la semana, compras `+1` o `+2 kg` extra para sellar y rotar) siguiendo estas 3 fases para una familia tipo de `4 personas`:
+
+| Fase y horizonte | Qué construyes y almacenas | Inversión ref. Bolivia (Dic 2026) | Resultado práctico |
+| :--- | :--- | :---: | :--- |
+| **Fase 1: Base Activa (`7–14 días`)** | `20–30 kg` de básicos en **botellas PET recicladas** (`0 Bs`) + termómetro de heladera + sal/vinagre para fermentos + **Deshidratador Solar Indirecto DIY** (`< 280 Bs`) | **`450 – 750 Bs`** (`~65 – 110 USD`) | Blindaje inmediato ante bloqueos, cortes de luz de varios días y desperdicio de frutas/verduras de temporada |
+| **Fase 2: Despensa Sólida (`30 días`)** | Stock completo `30 días` (`~65–80 kg` secos + aceite/sal/enlatados) en **`3–4` bidones `HDPE #2` de `20 L`** + `1–2` **camas elevadas drenadas** con verduras y hierbas frescas en patio | **`1.400 – 2.300 Bs`** (`~200 – 330 USD`) | Un mes entero de alimentación completa sin ir al supermercado y rotación PEPS automática sin desperdicios |
+| **Fase 3: Resiliencia Profunda (`90 días`)** | Escala de stock a `90 días` con **bolsas Mylar + absorbentes `O₂`** dentro de bidones `HDPE #2` + set de frascos Mason (baño María ácido) + banco de semillas locales + huerto con **Terra Preta** | **`3.200 – 5.400 Bs`** (`~460 – 780 USD`) | Tres meses de seguridad alimentaria familiar inmune a cortes de cadena de suministro, inflación estacional o apagones prolongados |
+
+---
+
+## 4. Protocolo Práctico `LAB-012`: Deshidratado + Sellado Hermético y Menú `7 Días` sin Supermercado ni Heladera
+
+La única forma de saber si tu despensa funciona en la vida real —y si tu familia realmente disfruta lo que almacenaste— es probarlo en calma durante una semana controlada. Registra cada medición y hallazgo en tu **[Bitácora de Laboratorio](/offgrid-home-lab/lab/)**.
+
+### Objetivo de `LAB-012`
+Validar de punta a punta todo el flujo alimentario autónomo en **3 pruebas encadenadas**:
+1. Deshidratar al menos **un lote local** (`plátano`, `mango`, `tomate` o `yuca`) en tu **Deshidratador Solar Indirecto** verificando temperatura `45–60 °C`.
+2. Ejecutar la **prueba de la sal**, el **congelado previo `72 h`** (o asfixia hermética) y el **sellado completo de `2` botellas PET** etiquetadas PEPS.
+3. Cocinar y alimentarse **`7 días` seguidos** usando **exclusivamente** tu despensa seca, tus conservas/fermentos y tu patio/huerto — **cero compras en supermercado/mercado durante la semana y cero uso de heladera/freezer** para los ingredientes del menú.
+
+### Menú de referencia de `7 Días` (Clima del Llano · Cero heladera · Bajo combustible)
+
+| Día | Desayuno | Almuerzo (Olla Bruja / Horno Solar) | Cena liviana |
+| :---: | :--- | :--- | :--- |
+| **1** | Avena cocida con plátano deshidratado y canela | Arroz con frejol rojo (remojado + hervor `20 min` + Olla Bruja) y zanahoria fermentada | Sopa espesa de fideos con verduras deshidratadas y hierbas del patio |
+| **2** | Majadito tostado ligero de arroz con charque seco rehidratado (o huevo fresco del día) | Guiso de lentejas con tomate envasado (`pH ≤ 4,6`) y cebolla encurtida | Tortilla rápida de harina de yuca/maíz con sal y té de hierbas |
+| **3** | Avena o api/mazamorra de maíz molido con azúcar | Garbanzos con arroz al estilo curry/comino (Olla Bruja) + hoja verde de cama elevada | Caldo de fideos y lenteja con ají seco molido |
+| **4** | Chivé con agua fresca o avena + mango/piña seca | Polenta/harina de maíz con salsa de tomate acidificado y sardina/atún de reserva | Arroz saltado con porotos sobrantes bien recalentados (`> 74 °C`) |
+| **5** | Pan chato de sartén (harina, agua, sal, aceite) con mermelada casera | Guiso de arroz, arveja/lenteja seca y charque desmenuzado | Sopa cremosa de harina de maíz con verduras fermentadas |
+| **6** | Avena con maní tostado (lote rotativo) y fruta seca | Frejol negro con arroz blanco y ensalada de brotes/hierbas de patio | Tortitas de lenteja o fideos con salsa de tomate y ajo |
+| **7** | Pan chato con mermelada + café/infusión | Paella/arroz criollo de despensa con verduras deshidratadas, arveja y proteína de reserva | Sopa de cierre aprovechando restos secos + evaluación familiar |
+
+### Ejecución paso a paso y métricas a registrar
+1. **Antes de iniciar (Semana previa):**
+   - Construye o revisa tu deshidratador solar y seca `1–2 kg` de fruta o tomate anotando temperatura máxima, mínima y horas totales hasta textura seca flexible/quebradiza.
+   - Realiza la **prueba de la sal** en `4 kg` de arroz o frejol, sella `2` botellas PET limpias y anota fecha y peso exacto.
+   - Prepara `1` frasco de **verdura fermentada en salmuera (`2–3%` sal)** `4 días` antes para tener acompañamiento vivo y crujiente durante la semana.
+2. **Durante los `7 días`:**
+   - Prepara al menos **`4` comidas principales** combinando tu despensa con la **Olla Bruja**, el **Horno Solar** o la **Estufa Cohete** del Curso 01.
+   - Anota **qué faltó de verdad** (casi siempre las familias descubren que faltaron **condimentos**: ajo, comino, orégano, ají, café, leche en polvo o variedad dulce para los niños) y **cuántos litros de agua** adicionales exigió el remojo y cocción de granos secos.
+3. **Checklist de aprobación de `LAB-012`:**
+   - ¿El lote deshidratado pasó `5 días` de acondicionamiento en frasco de vidrio sin formar condensación ni moho?
+   - ¿Las botellas PET selladas pasaron la prueba de la sal (`< 12%` humedad) y quedaron etiquetadas con formato PEPS?
+   - ¿Mantuviste `100%` de inocuidad alimentaria (hervor `15–20 min` en porotos, comida servida `> 65 °C`, cero conservas dudosas)?
+   - ¿Ajustaste tu lista del Planificador de Despensa con los condimentos y cantidades reales que consumió tu familia?
+   - ¿Guardaste estas lecciones y las 2 Guías DIY del Curso 04 en tu carpeta física y tu **<Term id="respaldo-3-2-1">Respaldo Offline 3-2-1</Term>**?
+
+---
+
+### Guías DIY Offline del Curso 04 y Biblioteca Técnica para tu carpeta física
+
+- **[Guía DIY (Offline): Deshidratador Solar Indirecto de 4 Bandejas (`< 280 Bs`)](/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/)** — Medidas acotadas (`80×50 cm` colector a `20°` Norte + cámara `50×50×60 cm`), materiales locales en Bolivia, 7 pasos de armado y tabla de secado de 8 alimentos.
+- **[Guía DIY (Offline): Sistema de Almacenamiento Hermético de Granos y Semillas para el Trópico (`< 150 Bs`)](/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/)** — Preparación de PET/HDPE, prueba de la sal, sellado de Mylar + `O₂` con plancha casera y banco de semillas con arroz tostado/ceniza.
+- **[Biblioteca PDF Offline (incluye *USDA Complete Guide to Home Canning* y manuales FAO)](/offgrid-home-lab/compendium/biblioteca-pdf/)** — Descarga las tablas completas de tiempos de envasado y huertos familiares a tu pendrive de emergencia.
+
+---
+
+<LessonGlossary
+	ids={[
+		'cama-elevada-drenada',
+		'terra-preta-tropical',
+		'deshidratador-solar-indirecto',
+		'envasado-canning-ph-46',
+		'fermentacion-lactica',
+		'sellado-hermetico-granos',
+		'regla-apagon-4-6-horas',
+		'olla-bruja',
+		'horno-solar',
+		'estufa-cohete',
+		'tlud',
+		'fitohemaglutinina',
+		'zona-peligro-alimentos',
+		'respaldo-3-2-1',
+		'off-grid',
+	]}
+/>

@@ -49,15 +49,15 @@
 
 ---
 
-## Fase 2 — Compendio Abierto, Biblioteca PDF en Repo y Paridad Bilingüe (Feb – Abr 2027) · *Completada (95%)*
+## Fase 2 — Compendio Abierto, Biblioteca PDF en Repo y Paridad Bilingüe (Feb – Abr 2027) · *Completada (100%)*
 
 *Meta práctica:* Consolidar **50+ recursos gratuitos verificados (ES/EN)**, alojar los manuales open-source esenciales en almacenamiento gratuito R2/USB para descarga sin internet externo y asegurar paridad base en inglés.
 
-- [x] Ampliar `src/data/compendium.json` a **53 recursos verificados** (19 locales offline + 34 enlaces profundos HTTP 200 en 7 categorías) y Glosario A–Z a **72 términos**.
+- [x] Ampliar `src/data/compendium.json` a **57 recursos verificados** (23 locales offline + 34 enlaces profundos HTTP 200 en 7 categorías) y Glosario A–Z a **84 términos bilingües completos**.
 - [x] Validación automática en CI (`npm run check:compendium` con verificación de rutas en disco + `pdf-library.json` y `npm run check:links`) + Guía `guia-archivo-offline.mdx` (carpeta en papel, Kiwix `.zim` y respaldo `3-2-1`).
 - [x] **Biblioteca PDF Open-Source (Repo `< 10 MB` + Cloudflare R2 + FlashDrive Autocontenido):** Índice maestro `src/data/pdf-library.json` con **16 PDFs verificados (8 ES + 8 EN, `184,62 MB`)**, bucket gratuito `offgrid-home-lab-pdfs` aprovisionado en Cloudflare R2 (`r2.dev` + CORS + `SHA256SUMS.txt` verificados + workflow Actions listo para `PUBLIC_PDF_BASE_URL`), `ATTRIBUTION_AND_LICENSES.md`, `npm run sync:r2` y `npm run build:flashdrive`.
 - [x] **Mejoras UX/Print P0–P1 aplicadas:** Impresión completa de filtros/calculadoras en `print.css`, contraste WCAG AA oscuro, i18n/breakpoint de Modo Estudio, `aria-live`/`aria-controls`, `data-pagefind-ignore` y `CourseProgress` en `/en/courses/cooking-offgrid/`.
-- [ ] **Paridad EN extendida (opcional — `#11`):** Publicar `/en/roadmap` y añadir `analogyEn` / `boliviaNoteEn` al glosario.
+- [x] **Paridad EN completada (`#11`):** Publicado `/en/roadmap`, portada `/en/` actualizada y `analogyEn` / `boliviaNoteEn` completados en **84/84 términos** del glosario (renderizados en `Term.astro` y `GlossaryDirectory.astro`).
 
 ---
 
@@ -72,17 +72,17 @@
 
 ---
 
-## Fase 4 — Alimentos Tropicales, Conservación de Baja Energía y Saneamiento Ecológico (Sep – Dic 2027)
+## Fase 4 — Alimentos Tropicales, Conservación de Baja Energía y Saneamiento Ecológico (Sep – Dic 2027) · *Completada (100%)*
 
 *Meta práctica:* Cerrar el ciclo biológico agua–alimento–nutrientes (**Pilares 3 y 5**) adaptando producción, conservación sin cadena de frío vulnerable e higiene al calor húmedo del Llano.
 
-- [ ] **Curso 04 (Pilar 3 — Producción Agroecológica y Conservación de Baja Energía):**
-  - *Producción en patio y finca:* Camas elevadas drenadas contra lluvias intensas, cultivos calóricos del Trópico (yuca, plátano, camote, maíz, frejol cumanda, chaya/moringa), **guardado hermético de semillas criollas en alta humedad** y **crianza menor integrada** (gallinas, patos, peces locales) acoplada por co-digestión al biodigestor (`estiércol → biogás + biol + biocarbón → suelo`).
-  - *Conservación y despensa tropical:* **Deshidratador solar indirecto DIY** (charque, frutas, chivé), **envasado seguro (*home canning*)** diferenciando baño María (`pH < 4,6`) vs. olla de presión con manómetro (`116–121 °C` contra botulismo), **fermentación láctica** en clima cálido, cocción térmica y **sellado hermético de granos secos** (bidones HDPE, Mylar/`O₂`, PET) contra gorgojos y micotoxinas.
-- [ ] **Curso 05 (Pilar 5 — Saneamiento Ecológico, Aguas Grises e Inocuidad en Apagones):**
-  - *Saneamiento sin contaminar pozos:* **Baño seco compostero con separación de orina (UDDT de doble cámara)** para zonas de napa freática alta/inundables vs. sistema séptico biodigestor seguro (`≥ 30 m` aguas abajo del agua potable).
-  - *Aguas grises y vectores:* **Trampa de grasas DIY** + **biofiltro subsuperficial con círculos de plátano/cañas** (cero charcos y cero cría de mosquitos *Aedes*).
-  - *Inocuidad alimentaria estricta:* Protocolo de zona de peligro (`5–60 °C`) y **regla innegociable de apagón eléctrico en el Trópico** (descarte obligatorio tras `4–6 horas` sin frío en heladera `> 5 °C`; gestión preventiva de freezer `24–48 h` y rescate por cocción/salazón antes de las 4 h).
+- [x] **Curso 04 completo (`#17` — Pilar 3 Producción Agroecológica y Conservación de Baja Energía: 6/6 lecciones + `FoodPantryPlanner` + 4 SVG + 2 Guías DIY):**
+  - *Producción en patio y finca:* Camas elevadas drenadas (`30–40 cm`) + *Terra Preta* (biocarbón TLUD + compost + biol), 8 cultivos calóricos del Trópico, **guardado hermético de semillas criollas (`< 8%`)** y **crianza menor integrada** acoplada por co-digestión al biodigestor.
+  - *Conservación y despensa tropical:* **Deshidratador solar indirecto DIY (`< 280 Bs`)**, **envasado seguro (*home canning*)** diferenciando baño María (`pH ≤ 4,6`) vs. olla de presión con manómetro (`116–121 °C` contra botulismo), **fermentación láctica** en clima cálido (`25–35 °C`) y **sellado hermético de granos secos (`< 12%`)** contra gorgojos y aflatoxinas (*DIY `< 150 Bs`*).
+- [x] **Curso 05 completo (`#18` — Pilar 5 Saneamiento Ecológico, Aguas Grises e Inocuidad en Apagones: 6/6 lecciones + `SanitationOutagePlanner` + 4 SVG + 2 Guías DIY):**
+  - *Saneamiento sin contaminar pozos:* **Baño seco compostero con separación de orina (UDDT de doble cámara + kit emergencia `< 220 Bs`)** vs. sistema séptico bicámara seguro (`≥ 30 m` aguas abajo del agua potable y `≥ 1,5 m` sobre napa freática).
+  - *Aguas grises y vectores:* **Trampa de grasas DIY** + **biofiltro subsuperficial con círculos de plátano/cañas (`< 260 Bs`)** (cero charcos y cero cría de mosquitos *Aedes aegypti*).
+  - *Inocuidad alimentaria estricta:* Protocolo de zona de peligro (`5–60 °C`) y **regla innegociable de apagón eléctrico en el Trópico** (descarte obligatorio tras `4–6 horas` sin frío en heladera `> 5 °C`; gestión preventiva de freezer `24–48 h` y rescate antes de la hora 4).
 
 ---
 

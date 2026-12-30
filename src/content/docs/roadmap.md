@@ -35,10 +35,10 @@ La versión **v2.0** de la hoja de ruta articula todo el aprendizaje en **dos es
 | :--- | :--- | :--- | :--- |
 | **Fase 0** | Dic 2026 | **Completada (100%)** | Plataforma Astro 7 + Starlight bilingüe a costo \$0, Modo Estudio (`Alt+S`), tarjetas móviles e impresión limpia. |
 | **Fase 1** | Ene–Mar 2027 | **Teoría/DIY 100% · En Lab** | **Curso 01 completo (6/6 lecciones)** + Investigaciones 01–03 + **7 Guías DIY offline**; en curso medición real `LAB-001` a `LAB-006`. |
-| **Fase 2** | Feb–Abr 2027 | **Completada (95% · Falta EN)** | **53 recursos verificados** + **72 términos A–Z** + Guía `3-2-1` + **Biblioteca PDF (16 manuales ES/EN · bucket Cloudflare R2 aprovisionado + FlashDrive ensamblado)** + QA P0/P1 cerrado. |
+| **Fase 2** | Feb–Abr 2027 | **Completada (100%)** | **57 recursos verificados** + **84 términos bilingües ES/EN** + `/en/roadmap` + Guía `3-2-1` + **Biblioteca PDF (16 manuales · R2 aprovisionado + FlashDrive)** + QA P0/P1 cerrado. |
 | **Fase 3** | Abr–Ago 2027 | **Completada (100%)** | **Investigación 04 (PVGIS/AETN)** + **Curso 02 (Solar Off-Grid 6/6 + 2 DIY)** + **Curso 03 (Agua Potable 365d 6/6 + 2 DIY)** + **Investigación 05 (Movilidad Eléctrica)** completos y verificados. |
-| **Fase 4** | Sep–Dic 2027 | Planificada (Siguiente) | **Curso 04 (Huerta tropical, crianza menor ↔ biogás, envasado, secado, fermentos y granos herméticos)** y **Curso 05 (Baño seco UDDT, aguas grises y regla 4–6 h)**. |
-| **Fase 5** | Ene–May 2028 | Planificada | **Curso 06 (Vivienda bioclimática pasiva tropical y surazos)** y **Curso 07 (Mapas offline Bolivia, Meshtastic solar, VHF/UHF/HF y SOS satelital)**. |
+| **Fase 4** | Sep–Dic 2027 | **Completada (100%)** | **Curso 04 (Alimentos Tropicales, Conservación/Canning/Despensa 6/6 + 2 DIY)** + **Curso 05 (UDDT, Aguas Grises e Inocuidad 4–6 h 6/6 + 2 DIY)** completos y verificados. |
+| **Fase 5** | Ene–May 2028 | Planificada (Siguiente) | **Curso 06 (Vivienda bioclimática pasiva tropical y surazos)** y **Curso 07 (Mapas offline Bolivia, Meshtastic solar, VHF/UHF/HF y SOS satelital)**. |
 | **Fase 6** | Jun–Dic 2028 | Planificada | **Simulacros reales** (7 días sin GLP, 72 h apagón eléctrico y 7 días operación rural 6 pilares) + **Manual Maestro Offline v2.0**. |
 
 ---

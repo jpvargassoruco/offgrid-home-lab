@@ -1,0 +1,403 @@
+---
+---
+
+<div class="calc-box food-planner">
+	<h3>Simulador de Despensa Hermética de Granos y Huerta Tropical (100% Offline)</h3>
+	<p class="calc-intro">
+		Dimensiona tu reserva seca familiar (arroz, frejol/lenteja, maíz/harina/chivé, aceite, sal y azúcar),
+		calcula el número exacto de envases herméticos y sobres de oxígeno <code>O₂</code> necesarios para el clima
+		húmedo del Llano, y estima el aporte mensual de alimentos frescos desde tus camas elevadas.
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-food-preset="urban30">
+			Escala A — Respaldo Urbano 30 días (4 pers · 6 m² huerto)
+		</button>
+		<button type="button" class="preset-btn" data-food-preset="urban90">
+			Escala A — Despensa Trimestral 90 días (4 pers · 12 m²)
+		</button>
+		<button type="button" class="preset-btn" data-food-preset="farm180">
+			Escala B — Finca Semestral 180 días (4 pers · 40 m² camas)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Número de personas (1–10):</span>
+			<input type="number" id="food-people" min="1" max="10" step="1" value="4" />
+		</label>
+		<label class="calc-field">
+			<span>Días de reserva seca (15–365 d):</span>
+			<input type="number" id="food-days" min="15" max="365" step="5" value="90" />
+		</label>
+		<label class="calc-field">
+			<span>Superficie de camas elevadas (0–100 m²):</span>
+			<input type="number" id="food-area" min="0" max="100" step="2" value="12" />
+		</label>
+		<label class="calc-field">
+			<span>Tipo de envase hermético para granos:</span>
+			<select id="food-container">
+				<option value="pet2">Botellas PET 2 L (~1,6 kg c/u)</option>
+				<option value="hdpe20" selected>Bidones HDPE 20 L con junta (~15 kg c/u)</option>
+				<option value="mylar5">Bolsas Mylar 5 kg + O₂ (5 kg c/u)</option>
+			</select>
+		</label>
+	</div>
+
+	<div class="calc-result" aria-live="polite">
+		<div class="calc-metric">
+			<span class="calc-label">Granos base (arroz + frejol + maíz/chivé)</span>
+			<strong class="calc-value" id="food-out-grains">126,0 kg secos</strong>
+			<span class="calc-sub" id="food-out-grains-sub">Arroz 57,6 kg · Frejol 28,8 kg · Maíz/chivé 39,6 kg</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Aceite, azúcar y sal (esenciales)</span>
+			<strong class="calc-value" id="food-out-essentials">10,8 L aceite · 15,1 kg sal/azúcar</strong>
+			<span class="calc-sub" id="food-out-essentials-sub">Azúcar 10,8 kg · Sal no yodada 4,3 kg (cocina/fermentos)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Total despensa seca recomendada</span>
+			<strong class="calc-value" id="food-out-total">141,1 kg + 10,8 L aceite</strong>
+			<span class="calc-sub" id="food-out-total-sub">Base ~1.625 kcal/p/día (complementar con huerto/proteína)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Envases herméticos necesarios</span>
+			<strong class="calc-value" id="food-out-containers">9 bidones HDPE 20 L</strong>
+			<span class="calc-sub" id="food-out-containers-sub">Para 126,0 kg de granos secos (&lt; 12% humedad)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Producción fresca de camas elevadas</span>
+			<strong class="calc-value" id="food-out-garden">~26 kg/mes frescos</strong>
+			<span class="calc-sub" id="food-out-garden-sub">12 m² Terra Preta (rango 22–31 kg/mes)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Estado de conservación y rotación</span>
+			<strong class="calc-value status-ok" id="food-out-status">Despensa equilibrada</strong>
+			<span class="calc-sub" id="food-out-status-sub">Rotación PEPS cada 3 meses · Humedad &lt; 12%</span>
+		</div>
+	</div>
+
+	<p class="calc-advice" id="food-verdict" aria-live="polite"></p>
+	<p class="calc-footnote">
+		*Ración base de reserva seca por adulto/día: 160 g arroz, 80 g frejol/lenteja, 110 g maíz/harina/chivé,
+		30 mL aceite vegetal, 30 g azúcar/chancaca y 12 g sal (incluye margen para charque y fermentos).
+		Las camas elevadas con Terra Preta rinden ~1,8–2,6 kg/m²/mes de verduras, camote, yuca y zapallo.
+		Nunca guardes granos húmedos (&gt; 12%) ni tibios en envases herméticos por riesgo de aflatoxinas.
+	</p>
+</div>
+
+<script>
+	function fmtFoodInt(n: number): string {
+		return Math.round(n).toLocaleString('es-BO');
+	}
+
+	function fmtFoodDec(n: number, decimals = 1): string {
+		return n.toLocaleString('es-BO', {
+			minimumFractionDigits: decimals,
+			maximumFractionDigits: decimals,
+		});
+	}
+
+	function updateFoodPlanner() {
+		const peopleInput = document.getElementById('food-people') as HTMLInputElement | null;
+		const daysInput = document.getElementById('food-days') as HTMLInputElement | null;
+		const areaInput = document.getElementById('food-area') as HTMLInputElement | null;
+		const containerSelect = document.getElementById('food-container') as HTMLSelectElement | null;
+
+		const people = Math.min(10, Math.max(1, parseInt(peopleInput?.value || '4', 10) || 4));
+		const days = Math.min(365, Math.max(15, parseInt(daysInput?.value || '90', 10) || 90));
+		const area = Math.min(100, Math.max(0, parseFloat(areaInput?.value || '12') || 0));
+		const container = containerSelect?.value || 'hdpe20';
+
+		const personDays = people * days;
+
+		// Cantidades recomendadas por persona-día
+		const riceKg = personDays * 0.16;
+		const beansKg = personDays * 0.08;
+		const cornKg = personDays * 0.11;
+		const grainsKg = riceKg + beansKg + cornKg;
+
+		const oilL = personDays * 0.03;
+		const sugarKg = personDays * 0.03;
+		const saltKg = personDays * 0.012;
+		const totalDrySolidsKg = grainsKg + sugarKg + saltKg;
+
+		// Cálculo de envases herméticos para los granos secos (arroz + frejol + maíz/chivé)
+		let containerLabel = '';
+		let containerSub = '';
+
+		if (container === 'pet2') {
+			const count = Math.ceil(grainsKg / 1.6);
+			containerLabel = `${fmtFoodInt(count)} botellas PET 2 L`;
+			containerSub = `Para ${fmtFoodDec(grainsKg)} kg de granos · 0 sobres O₂ (llenar a tope)`;
+		} else if (container === 'hdpe20') {
+			const count = Math.ceil(grainsKg / 15);
+			const optO2 = count * 3;
+			containerLabel = `${fmtFoodInt(count)} bidones HDPE 20 L`;
+			containerSub = `Junta de goma obligatoria (opcional: ${fmtFoodInt(optO2)} sobres O₂ 300 cc p/ > 3 años)`;
+		} else {
+			const count = Math.ceil(grainsKg / 5);
+			const o2Needed = count;
+			const o2Pack = Math.ceil(count * 1.1);
+			containerLabel = `${fmtFoodInt(count)} bolsas Mylar 5 kg + ${fmtFoodInt(o2Needed)} sobres O₂`;
+			containerSub = `1 sobre de 300 cc por bolsa (compra ~${fmtFoodInt(o2Pack)} para margen) dentro de baldes`;
+		}
+
+		// Producción fresca estimada de camas elevadas tropicales (~2,2 kg/m²/mes; rango 1,8–2,6)
+		const gardenMidKg = area * 2.2;
+		const gardenMinKg = area * 1.8;
+		const gardenMaxKg = area * 2.6;
+		const areaPerPerson = area / people;
+
+		const grainsEl = document.getElementById('food-out-grains');
+		const grainsSubEl = document.getElementById('food-out-grains-sub');
+		const essentialsEl = document.getElementById('food-out-essentials');
+		const essentialsSubEl = document.getElementById('food-out-essentials-sub');
+		const totalEl = document.getElementById('food-out-total');
+		const totalSubEl = document.getElementById('food-out-total-sub');
+		const contEl = document.getElementById('food-out-containers');
+		const contSubEl = document.getElementById('food-out-containers-sub');
+		const gardenEl = document.getElementById('food-out-garden');
+		const gardenSubEl = document.getElementById('food-out-garden-sub');
+		const statusEl = document.getElementById('food-out-status');
+		const statusSubEl = document.getElementById('food-out-status-sub');
+		const verdictEl = document.getElementById('food-verdict');
+
+		if (grainsEl) grainsEl.textContent = `${fmtFoodDec(grainsKg)} kg de granos`;
+		if (grainsSubEl) {
+			grainsSubEl.textContent = `Arroz ${fmtFoodDec(riceKg)} kg · Frejol ${fmtFoodDec(beansKg)} kg · Maíz/chivé ${fmtFoodDec(cornKg)} kg`;
+		}
+		if (essentialsEl) {
+			essentialsEl.textContent = `${fmtFoodDec(oilL)} L aceite · ${fmtFoodDec(sugarKg + saltKg)} kg sal/azúcar`;
+		}
+		if (essentialsSubEl) {
+			essentialsSubEl.textContent = `Azúcar ${fmtFoodDec(sugarKg)} kg · Sal ${fmtFoodDec(saltKg)} kg (cocina, charque y fermentos)`;
+		}
+		if (totalEl) {
+			totalEl.textContent = `${fmtFoodDec(totalDrySolidsKg)} kg secos + ${fmtFoodDec(oilL)} L aceite`;
+		}
+		if (totalSubEl) {
+			totalSubEl.textContent = `${people} pers × ${days} días (~${fmtFoodDec(totalDrySolidsKg / people)} kg secos/persona)`;
+		}
+		if (contEl) contEl.textContent = containerLabel;
+		if (contSubEl) contSubEl.textContent = containerSub;
+
+		if (gardenEl && gardenSubEl) {
+			gardenEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (area === 0) {
+				gardenEl.classList.add('status-danger');
+				gardenEl.textContent = '0 kg/mes (sin huerto)';
+				gardenSubEl.textContent = 'Sin aporte fresco de vitaminas ni hojas verdes';
+			} else {
+				if (areaPerPerson >= 3) {
+					gardenEl.classList.add('status-ok');
+				} else {
+					gardenEl.classList.add('status-warn');
+				}
+				gardenEl.textContent = `~${fmtFoodInt(gardenMidKg)} kg/mes frescos`;
+				gardenSubEl.textContent = `${fmtFoodInt(area)} m² Terra Preta (rango ${fmtFoodInt(gardenMinKg)}–${fmtFoodInt(gardenMaxKg)} kg/mes)`;
+			}
+		}
+
+		// Diagnóstico de estado y recomendación
+		const riskyLongPet = days >= 180 && container === 'pet2';
+		const noGarden = area === 0;
+		const smallGarden = area > 0 && areaPerPerson < 2.5;
+		const oilShelfWarning = days > 180;
+
+		if (statusEl && statusSubEl) {
+			statusEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (riskyLongPet || noGarden) {
+				statusEl.classList.add('status-danger');
+				statusEl.textContent = riskyLongPet ? 'Envase insuficiente p/ largo plazo' : 'Falta aporte fresco (0 m²)';
+				statusSubEl.textContent = riskyLongPet
+					? 'Para ≥ 180 días usa HDPE #2 o Mylar + O₂'
+					: 'Suma macetones o camas para micronutrientes';
+			} else if (smallGarden || oilShelfWarning) {
+				statusEl.classList.add('status-warn');
+				statusEl.textContent = 'Ajustar rotación / respaldo';
+				statusSubEl.textContent = 'Humedad < 12% + rotación PEPS estricta';
+			} else {
+				statusEl.classList.add('status-ok');
+				statusEl.textContent = 'Plan resiliente y equilibrado';
+				statusSubEl.textContent = 'Seco hermético (< 12%) + fresco continuo';
+			}
+		}
+
+		if (!verdictEl) return;
+		verdictEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+
+		const notes: string[] = [];
+
+		if (riskyLongPet) {
+			verdictEl.classList.add('status-danger');
+			notes.push(
+				`Alerta de envase: guardar ${fmtFoodDec(grainsKg)} kg para ${days} días solo en botellas PET 2 L implica manejar demasiados frascos (${Math.ceil(grainsKg / 1.6)} botellas) y mayor riesgo de fatiga plástica. Combina bidones HDPE #2 de 20 L o bolsas Mylar 5 kg + sobres O₂ para la reserva principal y deja botellas PET solo para consumo del mes.`
+			);
+		} else if (noGarden) {
+			verdictEl.classList.add('status-danger');
+			notes.push(
+				`Tu despensa cubre calorías secas para ${days} días, pero con 0 m² de huerto dependerás 100% del mercado para vitaminas y fibra. Incluso 4–6 m² en macetones profundos (Escala A) con chaya, moringa, camote y hierbas aportan ~10–14 kg/mes de alimento fresco.`
+			);
+		} else if (smallGarden || oilShelfWarning) {
+			verdictEl.classList.add('status-warn');
+			notes.push(
+				`Buena base para ${people} personas (${days} días). ${
+					oilShelfWarning
+						? 'Ojo con el aceite vegetal: en el calor del Llano se enrancia tras 6–12 meses; guárdalo en sombra fresca y rótalo primero bajo el sistema PEPS (Primero en Entrar, Primero en Salir). '
+						: ''
+				}Recuerda que las harinas y el maíz molido duran mucho menos que el grano entero: guarda maíz en grano seco y muélelo al consumir.`
+			);
+		} else {
+			verdictEl.classList.add('status-ok');
+			notes.push(
+				`Excelente equilibrio entre despensa hermética (${fmtFoodDec(grainsKg)} kg de granos secos) y huerta tropical (${fmtFoodInt(area)} m² → ~${fmtFoodInt(gardenMidKg)} kg/mes frescos). Mantén tus envases elevados del piso en sombra fresca y anota fecha de sellado en cada lote.`
+			);
+		}
+
+		notes.push(
+			`Regla crítica en Santa Cruz, Beni y Pando: verifica SIEMPRE humedad < 12% antes de cerrar (nunca selles granos húmedos ni recién asoleados tibios para evitar aflatoxinas) y rota el stock más antiguo primero (PEPS).`
+		);
+
+		verdictEl.textContent = notes.join(' ');
+	}
+
+	const foodPresets: Record<string, { people: string; days: string; area: string; container: string }> = {
+		urban30: { people: '4', days: '30', area: '6', container: 'pet2' },
+		urban90: { people: '4', days: '90', area: '12', container: 'hdpe20' },
+		farm180: { people: '4', days: '180', area: '40', container: 'mylar5' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-food-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.foodPreset || 'urban90';
+			const p = foodPresets[key];
+			if (!p) return;
+			const pe = document.getElementById('food-people') as HTMLInputElement | null;
+			const dy = document.getElementById('food-days') as HTMLInputElement | null;
+			const ar = document.getElementById('food-area') as HTMLInputElement | null;
+			const ct = document.getElementById('food-container') as HTMLSelectElement | null;
+			if (pe) pe.value = p.people;
+			if (dy) dy.value = p.days;
+			if (ar) ar.value = p.area;
+			if (ct) ct.value = p.container;
+			updateFoodPlanner();
+		});
+	});
+
+	['food-people', 'food-days', 'food-area', 'food-container'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateFoodPlanner);
+		el?.addEventListener('input', updateFoodPlanner);
+	});
+	updateFoodPlanner();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+	}
+	.preset-btn {
+		appearance: none;
+		padding: 0.35rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+	.preset-btn:hover,
+	.preset-btn:focus-visible {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input[type='number'],
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.02rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-sub {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0.4rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+	}
+	.calc-footnote {
+		margin: 0.35rem 0 0;
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+		line-height: 1.4;
+	}
+</style>

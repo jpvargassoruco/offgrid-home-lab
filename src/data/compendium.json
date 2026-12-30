@@ -1383,5 +1383,113 @@
     "llanoRelevance": "high",
     "summaryEs": "Armado en 45 min de un filtro por gravedad de 2 baldes grado alimenticio con velas cerámicas + carbón activado (Escala A Urbana) y diseño de capas graduadas de arena/grava para Filtro BioSand rural (Escala B Campo). 100% offline.",
     "summaryEn": "45-minute build guide for a food-grade two-bucket gravity ceramic + activated carbon water filter (Urban Scale A) plus graded sand/gravel BioSand layers for rural homesteads (Scale B). 100% offline."
+  },
+  {
+    "id": "local-diy-deshidratador-solar-indirecto",
+    "title": "Guía DIY: Deshidratador Solar Indirecto de 4 Bandejas (< 280 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "diy",
+      "deshidratador-solar",
+      "conservacion-alimentos",
+      "charque",
+      "frutas-tropicales",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG 4 bandejas + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Plano acotado de colector solar (80×50 cm a 20° Norte) + cámara oscura ventilada de 4 bandejas (45–60 °C) para conservar charque, plátano, mango, yuca/chivé y hierbas sin electricidad ni moscas. 100% offline.",
+    "summaryEn": "Dimensioned indirect solar food dryer (80×50 cm collector at 20° N + shaded 4-tray drying chamber at 45–60 °C) to preserve jerky, plantain, mango, yuca, and herbs with zero electricity. 100% offline."
+  },
+  {
+    "id": "local-diy-almacenamiento-hermetico-granos",
+    "title": "Guía DIY: Sellado Hermético de Granos y Semillas en Clima Húmedo (< 150 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-almacenamiento-hermetico-granos/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "diy",
+      "granos-hermeticos",
+      "semillas",
+      "mylar",
+      "aflatoxinas",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG + Prueba de sal + PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Protocolo tropical contra gorgojos y aflatoxinas: prueba casera de la sal (< 12% humedad), envasado en botellas PET, bidones HDPE #2 y bolsas Mylar + O₂, semillas criollas (< 8%) y rotación PEPS. 100% offline.",
+    "summaryEn": "Tropical weevil and aflatoxin-proof protocol: dry salt jar moisture test (< 12%), PET bottle, HDPE #2 bucket, and Mylar + O₂ sealing, seed saving (< 8%), and FIFO rotation. 100% offline."
+  },
+  {
+    "id": "local-diy-bano-seco-uddt",
+    "title": "Guía DIY: Baño Seco con Separación de Orina — UDDT (< 220 Bs Emergencia / Doble Cámara)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-bano-seco-uddt/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "water",
+    "subtopics": [
+      "diy",
+      "uddt",
+      "bano-seco",
+      "saneamiento",
+      "napa-freatica",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG UDDT + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Kit compacto de emergencia de 2 baldes con separador de orina (< 220 Bs) y especificación acotada de cámara doble elevada para fincas con napa freática alta/inundables en Santa Cruz, Beni y Pando. 100% offline.",
+    "summaryEn": "Compact 2-bucket emergency urine-diverting dry toilet (< 220 Bs) plus elevated dual-chamber specification for flood-prone or high-water-table homesteads in Bolivia's lowlands. 100% offline."
+  },
+  {
+    "id": "local-diy-trampa-grasas-biofiltro-platanos",
+    "title": "Guía DIY: Trampa de Grasas + Biofiltro Subsuperficial de Plátanos (< 260 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-trampa-grasas-biofiltro-platanos/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "water",
+    "subtopics": [
+      "diy",
+      "aguas-grises",
+      "trampa-grasas",
+      "circulo-platanos",
+      "anti-dengue",
+      "imprimible"
+    ],
+    "format": "Guía DIY + 2 Planos SVG + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Armado de trampa de grasas en balde HDPE + PVC 2\" y excavación de biofiltro subsuperficial de plátanos/cañas 100% libre de charcos superficiales para evitar criaderos de Aedes aegypti (dengue). 100% offline.",
+    "summaryEn": "DIY HDPE bucket + 2-inch PVC grease trap paired with a subsurface banana-circle greywater biofilter leaving zero standing water to prevent Aedes aegypti (dengue) breeding. 100% offline."
   }
 ]

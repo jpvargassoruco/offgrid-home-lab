@@ -1,0 +1,494 @@
+---
+---
+
+<div class="calc-box sanitation-planner">
+	<h3>Simulador Offline: Inocuidad en Apagones (4–6 h) + Biofiltro de Aguas Grises</h3>
+	<p class="calc-intro">
+		Herramienta 100% offline con dos módulos integrados: evalúa el estado sanitario real de tu
+		heladera o freezer durante un corte eléctrico en el calor del Llano boliviano, y dimensiona tu
+		trampa de grasas y círculo de plátanos según las personas de tu hogar.
+	</p>
+
+	<!-- MÓDULO A: EVALUADOR DE APAGÓN EN HELADERA / FREEZER -->
+	<section class="planner-module" aria-labelledby="mod-a-heading">
+		<h4 id="mod-a-heading">Módulo A — Evaluador de Apagón en Heladera / Freezer (Regla 4–6 h)</h4>
+
+		<div class="preset-bar" role="group" aria-label="Escenarios rápidos de apagón eléctrico">
+			<span class="preset-label">Escenarios rápidos:</span>
+			<button type="button" class="preset-btn" data-so-preset="fridge3">
+				Corte 3 h heladera cerrada
+			</button>
+			<button type="button" class="preset-btn" data-so-preset="fridge7">
+				Corte 7 h heladera
+			</button>
+			<button type="button" class="preset-btn" data-so-preset="freezer30">
+				Corte 30 h freezer lleno
+			</button>
+		</div>
+
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Horas sin electricidad (1–72 h):</span>
+				<input type="number" id="so-hours" min="1" max="72" step="1" value="3" />
+			</label>
+			<label class="calc-field">
+				<span>Temperatura ambiente en cocina (25–40 °C):</span>
+				<input type="number" id="so-temp" min="25" max="40" step="1" value="34" />
+			</label>
+			<label class="calc-field">
+				<span>Equipo evaluado:</span>
+				<select id="so-unit">
+					<option value="fridge" selected>Heladera / Refrigerador (límite 4–6 h)</option>
+					<option value="freezer-half">Freezer medio lleno (límite ~24 h)</option>
+					<option value="freezer-full">Freezer lleno con hielo (límite ~48 h)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>¿Se abrió la puerta varias veces durante el corte?</span>
+				<select id="so-opened">
+					<option value="no" selected>No — se mantuvo sellada (0–1 apertura rápida)</option>
+					<option value="yes">Sí — se abrió varias veces (pérdida acelerada de frío)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result" aria-live="polite">
+			<div class="calc-metric">
+				<span class="calc-label">Veredicto sanitario general</span>
+				<strong class="calc-value calc-value-sm" id="so-verdict-badge">ZONA SEGURA / RESCATE</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Límite térmico ajustado (clima/aperturas)</span>
+				<strong class="calc-value calc-value-sm" id="so-limit-out">~4,0 h seguras</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Carnes, pescados, lácteos, huevos y sobras</span>
+				<strong class="calc-value calc-value-sm" id="so-perishables">Seguros aún — preparar rescate</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Frutas enteras, mantequilla, quesos duros, mermeladas</span>
+				<strong class="calc-value calc-value-sm status-ok" id="so-stables">Se salvan (sin olor ni moho)</strong>
+			</div>
+		</div>
+
+		<div class="calc-advice" id="so-advice-a" aria-live="polite"></div>
+	</section>
+
+	<hr class="module-sep" />
+
+	<!-- MÓDULO B: DIMENSIONADOR DE AGUAS GRISES Y BIOFILTRO -->
+	<section class="planner-module" aria-labelledby="mod-b-heading">
+		<h4 id="mod-b-heading">Módulo B — Dimensionador de Aguas Grises y Biofiltro (Círculo de Plátanos)</h4>
+
+		<div class="calc-grid calc-grid-2">
+			<label class="calc-field">
+				<span>Personas en el hogar (1–10):</span>
+				<input type="number" id="gw-people" min="1" max="10" step="1" value="4" />
+			</label>
+			<label class="calc-field">
+				<span>Caudal diario de aguas grises por persona (25–70 L/pers/día):</span>
+				<input type="number" id="gw-lpd" min="25" max="70" step="5" value="45" />
+			</label>
+		</div>
+
+		<div class="calc-result" aria-live="polite">
+			<div class="calc-metric">
+				<span class="calc-label">Caudal total de aguas grises</span>
+				<strong class="calc-value calc-value-sm" id="gw-total">180 L/día</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Trampa de grasas mínima (PVC 2")</span>
+				<strong class="calc-value calc-value-sm" id="gw-trap">30 L (balde/caja HDPE)</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Círculo de plátanos (Ø × profundidad)</span>
+				<strong class="calc-value calc-value-sm" id="gw-circle">Ø 1,8 m × 0,9 m</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Plantas recomendadas en el anillo</span>
+				<strong class="calc-value calc-value-sm" id="gw-plants">5 plátanos / cañas</strong>
+			</div>
+		</div>
+
+		<div class="calc-advice advice-ok" id="gw-advice-b" aria-live="polite"></div>
+	</section>
+</div>
+
+<script>
+	function fmtSp(val: number, dec = 1): string {
+		return val.toFixed(dec).replace('.', ',');
+	}
+
+	function updateOutageModule() {
+		const hoursEl = document.getElementById('so-hours') as HTMLInputElement | null;
+		const tempEl = document.getElementById('so-temp') as HTMLInputElement | null;
+		const unitEl = document.getElementById('so-unit') as HTMLSelectElement | null;
+		const openedEl = document.getElementById('so-opened') as HTMLSelectElement | null;
+
+		const hours = Math.min(72, Math.max(1, parseFloat(hoursEl?.value || '3') || 3));
+		const temp = Math.min(40, Math.max(25, parseFloat(tempEl?.value || '34') || 34));
+		const unit = unitEl?.value || 'fridge';
+		const opened = (openedEl?.value || 'no') === 'yes';
+
+		// Límites base según USDA/CDC ajustados a calor tropical (25–40 °C) y aperturas repetidas
+		let baseSafeH = 4;
+		let baseMaxH = 6;
+		let unitLabel = 'Heladera / Refrigerador';
+
+		if (unit === 'freezer-half') {
+			baseSafeH = 18;
+			baseMaxH = 24;
+			unitLabel = 'Freezer medio lleno';
+		} else if (unit === 'freezer-full') {
+			baseSafeH = 36;
+			baseMaxH = 48;
+			unitLabel = 'Freezer lleno con hielo';
+		}
+
+		// Penalización térmica en el Llano (> 32 °C reduce retención ~12–20%) y por abrir la puerta (~30%)
+		const heatFactor = temp >= 36 ? 0.8 : temp >= 32 ? 0.9 : 1.0;
+		const openFactor = opened ? 0.7 : 1.0;
+
+		const safeLimitH = Math.max(1.5, baseSafeH * heatFactor * openFactor);
+		const dangerLimitH = Math.max(safeLimitH + 1, baseMaxH * heatFactor * openFactor);
+
+		const badgeOut = document.getElementById('so-verdict-badge');
+		const limitOut = document.getElementById('so-limit-out');
+		const perishOut = document.getElementById('so-perishables');
+		const stablesOut = document.getElementById('so-stables');
+		const adviceOut = document.getElementById('so-advice-a');
+
+		let state: 'ok' | 'warn' | 'danger' = 'ok';
+		if (hours > dangerLimitH) {
+			state = 'danger';
+		} else if (hours > safeLimitH) {
+			state = 'warn';
+		}
+
+		const statusClass =
+			state === 'ok' ? 'status-ok' : state === 'warn' ? 'status-warn' : 'status-danger';
+		const adviceClass =
+			state === 'ok' ? 'advice-ok' : state === 'warn' ? 'advice-warn' : 'advice-danger';
+
+		if (limitOut) {
+			limitOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			limitOut.classList.add(statusClass);
+			limitOut.textContent = `Seguro ≤ ${fmtSp(safeLimitH, 1)} h · Límite crítico ${fmtSp(dangerLimitH, 1)} h`;
+		}
+
+		if (badgeOut) {
+			badgeOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			badgeOut.classList.add(statusClass);
+			if (state === 'ok') {
+				badgeOut.textContent = 'SEGURO · ZONA DE RESCATE ACTIVA';
+			} else if (state === 'warn') {
+				badgeOut.textContent = 'ALERTA · ZONA LÍMITE (MEDIR ≤ 5 °C)';
+			} else {
+				badgeOut.textContent = 'PELIGRO · DESCARTE OBLIGATORIO';
+			}
+		}
+
+		if (perishOut) {
+			perishOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			perishOut.classList.add(statusClass);
+			if (state === 'ok') {
+				perishOut.textContent =
+					unit === 'fridge'
+						? 'Aún fríos: mantener cerrado o cocinar/salar antes del límite'
+						: 'Congelados aún: NO abrir puerta; conservan cristales de hielo';
+			} else if (state === 'warn') {
+				perishOut.textContent =
+					unit === 'fridge'
+						? 'Límite 4–6 h: medir ≤ 5 °C ahora; si > 5 °C por > 2 h, BOTAR'
+						: 'Revisar 1 sola vez: solo seguro si aún tiene cristales de hielo o ≤ 5 °C';
+			} else {
+				perishOut.textContent = 'BOTAR SIN PROBAR (riesgo alto de toxinas termoestables)';
+			}
+		}
+
+		if (stablesOut) {
+			stablesOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			stablesOut.classList.add(hours > 48 && temp >= 35 ? 'status-warn' : 'status-ok');
+			stablesOut.textContent =
+				hours > 48 && temp >= 35
+					? 'Revisar olor/moho (mantequilla puede enranciarse; frutas/mermeladas OK)'
+					: 'Se salvan (frutas enteras, mantequilla, quesos duros, mermeladas)';
+		}
+
+		if (adviceOut) {
+			adviceOut.classList.remove('advice-ok', 'advice-warn', 'advice-danger');
+			adviceOut.classList.add(adviceClass);
+
+			if (state === 'ok') {
+				adviceOut.innerHTML =
+					`<strong>Acción inmediata (${unitLabel}, ${hours} h sin luz a ${temp} °C):</strong> ` +
+					`${
+						unit === 'fridge'
+							? `Todavía estás dentro de la <strong>ventana segura (&lt; 5 °C)</strong>. Mantén la puerta cerrada. Si estimas que el corte superará las <strong>${fmtSp(safeLimitH, 1)} h</strong>, haz <strong>1 sola apertura rápida</strong> para sacar carnes crudas, pollo, pescado y leche: cocínalos completamente (≥ 74 °C) en tu Estufa Cohete/Olla Bruja o aplica salazón seca/charque antes de llegar al límite.`
+							: `Tu <strong>${unitLabel.toLowerCase()}</strong> conserva temperatura congelada. <strong>NO abras la puerta para "revisar"</strong>. Cubre los laterales/tapa (sin tapar rejillas si vuelve la luz) con mantas secas para ganar aislamiento extra.`
+					}`;
+			} else if (state === 'warn') {
+				adviceOut.innerHTML =
+					`<strong>Alerta de frontera térmica (${unitLabel}, ${hours} h a ${temp} °C${opened ? ', con aperturas repetidas' : ''}):</strong> ` +
+					`Estás cruzando el límite seguro (<strong>${fmtSp(safeLimitH, 1)}–${fmtSp(dangerLimitH, 1)} h</strong>). ` +
+					`${
+						unit === 'fridge'
+							? `Usa un termómetro de cocina ahora mismo: si el interior o el centro de la comida marca <strong>≤ 5 °C</strong>, cocina inmediatamente las carnes y consúmelas hoy. Si ya superó <strong>5 °C</strong> (o no tienes termómetro y pasaron más de 4 h en clima tropical), <strong>descarta carnes, pescados, lácteos frescos, huevos y sobras cocidas</strong>.`
+							: `Abre <strong>una sola vez</strong> y palpa los paquetes: solo puedes cocinar de inmediato o volver a congelar si los alimentos <strong>aún contienen cristales de hielo sólidos o miden ≤ 5 °C</strong>. Si están tibios y descongelados, descártalos.`
+					}`;
+			} else {
+				adviceOut.innerHTML =
+					`<strong>DESCARTE OBLIGATORIO (${unitLabel}, ${hours} h sin luz a ${temp} °C${opened ? ', puerta abierta varias veces' : ''}):</strong> ` +
+					`Se superó el límite máximo de seguridad (<strong>${fmtSp(dangerLimitH, 1)} h</strong>). ` +
+					`<strong>BOTA sin probar</strong> carnes crudas o cocidas, pescados, embutidos, leche, yogur, quesos frescos/blandos, huevos refrigerados, mayonesa abierta y sobras de arroz/fideos/guisos. ` +
+					`<strong>Recalentar o hervir NO destruye toxinas termoestables</strong> (como las de <em>Staphylococcus aureus</em> o <em>Bacillus cereus</em>). ` +
+					`<strong>SÍ puedes conservar:</strong> frutas y verduras enteras sin cortar, quesos duros maduros, mantequilla, mermeladas, encurtidos ácidos y condimentos con vinagre.`;
+			}
+		}
+	}
+
+	function updateGreywaterModule() {
+		const peopleEl = document.getElementById('gw-people') as HTMLInputElement | null;
+		const lpdEl = document.getElementById('gw-lpd') as HTMLInputElement | null;
+
+		const people = Math.min(10, Math.max(1, Math.round(parseFloat(peopleEl?.value || '4') || 4)));
+		const lpd = Math.min(70, Math.max(25, parseFloat(lpdEl?.value || '45') || 45));
+
+		const totalLDay = people * lpd;
+
+		// Trampa de grasas: mínimo 20 L, dimensionada para retener ~15–20% del pico diario (redondeado a 20/30/40/60/80 L)
+		let trapL = 20;
+		if (totalLDay > 420) trapL = 80;
+		else if (totalLDay > 280) trapL = 60;
+		else if (totalLDay > 190) trapL = 40;
+		else if (totalLDay > 120) trapL = 30;
+
+		// Círculo de plátanos: 1 círculo estándar Ø 1,8–2,0 m × 0,9 m absorbe ~150–250 L/día en suelo franco/arenoso
+		const circlesNeeded = totalLDay > 280 ? 2 : 1;
+		const loadPerCircle = totalLDay / circlesNeeded;
+		const diameterM = Math.min(2.2, Math.max(1.4, 1.15 + loadPerCircle / 280));
+		const depthM = loadPerCircle > 160 ? 1.0 : 0.85;
+		const plantsPerCircle = Math.min(6, Math.max(4, Math.round(diameterM * 2.8)));
+		const totalPlants = plantsPerCircle * circlesNeeded;
+
+		const totalOut = document.getElementById('gw-total');
+		const trapOut = document.getElementById('gw-trap');
+		const circleOut = document.getElementById('gw-circle');
+		const plantsOut = document.getElementById('gw-plants');
+		const adviceOut = document.getElementById('gw-advice-b');
+
+		if (totalOut) totalOut.textContent = `${totalLDay} L/día (${people} pers. × ${lpd} L)`;
+		if (trapOut) {
+			trapOut.textContent =
+				trapL <= 40
+					? `${trapL} L (balde/caja HDPE + PVC 2")`
+					: `${trapL} L (caja mampostería / 2 baldes 40 L en serie)`;
+		}
+		if (circleOut) {
+			circleOut.textContent =
+				circlesNeeded === 1
+					? `1 círculo: Ø ${fmtSp(diameterM, 1)} m × ${fmtSp(depthM, 2)} m`
+					: `2 círculos en paralelo: c/u Ø ${fmtSp(diameterM, 1)} m × ${fmtSp(depthM, 2)} m`;
+		}
+		if (plantsOut) {
+			plantsOut.textContent =
+				circlesNeeded === 1
+					? `${plantsPerCircle} plátanos / bananos en anillo`
+					: `${totalPlants} plátanos (${plantsPerCircle} por cada círculo)`;
+		}
+
+		if (adviceOut) {
+			adviceOut.innerHTML =
+				`<strong>Diseño recomendado para ${people} ${people === 1 ? 'persona' : 'personas'} (${totalLDay} L/día):</strong> ` +
+				`Instala una <strong>trampa de grasas de ${trapL} L</strong> (solo salida de lavaplatos/cocina) con tubería PVC 2" en T sumergida, y deriva todo el caudal gris bajo tierra (pendiente 2%) hacia ` +
+				`<strong>${circlesNeeded === 1 ? `1 Círculo de Plátanos de Ø ${fmtSp(diameterM, 1)} m × ${fmtSp(depthM, 2)} m` : `2 Círculos de Plátanos en paralelo de Ø ${fmtSp(diameterM, 1)} m × ${fmtSp(depthM, 2)} m cada uno`}</strong> ` +
+				`rodeado de <strong>${totalPlants} plantas</strong> (plátano, banano, papaya o caña). Cubre siempre el centro con 20–30 cm de mulch seco para mantener <strong>0 charcos visibles</strong> (cero <em>Aedes aegypti</em>) y respeta <strong>≥ 15–30 m</strong> de distancia a cualquier pozo.`;
+		}
+	}
+
+	const OUTAGE_PRESETS: Record<
+		string,
+		{ hours: number; temp: number; unit: string; opened: string }
+	> = {
+		fridge3: { hours: 3, temp: 34, unit: 'fridge', opened: 'no' },
+		fridge7: { hours: 7, temp: 35, unit: 'fridge', opened: 'yes' },
+		freezer30: { hours: 30, temp: 35, unit: 'freezer-full', opened: 'no' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-so-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.soPreset || 'fridge3';
+			const p = OUTAGE_PRESETS[key];
+			if (!p) return;
+			const hoursEl = document.getElementById('so-hours') as HTMLInputElement | null;
+			const tempEl = document.getElementById('so-temp') as HTMLInputElement | null;
+			const unitEl = document.getElementById('so-unit') as HTMLSelectElement | null;
+			const openedEl = document.getElementById('so-opened') as HTMLSelectElement | null;
+			if (hoursEl) hoursEl.value = String(p.hours);
+			if (tempEl) tempEl.value = String(p.temp);
+			if (unitEl) unitEl.value = p.unit;
+			if (openedEl) openedEl.value = p.opened;
+			updateOutageModule();
+		});
+	});
+
+	['so-hours', 'so-temp', 'so-unit', 'so-opened'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateOutageModule);
+		el?.addEventListener('change', updateOutageModule);
+	});
+
+	['gw-people', 'gw-lpd'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateGreywaterModule);
+		el?.addEventListener('change', updateGreywaterModule);
+	});
+
+	updateOutageModule();
+	updateGreywaterModule();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.planner-module h4 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1rem;
+		color: var(--sl-color-text);
+	}
+	.module-sep {
+		border: 0;
+		border-top: 1px dashed var(--sl-color-gray-5);
+		margin: 1.35rem 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0.65rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		margin-right: 0.2rem;
+	}
+	.preset-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		border-radius: 999px;
+		padding: 0.32rem 0.72rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.preset-btn:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.9rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-grid-2 {
+		grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-value-sm {
+		font-size: 0.88rem;
+		line-height: 1.35;
+	}
+	.status-ok {
+		color: #15803d;
+	}
+	.status-warn {
+		color: #b45309;
+	}
+	.status-danger {
+		color: #dc2626;
+	}
+	:global([data-theme='dark']) .status-ok {
+		color: #4ade80;
+	}
+	:global([data-theme='dark']) .status-warn {
+		color: #fbbf24;
+	}
+	:global([data-theme='dark']) .status-danger {
+		color: #f87171;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.8rem 0.9rem;
+		border-left: 4px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+		border-radius: 0 0.45rem 0.45rem 0;
+	}
+	.calc-advice.advice-ok {
+		border-left-color: #15803d;
+	}
+	.calc-advice.advice-warn {
+		border-left-color: #d97706;
+	}
+	.calc-advice.advice-danger {
+		border-left-color: #dc2626;
+	}
+</style>

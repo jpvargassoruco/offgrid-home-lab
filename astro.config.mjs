@@ -227,6 +227,16 @@ export default defineConfig({
 							translations: { en: 'Course 03: Year-Round Safe Water (Lowlands)' },
 							items: [{ autogenerate: { directory: 'courses/water-offgrid' } }],
 						},
+						{
+							label: 'Curso 04: Alimentos y Conservación (Llano)',
+							translations: { en: 'Course 04: Tropical Food & Preservation' },
+							items: [{ autogenerate: { directory: 'courses/food-offgrid' } }],
+						},
+						{
+							label: 'Curso 05: Saneamiento e Inocuidad (4–6 h)',
+							translations: { en: 'Course 05: Eco-Sanitation & Food Safety (4–6 h)' },
+							items: [{ autogenerate: { directory: 'courses/sanitation-offgrid' } }],
+						},
 					],
 				},
 				{
