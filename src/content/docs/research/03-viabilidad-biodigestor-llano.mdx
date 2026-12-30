@@ -1,0 +1,123 @@
+---
+title: "Investigación 03: Viabilidad Real de Biodigestor Doméstico en el Llano Boliviano"
+description: Balance numérico honesto (kg de residuos a litros de biogás y minutos de llama), ventaja térmica del Llano (25–35 °C) frente al Altiplano, comparativa de 4 arquitecturas con precios Bolivia (Dic 2026) y veredicto urbano vs periurbano.
+sidebar:
+  label: "03. Biodigestor en el Llano"
+  order: 3
+---
+
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+import BiogasDiagrams from '../../../components/diagrams/BiogasDiagrams.astro';
+
+<PrintButton label="Imprimir Investigación 03 (Biblioteca)" />
+
+**Fecha de referencia:** Diciembre 2026 · **Issue vinculado:** `#4` · **Contexto:** Casa con patio en **Santa Cruz, Beni o Pando (Llano boliviano, 25–35 °C)** evaluando si un <Term id="biodigestor">biodigestor doméstico</Term> reemplaza al <Term id="glp">GLP</Term> o funciona mejor como complemento.
+
+---
+
+## 1. Pregunta de investigación (y por qué hace falta brutal honestidad)
+
+En redes sociales suele venderse el mito de que *"con las sobras de comida de tu cocina tendrás gas ilimitado gratis"*. Los números reales cuentan una historia mucho más matizada — y en el **Llano boliviano** hay tanto una **ventaja climática enorme** como un **límite físico de masa orgánica** que debes conocer antes de invertir dinero:
+
+> **Pregunta central (`Issue #4`):** ¿Cuántos kilogramos de residuos diarios necesita una casa en el Llano (`25–35 °C`) para lograr **1 a 2 horas de llama al día**, qué tamaño y costo real tiene el biodigestor en Bolivia, y cuándo conviene frente a <Term id="olla-bruja">Olla Bruja</Term> + <Term id="horno-solar">Horno Solar</Term> + <Term id="estufa-cohete">Estufa Cohete</Term>/<Term id="tlud">TLUD</Term>?
+
+---
+
+## 2. La ventaja térmica del Llano boliviano (25–35 °C vs. Altiplano)
+
+La <Term id="digestion-mesofilica">digestión anaeróbica mesofílica</Term> depende directamente de la temperatura del lodo dentro del reactor. Como documentan extensamente los trabajos de campo en Bolivia de **Jaime Martí-Herrero** y la red latinoamericana **RedBioLAC**, pasar del frío del Altiplano al trópico boliviano cambia radicalmente la ingeniería:
+
+| Región de Bolivia | Temp. media ambiente | <Term id="tiempo-retencion-hidraulico">TRH</Term> requerido | Volumen necesario (misma carga) | Calefacción / invernadero |
+| :--- | :---: | :---: | :---: | :--- |
+| **Llano (Santa Cruz, Beni, Pando)** | **25 – 35 °C** | **20 – 30 días** | **1,0× (referencia compacta)** | **No requiere** (solo proteger de surazos con media sombra o zanja) |
+| **Valles (Cochabamba, Tarija, Sucre)** | 18 – 22 °C | 35 – 45 días | ~1,6× más grande | Opcional (zanja aislada o carpa simple) |
+| **Altiplano (La Paz, Oruro, Potosí)** | 8 – 14 °C | 60 – 90 días | **2,5× – 3,0× más grande** | **Obligatorio** (invernadero solar + aislamiento grueso) |
+
+**Conclusión climática:** Un biodigestor en Santa Cruz, Trinidad o Cobija necesita **2,5 a 3 veces menos volumen y menos inversión** que uno en el Altiplano para digerir exactamente la misma cantidad de materia orgánica cada día.
+
+---
+
+## 3. Las matemáticas reales: kg de residuos → litros de biogás → minutos de llama
+
+Una hornalla doméstica estándar adaptada a biogás consume aproximadamente **`300 a 350 litros de biogás por hora`** (tomamos **`320 L/h` = `~5,3 L/min`** como referencia realista de cocción útil). Por lo tanto:
+- **1 hora de llama/día** exige **`~320 L de biogás/día`**.
+- **2 horas de llama/día** exigen **`~640 L de biogás/día`**.
+
+Rendimientos reales en clima mesofílico (`25–35 °C`, dilución aproximada `1:2` en agua):
+- **Restos de cocina bien triturados** (cáscaras blandas, restos cocidos, frutas): **`~70–90 L biogás/kg`** (promedio ingeniería `80 L/kg`). Alto rendimiento por kilo, pero si es **100% comida sin estiércol**, tiene mayor riesgo de acidificación (caída de pH).
+- **Estiércol fresco de vaca / cerdo / aves:** **`~35–55 L biogás/kg`** (promedio `45 L/kg`), con bacterias estables y excelente capacidad amortiguadora del pH.
+
+<BiogasDiagrams diagram="biogas-yield-comparison" />
+
+| Perfil doméstico (Llano, TRH 25 días) | Carga diaria de <Term id="sustrato-codigestion">sustrato</Term> | Biogás / día | Llama útil / día (`320 L/h`) | Volumen reactor (+30% gas) | <Term id="biol">Biol</Term> / día |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **1. Urbano solo cocina (2–4 personas)** | `1,5 kg` cocina | `100–135 L` | **18 – 25 min** | `~150–200 L` | `~4,5 L` |
+| **2. Familia grande + patio frutal** | `4,0 kg` cocina/fruta | `300–360 L` | **50 – 65 min** | `~400–500 L` | `~12 L` |
+| **3. Periurbano co-digestión** | `10 kg` estiércol + `2 kg` cocina | `550–700 L` | **95 – 120 min** | `~1,2 – 1,5 m³` | `~36 L` |
+| **4. Finca / granja rural** | `25 kg` estiércol | `1.000–1.250 L` | **3 – 3,5 horas** | `~2,5 – 3,0 m³` | `~75 L` |
+
+> **El dato que casi nadie te muestra:** Una familia urbana típica de 3–4 personas en ciudad genera apenas **`0,8 a 2,0 kg/día`** de restos orgánicos aptos de cocina. Incluso en el calor ideal de Santa Cruz, eso rinde **`~100–160 L/día` (`18–30 min` de llama)**. Alcanza para hervir café, calentar agua o dar el hervor inicial de 10 minutos para tu <Term id="olla-bruja">Olla Bruja</Term>, **NO** para cocinar 3 comidas completas sin otras capas.
+
+---
+
+## 4. Comparativa de 4 arquitecturas y precios locales en Bolivia (Dic 2026)
+
+> **Nota metodológica:** Precios referenciales de mercado/ferretería en Bolivia a **diciembre de 2026** (tipo de cambio oficial de referencia `~6,96 Bs/USD`; en equipos importados como HomeBiogas o geomembranas especiales el costo real en calle refleja logística e importación).
+
+| Arquitectura | Volumen útil | Precio ref. (Bs) | Ref. aprox. (USD) | Vida útil | Mejor caso de uso |
+| :--- | :---: | :--- | :--- | :---: | :--- |
+| **1. Tambor Plástico 200 L DIY + Filtro H₂S** | `200 L` (`0,2 m³`) | **220 – 350 Bs** | **32 – 50 USD** | 5–10 años | Laboratorio urbano, aprendizaje, café/Olla Bruja + biol |
+| **2. Tubular Polietileno UV (cal. 8–10)** | `2 – 6 m³` | **1.200 – 2.500 Bs** | **170 – 360 USD** | 3–6 años (protegido del sol) | Periurbano / granja con estiércol diario y presupuesto ajustado |
+| **3. Tubular Geomembrana PVC / HDPE** | `4 – 10 m³` | **3.500 – 6.500 Bs** | **500 – 935 USD** | 10–15+ años | Finca o casa periurbana con animales; reemplazo serio de GLP |
+| **4. Prefabricado comercial (Sistema.bio / HomeBiogas)** | `1,2 – 6 m³` | **6.000 – 12.000+ Bs** | **860 – 1.725+ USD** | 10–15 años | Uso llave en mano cuando sobra presupuesto y hay sustrato constante |
+
+---
+
+## 5. Requerimientos obligatorios de seguridad y adaptación (válidos para todos los modelos)
+
+1. **Eliminación de <Term id="acido-sulfhidrico">Ácido Sulfhídrico (H₂S)</Term>:** El biogás crudo trae trazas corrosivas con olor a huevo podrido. Un tubo PVC de 2" relleno con esponjas de viruta de hierro sin jabón (`~25 Bs`) protege la hornalla y los pulmones.
+2. **<Term id="trampa-agua-biogas">Trampa de agua</Term> en el punto más bajo:** En la humedad tropical del Llano el gas condensa agua dentro de la manguera en pocos días; una T sumergida `15 cm` en una botella drena el agua y actúa como válvula automática de alivio de sobrepresión.
+3. **Baja <Term id="presion-gas-agua">presión de operación (`8–20 cm H₂O`)</Term>:** Las hornallas de <Term id="glp">GLP</Term> traen un inyector minúsculo (`~0,6–0,8 mm`) pensado para alta presión; para biogás hay que agrandar el inyector a **`1,5–2,0 mm`** (o usar hornalla específica de biogás) y reducir la entrada de aire primario.
+4. **Ubicación 100% exterior:** El reactor, la trampa de agua y el gasómetro deben estar siempre al aire libre o bajo tinglado abierto, jamás en sótanos ni habitaciones cerradas.
+
+---
+
+## 6. Veredicto honesto para el Llano boliviano (2 perfiles claros)
+
+### Perfil A: Casa urbana con patio y SIN animales (`1–2 kg/día` de cocina)
+- **NO inviertas `3.500–12.000 Bs` en un biodigestor comercial o tubular grande:** nunca tendrás suficiente materia orgánica para llenarlo y el retorno económico frente a GLP subvencionado o leña/sol es negativo.
+- **SÍ vale la pena (opcional, Capa 4):** construir el **[Biodigestor Experimental de Tambor 200 L (`< 350 Bs`)](/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/)** si quieres aprender biogás en la práctica, obtener **`15–25 min/día`** de llama limpia (perfecto para café o hervir 1 olla antes de la Olla Bruja) y producir **`~4–5 L/día` de biol** para tus plantas y árboles frutales.
+- **Tu verdadero núcleo de cocción urbana sigue siendo:** **Olla Bruja + Horno/Panel Solar (época seca) + TLUD/Cohete (época de lluvias)**.
+
+### Perfil B: Casa periurbana, quinta o granja con estiércol / co-digestión (`≥ 10 kg/día`)
+- **SÍ es altamente viable y rentable en el Llano:** con **`10–15 kg/día`** de estiércol (ej. 1–2 vacas, 3–4 cerdos, o decenas de gallinas/conejos) mezclados con **`2 kg/día`** de restos de cocina, obtienes **`600–900 L/día` de biogás (`~2 a 3 horas` de llama limpia sin humo)** todo el año gracias a los `25–35 °C` naturales.
+- **Ruta recomendada:** valida primero la disciplina de alimentación diaria con el tambor de 200 L (`< 350 Bs`) o pasa directo a un **tubular de polietileno UV (`1.200–2.500 Bs`)** o **geomembrana PVC (`3.500–6.500 Bs`)** instalado en zanja sombreada.
+
+---
+
+## 7. Próximos pasos integrados (100% Offline)
+
+- **[Lección 05: Biogás Doméstico en el Llano + Calculadora Interactiva](/offgrid-home-lab/courses/cooking-offgrid/05-biogas-domestico-llano/)**
+- **[Guía DIY (Offline): Biodigestor Experimental Tambor 200 L + Filtro H₂S (`< 350 Bs`)](/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/)**
+
+---
+
+<LessonGlossary
+	ids={[
+		'biodigestor',
+		'digestion-mesofilica',
+		'tiempo-retencion-hidraulico',
+		'sustrato-codigestion',
+		'biol',
+		'acido-sulfhidrico',
+		'trampa-agua-biogas',
+		'presion-gas-agua',
+		'glp',
+		'olla-bruja',
+		'horno-solar',
+		'estufa-cohete',
+		'tlud',
+	]}
+/>

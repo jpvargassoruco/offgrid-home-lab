@@ -1,0 +1,424 @@
+---
+---
+
+<div class="calc-box annual-planner">
+	<h3>Calculadora Eléctrica (Red vs. Solar) y Planificador Anual Híbrido</h3>
+	<p class="calc-intro">
+		Compara cuánto cuesta cocinar con electricidad en Bolivia (CRE/ENDE) frente a cuánta batería e
+		inversor exige hacerlo en solar off-grid, y genera tu estrategia personalizada para época seca y
+		lluvias 100% offline.
+	</p>
+
+	<div class="planner-section">
+		<h4>1. Calculadora de Cocción Eléctrica (Red CRE/ENDE vs. Solar Off-Grid)</h4>
+		<div class="calc-grid">
+			<label class="calc-field">
+				<span>Equipo eléctrico:</span>
+				<select id="ac-appliance">
+					<option value="epc" selected>Olla de Presión Eléctrica (800–1000 W)</option>
+					<option value="induction">Cocina de Inducción 1 hornalla (1800 W)</option>
+					<option value="coil">Hornalla eléctrica resistencia (1500 W)</option>
+					<option value="kettle_haybox">Hervidor eléctrico (1500 W) + Olla Bruja</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Comidas eléctricas por día:</span>
+				<select id="ac-meals">
+					<option value="1">1 comida / día (apoyo rápido)</option>
+					<option value="2" selected>2 comidas / día (almuerzo + cena)</option>
+					<option value="3">3 comidas / día (todo el día)</option>
+					<option value="4">4 comidas / día (familia grande / agua)</option>
+				</select>
+			</label>
+			<label class="calc-field">
+				<span>Tarifa eléctrica aprox. en Bolivia:</span>
+				<select id="ac-tariff">
+					<option value="0.75">0,75 Bs/kWh (consumo bajo)</option>
+					<option value="0.95" selected>0,95 Bs/kWh (promedio CRE/ENDE)</option>
+					<option value="1.20">1,20 Bs/kWh (escala alta)</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Consumo diario</span>
+				<strong class="calc-value" id="ac-daily-kwh">0,70 kWh/día</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Costo mensual en red</span>
+				<strong class="calc-value" id="ac-monthly-bs">20,0 Bs/mes</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Inversor Onda Pura mínimo (solar)</span>
+				<strong class="calc-value" id="ac-inverter">1.200–1.500 W</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Batería LiFePO4 extra solo para cocinar</span>
+				<strong class="calc-value" id="ac-battery">1,03 kWh (~85 Ah a 12 V)</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="ac-elec-note"></p>
+	</div>
+
+	<hr class="planner-divider" />
+
+	<div class="planner-section">
+		<h4>2. Generador de Plan Anual Híbrido (Día Soleado vs. Día de Lluvia)</h4>
+		<div class="calc-grid">
+			<fieldset class="calc-fieldset">
+				<legend>Equipos que ya tienes o planeas armar:</legend>
+				<div class="check-grid">
+					<label class="check-item">
+						<input type="checkbox" id="ac-eq-haybox" checked />
+						<span>Olla Bruja (retención térmica)</span>
+					</label>
+					<label class="check-item">
+						<input type="checkbox" id="ac-eq-solar" checked />
+						<span>Horno Solar / CooKit</span>
+					</label>
+					<label class="check-item">
+						<input type="checkbox" id="ac-eq-biomass" checked />
+						<span>Estufa Cohete / TLUD + Leñero</span>
+					</label>
+					<label class="check-item">
+						<input type="checkbox" id="ac-eq-electric" />
+						<span>Olla Presión Eléctrica / Inducción (red)</span>
+					</label>
+					<label class="check-item">
+						<input type="checkbox" id="ac-eq-biogas" />
+						<span>Biodigestor doméstico</span>
+					</label>
+				</div>
+			</fieldset>
+			<label class="calc-field">
+				<span>Escenario de crisis a cubrir:</span>
+				<select id="ac-scenario">
+					<option value="no_glp_grid">Solo falta GLP, hay luz de red (CRE/ENDE)</option>
+					<option value="no_glp_blackouts" selected>Falta GLP + cortes frecuentes de luz</option>
+					<option value="full_offgrid">Autonomía total 100% off-grid</option>
+				</select>
+			</label>
+		</div>
+
+		<div class="calc-result">
+			<div class="calc-metric">
+				<span class="calc-label">Nivel de preparación ante crisis</span>
+				<strong class="calc-value" id="ac-readiness">Alta Resiliencia</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Estrategia Época Seca (May–Sep)</span>
+				<strong class="calc-value calc-value-sm" id="ac-dry-plan">Horno Solar + Olla Bruja</strong>
+			</div>
+			<div class="calc-metric">
+				<span class="calc-label">Estrategia Época de Lluvias (Nov–Mar)</span>
+				<strong class="calc-value calc-value-sm" id="ac-rain-plan">Cohete/TLUD + Olla Bruja</strong>
+			</div>
+		</div>
+		<p class="calc-advice" id="ac-plan-note"></p>
+	</div>
+</div>
+
+<script>
+	interface ElectricSpec {
+		label: string;
+		peakW: number;
+		kwhPerMeal: number;
+		invText: string;
+		advice: string;
+	}
+
+	const ELECTRIC_SPECS: Record<string, ElectricSpec> = {
+		epc: {
+			label: 'Olla de Presión Eléctrica',
+			peakW: 900,
+			kwhPerMeal: 0.35,
+			invText: '1.200–1.500 W (220 V)',
+			advice:
+				'Es la opción ~3 veces más amigable con solar off-grid que la inducción: pide la mitad de potencia pico (inversor más barato) y corta la corriente automáticamente al presurizar (~0,35 kWh/comida). En red CRE/ENDE es baratísima para frijoles, carnes, arroz y sopas cuando escasea el GLP.',
+		},
+		induction: {
+			label: 'Cocina de Inducción (1 hornalla)',
+			peakW: 1800,
+			kwhPerMeal: 0.55,
+			invText: '2.500–3.000 W (220 V)',
+			advice:
+				'Excelente y muy rápida en electricidad de red (CRE/ENDE) cuando solo falta GLP: ~80–85% de eficiencia y casi no calienta la cocina. En solar off-grid exige inversor grande (2.500–3.000 W) y banco de baterías 24 V/48 V; úsala al mediodía con sol pleno para no agotar baterías.',
+		},
+		coil: {
+			label: 'Hornalla eléctrica de resistencia',
+			peakW: 1500,
+			kwhPerMeal: 0.85,
+			invText: '2.000–2.500 W (220 V)',
+			advice:
+				'Es la más barata de comprar en el mercado, pero gasta ~2,4 veces más kWh que una Olla de Presión Eléctrica y demora mucho en hervir. Sirve como emergencia económica en red de 220 V (especialmente si la combinas con Olla Bruja), pero NO se recomienda para baterías solares.',
+		},
+		kettle_haybox: {
+			label: 'Hervidor eléctrico + Olla Bruja',
+			peakW: 1500,
+			kwhPerMeal: 0.25,
+			invText: '2.000 W (220 V)',
+			advice:
+				'Truco de altísima eficiencia energética (~0,20–0,25 kWh/comida): hierves agua en 4–6 minutos para avena, pasta, fideos o pre-hervor y pasas enseguida a la Olla Bruja. En red cuesta centavos por comida; en solar requiere inversor de 2.000 W por el pico breve, pero casi no gasta batería.',
+		},
+	};
+
+	function fmtEs(num: number, decimals: number): string {
+		return num.toFixed(decimals).replace('.', ',');
+	}
+
+	function updateElectricCalc() {
+		const appKey = (document.getElementById('ac-appliance') as HTMLSelectElement)?.value || 'epc';
+		const meals = parseInt((document.getElementById('ac-meals') as HTMLSelectElement)?.value || '2', 10);
+		const tariff = parseFloat((document.getElementById('ac-tariff') as HTMLSelectElement)?.value || '0.95');
+
+		const spec = ELECTRIC_SPECS[appKey] || ELECTRIC_SPECS.epc;
+		const dailyKwh = spec.kwhPerMeal * meals;
+		const monthlyKwh = dailyKwh * 30;
+		const monthlyBs = monthlyKwh * tariff;
+
+		// Batería LiFePO4 extra asumiendo 85% eficiencia inversor y 80% DoD útil diario (factor ~1.47)
+		const battKwh = dailyKwh / (0.85 * 0.8);
+		const use24V = spec.peakW >= 1500 || battKwh > 1.5;
+		const sysVolt = use24V ? 24 : 12;
+		const battAh = Math.round((battKwh * 1000) / sysVolt);
+
+		const dailyEl = document.getElementById('ac-daily-kwh');
+		const costEl = document.getElementById('ac-monthly-bs');
+		const invEl = document.getElementById('ac-inverter');
+		const battEl = document.getElementById('ac-battery');
+		const noteEl = document.getElementById('ac-elec-note');
+
+		if (dailyEl) dailyEl.textContent = `${fmtEs(dailyKwh, 2)} kWh/día (${Math.round(monthlyKwh)} kWh/mes)`;
+		if (costEl) costEl.textContent = `${fmtEs(monthlyBs, 1)} Bs/mes`;
+		if (invEl) invEl.textContent = spec.invText;
+		if (battEl) battEl.textContent = `${fmtEs(battKwh, 2)} kWh (~${battAh} Ah a ${sysVolt} V)`;
+		if (noteEl) {
+			noteEl.textContent = `${spec.advice} Con ${meals} comida(s)/día en red pagarías ~${fmtEs(monthlyBs, 1)} Bs/mes (menos que muchas recargas informales en época de escasez). Si además dependes de baterías solares, suma ese banco LiFePO4 a tus consumos base de heladera e iluminación.`;
+		}
+	}
+
+	function updateAnnualPlan() {
+		const hasHaybox = (document.getElementById('ac-eq-haybox') as HTMLInputElement)?.checked || false;
+		const hasSolar = (document.getElementById('ac-eq-solar') as HTMLInputElement)?.checked || false;
+		const hasBiomass = (document.getElementById('ac-eq-biomass') as HTMLInputElement)?.checked || false;
+		const hasElectric = (document.getElementById('ac-eq-electric') as HTMLInputElement)?.checked || false;
+		const hasBiogas = (document.getElementById('ac-eq-biogas') as HTMLInputElement)?.checked || false;
+		const scenario = (document.getElementById('ac-scenario') as HTMLSelectElement)?.value || 'no_glp_blackouts';
+
+		const gridAvailable = scenario === 'no_glp_grid';
+		const electricUsableRain = hasElectric && gridAvailable;
+
+		// Estrategia Época Seca (May-Sep)
+		let dryParts: string[] = [];
+		if (hasSolar) dryParts.push('Horno Solar/CooKit para almuerzos (0 costo)');
+		if (hasHaybox) dryParts.push('Olla Bruja para cenas y retención');
+		if (hasBiogas) dryParts.push('Biogás para desayunos/hervores rápidos');
+		if (hasElectric && gridAvailable) dryParts.push('Eléctrica en red para urgencias');
+		if (hasBiomass) dryParts.push('Cohete/TLUD para hervores breves o surazos');
+		if (dryParts.length === 0) dryParts.push('Sin respaldo activo (dependencia total de GLP)');
+
+		// Estrategia Época de Lluvias (Nov-Mar)
+		let rainParts: string[] = [];
+		if (hasBiomass) rainParts.push('Cohete/TLUD bajo alero con leña seca');
+		if (electricUsableRain) rainParts.push('Olla Presión Eléctrica / Inducción en red');
+		if (hasBiogas) rainParts.push('Biogás (excelente en verano húmedo 30 °C)');
+		if (hasHaybox) rainParts.push('Olla Bruja para reducir 60% el tiempo de fuego/luz');
+		if (hasSolar) rainParts.push('Solar solo en ventanas despejadas');
+		if (hasElectric && !gridAvailable) {
+			rainParts.push('Eléctrica limitada (cortes de luz / baterías)');
+		}
+		if (rainParts.length === 0) rainParts.push('Vulnerable en días nublados o de lluvia');
+
+		// Evaluación de resiliencia según escenario
+		const hasRainBackbone =
+			scenario === 'no_glp_grid'
+				? hasBiomass || hasElectric || hasBiogas
+				: hasBiomass || hasBiogas;
+		const hasDryBackbone =
+			hasSolar || hasBiomass || hasBiogas || (gridAvailable && hasElectric);
+
+		let score = 0;
+		if (hasHaybox) score += 2;
+		if (hasSolar) score += 2;
+		if (hasBiomass) score += 2;
+		if (hasElectric && (gridAvailable || scenario === 'no_glp_blackouts')) score += 1;
+		if (hasBiogas) score += 1;
+
+		let readiness = 'Básico';
+		let color = '#dc2626';
+		if (hasDryBackbone && hasRainBackbone && hasHaybox && score >= 6) {
+			readiness = 'Alta Resiliencia';
+			color = '#15803d';
+		} else if (hasDryBackbone && hasRainBackbone && score >= 4) {
+			readiness = 'Sólido';
+			color = '#b45309';
+		}
+
+		// Próximo hueco crítico a cubrir
+		let gapNote = '';
+		if (!hasHaybox) {
+			gapNote =
+				'Hueco crítico #1: Arma primero una Olla Bruja (< 50 Bs). Es la base que multiplica cualquier otra capa (sol, biomasa, biogás o electricidad) y recorta 50–75% el consumo.';
+		} else if (!hasRainBackbone) {
+			gapNote =
+				scenario === 'no_glp_grid'
+					? 'Hueco crítico para Nov–Mar: Te falta una capa de respaldo para días nublados/lluviosos. Si hay red CRE/ENDE estable, una Olla de Presión Eléctrica cubre el vacío hoy mismo; para cubrir también cortes de luz, arma una Estufa Cohete/TLUD + Leñero Seco.'
+					: 'Hueco crítico para Nov–Mar (cortes de luz / off-grid): Sin Estufa Cohete/TLUD + Leñero Seco (o un biodigestor bien alimentado), 4 días seguidos de lluvia tropical te dejan sin cocina. Prioriza construir tu estufa de biomasa limpia y guardar 200 kg de ramas secas antes de noviembre.';
+		} else if (!hasSolar) {
+			gapNote =
+				'Próxima mejora de mayor retorno: Construye una CooKit (< 30 Bs) o un Horno Solar de Doble Caja. De mayo a septiembre en el Llano cocinarás almuerzos con 0 gasto de leña y 0 electricidad.';
+		} else if (scenario === 'no_glp_grid' && !hasElectric) {
+			gapNote =
+				'Tu base autónoma ya es excelente. Si quieres máxima comodidad los días de tormenta cuando SÍ hay electricidad de red, sumar una Olla de Presión Eléctrica te permite cocinar dentro de casa por ~0,35 Bs/comida.';
+		} else if (scenario === 'full_offgrid' && hasElectric) {
+			gapNote =
+				'Atención en escenario 100% off-grid: tu matriz seca/lluvias está muy bien cubierta (Olla Bruja + Solar + Biomasa). Reserva la cocción eléctrica (idealmente Olla de Presión Eléctrica) solo para excedentes solares de mediodía cuando ya tengas sistema fotovoltaico LiFePO4 (Curso 02).';
+		} else {
+			gapNote =
+				'¡Excelente matriz estacional sin puntos ciegos! Ya tienes cubiertos los días soleados, las semanas de lluvia tropical y el ahorro pasivo diario. Tu siguiente paso real es ejecutar el Fin de Semana de Prueba (48 h sin GLP) y luego el Simulacro de 7 Días.';
+		}
+
+		const readyEl = document.getElementById('ac-readiness');
+		const dryEl = document.getElementById('ac-dry-plan');
+		const rainEl = document.getElementById('ac-rain-plan');
+		const planNoteEl = document.getElementById('ac-plan-note');
+
+		if (readyEl) {
+			readyEl.textContent = readiness;
+			readyEl.style.color = color;
+		}
+		if (dryEl) dryEl.textContent = dryParts.slice(0, 2).join(' + ');
+		if (rainEl) rainEl.textContent = rainParts.slice(0, 2).join(' + ');
+		if (planNoteEl) planNoteEl.textContent = gapNote;
+	}
+
+	['ac-appliance', 'ac-meals', 'ac-tariff'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateElectricCalc);
+		el?.addEventListener('input', updateElectricCalc);
+	});
+
+	['ac-eq-haybox', 'ac-eq-solar', 'ac-eq-biomass', 'ac-eq-electric', 'ac-eq-biogas', 'ac-scenario'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateAnnualPlan);
+		el?.addEventListener('input', updateAnnualPlan);
+	});
+
+	updateElectricCalc();
+	updateAnnualPlan();
+</script>
+
+<style>
+	.annual-planner h4 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1rem;
+		color: var(--sl-color-white);
+	}
+	.planner-divider {
+		border: 0;
+		border-top: 1px solid var(--sl-color-gray-5);
+		margin: 1.35rem 0;
+	}
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-fieldset {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.75rem 0.9rem;
+		margin: 0;
+		background: var(--sl-color-bg);
+	}
+	.calc-fieldset legend {
+		font-size: 0.86rem;
+		font-weight: 600;
+		padding: 0 0.35rem;
+		color: var(--sl-color-text);
+	}
+	.check-grid {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		margin-top: 0.25rem;
+	}
+	.check-item {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.88rem;
+		cursor: pointer;
+	}
+	.check-item input[type='checkbox'] {
+		width: 1rem;
+		height: 1rem;
+		accent-color: var(--sl-color-accent);
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.05rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-value-sm {
+		font-size: 0.92rem;
+		line-height: 1.35;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.48;
+	}
+</style>

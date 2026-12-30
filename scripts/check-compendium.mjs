@@ -18,9 +18,10 @@ if (!Array.isArray(items) || items.length === 0) {
 	process.exit(1);
 }
 
-const allowedCategories = new Set(['cooking', 'biogas', 'solar', 'bolivia', 'resilience']);
+const allowedCategories = new Set(['cooking', 'biogas', 'solar', 'mobility', 'water', 'bolivia', 'resilience']);
 const allowedAvailability = new Set(['offline-local', 'online-external']);
 const seenIds = new Set();
+const seenUrls = new Set();
 let errors = 0;
 
 for (const item of items) {
@@ -30,6 +31,12 @@ for (const item of items) {
 		errors++;
 	}
 	seenIds.add(item.id);
+
+	if (item.url && seenUrls.has(item.url)) {
+		console.error(`${prefix} URL duplicada: ${item.url}`);
+		errors++;
+	}
+	if (item.url) seenUrls.add(item.url);
 
 	for (const field of ['title', 'organization', 'url', 'summaryEs', 'summaryEn', 'verifiedAt']) {
 		if (!item[field] || typeof item[field] !== 'string') {

@@ -8,9 +8,17 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "cooking",
-    "subtopics": ["diy", "olla-bruja", "retencion-termica", "imprimible", "llano"],
+    "subtopics": [
+      "diy",
+      "olla-bruja",
+      "retencion-termica",
+      "imprimible",
+      "llano"
+    ],
     "format": "Guía DIY paso a paso + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -26,9 +34,17 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "cooking",
-    "subtopics": ["diy", "horno-solar", "cocina-solar", "pasteurizacion", "imprimible"],
+    "subtopics": [
+      "diy",
+      "horno-solar",
+      "cocina-solar",
+      "pasteurizacion",
+      "imprimible"
+    ],
     "format": "Guía DIY + Plano SVG acotado + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -44,9 +60,18 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "cooking",
-    "subtopics": ["diy", "cookit", "cocina-solar", "panel", "pasteurizacion", "imprimible"],
+    "subtopics": [
+      "diy",
+      "cookit",
+      "cocina-solar",
+      "panel",
+      "pasteurizacion",
+      "imprimible"
+    ],
     "format": "Guía DIY + Patrón SVG 90×120 cm + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -62,9 +87,18 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "cooking",
-    "subtopics": ["diy", "estufa-cohete", "ladrillo", "lluvias", "biomasa", "imprimible"],
+    "subtopics": [
+      "diy",
+      "estufa-cohete",
+      "ladrillo",
+      "lluvias",
+      "biomasa",
+      "imprimible"
+    ],
     "format": "Guía DIY + Plano SVG capas + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -80,9 +114,18 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "cooking",
-    "subtopics": ["diy", "tlud", "pirolisis", "biocarbon", "bajo-humo", "imprimible"],
+    "subtopics": [
+      "diy",
+      "tlud",
+      "pirolisis",
+      "biocarbon",
+      "bajo-humo",
+      "imprimible"
+    ],
     "format": "Guía DIY + Plano SVG perforaciones + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -98,9 +141,18 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "cooking",
-    "subtopics": ["diy", "lenero", "biomasa", "secado", "lluvias", "imprimible"],
+    "subtopics": [
+      "diy",
+      "lenero",
+      "biomasa",
+      "secado",
+      "lluvias",
+      "imprimible"
+    ],
     "format": "Guía DIY + Plano SVG 120×60×140 cm + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -116,9 +168,17 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "bolivia",
-    "subtopics": ["bolivia", "glp", "llano", "costos", "comparativa"],
+    "subtopics": [
+      "bolivia",
+      "glp",
+      "llano",
+      "costos",
+      "comparativa"
+    ],
     "format": "Investigación local + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -134,9 +194,18 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "bolivia",
-    "subtopics": ["bolivia", "estufa-cohete", "tlud", "biocarbon", "precios", "lluvias"],
+    "subtopics": [
+      "bolivia",
+      "estufa-cohete",
+      "tlud",
+      "biocarbon",
+      "precios",
+      "lluvias"
+    ],
     "format": "Investigación comparativa + Tabla precios Bs/USD + PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -152,14 +221,103 @@
     "availability": "offline-local",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["es", "en"],
+    "languages": [
+      "es",
+      "en"
+    ],
     "category": "resilience",
-    "subtopics": ["glosario", "nivel-0", "biblioteca", "imprimible"],
+    "subtopics": [
+      "glosario",
+      "nivel-0",
+      "biblioteca",
+      "imprimible"
+    ],
     "format": "Diccionario interactivo + Imprimible PDF",
     "cost": "free",
     "llanoRelevance": "high",
     "summaryEs": "Todos los términos técnicos del proyecto explicados en lenguaje simple, con analogías cotidianas y notas prácticas para Bolivia. 100% disponible sin internet e imprimible.",
     "summaryEn": "Every technical term across the project explained in plain language with everyday analogies and Bolivia practical notes. 100% available offline and printable."
+  },
+  {
+    "id": "local-diy-biodigestor-tambor-200l",
+    "title": "Guía DIY: Biodigestor Experimental de Tambor 200 L + Filtro H₂S (< 350 Bs)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "biogas",
+    "subtopics": [
+      "diy",
+      "biodigestor",
+      "biogas",
+      "filtro-h2s",
+      "trampa-agua",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG 200 L + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Plano acotado para construir un biodigestor experimental seguro en turril de 200 L con filtro DIY de viruta de hierro (H₂S), trampa de agua (15 cm H₂O), protocolo de inoculación y biol gratis. 100% offline.",
+    "summaryEn": "Dimensioned DIY blueprint for a safe 200 L experimental drum biodigester with steel-wool H₂S scrubber, 15 cm H₂O water trap, startup inoculation protocol, and liquid biol. 100% offline."
+  },
+  {
+    "id": "local-research-biodigestor-llano",
+    "title": "Investigación 03: Viabilidad Numérica de Biodigestor Doméstico en el Llano (25–35 °C)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "bolivia",
+    "subtopics": [
+      "bolivia",
+      "biogas",
+      "biodigestor",
+      "trh",
+      "costos",
+      "llano"
+    ],
+    "format": "Investigación numérica + Tabla precios Bs/USD + PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Cálculo exacto (kg residuos → litros biogás/día → minutos de hornalla) comparando patio urbano solo cocina vs periurbano con estiércol, y 4 tipos de biodigestores con precios en Bolivia (Dic 2026). 100% offline.",
+    "summaryEn": "Quantitative analysis (kg waste → L biogas/day → burner minutes) comparing urban kitchen scraps vs periurban manure co-digestion and 4 biodigester architectures with Bolivia prices. 100% offline."
+  },
+  {
+    "id": "local-guia-archivo-offline",
+    "title": "Guía Práctica: Archivo Offline, Kiwix (.zim) y Regla de Respaldo 3-2-1",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/guia-archivo-offline/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "offline",
+      "respaldo-3-2-1",
+      "kiwix",
+      "zim",
+      "pdfs",
+      "biblioteca-papel"
+    ],
+    "format": "Guía operativa de resiliencia + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Cómo archivar todo este sitio, imprimir tu carpeta de supervivencia en papel, organizar PDFs críticos y llevar Appropedia + Wikipedia en tu celular con Kiwix sin internet ni electricidad. 100% offline.",
+    "summaryEn": "How to archive this entire site, print your paper survival binder, organize critical PDFs, and carry Appropedia + Wikipedia offline via Kiwix under the 3-2-1 backup rule. 100% offline."
   },
   {
     "id": "appropedia-retained-heat-cooker",
@@ -170,9 +328,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["olla-bruja", "diy", "aislamiento", "haybox"],
+    "subtopics": [
+      "olla-bruja",
+      "diy",
+      "aislamiento",
+      "haybox"
+    ],
     "format": "Artículo técnico + diseños DIY",
     "cost": "free",
     "llanoRelevance": "high",
@@ -188,9 +353,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "resilience",
-    "subtopics": ["olla-bruja", "termodinamica", "ahorro-energia", "baja-tecnologia"],
+    "subtopics": [
+      "olla-bruja",
+      "termodinamica",
+      "ahorro-energia",
+      "baja-tecnologia"
+    ],
     "format": "Artículo técnico profundo",
     "cost": "free",
     "llanoRelevance": "high",
@@ -206,9 +378,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["cocina-solar", "horno-solar", "diy", "planos"],
+    "subtopics": [
+      "cocina-solar",
+      "horno-solar",
+      "diy",
+      "planos"
+    ],
     "format": "Wiki técnica + enlaces a planos",
     "cost": "free",
     "llanoRelevance": "high",
@@ -224,9 +403,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["cocina-solar", "horno-solar", "eficiencia", "clima"],
+    "subtopics": [
+      "cocina-solar",
+      "horno-solar",
+      "eficiencia",
+      "clima"
+    ],
     "format": "Guía técnica estructurada",
     "cost": "free",
     "llanoRelevance": "high",
@@ -242,9 +428,17 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["estufa-cohete", "diy", "biomasa", "ladrillo", "metal"],
+    "subtopics": [
+      "estufa-cohete",
+      "diy",
+      "biomasa",
+      "ladrillo",
+      "metal"
+    ],
     "format": "Wiki técnica + diseño DIY",
     "cost": "free",
     "llanoRelevance": "high",
@@ -260,9 +454,17 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["tlud", "pirolisis", "biocarbon", "diy", "bajo-humo"],
+    "subtopics": [
+      "tlud",
+      "pirolisis",
+      "biocarbon",
+      "diy",
+      "bajo-humo"
+    ],
     "format": "Guía técnica DIY con medidas",
     "cost": "free",
     "llanoRelevance": "high",
@@ -278,9 +480,17 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "resilience",
-    "subtopics": ["biocarbon", "tlud", "pirolisis", "suelo", "huerto"],
+    "subtopics": [
+      "biocarbon",
+      "tlud",
+      "pirolisis",
+      "suelo",
+      "huerto"
+    ],
     "format": "Artículo técnico abierto",
     "cost": "free",
     "llanoRelevance": "high",
@@ -296,9 +506,17 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["biomasa", "secado", "humedad", "poder-calorifico", "lenero"],
+    "subtopics": [
+      "biomasa",
+      "secado",
+      "humedad",
+      "poder-calorifico",
+      "lenero"
+    ],
     "format": "Guía técnica de combustible",
     "cost": "free",
     "llanoRelevance": "high",
@@ -314,9 +532,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["estufas-eficientes", "biomasa", "comparativa", "salud"],
+    "subtopics": [
+      "estufas-eficientes",
+      "biomasa",
+      "comparativa",
+      "salud"
+    ],
     "format": "Portal técnico directo",
     "cost": "free",
     "llanoRelevance": "high",
@@ -332,9 +557,16 @@
     "availability": "online-external",
     "downloadablePdf": true,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "cooking",
-    "subtopics": ["estufa-cohete", "tlud", "ingenieria", "pdf"],
+    "subtopics": [
+      "estufa-cohete",
+      "tlud",
+      "ingenieria",
+      "pdf"
+    ],
     "format": "Biblioteca de publicaciones PDF",
     "cost": "free",
     "llanoRelevance": "high",
@@ -350,9 +582,17 @@
     "availability": "online-external",
     "downloadablePdf": true,
     "verifiedAt": "2026-12-29",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "category": "biogas",
-    "subtopics": ["biodigestor-tubular", "manual-pdf", "diy", "biogas-tropical", "biol"],
+    "subtopics": [
+      "biodigestor-tubular",
+      "manual-pdf",
+      "diy",
+      "biogas-tropical",
+      "biol"
+    ],
     "format": "Libro completo descargable (PDF ~29 MB)",
     "cost": "free",
     "llanoRelevance": "high",
@@ -368,9 +608,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "biogas",
-    "subtopics": ["biogas", "digestion-mesofilica", "seguridad", "dimensionamiento"],
+    "subtopics": [
+      "biogas",
+      "digestion-mesofilica",
+      "seguridad",
+      "dimensionamiento"
+    ],
     "format": "Portal técnico temático",
     "cost": "free",
     "llanoRelevance": "high",
@@ -386,9 +633,16 @@
     "availability": "online-external",
     "downloadablePdf": false,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "solar",
-    "subtopics": ["irradiacion", "bolivia", "santa-cruz", "dimensionamiento"],
+    "subtopics": [
+      "irradiacion",
+      "bolivia",
+      "santa-cruz",
+      "dimensionamiento"
+    ],
     "format": "Mapa interactivo GIS",
     "cost": "free",
     "llanoRelevance": "high",
@@ -404,13 +658,484 @@
     "availability": "online-external",
     "downloadablePdf": true,
     "verifiedAt": "2026-12-29",
-    "languages": ["en"],
+    "languages": [
+      "en"
+    ],
     "category": "solar",
-    "subtopics": ["fotovoltaica", "curso-universitario", "pdf", "fundamentos"],
+    "subtopics": [
+      "fotovoltaica",
+      "curso-universitario",
+      "pdf",
+      "fundamentos"
+    ],
     "format": "Curso universitario + apuntes PDF descargables",
     "cost": "free",
     "llanoRelevance": "medium",
     "summaryEs": "Enlace directo al curso completo de MIT sobre energía solar fotovoltaica con apuntes y ejercicios descargables en PDF para profundizar en Fase 3.",
     "summaryEn": "Direct link to MIT's full Photovoltaics course with downloadable lecture notes and problem sets for Phase 3 solar study."
+  },
+  {
+    "id": "fao-manual-biogas-es",
+    "title": "FAO: Manual de Biogás — Guía Técnica Completa de Digestión Anaeróbica (PDF)",
+    "organization": "FAO / Ministerio de Energía / PNUD",
+    "url": "https://www.fao.org/3/as400s/as400s.pdf",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": true,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "biogas",
+    "subtopics": [
+      "biogas",
+      "biodigestor",
+      "manual-pdf",
+      "digestion-anaerobica",
+      "biol"
+    ],
+    "format": "Manual técnico completo (PDF descargable)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Manual oficial de la FAO en español sobre producción doméstica y rural de biogás: química de la digestión anaeróbica, sustratos orgánicos, diseño de biodigestores, purificación de gas, seguridad y uso del biofertilizante.",
+    "summaryEn": "Official FAO Spanish handbook on domestic and rural biogas production: anaerobic digestion fundamentals, organic feedstocks, digester design, gas scrubbing, safety, and biofertilizer use."
+  },
+  {
+    "id": "energypedia-biogas-basics",
+    "title": "Energypedia: Biogas Basics (Sustratos, Rendimiento y Operación Diaria)",
+    "organization": "Energypedia / GIZ",
+    "url": "https://energypedia.info/wiki/Biogas_Basics",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "biogas",
+    "subtopics": [
+      "biogas",
+      "sustratos",
+      "temperatura-mesofilica",
+      "rendimiento"
+    ],
+    "format": "Artículo técnico de referencia",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Referencia directa sobre los fundamentos prácticos del biogás: rangos de temperatura ideales (condición tropical favorable en el Llano), relación carbono/nitrógeno, tiempos de retención hidráulica y producción diaria estimada.",
+    "summaryEn": "Direct technical reference on biogas fundamentals: ideal operating temperature ranges, carbon-to-nitrogen ratios, hydraulic retention times, and expected daily gas yields."
+  },
+  {
+    "id": "energypedia-bolivia-energy",
+    "title": "Energypedia: Bolivia Energy Situation (Matriz Energética y Sistemas Aislados)",
+    "organization": "Energypedia / GIZ",
+    "url": "https://energypedia.info/wiki/Bolivia_Energy_Situation",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "bolivia",
+    "subtopics": [
+      "bolivia",
+      "matriz-energetica",
+      "sistemas-aislados",
+      "electrificacion"
+    ],
+    "format": "Informe técnico de país",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Panorama técnico actualizado sobre el sector energético en Bolivia: estructura entre el Sistema Interconectado Nacional (SIN) y sistemas aislados, dependencia de hidrocarburos, marco regulatorio y programas de renovables.",
+    "summaryEn": "Technical country overview of Bolivia's energy sector: SIN interconnected grid vs isolated systems, fossil fuel dependency, regulatory context, and renewable energy initiatives."
+  },
+  {
+    "id": "appropedia-cookit-panel",
+    "title": "Appropedia: CooKit — Diseño Abierto de Cocina Solar de Panel",
+    "organization": "Appropedia / Solar Cookers International",
+    "url": "https://www.appropedia.org/CooKit",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "cooking",
+    "subtopics": [
+      "cookit",
+      "cocina-solar",
+      "panel",
+      "diy",
+      "pasteurizacion"
+    ],
+    "format": "Ficha técnica + patrones de corte DIY",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Documentación técnica abierta de la cocina solar plegable CooKit: geometría de reflectores en cartón y aluminio, uso con bolsa resistente al calor o frasco de vidrio, temperaturas alcanzadas y variaciones comunitarias.",
+    "summaryEn": "Open technical documentation for the folding CooKit solar panel cooker: cardboard-and-foil reflector geometry, heat-resistant bag setup, operating temperatures, and community adaptations."
+  },
+  {
+    "id": "appropedia-cocina-solar-es",
+    "title": "Appropedia (ES): Cocina Solar — Principios, Tipos y Guías en Español",
+    "organization": "Appropedia",
+    "url": "https://www.appropedia.org/Cocina_Solar",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "cooking",
+    "subtopics": [
+      "cocina-solar",
+      "horno-solar",
+      "espanol",
+      "diy"
+    ],
+    "format": "Artículo técnico en español",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Recurso introductorio y técnico en español sobre cocinas solares de caja, panel y concentración parabólica, con criterios prácticos de selección según clima, presupuesto y seguridad de uso.",
+    "summaryEn": "Spanish technical overview of box, panel, and parabolic solar cookers, covering practical selection criteria by climate, local materials, cost, and user safety."
+  },
+  {
+    "id": "mecs-ecooking-publications",
+    "title": "MECS: Publicaciones sobre Cocción Eléctrica Eficiente y Ollas a Presión Eléctricas (PDF)",
+    "organization": "Modern Energy Cooking Services (Loughborough University / UK Aid)",
+    "url": "https://mecs.org.uk/publications/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": true,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "cooking",
+    "subtopics": [
+      "coccion-electrica",
+      "olla-presion-electrica",
+      "eficiencia",
+      "solar-ecooking",
+      "pdf"
+    ],
+    "format": "Biblioteca de informes y manuales PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Repositorio abierto del programa MECS con guías y mediciones reales de consumo en Wh por comida usando ollas a presión eléctricas (EPC) e inducción acopladas a sistemas solares domésticos.",
+    "summaryEn": "Open publication library from the MECS program featuring real-world Wh-per-meal measurements and design guides for electric pressure cookers (EPCs) and solar-powered eCooking."
+  },
+  {
+    "id": "energypedia-shs-planning",
+    "title": "Energypedia: Planning, Installation and Maintenance of Solar Home Systems",
+    "organization": "Energypedia / GIZ",
+    "url": "https://energypedia.info/wiki/Planning,_Installation_and_Maintenance_of_Solar_Home_System",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "fotovoltaica",
+      "off-grid",
+      "dimensionamiento",
+      "instalacion",
+      "mantenimiento"
+    ],
+    "format": "Guía técnica paso a paso",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Manual práctico para planificar, instalar y mantener sistemas solares domiciliarios aislados (SHS): cálculo de cargas en Wh/día, selección de controlador de carga, calibre de cables, protecciones y fallas comunes.",
+    "summaryEn": "Practical engineering guide to planning, installing, and maintaining off-grid Solar Home Systems (SHS): daily Wh load sizing, charge controllers, wire gauges, protections, and troubleshooting."
+  },
+  {
+    "id": "appropedia-photovoltaics",
+    "title": "Appropedia: Photovoltaics — Fundamentos de Sistemas Solares Fotovoltaicos",
+    "organization": "Appropedia",
+    "url": "https://www.appropedia.org/Photovoltaics",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "fotovoltaica",
+      "paneles-solares",
+      "baterias",
+      "inversor",
+      "off-grid"
+    ],
+    "format": "Wiki técnica abierta",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Compendio abierto sobre energía solar fotovoltaica: tipos de paneles, efecto del calor ambiental en el rendimiento (clave en Santa Cruz/Beni/Pando), bancos de baterías, inversores y sistemas aislados.",
+    "summaryEn": "Open technical reference on photovoltaic power: panel technologies, heat derating in hot climates, battery banks, inverters, and off-grid system architectures."
+  },
+  {
+    "id": "lowtech-small-solar-system",
+    "title": "Low-Tech Magazine: How to Build a Small Solar Power System (Guía DIY Off-Grid)",
+    "organization": "Low-Tech Magazine",
+    "url": "https://solar.lowtechmagazine.com/2023/12/how-to-build-a-small-solar-power-system/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "fotovoltaica",
+      "diy",
+      "off-grid",
+      "mppt",
+      "baterias",
+      "dc"
+    ],
+    "format": "Guía técnica ilustrada de taller",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Guía extraordinariamente práctica para armar un sistema solar off-grid doméstico de bajo costo en corriente continua (12/24 V): paneles, controlador MPPT, fusibles, batería y operación directa sin desperdiciar energía en inversores grandes.",
+    "summaryEn": "Highly practical hands-on guide to building a low-cost DC off-grid home solar system: panels, MPPT controller, fusing, battery sizing, and running DC loads efficiently without inverter losses."
+  },
+  {
+    "id": "jrc-pvgis-user-manual",
+    "title": "Comisión Europea (JRC): Manual de Usuario PVGIS 5 (Cálculo de Sistemas Solares Off-Grid)",
+    "organization": "European Commission Joint Research Centre (JRC)",
+    "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "pvgis",
+      "simulacion-solar",
+      "irradiacion",
+      "off-grid",
+      "baterias"
+    ],
+    "format": "Documentación oficial de herramienta científica",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Documentación oficial de PVGIS 5 que explica cómo modelar generación fotovoltaica mensual, inclinación óptima de paneles y días de autonomía de batería en sistemas aislados para cualquier coordenada de Bolivia.",
+    "summaryEn": "Official PVGIS 5 documentation explaining how to simulate monthly PV output, optimal panel tilt, and off-grid battery autonomy for any global coordinate including Bolivia."
+  },
+  {
+    "id": "appropedia-ev-conversion",
+    "title": "Appropedia: Electric Vehicle Conversion (Conversión DIY a Movilidad Eléctrica)",
+    "organization": "Appropedia",
+    "url": "https://www.appropedia.org/Electric_vehicle_conversion",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "mobility",
+    "subtopics": [
+      "movilidad-electrica",
+      "conversion-diy",
+      "motores-dc",
+      "baterias",
+      "sin-gasolina"
+    ],
+    "format": "Guía técnica comunitaria",
+    "cost": "free",
+    "llanoRelevance": "medium",
+    "summaryEs": "Principios técnicos para convertir vehículos ligeros y bicicletas a propulsión eléctrica sin gasolina: selección de motor, controlador, voltaje del paquete de baterías, cargadores y seguridad eléctrica.",
+    "summaryEn": "Technical fundamentals for DIY electric vehicle and light-mobility conversions: motor selection, controllers, battery pack voltage, charging, and electrical safety."
+  },
+  {
+    "id": "lowtech-electric-velomobiles",
+    "title": "Low-Tech Magazine: Electric Velomobiles — Movilidad Eléctrica Ligera 80× Más Eficiente",
+    "organization": "Low-Tech Magazine",
+    "url": "https://solar.lowtechmagazine.com/2012/10/electric-velomobiles-as-fast-and-comfortable-as-automobiles-but-80-times-more-efficient/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "mobility",
+    "subtopics": [
+      "movilidad-electrica",
+      "ebike",
+      "velomovil",
+      "eficiencia",
+      "carga-solar"
+    ],
+    "format": "Artículo técnico de ingeniería comparativa",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Análisis cuantitativo que demuestra por qué bicicletas eléctricas y vehículos ligeros asistidos consumen una fracción mínima de energía por km, haciendo viable recargarlos 100% con un pequeño sistema solar casero.",
+    "summaryEn": "Quantitative engineering analysis showing why e-bikes and light electric vehicles consume a tiny fraction of energy per km, making 100% solar home charging practical."
+  },
+  {
+    "id": "lowtech-modular-cargo-cycles",
+    "title": "Low-Tech Magazine: Modular Cargo Cycles (Bicicletas de Carga Modulares DIY)",
+    "organization": "Low-Tech Magazine",
+    "url": "https://solar.lowtechmagazine.com/2014/05/modular-cargo-cycles/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "mobility",
+    "subtopics": [
+      "bicicleta-carga",
+      "transporte-urbano",
+      "sin-gasolina",
+      "diy",
+      "modular"
+    ],
+    "format": "Artículo técnico con diseños abiertos",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Explora arquitecturas de bicicletas y remolques de carga reparables localmente para transportar mercados, garrafas, herramientas o cosechas en ciudades planas como Santa Cruz y Trinidad sin gastar gasolina.",
+    "summaryEn": "Explores locally repairable cargo bicycle and trailer architectures for hauling groceries, tools, or supplies across flat cities with zero gasoline."
+  },
+  {
+    "id": "fao-captacion-agua-lluvia-es",
+    "title": "FAO: Captación y Almacenamiento de Agua de Lluvia en América Latina (Manual PDF)",
+    "organization": "FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura)",
+    "url": "https://www.fao.org/3/i3247s/i3247s.pdf",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": true,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "water",
+    "subtopics": [
+      "agua-de-lluvia",
+      "captacion-techos",
+      "cisternas",
+      "manual-pdf",
+      "latinoamerica"
+    ],
+    "format": "Manual técnico ilustrado (PDF descargable)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Manual técnico oficial de la FAO en español con fórmulas de cálculo de captación en techos, separadores de primeras lluvias, filtros de arena/grava y construcción de tanques de ferrocemento y almacenamiento doméstico.",
+    "summaryEn": "Official FAO Spanish engineering manual covering rooftop rainwater catchment sizing, first-flush diverters, sand/gravel filtration, and ferrocement or domestic storage tanks."
+  },
+  {
+    "id": "appropedia-sodis-water",
+    "title": "Appropedia: Solar Water Disinfection (SODIS — Desinfección Solar de Agua en Botellas PET)",
+    "organization": "Appropedia",
+    "url": "https://www.appropedia.org/Solar_water_disinfection",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "water",
+    "subtopics": [
+      "sodis",
+      "agua-segura",
+      "uv-a",
+      "emergencia",
+      "botellas-pet"
+    ],
+    "format": "Guía técnica de tratamiento de agua",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Protocolo completo del método SODIS para potabilizar agua clara usando solo botellas PET transparentes y sol (6 horas en sol pleno o 2 días nublados), ideal como respaldo gratuito ante cortes de agua en el Llano.",
+    "summaryEn": "Complete protocol for the SODIS water disinfection method using clear PET bottles and sunlight (6 hours sunny, 2 days cloudy), an essential zero-cost emergency backup."
+  },
+  {
+    "id": "appropedia-ceramic-water-filter",
+    "title": "Appropedia: Ceramic Water Filters (Filtros Cerámicos de Agua Potable)",
+    "organization": "Appropedia",
+    "url": "https://www.appropedia.org/Ceramic_water_filter",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "water",
+    "subtopics": [
+      "filtro-ceramico",
+      "agua-potable",
+      "turbidez",
+      "tratamiento-domestico"
+    ],
+    "format": "Artículo técnico + guías de mantenimiento",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Referencia técnica sobre filtros cerámicos de gravedad (velas y vasijas de arcilla porosa): eliminación de turbidez y bacterias sin electricidad, limpieza periódica y combinación con SODIS o hervido.",
+    "summaryEn": "Technical reference on gravity-fed ceramic pot and candle water filters: electricity-free turbidity and pathogen reduction, routine scrubbing, and pairing with SODIS or boiling."
+  },
+  {
+    "id": "appropedia-solar-food-dryers",
+    "title": "Appropedia: Solar Food Dryers — Diseño de Deshidratadores Solares de Alimentos",
+    "organization": "Appropedia",
+    "url": "https://www.appropedia.org/Solar_and_Energy_Conserving_Food_Technologies/Solar_food_dryers:_design",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "en"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "deshidratador-solar",
+      "conservacion-alimentos",
+      "frutas-tropicales",
+      "diy"
+    ],
+    "format": "Manual técnico de diseño DIY",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Principios de ingeniería para construir deshidratadores solares indirectos (con flujo de aire y malla anti-insectos) para conservar plátano, mango, yuca, tomate y hierbas sin refrigerador eléctrico.",
+    "summaryEn": "Engineering principles for building indirect solar food dryers with airflow chimneys and insect screening to preserve tropical fruits, vegetables, and herbs without refrigeration."
+  },
+  {
+    "id": "fao-una-huerta-para-todos-es",
+    "title": "FAO: Una Huerta para Todos — Manual de Auto-Instrucción de Huerto Familiar Orgánico (PDF)",
+    "organization": "FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura)",
+    "url": "https://www.fao.org/3/i3846s/i3846s.pdf",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": true,
+    "verifiedAt": "2026-12-29",
+    "languages": [
+      "es"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "huerto-familiar",
+      "compost",
+      "seguridad-alimentaria",
+      "manual-pdf",
+      "agroecologia"
+    ],
+    "format": "Manual ilustrado completo (PDF descargable)",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Guía práctica en español de la FAO para montar un huerto familiar productivo en patio o macetas: preparación de suelo y compost, siembra escalonada, riego eficiente, control natural de plagas y cosecha de semillas.",
+    "summaryEn": "Practical FAO Spanish self-instruction handbook for home food gardens: soil and compost building, staggered planting, efficient watering, natural pest control, and seed saving."
   }
 ]

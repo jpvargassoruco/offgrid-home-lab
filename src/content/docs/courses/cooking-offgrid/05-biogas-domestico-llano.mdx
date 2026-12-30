@@ -1,0 +1,127 @@
+---
+title: "Lección 05: Biogás Doméstico en el Llano (Cálculo Honesto, Seguridad y Biol)"
+description: Cómo funciona la digestión anaeróbica mesofílica en Santa Cruz, Beni y Pando (25–35 °C), calculadora interactiva urbano vs periurbano, dieta bacteriana, filtro H₂S, trampa de agua, uso de biol y práctica LAB-005.
+sidebar:
+  label: "05. Biogás Doméstico (Llano)"
+  order: 5
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import BiogasDiagrams from '../../../../components/diagrams/BiogasDiagrams.astro';
+import BiogasCalculator from '../../../../components/BiogasCalculator.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 05 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Práctica clave:** Auditoría de 7 días pesando tus residuos reales (`LAB-005`) antes de invertir un solo boliviano.
+
+> **El papel real del biogás en tu arquitectura híbrida:** En las Lecciones 02, 03 y 04 construiste las **3 capas base** (<Term id="olla-bruja">Olla Bruja</Term> + <Term id="horno-solar">Cocina Solar</Term> + <Term id="estufa-cohete">Estufa Cohete</Term>/<Term id="tlud">TLUD</Term>). En esta lección evaluaremos con **matemática honesta** si la **Capa 4 (<Term id="biodigestor">Biogás doméstico</Term>)** tiene sentido para tu casa en el Llano boliviano o si te conviene quedarte en un prototipo pequeño de aprendizaje + fertilizante.
+
+---
+
+## 1. Qué pasa dentro de un biodigestor (explicado desde cero)
+
+Un <Term id="biodigestor">biodigestor</Term> no es una máquina complicada ni usa electricidad: es simplemente un **tanque o bolsa hermética sin oxígeno** llena de agua y materia orgánica donde trabajan millones de bacterias naturales (las mismas que viven en el estómago de una vaca).
+
+Al descomponer los residuos en ausencia total de aire, esas bacterias entregan dos productos valiosos cada día:
+1. **Biogás combustible (`55–65%` metano + `35–45%` CO₂ + trazas de H₂S):** arde con llama azul limpia, sin humo y sin hollín en las ollas.
+2. **<Term id="biol">Biol</Term> (biofertilizante líquido):** sale automáticamente por el rebalse sin mal olor a descomposición cruda, listo para nutrir tu huerto o frutales.
+
+### Por qué Santa Cruz, Beni y Pando tienen una ventaja natural gigante
+
+Las bacterias del biogás son friolentas. Su ritmo óptimo ocurre en la <Term id="digestion-mesofilica">digestión anaeróbica mesofílica (`25–38 °C`)</Term>:
+- En el **Altiplano (`8–14 °C`)**, las bacterias trabajan tan lento que el <Term id="tiempo-retencion-hidraulico">Tiempo de Retención Hidráulico (TRH)</Term> sube a **60–90 días**, obligando a construir biodigestores gigantes dentro de invernaderos.
+- En el **Llano boliviano (`25–35 °C`)**, el TRH baja a **20–30 días**: para producir la misma cantidad de gas necesitas un tanque **2,5 a 3 veces más pequeño y barato**, sin calefacción artificial.
+
+---
+
+## 2. La matemática honesta: urbano sin animales vs. periurbano con estiércol
+
+Aunque el clima del Llano es perfecto, **las bacterias no fabrican gas de la nada**: la energía diaria depende estrictamente de cuántos kilogramos reales de <Term id="sustrato-codigestion">sustrato</Term> metes cada día. Una hornalla doméstica de biogás consume **`~320 L/hora` (`~5,3 L/min`)**.
+
+<BiogasDiagrams diagram="biogas-yield-comparison" />
+
+### Simula tu propia casa (Calculadora 100% Offline)
+
+Prueba los botones de escenarios rápidos o introduce los kilogramos reales que genera tu hogar cada día:
+
+<BiogasCalculator />
+
+> **Resumen práctico de la calculadora (profundización y precios Bolivia en [Investigación 03](/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/)):**
+> - **Si vives en patio urbano sin animales (`1–2 kg/día` de cocina):** obtendrás `~18–30 min/día` de llama. **NO gastes `3.500–12.000 Bs`** en un equipo comercial grande. Si quieres aprender y cosechar abono, construye solo el **[Biodigestor Experimental de Tambor 200 L (`< 350 Bs`)](/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/)** y combínalo con tu <Term id="olla-bruja">Olla Bruja</Term>.
+> - **Si tienes patio periurbano/granja con animales (`≥ 10 kg/día` de estiércol + restos de cocina):** el biogás SÍ puede darte **1,5 a 3 horas de llama limpia todos los días** y reemplazar la mayor parte del <Term id="glp">GLP</Term>.
+
+---
+
+## 3. La dieta de las bacterias: qué amar y qué prohibir
+
+Trata tu biodigestor como un ser vivo con estómago sensible:
+
+| SÍ les encanta (produce más gas) | Con moderación (picado fino) | PROHIBIDO (mata o bloquea el reactor) |
+| :--- | :--- | :--- |
+| Estiércol fresco de vaca, cerdo, caballo, conejo o gallina | Cáscaras blandas de frutas/verduras trituradas o licuadas | **Cloro, lavandina, detergentes, jabón y desinfectantes** |
+| Restos de arroz, fideos, papa, yuca, pan o comida cocida molida | Hojas verdes tiernas picadas finas | **Exceso de limón/naranja/pomelo** (acidifica el pH) |
+| Agua de lluvia o agua de grifo reposada 24 h (sin cloro) | Grasas mínimas de enjuague de platos | **Aceite de fritura en cantidad** (crea costra dura) |
+| Mezcla estable **co-digestión** (estiércol + cocina) | — | Ramas secas, palitos, huesos, arena, tierra o plásticos |
+
+---
+
+## 4. Seguridad obligatoria y adaptación de hornalla
+
+El biogás doméstico bien instalado es incluso más seguro que una garrafa de <Term id="glp">GLP</Term> porque trabaja a presión bajísima y es más liviano que el aire (si fuga al exterior, sube y se disipa rápido). Aun así, **cuatro medidas son obligatorias sin excepción**:
+
+1. **Filtro casero de <Term id="acido-sulfhidrico">Ácido Sulfhídrico (H₂S)</Term>:** El gas crudo trae trazas con olor a huevo podrido que corroen metales e irritan vías respiratorias. Haz pasar el gas por un tubo PVC de 2" relleno con **esponjas de viruta de hierro sin jabón** (`~25 Bs`). Cambia la viruta cuando se ponga negra o percibas olor.
+2. **<Term id="trampa-agua-biogas">Trampa de agua + válvula de alivio</Term>:** Coloca una "T" en el punto más bajo de la manguera sumergida `15 cm` dentro de una botella con agua. Drena el vapor condensado por la humedad del Llano y libera automáticamente cualquier sobrepresión.
+3. **Adaptar la hornalla a baja <Term id="presion-gas-agua">presión (`8–20 cm H₂O`)</Term>:** Una hornalla común de GLP tiene un orificio minúsculo (`0,6–0,8 mm`) y ahogará la llama. Dedica una hornalla simple para biogás agrandando el inyector a **`1,5–2,0 mm`**, regulando menos aire primario y agregando una **malla metálica arrestallamas** antes del quemador.
+4. **Instalación 100% exterior y ventilación contra <Term id="monoxido-carbono">CO</Term>:** El biodigestor, la trampa de agua y el gasómetro van **siempre en patio abierto**. Cierra la llave principal al terminar de cocinar.
+
+---
+
+## 5. El tesoro secundario: cómo usar el Biol en tu patio
+
+Incluso en un hogar urbano donde el tambor de 200 L solo produce 20 minutos de llama al día, el <Term id="biol">biol</Term> diario es oro líquido para árboles frutales (manga, achachairú, cítricos, plátano) y macetas:
+- **Dilución segura:** Mezcla **1 parte de biol en 3 a 5 partes de agua limpia** antes de regar la base de las plantas (puro puede quemar brotes tiernos por su concentración de nitrógeno).
+- **Sinergia de la Capa 3 + Capa 4:** Si en la Lección 04 cosechaste <Term id="biocarbon">biocarbón</Term> con tu <Term id="tlud">estufa TLUD</Term>, tritura ese carbón y remójalo 48 horas en biol diluido: obtendrás *biochar cargado* que retiene nutrientes y humedad en el suelo durante años.
+
+---
+
+## 6. Documentos de apoyo Offline + Práctica de Laboratorio (`LAB-005`)
+
+- **[Investigación 03: Viabilidad Real de Biodigestor en el Llano + Tabla de Precios Bolivia](/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/)**
+- **[Guía DIY (Offline): Biodigestor Experimental Tambor 200 L + Filtro H₂S (`< 350 Bs`)](/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/)**
+
+### Práctica de laboratorio (`LAB-005`): Auditoría de 7 días pesando tus residuos reales
+
+**Regla de oro del laboratorio:** antes de comprar un tambor o un biodigestor tubular, mide tus datos reales durante una semana completa y regístralos en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/):
+
+1. **Coloca un balde con tapa** en la cocina durante **7 días seguidos** solo para residuos orgánicos aptos (restos de verduras, frutas, sobras blandas; sin cítricos masivos, huesos ni aceites).
+2. **Pesa el balde cada noche** (balanza de cocina o romana de mano, restando el peso del balde vacío) y anota los kilogramos diarios.
+3. **Calcula tu promedio diario real** (`Total de 7 días ÷ 7`) y súmale cualquier estiércol fresco que realmente puedas recolectar cada día (si tienes animales o un vecino/establo a menos de 100 m).
+4. **Introduce ese promedio real en la Calculadora de arriba** y registra tu decisión honesta:
+   - *Menos de `2,5 kg/día` sin estiércol:* opcional solo el **Tambor DIY 200 L (`< 350 Bs`)** por aprendizaje + biol, manteniendo Olla Bruja + Sol + Cohete/TLUD como sistema principal.
+   - *`≥ 10 kg/día` (con estiércol):* luz verde para planificar un **biodigestor tubular** en el patio.
+
+> **Siguiente paso del Curso 01:** Ya conoces las 4 capas térmicas y biológicas de cocina off-grid. En la **[Lección 06: Cocción Eléctrica Eficiente y Plan Anual Integrado](/offgrid-home-lab/courses/cooking-offgrid/06-coccion-electrica-y-plan-anual/)** compararemos cocina de inducción vs. olla de presión eléctrica y armaremos tu calendario anual completo (época seca vs. época de lluvias) para el Llano boliviano.
+
+---
+
+<LessonGlossary
+	ids={[
+		'biodigestor',
+		'digestion-mesofilica',
+		'tiempo-retencion-hidraulico',
+		'sustrato-codigestion',
+		'biol',
+		'acido-sulfhidrico',
+		'trampa-agua-biogas',
+		'presion-gas-agua',
+		'monoxido-carbono',
+		'olla-bruja',
+		'horno-solar',
+		'estufa-cohete',
+		'tlud',
+		'biocarbon',
+		'glp',
+	]}
+/>

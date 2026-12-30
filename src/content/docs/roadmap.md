@@ -31,8 +31,8 @@ Vivir en una **casa con patio o terraza** en Santa Cruz, Beni o Pando cambia dr�
 
 ---
 
-## Próximos pasos inmediatos (Fase 1)
+## Próximos pasos inmediatos (Cierre Fase 1 → Inicio Fase 3)
 
-1. Completar **Curso 01 — Lecciones 01 a 04** (ya publicadas) y probar las calculadoras interactivas de GLP, Olla Bruja, Geometría Solar y Biomasa Limpia.
-2. Ejecutar los primeros experimentos caseros (`LAB-001` a `LAB-004`): auditoría de GLP, curva térmica de **olla bruja**, prueba solar y hervido de 2 L en **estufa cohete/TLUD**.
-3. Desarrollar las **Lecciones 05 y 06** (Biogás tropical y Cocción eléctrica + plan anual) y ampliar el Compendio.
+1. **Curso 01 completado al 100% (Lecciones 01 a 06)** + **7 Guías DIY 100% offline** + **Compendio con 44 recursos verificados** + **Guía de Archivo Offline 3-2-1**.
+2. Ejecutar y documentar tus primeros experimentos reales en casa (`Issue #2`: `LAB-001` auditoría de GLP y `LAB-002` curva térmica de Olla Bruja).
+3. Arrancar la **Fase 3: Electricidad Solar Fotovoltaica Off-Grid por Fases** (auditoría eléctrica del hogar, radiación solar PVGIS/Global Solar Atlas en el Llano y **Curso 02**).

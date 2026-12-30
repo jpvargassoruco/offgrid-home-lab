@@ -1,0 +1,323 @@
+---
+interface Props {
+	diagram: 'drum-biodigester-diy' | 'biogas-yield-comparison';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'drum-biodigester-diy' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 740 385" role="img" aria-labelledby="svg-drum-biodigester-title">
+				<title id="svg-drum-biodigester-title">
+					Plano DIY acotado: Biodigestor Experimental de Tambor 200 L con Trampa de Agua, Filtro H₂S y Gasómetro
+				</title>
+				<rect x="0" y="0" width="740" height="385" rx="12" fill="#f8fafc" />
+				<text x="370" y="25" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+					Plano DIY: Biodigestor Experimental de Tambor 200 L + Filtro H₂S + Trampa de Agua (&lt; 350 Bs)
+				</text>
+
+				<!-- Suelo del patio -->
+				<line x1="20" y1="340" x2="720" y2="340" stroke="#94a3b8" stroke-width="2" />
+				<text x="370" y="357" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">
+					INSTALACIÓN EXCLUSIVA EN PATIO EXTERIOR (bajo sol o semisombra cálida 25–35 °C · nunca en interior)
+				</text>
+
+				<!-- TAMBOR AZUL 200 L (x=105..245, y=125..340 -> 140px ancho = 58 cm, 215px alto = 90 cm) -->
+				<rect x="105" y="132" width="140" height="208" rx="12" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5" />
+				<!-- Interior cámara de gas (30% superior) -->
+				<rect x="113" y="140" width="124" height="58" rx="6" fill="#fef9c3" opacity="0.92" />
+				<text x="175" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">
+					Cámara de Biogás
+				</text>
+				<text x="175" y="178" text-anchor="middle" font-size="9.5" fill="#713f12">
+					~30% (~55 L · CH₄ + CO₂)
+				</text>
+
+				<!-- Interior lodo líquido / sustrato (70% inferior) -->
+				<rect x="113" y="198" width="124" height="134" rx="5" fill="#78350f" opacity="0.92" />
+				<!-- Nivel líquido ondulado -->
+				<path d="M113 198 Q144 193 175 198 T237 198" fill="none" stroke="#a16207" stroke-width="2.5" />
+				<!-- Burbujas subiendo -->
+				<circle cx="155" cy="295" r="3" fill="#fde047" opacity="0.8" />
+				<circle cx="172" cy="272" r="3.5" fill="#fde047" opacity="0.85" />
+				<circle cx="190" cy="245" r="3" fill="#fde047" opacity="0.85" />
+				<circle cx="164" cy="222" r="4" fill="#fde047" opacity="0.9" />
+				<circle cx="204" cy="215" r="3" fill="#fde047" opacity="0.8" />
+				<text x="175" y="254" text-anchor="middle" font-size="10" font-weight="700" fill="#fef3c7">
+					Zona Anaeróbica
+				</text>
+				<text x="175" y="268" text-anchor="middle" font-size="9.5" fill="#fde68a">
+					~145 L mezcla (70%)
+				</text>
+				<text x="175" y="283" text-anchor="middle" font-size="9" fill="#fed7aa">
+					25–35 °C · TRH ~25 d
+				</text>
+
+				<!-- Tapa hermética con zuncho -->
+				<rect x="100" y="122" width="150" height="13" rx="4" fill="#0f172a" />
+				<text x="175" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">
+					Tapa hermética + zuncho
+				</text>
+
+				<!-- Cotas del tambor -->
+				<line x1="105" y1="368" x2="245" y2="368" stroke="#0f172a" stroke-width="1.3" />
+				<line x1="105" y1="363" x2="105" y2="373" stroke="#0f172a" stroke-width="1.3" />
+				<line x1="245" y1="363" x2="245" y2="373" stroke="#0f172a" stroke-width="1.3" />
+				<text x="175" y="380" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">
+					Tambor azul 200 L (Ø 58 cm × 90 cm alto)
+				</text>
+
+				<!-- TUBO DE ENTRADA PVC 3" (izquierda, baja casi hasta el fondo = sello hidráulico) -->
+				<!-- Embudo superior -->
+				<polygon points="48,74 88,74 78,94 58,94" fill="#e2e8f0" stroke="#334155" stroke-width="1.8" />
+				<!-- Tubo PVC 3" vertical hasta codo entrando al fondo -->
+				<rect x="61" y="94" width="14" height="218" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" />
+				<!-- Entrada sumergida dentro del tambor hasta 10 cm del fondo -->
+				<rect x="61" y="298" width="76" height="14" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" />
+				<text x="68" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">
+					Entrada PVC 3"
+				</text>
+				<text x="68" y="67" text-anchor="middle" font-size="9" fill="#475569">
+					Restos + agua 1:2
+				</text>
+				<text x="54" y="328" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">
+					Sumergido a 10 cm
+				</text>
+				<text x="54" y="338" text-anchor="middle" font-size="8.5" fill="#475569">
+					(sello antigas)
+				</text>
+
+				<!-- SALIDA DE BIOL PVC 2" (a 70% de altura = ~63 cm del suelo) -->
+				<rect x="235" y="196" width="54" height="11" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" />
+				<rect x="278" y="196" width="11" height="86" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" />
+				<!-- Balde receptor de biol -->
+				<polygon points="262,288 306,288 301,338 267,338" fill="#0f766e" stroke="#134e4a" stroke-width="1.8" />
+				<rect x="266" y="302" width="36" height="33" fill="#422006" opacity="0.85" />
+				<text x="284" y="323" text-anchor="middle" font-size="9" font-weight="700" fill="#fef3c7">Biol</text>
+				<text x="292" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">
+					Rebalse PVC 2"
+				</text>
+				<text x="292" y="196" text-anchor="middle" font-size="8.5" fill="#475569">
+					(a 63 cm · abono)
+				</text>
+
+				<!-- LÍNEA DE GAS SUPERIOR: Válvula -> Trampa de Agua -> Filtro H2S -> Gasómetro -> Hornalla -->
+				<!-- Conector salida gas en tapa -->
+				<rect x="170" y="96" width="10" height="26" fill="#475569" />
+				<!-- Llave de paso 1/2" -->
+				<rect x="166" y="88" width="18" height="10" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.2" />
+				<text x="175" y="79" text-anchor="middle" font-size="9" font-weight="700" fill="#b91c1c">
+					Llave 1/2"
+				</text>
+
+				<!-- Manguera hacia T de Trampa de Agua -->
+				<path d="M184 93 L365 93" fill="none" stroke="#eab308" stroke-width="5" />
+				<path d="M184 93 L365 93" fill="none" stroke="#854d0e" stroke-width="1.2" stroke-dasharray="5 3" />
+				<text x="276" y="84" text-anchor="middle" font-size="9" font-weight="700" fill="#854d0e">
+					Manguera gas 1/2" →
+				</text>
+
+				<!-- TRAMPA DE AGUA + ALIVIO DE PRESIÓN (x=365) -->
+				<rect x="360" y="88" width="10" height="150" fill="#cbd5e1" stroke="#334155" stroke-width="1.4" />
+				<!-- Botella PET transparente con agua (15 cm columna) -->
+				<rect x="342" y="176" width="46" height="86" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+				<rect x="344" y="200" width="42" height="60" rx="5" fill="#38bdf8" opacity="0.6" />
+				<text x="365" y="232" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0c4a6e">
+					15 cm H₂O
+				</text>
+				<text x="365" y="276" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">
+					Trampa de agua
+				</text>
+				<text x="365" y="288" text-anchor="middle" font-size="8.5" fill="#475569">
+					+ alivio sobrepresión
+				</text>
+
+				<!-- Línea hacia Filtro H2S -->
+				<path d="M370 93 L438 93" fill="none" stroke="#eab308" stroke-width="5" />
+
+				<!-- FILTRO H2S PVC 2" CON VIRUTA DE HIERRO (x=438..524, y=73..113) -->
+				<rect x="438" y="73" width="86" height="40" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+				<!-- Patrón esponja de hierro adentro -->
+				<rect x="448" y="79" width="66" height="28" rx="3" fill="#475569" />
+				<line x1="454" y1="84" x2="508" y2="102" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" />
+				<line x1="454" y1="102" x2="508" y2="84" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2" />
+				<text x="481" y="64" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">
+					Filtro H₂S (PVC 2")
+				</text>
+				<text x="481" y="127" text-anchor="middle" font-size="8.5" fill="#475569">
+					Viruta de hierro sin jabón
+				</text>
+				<text x="481" y="138" text-anchor="middle" font-size="8.5" fill="#0f766e">
+					Quita olor y corrosión
+				</text>
+
+				<!-- Línea desde Filtro hacia Gasómetro y Hornalla -->
+				<path d="M524 93 L578 93 L578 212" fill="none" stroke="#10b981" stroke-width="4.5" />
+				<path d="M578 93 L658 93 L658 148" fill="none" stroke="#10b981" stroke-width="4.5" />
+
+				<!-- GASÓMETRO SECUNDARIO (Cámara de llanta / Bolsa con peso suave) -->
+				<ellipse cx="578" cy="242" rx="56" ry="30" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+				<ellipse cx="578" cy="242" rx="22" ry="11" fill="#f8fafc" stroke="#334155" stroke-width="1.5" />
+				<!-- Peso suave encima para dar 10-15 cm H2O -->
+				<rect x="556" y="202" width="44" height="12" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.5" />
+				<text x="578" y="196" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400e">
+					Peso suave (2–3 kg)
+				</text>
+				<text x="578" y="286" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">
+					Gasómetro secundario
+				</text>
+				<text x="578" y="298" text-anchor="middle" font-size="8.5" fill="#475569">
+					Cámara de llanta / bolsa PE
+				</text>
+				<text x="578" y="310" text-anchor="middle" font-size="8.5" fill="#0f766e">
+					Mantiene 10–15 cm H₂O
+				</text>
+
+				<!-- HORNALLA ADAPTADA + ARRESTALLAMAS (x=632..710) -->
+				<!-- Válvula cocina -->
+				<rect x="650" y="128" width="16" height="9" rx="2" fill="#dc2626" />
+				<!-- Cuerpo hornalla -->
+				<rect x="628" y="148" width="62" height="24" rx="5" fill="#334155" stroke="#0f172a" stroke-width="1.8" />
+				<!-- Llama azul limpia -->
+				<polygon points="642,148 649,130 656,148" fill="#0ea5e9" />
+				<polygon points="653,148 660,126 667,148" fill="#0284c7" />
+				<polygon points="664,148 671,130 678,148" fill="#0ea5e9" />
+				<text x="660" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">
+					Hornalla biogás
+				</text>
+				<text x="660" y="200" text-anchor="middle" font-size="8.5" fill="#475569">
+					Inyector Ø 1,5–2 mm
+				</text>
+				<text x="660" y="212" text-anchor="middle" font-size="8.5" fill="#b91c1c">
+					+ malla arrestallamas
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Arquitectura completa de seguridad del Biodigestor Experimental de 200 L:</strong> el tubo de entrada sumergido a 10 cm del fondo forma un sello hidráulico; la T sumergida 15 cm en agua drena condensados y alivia sobrepresión; el tubo PVC de 2" con viruta de hierro sin jabón elimina el H₂S antes de llegar al gasómetro y la hornalla.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'biogas-yield-comparison' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 720 335" role="img" aria-labelledby="svg-biogas-yield-title">
+				<title id="svg-biogas-yield-title">
+					Rendimiento real de biogás en el Llano boliviano (25–35 °C) según sustrato diario
+				</title>
+				<rect x="0" y="0" width="720" height="335" rx="12" fill="#f8fafc" />
+				<text x="360" y="25" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+					Rendimiento Real de Biogás en el Llano (25–35 °C · TRH 25 días)
+				</text>
+				<text x="360" y="42" text-anchor="middle" font-size="10.5" fill="#475569">
+					Referencia hornalla doméstica de biogás: ~320 L/hora (~5,3 L/min de llama continua)
+				</text>
+
+				<!-- Líneas de referencia vertical (escala: x=220 es 0 L; 1.200 L = 460 px -> 0.3833 px/L) -->
+				<!-- 320 L (1 h llama) -> x = 220 + 123 = 343 -->
+				<line x1="343" y1="56" x2="343" y2="294" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 4" />
+				<text x="343" y="309" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0284c7">
+					320 L = 1 h llama
+				</text>
+
+				<!-- 640 L (2 h llama) -> x = 220 + 245 = 465 -->
+				<line x1="465" y1="56" x2="465" y2="294" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5 4" />
+				<text x="465" y="309" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">
+					640 L = 2 h llama
+				</text>
+
+				<!-- Eje izquierdo -->
+				<line x1="220" y1="56" x2="220" y2="294" stroke="#94a3b8" stroke-width="1.5" />
+
+				<!-- BARRA 1: Urbano cocina 1,5 kg/día -> 100-135 L/día (~120 L medio = 46 px) -->
+				<text x="20" y="84" font-size="11" font-weight="700" fill="#b45309">
+					1. Urbano: solo cocina
+				</text>
+				<text x="20" y="99" font-size="9.5" fill="#475569">
+					1,5 kg/día restos triturados
+				</text>
+				<rect x="220" y="68" width="52" height="34" rx="5" fill="#f59e0b" />
+				<text x="280" y="83" font-size="10.5" font-weight="700" fill="#92400e">
+					~100–135 L/día → 18–25 min llama
+				</text>
+				<text x="280" y="97" font-size="9.5" fill="#475569">
+					Sirve para café o hervir + Olla Bruja (solo Tambor 200 L DIY)
+				</text>
+
+				<!-- BARRA 2: Familia grande + frutas/huerto 4 kg/día -> 300-360 L/día (~330 L = 126 px) -->
+				<text x="20" y="144" font-size="11" font-weight="700" fill="#0369a1">
+					2. Familia + patio frutal
+				</text>
+				<text x="20" y="159" font-size="9.5" fill="#475569">
+					4 kg/día cocina + frutas/hojas
+				</text>
+				<rect x="220" y="128" width="128" height="34" rx="5" fill="#0ea5e9" />
+				<text x="356" y="143" font-size="10.5" font-weight="700" fill="#0369a1">
+					~300–360 L/día → 50–60 min llama
+				</text>
+				<text x="356" y="157" font-size="9.5" fill="#475569">
+					Cubre 1 comida caliente/día (o 2 con Olla Bruja)
+				</text>
+
+				<!-- BARRA 3: Periurbano co-digestión 10 kg estiércol + 2 kg cocina -> 550-700 L/día (~625 L = 240 px) -->
+				<text x="20" y="204" font-size="11" font-weight="700" fill="#047857">
+					3. Periurbano co-digestión
+				</text>
+				<text x="20" y="219" font-size="9.5" fill="#475569">
+					10 kg estiércol + 2 kg cocina
+				</text>
+				<rect x="220" y="188" width="242" height="34" rx="5" fill="#10b981" />
+				<text x="470" y="203" font-size="10.5" font-weight="700" fill="#065f46">
+					~550–700 L/día → 95–120 min
+				</text>
+				<text x="470" y="217" font-size="9.5" fill="#475569">
+					Punto óptimo: 2 comidas/día + biol
+				</text>
+
+				<!-- BARRA 4: Granja / finca rural 25 kg estiércol/día -> 1.000-1.250 L/día (~1.125 L = 432 px) -->
+				<text x="20" y="264" font-size="11" font-weight="700" fill="#065f46">
+					4. Finca / granja rural
+				</text>
+				<text x="20" y="279" font-size="9.5" fill="#475569">
+					25 kg/día estiércol vaca/cerdo
+				</text>
+				<rect x="220" y="248" width="432" height="34" rx="5" fill="#059669" />
+				<text x="436" y="269" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">
+					~1.000–1.250 L/día → 3 a 3,5 horas de llama/día (Cocina familiar completa)
+				</text>
+
+				<text x="360" y="326" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">
+					Regla honesta: sin al menos 4 kg/día de orgánico (o estiércol en co-digestión), el biogás es complemento, no reemplazo total del GLP.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Comparativa de producción diaria en clima cálido (25–35 °C):</strong> aunque el calor del Llano acelera la digestión 2,5–3× respecto al Altiplano, la cantidad de gas siempre está limitada por los kilogramos reales de sustrato que alimentas cada día.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

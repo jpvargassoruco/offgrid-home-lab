@@ -26,12 +26,12 @@
 
 *Meta práctica:* Reducir la dependencia de garrafas de GLP en **60–85%** mediante una matriz híbrida que funcione tanto en **época seca** (sol intenso) como en **época de lluvias** (días nublados).
 
-- [ ] **Investigación 01 (profundización):** Matriz técnica y de costos locales (Bs/USD) de alternativas al GLP en el Llano.
-- [x] **Curso 01 — Lección 2:** *Olla bruja / retención térmica* (física del aislamiento, construcción casera < 50 Bs, pruebas de seguridad alimentaria > 65 °C).
+- [x] **Investigación 01–03 (Fase 1):** Matriz de alternativas al GLP, comparativa Cohete vs TLUD (+ precios Dic 2026) y viabilidad numérica de biodigestor en el Llano.
+- [x] **Curso 01 — Lección 2:** *Olla bruja / retención térmica* (física del aislamiento, construcción casera < 50 Bs, recetario de 50 platos bolivianos, pruebas de seguridad alimentaria > 65 °C).
 - [x] **Curso 01 — Lección 3:** *Cocina y horno solar de caja / panel* (geometría solar en latitudes 11°–18° S, materiales locales en ferretería, curva de temperatura).
 - [x] **Curso 01 — Lección 4:** *Estufas cohete (rocket) y gasificadoras TLUD* (diseño sin humo para patio, uso de podas y biomasa seca local, producción de biocarbón).
-- [ ] **Curso 01 — Lección 5:** *Biodigestor doméstico en clima tropical* (ventaja del Llano: 25–35 °C permiten digestión mesofílica sin calefacción; cálculo real de residuos orgánicos y producción de metano).
-- [ ] **Curso 01 — Lección 6:** *Cocción eléctrica eficiente (inducción / olla de presión eléctrica) + estrategia híbrida anual* (combinación día soleado vs lluvia).
+- [x] **Curso 01 — Lección 5:** *Biodigestor doméstico en clima tropical* (ventaja del Llano: 25–35 °C permiten digestión mesofílica sin calefacción; cálculo real de residuos orgánicos y producción de metano + DIY 200 L).
+- [x] **Curso 01 — Lección 6:** *Cocción eléctrica eficiente (inducción / olla de presión eléctrica) + estrategia híbrida anual* (combinación día soleado vs lluvia).
 - [ ] **Laboratorio (Prácticas reales):** Construir y medir al menos 2 prototipos (1. Olla bruja; 2. Cocina solar o estufa cohete) y registrar resultados en `lab/`.
 
 ---
@@ -40,9 +40,9 @@
 
 *Meta práctica:* Construir una biblioteca curada de **50+ recursos gratuitos (ES/EN)** con metadatos estructurados, búsqueda instantánea offline y archivo local de PDFs clave.
 
-- [ ] Ampliar `src/data/compendium.json` con taxonomía completa (categoría, nivel, formato, licencia, aplicabilidad climática al Llano, disponibilidad offline).
-- [ ] Agregar script de validación automática de esquema y enlaces rotos en CI (`npm run validate:compendium`).
-- [ ] Crear guía de respaldo offline (descarga local de PDFs críticos / Kiwix / ZIM de Wikipedia y Appropedia).
+- [x] Ampliar `src/data/compendium.json` con taxonomía completa (44 recursos verificados: 12 offline locales + 32 externos HTTP 200 cubriendo cocción, biogás, solar, movilidad, agua, Bolivia y resiliencia).
+- [x] Agregar script de validación automática de esquema, IDs/URLs únicos y enlaces en CI (`npm run check:compendium` y `npm run check:links`).
+- [x] Crear guía de respaldo offline (`guia-archivo-offline.mdx`: descarga local de PDFs críticos, Kiwix/ZIM de Wikipedia y Appropedia y regla 3-2-1).
 - [ ] Traducir al inglés las guías y fichas clave para colaboración abierta.
 
 ---

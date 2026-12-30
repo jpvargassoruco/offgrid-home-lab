@@ -1,0 +1,163 @@
+---
+title: "Lección 06: Cocción Eléctrica Eficiente y Plan Anual (Época Seca vs Lluvias)"
+description: Comparativa real de Olla de Presión Eléctrica vs Inducción en red CRE/ENDE y solar off-grid, potencia pico vs energía real (kWh), matriz estacional de 12 meses en el Llano boliviano, planificador interactivo y proyecto final para el simulacro de 7 días sin GLP.
+sidebar:
+  label: "06. Eléctrica y Plan Anual"
+  order: 6
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import ElectricAnnualDiagrams from '../../../../components/diagrams/ElectricAnnualDiagrams.astro';
+import AnnualCookingPlanner from '../../../../components/AnnualCookingPlanner.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 06 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Cierre del Curso 01:** Integra todas las capas en tu plan anual y prepara tu prueba de 48 horas y simulacro de 7 días sin garrafa.
+
+> **La regla de oro que separa un plan realista de un gasto desperdiciado:** Cocinar con electricidad es **rapidísimo, limpio y sorprendentemente barato** cuando tienes electricidad de red (CRE/ENDE) y solo falta <Term id="glp">GLP</Term>. En cambio, intentar cocinar todo el día desde baterías solares en un sistema 100% <Term id="off-grid">off-grid</Term> multiplica por 3 o 4 el costo de tu instalación eléctrica. En esta lección final aprenderás exactamente **qué equipo eléctrico elegir** y cómo ensamblar tu **plan anual de 12 meses** en Santa Cruz, Beni o Pando.
+
+---
+
+## 1. Dos escenarios distintos en Bolivia 2027–2028
+
+Antes de comprar cualquier equipo eléctrico para cocinar, identifica con claridad cuál de estos dos escenarios quieres cubrir primero:
+
+1. **Escenario A — Escasez de <Term id="glp">GLP</Term>, PERO con electricidad de red disponible (CRE / ENDE):**
+   - Es la situación más frecuente en ciudades y pueblos del Llano durante bloqueos, cuellos de botella logísticos o ajustes de subsidio al combustible.
+   - Aquí la electricidad de red cuesta alrededor de **`0,75 – 1,20 Bs/kWh`**. Cocinar un almuerzo completo en una <Term id="olla-presion-electrica">Olla de Presión Eléctrica</Term> consume `~0,35 kWh`, es decir, **apenas `~0,33 Bs` por comida** (unos `20 Bs/mes` cocinando 2 veces al día).
+   - Ventaja extra en el Trópico: no calienta el ambiente de la cocina como una hornalla a gas ni exige salir al patio en medio de un aguacero.
+2. **Escenario B — Cortes frecuentes de luz o autonomía 100% <Term id="off-grid">off-grid</Term>:**
+   - Producir calor continuo con electricidad almacenada en baterías es físicamente caro: **hervir agua y cocinar exige mucha energía térmica concentrada**.
+   - Por eso, cuando no hay red, tus capas térmicas directas —<Term id="olla-bruja">Olla Bruja</Term>, <Term id="horno-solar">Horno Solar</Term>/<Term id="cocina-solar-panel">CooKit</Term> y <Term id="estufa-cohete">Estufa Cohete</Term>/<Term id="tlud">TLUD</Term>— hacen el 85–100% del trabajo por una fracción del costo, dejando tus paneles y baterías <Term id="lifepo4">LiFePO4</Term> para **heladera, iluminación, ventiladores, agua y comunicaciones**.
+
+---
+
+## 2. Eficiencia térmica real y comparativa de equipos eléctricos
+
+No todos los aparatos eléctricos consumen igual. Observa cuánta energía llega realmente adentro de tu olla frente a lo que se escapa calentando el aire de tu casa:
+
+<ElectricAnnualDiagrams diagram="cooking-efficiency-compare" />
+
+### Comparativa práctica de equipos eléctricos en Bolivia (precios de referencia Dic 2026)
+
+| Equipo eléctrico | Potencia pico | Energía / comida | Costo red (`0,95 Bs/kWh`) | Viabilidad solar `LiFePO4` | Precio ref. Bolivia |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **<Term id="olla-presion-electrica">Olla Presión Eléctrica (EPC)</Term>** | `800–1.000 W` | `0,30–0,40 kWh` | `~0,33 Bs` | **Alta** (inv. `1.500 W`) | `450 – 850 Bs` |
+| **<Term id="cocina-induccion">Inducción (1 hornalla)</Term>** | `1.800–2.000 W` | `0,50–0,65 kWh` | `~0,52 Bs` | **Media** (inv. `2.500–3.000 W`) | `300 – 650 Bs` |
+| **Hornalla resistencia clásica** | `1.500 W` | `0,80–1,00 kWh` | `~0,81 Bs` | **Baja** (gasta demasiada batería) | `120 – 250 Bs` |
+| **Hervidor eléctrico + <Term id="olla-bruja">Olla Bruja</Term>** | `1.500 W` (breve) | `0,20–0,25 kWh` | `~0,22 Bs` | **Media–Alta** (inv. `2.000 W`) | `100 – 180 Bs` (+ caja) |
+
+> **Lectura rápida de la tabla:** Si solo buscas un respaldo barato cuando hay luz de red, un **hervidor eléctrico + Olla Bruja** o una **hornalla de inducción de 1 puesto** te resuelven el problema desde el día uno. Si además planeas usar ese equipo en un futuro sistema solar (Curso 02), la **Olla de Presión Eléctrica** es la ganadora indiscutida.
+
+---
+
+## 3. Por qué la Olla de Presión Eléctrica gana en sistemas solares pequeños
+
+Para entender la diferencia sin fórmulas complicadas, recuerda los dos números clave que todo sistema fotovoltaico debe respetar: <Term id="watt-watthora">Watt (W) vs Watt-hora (Wh)</Term> y el <Term id="factor-potencia-pico">factor de potencia pico vs energía real (kWh)</Term>.
+
+- **La potencia pico (`W`) define el precio de tu <Term id="inversor-onda-pura">inversor de onda pura (220 V / 50 Hz)</Term>:**
+  - Una cocina de inducción al máximo pide `1.800–2.000 W`. Para que no salte por protección necesitas un inversor de onda pura de **`2.500 – 3.000 W`** (y cableado grueso en `24 V` o `48 V`).
+  - Una Olla de Presión Eléctrica típica de 5–6 litros pide solo **`800 – 1.000 W`**: arranca cómoda en un inversor mucho más pequeño y económico de **`1.200 – 1.500 W`**.
+- **La energía por comida (`kWh`) define el tamaño de tu banco de baterías <Term id="lifepo4">LiFePO4</Term>:**
+  - Apenas alcanza presión interna (`~115 °C`), la EPC **apaga su resistencia** y la vuelve a prender solo unos segundos cada par de minutos gracias a su carcasa aislada.
+  - Resultado: cocinar frijoles, pollo o arroz consume apenas `~0,35 kWh`, lo que equivale a **~28% de una sola batería `LiFePO4` de `12 V / 100 Ah` (`1,28 kWh`)**, y si cocinas al mediodía con sol pleno casi toda la energía viene directo de los paneles mediante tu regulador <Term id="mppt">MPPT</Term> sin desgastar la batería.
+- **Protección eléctrica obligatoria en el Llano:** nunca conectes equipos de cocción (`1.000–2.000 W`) en zapatillas o alargadores chinos de cable delgado (se derriten e incendian). Usa un tomacorriente directo de pared con cable mínimo `2,5 mm²` (14–12 AWG) y, cuando instales tu sistema solar en el patio/techo, protege siempre contra tormentas eléctricas con <Term id="spd">SPD y cajas IP65</Term>.
+
+### Dos trucos prácticos que te ahorran dinero desde hoy
+
+1. **El truco del imán (antes de comprar inducción):** La <Term id="cocina-induccion">cocina de inducción</Term> solo calienta ollas con base ferromagnética. Antes de comprarla, agarra un imán común de heladera y pruébalo en el fondo de tus ollas actuales:
+   - **Se pega con fuerza:** sirve perfecto (hierro fundido, acero esmaltado/enlozado, acero inoxidable magnético).
+   - **No se pega o resbala:** NO calentará (aluminio común, cobre, vidrio, barro o acero inoxidable no magnético).
+2. **El truco del hervidor eléctrico + <Term id="olla-bruja">Olla Bruja</Term>:** Si ya tienes un hervidor eléctrico en casa (`1.500 W`), úsalo para hervir `1,5 L` de agua en solo `4–5 minutos` (`~0,13 kWh`), vierte esa agua hirviendo sobre arroz, avena, fideos o sopa en tu olla precalentada, dale 2 minutos de hervor y pásala directo a la Olla Bruja. Reduces el gasto eléctrico al mínimo absoluto.
+
+---
+
+## 4. Tu Matriz Estacional de 12 Meses en el Llano Boliviano
+
+Ninguna tecnología individual es perfecta los 365 días del año en Santa Cruz, Beni o Pando. El secreto de la autonomía real es operar una <Term id="matriz-estacional">Matriz Estacional</Term> que cambia de protagonista según el cielo del día:
+
+<ElectricAnnualDiagrams diagram="llano-annual-matrix" />
+
+### Rutina diaria concreta: Día Soleado (Época Seca) vs. Día de Lluvia (Nov–Mar)
+
+| Momento | Día Soleado (Época Seca · May–Sep) | Día de Lluvia / Nublado (Nov–Mar) |
+| :--- | :--- | :--- |
+| **Desayuno (`07:00`)** | Hervidor/EPC (si hay red) o hervor breve en <Term id="estufa-cohete">Cohete</Term>/<Term id="tlud">TLUD</Term> (o <Term id="biodigestor">biogás</Term> si tienes). | Con red: EPC / hervidor. Sin luz: 1 carga breve de <Term id="tlud">TLUD</Term> o Cohete bajo alero con leña del <Term id="lenero-seco">leñero seco</Term>. |
+| **Almuerzo (`10:00–13:00`)** | **<Term id="horno-solar">Horno Solar</Term> o <Term id="cocina-solar-panel">CooKit</Term>** en el patio (`0 Bs`, `0 humo`). Al sacar, guarda sobrantes calientes en la <Term id="olla-bruja">Olla Bruja</Term>. | **Con red:** Olla Presión Eléctrica (`~0,35 Bs`). **Sin luz:** hierve `10–15 min` en Cohete/TLUD y termina `1–2 h` en **Olla Bruja**. |
+| **Cena (`18:30–20:00`)** | Come directo lo conservado caliente en la **Olla Bruja** desde la tarde, o recalienta `5 min` en EPC/Cohete. | Misma lógica: aprovecha una sola encendida de TLUD/Cohete al mediodía para hervir **2 ollas seguidas** (almuerzo + cena a la Olla Bruja). |
+| **Agua segura** | Pasteurización solar en el Horno Solar / CooKit (`≥ 65 °C` por `6 min`) después del almuerzo. | Hierve `2 L` aprovechando la brasa residual de tu Estufa Cohete / TLUD o el hervidor eléctrico. |
+
+> **Hábito anual que lo sostiene todo (`Ago–Oct`):** No esperes a la primera tormenta de noviembre para buscar ramas. Entre **agosto y octubre** (meses secos de podas en el Llano), llena tu <Term id="lenero-seco">leñero seco ventilado</Term> con `200–300 kg` de ramas rajadas a `2–4 cm` (`< 20%` humedad). Esa sola acción blindará toda tu época de lluvias.
+
+---
+
+## 5. Calculadora Interactiva y Generador de Plan Anual
+
+Prueba tus propios números de consumo eléctrico (CRE/ENDE vs. solar `LiFePO4`) y arma el diagnóstico real de tu casa según los equipos que ya construiste o planeas sumar:
+
+<AnnualCookingPlanner />
+
+---
+
+## 6. Proyecto Final del Curso 01 — Preparación para el Simulacro de 7 Días sin GLP
+
+Has completado toda la teoría y los planos DIY del **Curso 01**. Para pasar del conocimiento en papel a la tranquilidad real en casa, avanza por niveles según tu presupuesto y ejecuta tu primera prueba controlada:
+
+### Checklist escalonado de implementación (elige tu nivel actual)
+
+- **Nivel 1 — Arranque inmediato (`< 100 Bs`):**
+  - [ ] Armar tu **[Olla Bruja DIY (`< 50 Bs`)](/offgrid-home-lab/compendium/diy-olla-bruja/)** y validar que conserve `≥ 65 °C` tras 2 horas.
+  - [ ] Armar tu **[Cocina Solar de Panel CooKit (`< 30 Bs`)](/offgrid-home-lab/compendium/diy-cocina-solar-cookit/)** con cartón, aluminio y bolsa de hornear.
+  - [ ] Conseguir un termómetro digital básico de cocina (`~35 Bs`) para control de seguridad alimentaria.
+- **Nivel 2 — Blindaje 4 estaciones (`< 450 Bs` acumulados):**
+  - [ ] Construir tu **[Horno Solar de Doble Caja](/offgrid-home-lab/compendium/diy-horno-solar-caja/)** para almuerzos diarios y horneado en época seca.
+  - [ ] Construir tu **[Estufa Cohete de 16 Ladrillos](/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/)** o **[Gasificadora TLUD](/offgrid-home-lab/compendium/diy-estufa-tlud-latas/)** para días de lluvia sin humo.
+  - [ ] Armar el **[Leñero Seco Tropical](/offgrid-home-lab/compendium/diy-lenero-seco-tropical/)** y curar al menos `150–200 kg` de ramas secas antes de noviembre.
+- **Nivel 3 — Resiliencia completa y comodidad diaria:**
+  - [ ] Sumar una **<Term id="olla-presion-electrica">Olla de Presión Eléctrica</Term>** (o inducción si priorizas rapidez en red) para contingencias de GLP con luz eléctrica.
+  - [ ] Evaluar (solo si cuentas con estiércol/residuos diarios y espacio en patio) un **<Term id="biodigestor">biodigestor doméstico</Term>** (ver Lección 05).
+  - [ ] Preparar tu respaldo fotovoltaico del **Curso 02** para cubrir heladera, luz y cargas eléctricas pequeñas.
+
+### Antes del simulacro de 7 días: ejecuta tu Fin de Semana de Prueba (`48 h` sin garrafa)
+
+No intentes pasar de 0 a 7 días de golpe. Haz primero un **ensayo de 48 horas (sábado y domingo)** cerrando la llave de tu garrafa de GLP:
+
+1. **Prepara el menú el viernes:** elige 2 platos simples de retención/solar (ej. arroz + guiso de pollo o lentejas remojadas) y deja listas tus ramas secas que pasen la prueba del "¡CRAC!".
+2. **Anota 4 datos reales en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/):**
+   - Hora de inicio y hora en que la comida estuvo lista.
+   - Temperatura interna al abrir la Olla Bruja o el Horno Solar (meta obligatoria: **`≥ 65 °C`**).
+   - Peso aproximado de leña usada o `kWh` eléctricos consumidos.
+   - Cualquier fricción o punto débil (ej. sombra imprevista de un árbol a las 13:00, falta de guantes térmicos, olla que no sella bien).
+3. **Corrige esos pequeños detalles la semana siguiente** y programa tu **Simulacro Completo de 7 Días sin GLP**: al superarlo sabrás con certeza práctica —no teórica— que tu familia puede cocinar pase lo que pase.
+
+### ¿Qué sigue en tu ruta de autosustentabilidad?
+
+- **Fase 2 — Compendio y Archivo Offline:** Reúne todas tus fichas imprimibles del [Compendio](/offgrid-home-lab/compendium/) y el [Glosario A–Z](/offgrid-home-lab/glossary/) en una carpeta física impresa + respaldo en USB/celular para consultar sin internet ni electricidad.
+- **Fase 3 — Curso 02: Electricidad Solar Fotovoltaica para el Llano:** Aprenderás desde cero a dimensionar paneles solares para temperaturas de `35–40 °C`, controladores <Term id="mppt">MPPT</Term>, bancos de baterías <Term id="lifepo4">LiFePO4</Term>, <Term id="inversor-onda-pura">inversores de onda pura 220 V / 50 Hz</Term> y protecciones <Term id="spd">SPD / IP65</Term> para mantener encendidos tu heladera, luces, ventiladores y tu Olla de Presión Eléctrica incluso en apagones prolongados.
+
+---
+
+<LessonGlossary
+	ids={[
+		'cocina-induccion',
+		'olla-presion-electrica',
+		'watt-watthora',
+		'factor-potencia-pico',
+		'inversor-onda-pura',
+		'lifepo4',
+		'mppt',
+		'spd',
+		'matriz-estacional',
+		'olla-bruja',
+		'horno-solar',
+		'cocina-solar-panel',
+		'estufa-cohete',
+		'tlud',
+		'biodigestor',
+		'glp',
+		'off-grid',
+		'lenero-seco',
+	]}
+/>

@@ -460,5 +460,115 @@
     "boliviaNoteEs": "En el Llano nunca envuelvas la leña fresca en lona plástica hermética por los 4 lados: la humedad atrapada genera hongos y pudre la madera. Siempre techo impermeable arriba + piso elevado + costados con corriente de aire.",
     "simpleEn": "An elevated, roofed, open-sided rack that sheds tropical rain while letting cross-breezes season cut branches below 20% moisture without mold.",
     "related": ["biomasa", "poder-calorifico", "estufa-cohete", "tlud"]
+  },
+  {
+    "id": "tiempo-retencion-hidraulico",
+    "termEs": "Tiempo de Retención Hidráulico (TRH)",
+    "termEn": "Hydraulic Retention Time (HRT)",
+    "category": "biogas",
+    "simpleEs": "Número promedio de días que permanece la mezcla de residuos orgánicos y agua dentro de un biodigestor hasta salir convertida en biol. Cuanto más cálido es el clima, más rápido trabajan las bacterias y menor es el TRH necesario.",
+    "analogyEs": "Es como el tiempo de digestión en el estómago: en el calor del Llano (25–35 °C) el biodigestor digiere en 20–30 días, mientras que en el frío del Altiplano tarda 60–90 días.",
+    "boliviaNoteEs": "Gracias al TRH corto del Llano boliviano (20–30 días), un biodigestor en Santa Cruz, Beni o Pando puede ser 2 a 3 veces más pequeño y barato que uno en La Paz o Oruro para producir la misma cantidad de gas.",
+    "simpleEn": "Average number of days organic slurry stays inside a biodigester before exiting as digestate; warm lowlands cut HRT to 20–30 days vs 60–90 days in cold highlands.",
+    "related": ["biodigestor", "digestion-mesofilica", "biol"]
+  },
+  {
+    "id": "acido-sulfhidrico",
+    "termEs": "Ácido Sulfhídrico (H₂S) y Filtro de Viruta de Hierro",
+    "termEn": "Hydrogen Sulfide (H₂S) & Iron-Wool Scrubber",
+    "category": "safety",
+    "simpleEs": "Gas minoritario (0,1–1%) presente en el biogás crudo que huele a huevo podrido, es tóxico si se respira en concentraciones altas y corroe rápido las hornallas metálicas. Se elimina de forma económica haciendo pasar el biogás por un tubo lleno de viruta/esponja de hierro (lana de acero).",
+    "analogyEs": "El filtro de viruta de hierro actúa como un imán químico de azufre: atrapa el olor y la corrosión oxidando la esponja metálica (que se cambia cada pocos meses) y deja pasar biogás limpio.",
+    "boliviaNoteEs": "En cualquier ferretería o mercado de Bolivia consigues esponjas de viruta de hierro/acero (sin jabón) por 5–10 Bs para armar un filtro DIY en tubería PVC de 2 pulgadas.",
+    "simpleEn": "Corrosive, rotten-egg-smelling trace gas in raw biogas removed cheaply by passing gas through a PVC cartridge packed with soap-free steel wool (iron oxide scrubbing).",
+    "related": ["biodigestor", "trampa-agua-biogas", "monoxido-carbono"]
+  },
+  {
+    "id": "trampa-agua-biogas",
+    "termEs": "Trampa de Agua / Condensados (Biogás)",
+    "termEn": "Biogas Water Trap / Condensate Drain",
+    "category": "biogas",
+    "simpleEs": "Derivación en forma de 'T' colocada en el punto más bajo de la manguera de biogás que recoge el agua condensada dentro de la tubería para que no bloquee el paso del gas hacia la cocina, y además sirve como válvula natural de alivio de sobrepresión.",
+    "analogyEs": "Es como un desagüe inteligente en la parte más baja de la manguera: deja salir las gotas de agua sin dejar escapar el gas.",
+    "boliviaNoteEs": "En el clima cálido y húmedo del Llano el biogás sale saturado de vapor; sin trampa de agua la manguera se tapona en pocos días y la llama parpadea o se apaga.",
+    "simpleEn": "A low-point T-junction immersed in water along the biogas line that drains condensed moisture and acts as a simple overpressure safety relief.",
+    "related": ["biodigestor", "acido-sulfhidrico", "presion-gas-agua"]
+  },
+  {
+    "id": "sustrato-codigestion",
+    "termEs": "Sustrato y Co-digestión Orgánica",
+    "termEn": "Feedstock & Organic Co-Digestion",
+    "category": "biogas",
+    "simpleEs": "El sustrato es el alimento orgánico diario que metes al biodigestor (estiércol, restos de frutas/verduras, restos de comida triturados). La co-digestión mezcla estiércol (que aporta bacterias estables y nitrógeno) con restos de cocina (que aportan alta energía) para multiplicar la producción de gas.",
+    "analogyEs": "Es como dar una dieta balanceada a las bacterias: solo restos de cocina ácidos pueden 'indigestar' el biodigestor; mezclados con estiércol producen gas estable y abundante.",
+    "boliviaNoteEs": "Nunca metas aceites en exceso, cítricos masivos, cloro/detergentes ni restos leñosos duros: matan o bloquean las bacterias metanogénicas.",
+    "simpleEn": "Biodegradable input material fed daily into a digester; co-digesting animal manure with shredded food scraps balances pH and boosts methane yield.",
+    "related": ["biodigestor", "digestion-mesofilica", "tiempo-retencion-hidraulico"]
+  },
+  {
+    "id": "presion-gas-agua",
+    "termEs": "Presión en Columna de Agua (cm H₂O)",
+    "termEn": "Water-Column Pressure (cm H₂O)",
+    "category": "biogas",
+    "simpleEs": "Unidad sencilla para medir la presión muy baja a la que trabaja el biogás doméstico (típicamente 8 a 20 cm de columna de agua, unas 100 veces menor que la de una garrafa de GLP). Se puede medir con una simple manguera transparente en forma de 'U' con agua.",
+    "analogyEs": "Es la fuerza suave que empuja el gas desde la bolsa hacia la hornalla: si soplas por un sorbete sumergido 10 cm en un vaso de agua, esa es exactamente la presión de un biodigestor doméstico.",
+    "boliviaNoteEs": "Por su baja presión, el biogás NO sirve en una cocina de GLP sin modificar: hay que agrandar ligeramente el inyector (chiclé) o usar un quemador específico para biogás.",
+    "simpleEn": "Low-pressure measurement unit (typically 8–20 cm H₂O) used for household biogas, measurable with a transparent U-tube water manometer.",
+    "related": ["biodigestor", "trampa-agua-biogas", "glp"]
+  },
+  {
+    "id": "factor-potencia-pico",
+    "termEs": "Potencia Pico (W) vs Energía Real por Comida (kWh)",
+    "termEn": "Peak Power (W) vs Energy per Meal (kWh)",
+    "category": "solar",
+    "simpleEs": "Un equipo puede tener potencia pico alta (ej. 1.800 W en inducción) pero funcionar pocos minutos, o potencia moderada (800 W en olla de presión eléctrica) y apagarse sola al presurizar. Para sistemas solares off-grid, la potencia pico define el tamaño caro del inversor y la energía (kWh) define el tamaño de la batería.",
+    "analogyEs": "La potencia pico es el ancho de la puerta que necesitas para meter un mueble (tu inversor); la energía en kWh es cuánto espacio ocupa adentro de la casa (tu batería).",
+    "boliviaNoteEs": "En Bolivia con red eléctrica (CRE/ENDE), 0,35 kWh para cocinar un almuerzo en olla de presión eléctrica cuesta menos de 0,35–0,50 Bs; en un sistema 100% solar, bajar el pico de 2.000 W a 800 W ahorra cientos de dólares en inversor y baterías.",
+    "simpleEn": "Peak Watts dictate inverter capacity while total kWh per meal dictates battery storage—explaining why 800 W electric pressure cookers fit small off-grid solar systems far better than 2,000 W cooktops.",
+    "related": ["watt-watthora", "olla-presion-electrica", "cocina-induccion", "inversor-onda-pura"]
+  },
+  {
+    "id": "inversor-onda-pura",
+    "termEs": "Inversor de Onda Senoidal Pura",
+    "termEn": "Pure Sine Wave Inverter",
+    "category": "solar",
+    "simpleEs": "Equipo electrónico que transforma la corriente continua (DC, 12/24/48 V) de tus baterías solares en corriente alterna limpia de 220 V / 50 Hz igual a la de la red eléctrica de Bolivia, indispensable para que cocinas de inducción, ollas electrónicas y heladeras funcionen sin quemarse.",
+    "analogyEs": "Es un traductor eléctrico de alta precisión: un inversor barato de 'onda modificada' habla a los gritos y daña placas electrónicas sensibles; uno de onda pura entrega electricidad suave y limpia.",
+    "boliviaNoteEs": "En Bolivia la red doméstica es de 220–230 V y 50 Hz; al comprar inversor solar verifica siempre que sea Onda Pura 220 V / 50 Hz y con potencia continua 25% superior a tu equipo de cocción.",
+    "simpleEn": "Electronic converter turning DC battery power into clean 220 V / 50 Hz AC identical to grid power, required for induction cooktops, digital pressure cookers, and refrigerators.",
+    "related": ["factor-potencia-pico", "lifepo4", "mppt", "cocina-induccion"]
+  },
+  {
+    "id": "matriz-estacional",
+    "termEs": "Matriz Estacional de Cocción (Seca vs Lluvias)",
+    "termEn": "Seasonal Hybrid Cooking Matrix (Dry vs Rainy)",
+    "category": "resilience",
+    "simpleEs": "Plan práctico anual que asigna qué tecnología usar según el clima del día y la estación del año, combinando retención pasiva (Olla Bruja), sol directo (mayo–septiembre), biomasa seca limpia (noviembre–marzo) y electricidad eficiente cuando hay red o excedente solar.",
+    "analogyEs": "Igual que no usas paraguas en invierno seco ni abrigo grueso a 36 °C, en cocina resiliente eliges la herramienta más barata y cómoda para el clima de hoy.",
+    "boliviaNoteEs": "En Santa Cruz, Beni y Pando la matriz estacional reduce entre 75% y 95% el uso de garrafas de GLP durante todo el año sin sufrir en semanas lluviosas.",
+    "simpleEn": "A year-round household playbook switching smoothly between solar cookers (dry season), clean dry-biomass stoves (rainy season), efficient electric appliances, and haybox heat retention every day.",
+    "related": ["olla-bruja", "horno-solar", "estufa-cohete", "tlud", "glp"]
+  },
+  {
+    "id": "respaldo-3-2-1",
+    "termEs": "Regla de Respaldo Offline 3-2-1",
+    "termEn": "3-2-1 Offline Backup Rule",
+    "category": "resilience",
+    "simpleEs": "Estándar simple para no perder nunca tu biblioteca técnica: conserva 3 copias de tus manuales y guías, en al menos 2 soportes diferentes (ej. computadora + pendrive/microSD o carpeta impresa en papel) y 1 copia fuera de casa o en la nube (GitHub).",
+    "analogyEs": "Es como tener copia de las llaves de tu casa en tu bolsillo, en un cajón seguro y otra con un familiar de confianza.",
+    "boliviaNoteEs": "En una contingencia con cortes de internet y electricidad, una carpeta impresa en papel con tus guías DIY + un pendrive/teléfono cargado con PDFs y este sitio guardado te garantiza acceso total.",
+    "simpleEn": "Resilience rule: keep 3 copies of critical manuals across 2 distinct media (e.g., laptop + USB/microSD or printed binder) with 1 offsite/cloud copy.",
+    "related": ["kiwix-zim", "off-grid"]
+  },
+  {
+    "id": "kiwix-zim",
+    "termEs": "Kiwix y Archivos ZIM (Biblioteca sin Internet)",
+    "termEn": "Kiwix & ZIM Archives (Offline Knowledge Reader)",
+    "category": "resilience",
+    "simpleEs": "Programa gratuito y de código abierto (para celular Android/iOS y PC) que lee paquetes comprimidos llamados archivos .zim conteniendo enciclopedias completas como Wikipedia en español, Appropedia o manuales médicos/técnicos 100% sin conexión a internet.",
+    "analogyEs": "Es como meter una biblioteca universitaria entera dentro de una tarjeta microSD de tu celular y poder buscar en ella aunque se caigan todas las antenas.",
+    "boliviaNoteEs": "Puedes descargar Kiwix gratis mientras tienes Wi-Fi y guardar Appropedia (~1–2 GB) y Wikipedia Médica/Práctica en tu teléfono o laptop para consultas de emergencia en el Llano.",
+    "simpleEn": "Free open-source offline reader for compressed .zim archives (Wikipedia, Appropedia, medical & appropriate-technology manuals) on phones or laptops without internet.",
+    "related": ["respaldo-3-2-1", "off-grid"]
   }
 ]

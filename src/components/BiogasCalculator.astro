@@ -1,0 +1,314 @@
+---
+---
+
+<div class="calc-box biogas-planner">
+	<h3>Calculadora de Viabilidad de Biogás Doméstico (Urbano vs. Periurbano)</h3>
+	<p class="calc-intro">
+		Herramienta 100% offline para calcular cuántos litros de biogás, minutos de llama y litros de biol
+		obtendrás cada día según tus residuos reales y tu clima en Bolivia, antes de gastar un solo boliviano.
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-bg-preset="urban">
+			Urbano (1,5 kg cocina)
+		</button>
+		<button type="button" class="preset-btn" data-bg-preset="family">
+			Familia + patio frutal (4 kg)
+		</button>
+		<button type="button" class="preset-btn" data-bg-preset="periurban">
+			Periurbano co-digestión (10 + 2 kg)
+		</button>
+		<button type="button" class="preset-btn" data-bg-preset="farm">
+			Finca / granja (25 kg estiércol)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Restos de cocina triturados (kg/día):</span>
+			<input type="number" id="bg-food" min="0" max="10" step="0.5" value="1.5" />
+		</label>
+		<label class="calc-field">
+			<span>Estiércol fresco vaca/cerdo/aves (kg/día):</span>
+			<input type="number" id="bg-manure" min="0" max="40" step="1" value="0" />
+		</label>
+		<label class="calc-field">
+			<span>Clima / Región de Bolivia:</span>
+			<select id="bg-climate">
+				<option value="llano" selected>Llano boliviano 25–35 °C (TRH 25 días)</option>
+				<option value="valles">Valles 18–22 °C (TRH 40 días)</option>
+				<option value="altiplano">Altiplano 10–14 °C (TRH 75 días)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>¿Combinas con Olla Bruja?</span>
+			<select id="bg-haybox">
+				<option value="yes" selected>Sí (solo hierves 10–15 min y pasas a caja)</option>
+				<option value="no">No (toda la cocción sobre la hornalla)</option>
+			</select>
+		</label>
+	</div>
+
+	<div class="calc-result">
+		<div class="calc-metric">
+			<span class="calc-label">Biogás estimado / día</span>
+			<strong class="calc-value" id="bg-liters">120 L/día</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Minutos de llama / día</span>
+			<strong class="calc-value" id="bg-minutes">23 min/día</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Volumen biodigestor recomendado</span>
+			<strong class="calc-value" id="bg-volume">146 L (Tambor 200 L)</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Biol fertilizante / día</span>
+			<strong class="calc-value" id="bg-biol">~4,5 L/día</strong>
+		</div>
+	</div>
+
+	<p class="calc-advice" id="bg-verdict"></p>
+</div>
+
+<script>
+	function updateBiogasCalculator() {
+		const foodInput = document.getElementById('bg-food') as HTMLInputElement | null;
+		const manureInput = document.getElementById('bg-manure') as HTMLInputElement | null;
+		const climateSelect = document.getElementById('bg-climate') as HTMLSelectElement | null;
+		const hayboxSelect = document.getElementById('bg-haybox') as HTMLSelectElement | null;
+
+		const foodKg = Math.min(10, Math.max(0, parseFloat(foodInput?.value || '0') || 0));
+		const manureKg = Math.min(40, Math.max(0, parseFloat(manureInput?.value || '0') || 0));
+		const climate = climateSelect?.value || 'llano';
+		const usesHaybox = hayboxSelect?.value === 'yes';
+
+		// Parámetros de ingeniería conservadores y realistas:
+		// Restos cocina triturados: ~80 L biogás/kg (alto sólido volátil; requiere cuidado de pH si es 100% cocina)
+		// Estiércol fresco (promedio vaca/cerdo/aves): ~45 L biogás/kg
+		// Hornalla doméstica de biogás: ~320 L/hora (~5.33 L/min)
+		// Dilución estándar: ~2 L de agua por kg de sustrato => 3 L de mezcla diaria por kg total
+		const trhMap: Record<string, { trh: number; yieldFactor: number; label: string }> = {
+			llano: { trh: 25, yieldFactor: 1.0, label: 'Llano boliviano (25–35 °C)' },
+			valles: { trh: 40, yieldFactor: 0.92, label: 'Valles (18–22 °C)' },
+			altiplano: { trh: 75, yieldFactor: 0.8, label: 'Altiplano (10–14 °C)' },
+		};
+		const cfg = trhMap[climate] || trhMap.llano;
+
+		const totalSubstrateKg = foodKg + manureKg;
+		const dailyLiters = Math.round((foodKg * 80 + manureKg * 45) * cfg.yieldFactor);
+		const burnerLitersPerMin = 320 / 60; // 5.333 L/min
+		const flameMinutes = Math.round(dailyLiters / burnerLitersPerMin);
+
+		// Volumen diario de mezcla (sustrato + 2 partes de agua = ~3 L por kg)
+		const dailySlurryLiters = totalSubstrateKg * 3;
+		const liquidVolumeLiters = dailySlurryLiters * cfg.trh;
+		// +30% cámara de gas superior
+		const totalDigesterLiters = Math.round(liquidVolumeLiters * 1.3);
+		const dailyBiolLiters = dailySlurryLiters;
+
+		const litersEl = document.getElementById('bg-liters');
+		const minutesEl = document.getElementById('bg-minutes');
+		const volumeEl = document.getElementById('bg-volume');
+		const biolEl = document.getElementById('bg-biol');
+		const verdictEl = document.getElementById('bg-verdict');
+
+		if (litersEl) litersEl.textContent = `${dailyLiters.toLocaleString('es-BO')} L/día`;
+		if (minutesEl) {
+			const hoursTxt = flameMinutes >= 60 ? ` (${(flameMinutes / 60).toFixed(1).replace('.', ',')} h)` : '';
+			minutesEl.textContent = `${flameMinutes} min/día${hoursTxt}`;
+		}
+		if (volumeEl) {
+			if (totalDigesterLiters === 0) {
+				volumeEl.textContent = '0 L';
+			} else if (totalDigesterLiters <= 220) {
+				volumeEl.textContent = `${totalDigesterLiters} L (Tambor 200 L)`;
+			} else if (totalDigesterLiters < 1000) {
+				volumeEl.textContent = `${totalDigesterLiters} L (0,${Math.round(totalDigesterLiters / 100)} m³)`;
+			} else {
+				volumeEl.textContent = `${(totalDigesterLiters / 1000).toFixed(1).replace('.', ',')} m³ (${totalDigesterLiters.toLocaleString('es-BO')} L)`;
+			}
+		}
+		if (biolEl) {
+			biolEl.textContent = `~${dailyBiolLiters.toFixed(1).replace('.', ',')} L/día`;
+		}
+
+		if (!verdictEl) return;
+
+		if (totalSubstrateKg <= 0) {
+			verdictEl.textContent =
+				'Ingresa al menos 0,5 kg/día de restos orgánicos o estiércol para estimar producción y tamaño del biodigestor.';
+			return;
+		}
+
+		const parts: string[] = [];
+
+		if (dailyLiters < 240) {
+			parts.push(
+				`Veredicto honesto (Escenario urbano ligero): con ${dailyLiters} L/día (~${flameMinutes} min de llama), NO se justifica comprar un biodigestor comercial ni tubular grande de 3.500–8.000 Bs.`
+			);
+			parts.push(
+				usesHaybox
+					? 'Sí vale la pena construir el Biodigestor Experimental de Tambor 200 L (< 350 Bs) para aprender, hervir café o iniciar 1 olla diaria que termine en tu Olla Bruja, y cosechar biol gratis.'
+					: 'Construye solo el Tambor DIY de 200 L (< 350 Bs) como laboratorio educativo + biol, y activa la Olla Bruja para multiplicar esos minutos de llama.'
+			);
+		} else if (dailyLiters < 520) {
+			parts.push(
+				`Veredicto honesto (Escenario intermedio): con ${dailyLiters} L/día (~${flameMinutes} min de llama) cubres aproximadamente 1 comida diaria${usesHaybox ? ' (o hasta 2 comidas cortas combinando con Olla Bruja)' : ''}.`
+			);
+			parts.push(
+				'Conviene empezar por 1–2 tambores de 200 L en serie o un tubular económico de polietileno UV (~1.200–2.200 Bs) si aseguras esta carga constante todo el año.'
+			);
+		} else {
+			parts.push(
+				`Veredicto honesto (Alta viabilidad — Co-digestión / Periurbano): con ${dailyLiters.toLocaleString('es-BO')} L/día (~${flameMinutes} min de llama${usesHaybox ? ', equivalente a cocina casi completa con Olla Bruja' : ''}), el biogás SÍ reemplaza gran parte o todo tu GLP diario.`
+			);
+			parts.push(
+				'Aquí se amortiza muy bien un biodigestor tubular de polietileno UV o geomembrana PVC/HDPE aprovechando el calor del Llano.'
+			);
+		}
+
+		if (foodKg > 0 && manureKg === 0) {
+			parts.push(
+				'Alerta biológica: con 100% restos de cocina hay riesgo de acidificación (baja el pH). Arranca siempre con inóculo inicial de estiércol fresco (30–40 kg), tritura bien los restos y evita exceso de cítricos y aceite.'
+			);
+		}
+
+		if (climate !== 'llano') {
+			const llanoVol = Math.round(dailySlurryLiters * 25 * 1.3);
+			const ratio = (totalDigesterLiters / Math.max(1, llanoVol)).toFixed(1).replace('.', ',');
+			parts.push(
+				`Comparación climática: en ${cfg.label} necesitas un volumen ${ratio}× más grande que en el Llano boliviano (~${llanoVol.toLocaleString('es-BO')} L) para procesar la misma carga diaria.`
+			);
+		}
+
+		verdictEl.textContent = parts.join(' ');
+	}
+
+	const presets: Record<string, { food: string; manure: string; climate: string }> = {
+		urban: { food: '1.5', manure: '0', climate: 'llano' },
+		family: { food: '4', manure: '0', climate: 'llano' },
+		periurban: { food: '2', manure: '10', climate: 'llano' },
+		farm: { food: '0', manure: '25', climate: 'llano' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-bg-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.bgPreset || 'urban';
+			const p = presets[key];
+			if (!p) return;
+			const f = document.getElementById('bg-food') as HTMLInputElement | null;
+			const m = document.getElementById('bg-manure') as HTMLInputElement | null;
+			const c = document.getElementById('bg-climate') as HTMLSelectElement | null;
+			if (f) f.value = p.food;
+			if (m) m.value = p.manure;
+			if (c) c.value = p.climate;
+			updateBiogasCalculator();
+		});
+	});
+
+	['bg-food', 'bg-manure', 'bg-climate', 'bg-haybox'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateBiogasCalculator);
+		el?.addEventListener('input', updateBiogasCalculator);
+	});
+	updateBiogasCalculator();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+	}
+	.preset-btn {
+		appearance: none;
+		padding: 0.35rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+	.preset-btn:hover,
+	.preset-btn:focus-visible {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.05rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+	}
+</style>
