@@ -1,0 +1,562 @@
+---
+interface Props {
+	diagram: 'tropical-protections' | 'hybrid-generator' | 'diy-powerbox-12v' | 'din-panel-ip65';
+}
+
+const { diagram } = Astro.props;
+---
+
+{
+	diagram === 'tropical-protections' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 410" role="img" aria-labelledby="svg-prot-title">
+				<title id="svg-prot-title">
+					Esquema de protecciones eléctricas obligatorias en un sistema solar off-grid para el Llano boliviano
+				</title>
+				<defs>
+					<marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#dc2626" />
+					</marker>
+					<marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#2563eb" />
+					</marker>
+					<marker id="arr-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#15803d" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="410" rx="12" fill="#f8fafc" />
+				<text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Arquitectura de Protecciones Obligatorias — Clima Tropical del Llano
+				</text>
+				<text x="380" y="43" text-anchor="middle" font-size="10.5" fill="#475569">
+					Protección en 3 frentes: (1) Rayos y lluvia en paneles DC · (2) Cortocircuito en batería LiFePO4 · (3) Descargas en 220 V AC
+				</text>
+
+				<!-- FILA SUPERIOR: ZONA DC SOLAR -->
+				<!-- Paneles FV -->
+				<rect x="20" y="62" width="130" height="82" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+				<text x="85" y="83" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Paneles FV</text>
+				<text x="85" y="99" text-anchor="middle" font-size="9.5" fill="#1e40af">Techo / Patio</text>
+				<text x="85" y="114" text-anchor="middle" font-size="9" fill="#334155">Cable solar UV 4–6 mm²</text>
+				<text x="85" y="128" text-anchor="middle" font-size="9" fill="#15803d" font-weight="600">Marco a tierra (PE)</text>
+
+				<!-- Flecha Panel -> Caja IP65 -->
+				<line x1="150" y1="96" x2="188" y2="96" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)" />
+				<text x="169" y="89" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">+ / - DC</text>
+
+				<!-- Caja IP65 DC -->
+				<rect x="190" y="56" width="210" height="96" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+				<text x="295" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Tablero Solar IP65 (Exterior)</text>
+				<rect x="202" y="82" width="88" height="58" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.2" />
+				<text x="246" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Breaker DC 2P</text>
+				<text x="246" y="113" text-anchor="middle" font-size="8.5" fill="#475569">Bipolar (+ y -)</text>
+				<text x="246" y="127" text-anchor="middle" font-size="8" font-weight="700" fill="#b91c1c">NO usar breaker AC</text>
+
+				<rect x="300" y="82" width="88" height="58" rx="5" fill="#ffffff" stroke="#15803d" stroke-width="1.2" />
+				<text x="344" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">SPD DC Tipo II</text>
+				<text x="344" y="113" text-anchor="middle" font-size="8.5" fill="#475569">Desvía picos de</text>
+				<text x="344" y="127" text-anchor="middle" font-size="8.5" fill="#15803d" font-weight="700">rayos a tierra</text>
+
+				<!-- Flecha Caja IP65 -> MPPT -->
+				<line x1="400" y1="103" x2="444" y2="103" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)" />
+
+				<!-- MPPT -->
+				<rect x="446" y="62" width="128" height="82" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+				<text x="510" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e">Controlador</text>
+				<text x="510" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0c4a6e">MPPT</text>
+				<text x="510" y="116" text-anchor="middle" font-size="9" fill="#334155">Interior ventilado</text>
+				<text x="510" y="130" text-anchor="middle" font-size="8.5" fill="#0369a1">Breaker DC salida</text>
+
+				<!-- Flecha MPPT -> Banco LiFePO4 -->
+				<line x1="574" y1="103" x2="610" y2="103" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr-red)" />
+
+				<!-- Banco LiFePO4 -->
+				<rect x="612" y="58" width="128" height="92" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+				<text x="676" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Banco LiFePO4</text>
+				<text x="676" y="95" text-anchor="middle" font-size="9.5" fill="#166534">12 / 24 / 48 V + BMS</text>
+				<text x="676" y="112" text-anchor="middle" font-size="8.5" fill="#334155">Lugar sombreado</text>
+				<text x="676" y="126" text-anchor="middle" font-size="8.5" fill="#334155">y ventilado (&lt; 35 °C)</text>
+				<text x="676" y="140" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b91c1c">Alta corriente corto</text>
+
+				<!-- FILA MEDIA: BATERÍA -> FUSIBLE -> CORTE -> INVERSOR -> TABLERO AC -->
+				<!-- Bajada desde Banco LiFePO4 hacia Fusible Clase T/ANL -->
+				<path d="M676,150 L676,184 L624,184" fill="none" stroke="#dc2626" stroke-width="2.6" marker-end="url(#arr-red)" />
+
+				<!-- Fusible Clase T / ANL (< 15 cm) -->
+				<rect x="478" y="164" width="144" height="58" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2" />
+				<text x="550" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Fusible Clase T / ANL</text>
+				<text x="550" y="198" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">&lt; 15 cm del borne (+)</text>
+				<text x="550" y="213" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Regla #1 contra incendio</text>
+
+				<!-- Flecha Fusible -> Llave corte -->
+				<line x1="478" y1="193" x2="444" y2="193" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)" />
+
+				<!-- Llave de corte DC -->
+				<rect x="336" y="166" width="106" height="54" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.6" />
+				<text x="389" y="186" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Llave de Corte</text>
+				<text x="389" y="200" text-anchor="middle" font-size="9" fill="#475569">Seccionador DC</text>
+				<text x="389" y="213" text-anchor="middle" font-size="8.2" fill="#475569">(Mantenimiento)</text>
+
+				<!-- Flecha Llave -> Inversor -->
+				<line x1="336" y1="193" x2="300" y2="193" stroke="#dc2626" stroke-width="2.4" marker-end="url(#arr-red)" />
+
+				<!-- Inversor Onda Pura -->
+				<rect x="174" y="164" width="124" height="58" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+				<text x="236" y="184" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Inversor Onda Pura</text>
+				<text x="236" y="199" text-anchor="middle" font-size="9.5" fill="#5b21b6">220 V / 50 Hz AC</text>
+				<text x="236" y="213" text-anchor="middle" font-size="8.2" fill="#475569">Chasis a tierra (PE)</text>
+
+				<!-- Bajada Inversor -> Tablero AC -->
+				<path d="M236,222 L236,256 L278,256" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)" />
+				<text x="195" y="248" font-size="8.5" font-weight="700" fill="#2563eb">220 V AC</text>
+
+				<!-- Tablero AC (Breaker AC + RCD + SPD AC) -->
+				<rect x="280" y="236" width="290" height="72" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+				<text x="425" y="253" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Tablero de Protecciones AC (220 V / 50 Hz)</text>
+				<rect x="290" y="261" width="84" height="39" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.1" />
+				<text x="332" y="277" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Breaker AC</text>
+				<text x="332" y="291" text-anchor="middle" font-size="8" fill="#475569">Sobrecarga/corto</text>
+
+				<rect x="383" y="261" width="90" height="39" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" />
+				<text x="428" y="277" text-anchor="middle" font-size="9" font-weight="700" fill="#991b1b">Diferencial RCD</text>
+				<text x="428" y="291" text-anchor="middle" font-size="8" fill="#7f1d1d">30 mA (salva vidas)</text>
+
+				<rect x="482" y="261" width="78" height="39" rx="4" fill="#ffffff" stroke="#15803d" stroke-width="1.1" />
+				<text x="521" y="277" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">SPD AC</text>
+				<text x="521" y="291" text-anchor="middle" font-size="8" fill="#15803d">Tipo II 275 V</text>
+
+				<!-- Flecha Tablero AC -> Casa -->
+				<line x1="570" y1="274" x2="610" y2="274" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)" />
+
+				<!-- Cargas de la casa -->
+				<rect x="612" y="242" width="128" height="64" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="1.6" />
+				<text x="676" y="263" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">Cargas del Hogar</text>
+				<text x="676" y="279" text-anchor="middle" font-size="8.8" fill="#334155">Heladera · Luces LED</text>
+				<text x="676" y="293" text-anchor="middle" font-size="8.8" fill="#334155">Router · Ventilador</text>
+
+				<!-- SISTEMA DE PUESTA A TIERRA (VERDE-AMARILLO) -->
+				<!-- Líneas de tierra desde Marco FV, SPD DC, Inversor, SPD AC hacia Barra de Tierra -->
+				<path d="M85,144 L85,336 L146,336" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="6 3" />
+				<path d="M344,140 L344,154 L120,154 L120,336" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="6 3" />
+				<path d="M174,210 L140,210 L140,336" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 3" />
+				<path d="M521,300 L521,336 L264,336" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="6 3" />
+
+				<!-- Barra equipotencial + Jabalina -->
+				<rect x="148" y="320" width="190" height="44" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+				<text x="243" y="338" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Barra Tierra Equipotencial (PE)</text>
+				<text x="243" y="353" text-anchor="middle" font-size="8.5" fill="#166534">Cable Cu verde-amarillo 10–16 mm²</text>
+
+				<!-- Jabalina de cobre -->
+				<line x1="243" y1="364" x2="243" y2="383" stroke="#15803d" stroke-width="3" />
+				<line x1="224" y1="383" x2="262" y2="383" stroke="#15803d" stroke-width="2.6" />
+				<line x1="230" y1="390" x2="256" y2="390" stroke="#15803d" stroke-width="2.2" />
+				<line x1="236" y1="396" x2="250" y2="396" stroke="#15803d" stroke-width="1.8" />
+
+				<rect x="358" y="320" width="382" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="372" y="338" font-size="10" font-weight="700" fill="#14532d">Jabalina de Cobre (1,5 – 2,4 m en suelo húmedo del Llano)</text>
+				<text x="372" y="355" font-size="9" fill="#334155">• Sin jabalina real, los SPD DC y AC NO tienen dónde descargar el rayo.</text>
+				<text x="372" y="370" font-size="9" fill="#334155">• Unir todas las tierras en una sola barra evita diferencias de voltaje.</text>
+				<text x="372" y="385" font-size="9" fill="#334155">• En 220 V AC, el diferencial RCD (30 mA) protege a tu familia ante fugas.</text>
+			</svg>
+			<figcaption>
+				<strong>Esquema completo de seguridad solar tropical:</strong> cada etapa protege un riesgo distinto — el SPD + tierra desvían rayos, el fusible a &lt; 15 cm del borne positivo impide incendios de batería, y el diferencial RCD salva vidas en 220 V AC.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'hybrid-generator' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 395" role="img" aria-labelledby="svg-hyb-title">
+				<title id="svg-hyb-title">
+					Integración eficiente de generador de respaldo con cargador AC-DC dedicado para LiFePO4 y Transfer Switch manual
+				</title>
+				<defs>
+					<marker id="h-arr-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#d97706" />
+					</marker>
+					<marker id="h-arr-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#15803d" />
+					</marker>
+					<marker id="h-arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#2563eb" />
+					</marker>
+				</defs>
+
+				<rect x="0" y="0" width="760" height="395" rx="12" fill="#f8fafc" />
+				<text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Respaldo Híbrido para Temporales de Lluvia: Generador + Cargador LiFePO4
+				</text>
+				<text x="380" y="43" text-anchor="middle" font-size="10.5" fill="#475569">
+					Enciende el generador solo 2–3 h/día a alta eficiencia para recargar baterías; el resto del día la casa vive en silencio
+				</text>
+
+				<!-- ZONA EXTERIOR: GENERADOR -->
+				<rect x="18" y="60" width="194" height="196" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 3" />
+				<text x="115" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#991b1b">EXTERIOR ABIERTO (SEGURIDAD CO)</text>
+				<text x="115" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">≥ 6 m de ventanas y puertas</text>
+
+				<rect x="32" y="104" width="166" height="86" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="2" />
+				<text x="115" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Generador Portátil</text>
+				<text x="115" y="141" text-anchor="middle" font-size="9.5" fill="#475569">1.500 – 3.000 W</text>
+				<text x="115" y="156" text-anchor="middle" font-size="9" font-weight="600" fill="#0f766e">Gasolina / Dual-Fuel GLP</text>
+				<text x="115" y="171" text-anchor="middle" font-size="8.8" fill="#b45309">Trabaja 2–3 h al 60–80% carga</text>
+				<text x="115" y="184" text-anchor="middle" font-size="8.2" fill="#475569">(Máxima eficiencia térmica)</text>
+
+				<rect x="32" y="200" width="166" height="44" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1" />
+				<text x="115" y="217" text-anchor="middle" font-size="8.8" font-weight="700" fill="#991b1b">PROHIBIDO en garaje, pasillo</text>
+				<text x="115" y="232" text-anchor="middle" font-size="8.8" font-weight="700" fill="#991b1b">o galería cerrada (riesgo CO)</text>
+
+				<!-- Flecha Generador -> Cargador AC-DC -->
+				<line x1="212" y1="146" x2="256" y2="146" stroke="#d97706" stroke-width="2.4" marker-end="url(#h-arr-amber)" />
+				<text x="234" y="138" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">220 V</text>
+
+				<!-- CARGADOR AC-DC DEDICADO -->
+				<rect x="258" y="106" width="144" height="82" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+				<text x="330" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Cargador AC-DC</text>
+				<text x="330" y="141" text-anchor="middle" font-size="10" font-weight="700" fill="#78350f">Dedicado LiFePO4</text>
+				<text x="330" y="157" text-anchor="middle" font-size="9" fill="#334155">300 / 600 / 1.200 W</text>
+				<text x="330" y="172" text-anchor="middle" font-size="8.5" fill="#475569">Carga rápida CC/CV segura</text>
+
+				<!-- Paneles Solares (apoyo nublado) arriba centro -->
+				<rect x="424" y="60" width="136" height="44" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+				<text x="492" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Paneles FV + MPPT</text>
+				<text x="492" y="94" text-anchor="middle" font-size="8.3" fill="#1e40af">Lluvia cerrada: aporta 10–20%</text>
+				<line x1="492" y1="104" x2="492" y2="124" stroke="#2563eb" stroke-width="2" marker-end="url(#h-arr-blue)" />
+
+				<!-- Flecha Cargador -> Batería -->
+				<line x1="402" y1="156" x2="424" y2="156" stroke="#15803d" stroke-width="2.4" marker-end="url(#h-arr-green)" />
+
+				<!-- BANCO LIFEPO4 -->
+				<rect x="426" y="126" width="132" height="72" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2" />
+				<text x="492" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">Banco LiFePO4</text>
+				<text x="492" y="164" text-anchor="middle" font-size="9" fill="#166534">Absorbe 0,2C – 0,5C</text>
+				<text x="492" y="179" text-anchor="middle" font-size="8.5" fill="#334155">1,5 – 2 días autonomía</text>
+				<text x="492" y="191" text-anchor="middle" font-size="8.2" fill="#15803d" font-weight="600">(sin sobredimensionar ×3)</text>
+
+				<!-- Flecha Batería -> Inversor -->
+				<line x1="492" y1="198" x2="492" y2="218" stroke="#15803d" stroke-width="2.2" marker-end="url(#h-arr-green)" />
+
+				<!-- INVERSOR -->
+				<rect x="426" y="220" width="132" height="50" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+				<text x="492" y="241" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4c1d95">Inversor Onda Pura</text>
+				<text x="492" y="257" text-anchor="middle" font-size="8.8" fill="#5b21b6">220 V / 50 Hz (silencioso)</text>
+
+				<!-- RED CRE/ENDE arriba derecha -->
+				<rect x="598" y="60" width="144" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+				<text x="670" y="79" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Red CRE / ENDE</text>
+				<text x="670" y="94" text-anchor="middle" font-size="8.4" fill="#475569">Entrada I (cuando hay luz)</text>
+
+				<!-- Flechas hacia Transfer Switch -->
+				<line x1="670" y1="104" x2="670" y2="128" stroke="#475569" stroke-width="2" marker-end="url(#h-arr-blue)" />
+				<path d="M558,245 L582,245 L582,162 L596,162" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#h-arr-blue)" />
+
+				<!-- TRANSFER SWITCH MANUAL (I-0-II) -->
+				<rect x="598" y="130" width="144" height="72" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2" />
+				<text x="670" y="149" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Transfer Switch</text>
+				<text x="670" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">Manual (I – 0 – II)</text>
+				<text x="670" y="179" text-anchor="middle" font-size="8.3" fill="#334155">Aísla la calle al 100%</text>
+				<text x="670" y="193" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b91c1c">NUNCA cable macho-macho</text>
+
+				<!-- Flecha Transfer -> Casa -->
+				<line x1="670" y1="202" x2="670" y2="224" stroke="#2563eb" stroke-width="2.2" marker-end="url(#h-arr-blue)" />
+
+				<!-- CARGAS CASA -->
+				<rect x="598" y="226" width="144" height="44" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+				<text x="670" y="245" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">Tablero Esencial 24 h</text>
+				<text x="670" y="260" text-anchor="middle" font-size="8.5" fill="#047857">Heladera · Luces · Internet</text>
+
+				<!-- FRANJA COMPARATIVA INFERIOR (24 HORAS) -->
+				<rect x="18" y="286" width="724" height="94" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3" />
+				<text x="34" y="306" font-size="10.8" font-weight="700" fill="#0f172a">
+					Comparativa en un día nublado de temporal (consumo 2.000 Wh/día):
+				</text>
+
+				<!-- Barra 1: Generador directo 18h -->
+				<text x="34" y="330" font-size="9.5" font-weight="700" fill="#991b1b">Generador directo:</text>
+				<rect x="165" y="317" width="405" height="20" rx="4" fill="#ef4444" />
+				<text x="367" y="331" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">
+					18 h prendido en vacío/baja carga (~10–14 L gasolina/día · ruido constante)
+				</text>
+				<rect x="572" y="317" width="154" height="20" rx="4" fill="#e2e8f0" />
+				<text x="649" y="331" text-anchor="middle" font-size="8.8" fill="#475569">6 h apagado (sin luz)</text>
+
+				<!-- Barra 2: Híbrido con LiFePO4 -->
+				<text x="34" y="361" font-size="9.5" font-weight="700" fill="#15803d">Híbrido LiFePO4:</text>
+				<rect x="165" y="348" width="78" height="20" rx="4" fill="#f59e0b" />
+				<text x="204" y="362" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">2,5–3 h</text>
+				<rect x="245" y="348" width="481" height="20" rx="4" fill="#10b981" />
+				<text x="485" y="362" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">
+					21 h de silencio total con batería + inversor (~2–3 L/día · 70–80% ahorro)
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Por qué el método híbrido ahorra tanto:</strong> un generador a gasolina gasta casi lo mismo al 10% de carga que al 70%. Cargando una batería LiFePO4 en una ventana corta de 2–3 horas trabajas en su punto óptimo y apagas el motor todo el resto del día.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'diy-powerbox-12v' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 425" role="img" aria-labelledby="svg-pbox-title">
+				<title id="svg-pbox-title">
+					Plano completo de cableado interno de la Caja de Energía DIY 12 V 100 Ah LiFePO4 (1.280 Wh)
+				</title>
+				<rect x="0" y="0" width="760" height="425" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Plano de Cableado — Caja de Energía DIY 12 V / 100 Ah LiFePO4 (1.280 Wh)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.2" fill="#475569">
+					Rojo = Positivo (+) · Negro/Gris = Negativo (-) · Cable grueso AWG 4 (25 mm²) en potencia · AWG 10–12 en ramas auxiliares
+				</text>
+
+				<!-- Contorno de la Caja Portátil -->
+				<rect x="18" y="54" width="724" height="316" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2.2" />
+				<text x="34" y="73" font-size="10" font-weight="700" fill="#334155">INTERIOR DE CAJA DE HERRAMIENTAS / MALETA RÍGIDA (REJILLAS LATERALES CON MALLA)</text>
+
+				<!-- BATERÍA 12,8 V 100 Ah LiFePO4 -->
+				<rect x="34" y="198" width="188" height="148" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2" />
+				<text x="128" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Batería LiFePO4</text>
+				<text x="128" y="244" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">12,8 V · 100 Ah</text>
+				<text x="128" y="262" text-anchor="middle" font-size="10" fill="#334155">1.280 Wh nominales</text>
+				<text x="128" y="278" text-anchor="middle" font-size="9" fill="#334155">(~1.024 Wh útiles al 80% DoD)</text>
+				<text x="128" y="295" text-anchor="middle" font-size="8.8" fill="#15803d">Con BMS interno 100 A</text>
+				<text x="128" y="313" text-anchor="middle" font-size="8.5" fill="#475569">Fijada con correa y espuma EVA</text>
+
+				<!-- Bornes de batería -->
+				<circle cx="72" cy="198" r="9" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" />
+				<text x="72" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">+</text>
+				<circle cx="182" cy="198" r="9" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+				<text x="182" y="202" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">-</text>
+
+				<!-- RAMA POSITIVA PRINCIPAL (AWG 4 rojo) -->
+				<line x1="72" y1="189" x2="72" y2="156" stroke="#dc2626" stroke-width="4" />
+				<!-- Fusible principal 100-125 A (< 15 cm) -->
+				<rect x="34" y="102" width="102" height="54" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+				<text x="85" y="120" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Fusible ANL /</text>
+				<text x="85" y="133" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">MEGA 125 A</text>
+				<text x="85" y="147" text-anchor="middle" font-size="8.2" font-weight="700" fill="#dc2626">&lt; 15 cm del (+)</text>
+
+				<!-- De fusible a llave de corte -->
+				<line x1="136" y1="129" x2="162" y2="129" stroke="#dc2626" stroke-width="4" />
+				<rect x="162" y="104" width="90" height="50" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+				<text x="207" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">Llave Corte</text>
+				<text x="207" y="139" text-anchor="middle" font-size="8.8" fill="#7c2d12">ON/OFF 200 A</text>
+
+				<!-- De llave de corte a Barra Bus (+) -->
+				<line x1="252" y1="129" x2="294" y2="129" stroke="#dc2626" stroke-width="4" />
+
+				<!-- BARRA BUS POSITIVA (+) -->
+				<rect x="294" y="110" width="170" height="36" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" />
+				<text x="379" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BARRA BUS POSITIVA (+)</text>
+
+				<!-- RAMA NEGATIVA PRINCIPAL (AWG 4 negro) -->
+				<path d="M182,189 L182,174 L268,174 L268,266 L294,266" fill="none" stroke="#1e293b" stroke-width="4" />
+
+				<!-- SHUNT MONITOR 100 A -->
+				<rect x="294" y="242" width="170" height="50" rx="6" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8" />
+				<text x="379" y="261" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Shunt Monitor 100 A</text>
+				<text x="379" y="275" text-anchor="middle" font-size="8.5" fill="#334155">B- (solo batería) → P- (cargas)</text>
+				<text x="379" y="286" text-anchor="middle" font-size="7.8" fill="#b91c1c" font-weight="700">Nada más en el borne (-) batería</text>
+
+				<!-- De Shunt P- a Barra Bus (-) -->
+				<line x1="379" y1="242" x2="379" y2="218" stroke="#1e293b" stroke-width="4" />
+
+				<!-- BARRA BUS NEGATIVA (-) -->
+				<rect x="294" y="182" width="170" height="36" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.6" />
+				<text x="379" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">BARRA BUS NEGATIVA (-)</text>
+
+				<!-- Pantalla LCD del Shunt -->
+				<rect x="294" y="308" width="170" height="42" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+				<text x="379" y="326" text-anchor="middle" font-size="9.5" font-weight="700" fill="#38bdf8">Pantalla LCD Coulombímetro</text>
+				<text x="379" y="341" text-anchor="middle" font-size="8.5" fill="#e2e8f0">SoC % · 13,2 V · -12,4 A · 164 W</text>
+				<line x1="379" y1="292" x2="379" y2="308" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 2" />
+
+				<!-- SALIDA 1: ENTRADA SOLAR ANDERSON / XT60 + MPPT -->
+				<path d="M464,120 L516,120 L516,105 L534,105" fill="none" stroke="#dc2626" stroke-width="2.4" />
+				<path d="M464,190 L504,190 L504,122 L534,122" fill="none" stroke="#1e293b" stroke-width="2.4" />
+				<rect x="534" y="76" width="192" height="66" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+				<text x="630" y="95" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1e3a8a">Entrada Solar (Anderson/XT60)</text>
+				<text x="630" y="111" text-anchor="middle" font-size="8.8" fill="#1e40af">MPPT 20–30 A + Fusible 30 A</text>
+				<text x="630" y="126" text-anchor="middle" font-size="8.5" fill="#334155">Cable AWG 10 · Panel 200–400 W</text>
+
+				<!-- SALIDA 2: PANEL DC 12V + USB-C PD CON FUSIBLES BLADE -->
+				<path d="M464,132 L522,132 L522,188 L534,188" fill="none" stroke="#dc2626" stroke-width="2.4" />
+				<path d="M464,200 L512,200 L512,206 L534,206" fill="none" stroke="#1e293b" stroke-width="2.4" />
+				<rect x="534" y="156" width="192" height="92" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+				<text x="630" y="175" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">Caja Fusibles Blade (ATC)</text>
+				<text x="630" y="192" text-anchor="middle" font-size="8.8" fill="#334155">• USB-C PD 65–100 W (Fus. 15 A)</text>
+				<text x="630" y="207" text-anchor="middle" font-size="8.8" fill="#334155">• Toma 12 V / Router (Fus. 15 A)</text>
+				<text x="630" y="222" text-anchor="middle" font-size="8.8" fill="#334155">• Luces LED / Ventilador (Fus. 10 A)</text>
+				<text x="630" y="238" text-anchor="middle" font-size="8.3" fill="#b45309">Cable AWG 12–14 · Interruptor c/u</text>
+
+				<!-- SALIDA 3: BORNES INVERSOR 1.000 W -->
+				<path d="M464,142 L494,142 L494,284 L534,284" fill="none" stroke="#dc2626" stroke-width="4" />
+				<path d="M464,210 L482,210 L482,306 L534,306" fill="none" stroke="#1e293b" stroke-width="4" />
+				<rect x="534" y="264" width="192" height="84" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+				<text x="630" y="284" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4c1d95">Bornes Externos Inversor</text>
+				<text x="630" y="300" text-anchor="middle" font-size="9" fill="#5b21b6">Onda Pura 1.000 W (220 V / 50 Hz)</text>
+				<text x="630" y="316" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7c3aed">Cable AWG 4 (25 mm²) &lt; 60 cm</text>
+				<text x="630" y="332" text-anchor="middle" font-size="8.4" fill="#334155">Montar inversor FUERA o muy ventilado</text>
+
+				<!-- NOTA PIE DE PLANO -->
+				<rect x="18" y="380" width="724" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />
+				<text x="380" y="401" text-anchor="middle" font-size="9.8" font-weight="600" fill="#0f172a">
+					Regla de oro de armado: crimpar todos los terminales de ojal con pinza hidráulica/mecánica y colocar termocontraíble rojo/negro.
+				</text>
+			</svg>
+			<figcaption>
+				<strong>Arquitectura limpia y segura (12 V / 100 Ah):</strong> el shunt mide el 100% de lo que entra y sale porque nada se conecta directo al borne negativo de la batería; cada circuito tiene su propio fusible dimensionado para proteger su cable.
+			</figcaption>
+		</figure>
+	)
+}
+
+{
+	diagram === 'din-panel-ip65' && (
+		<figure class="svg-diagram-card">
+			<svg viewBox="0 0 760 410" role="img" aria-labelledby="svg-din-title">
+				<title id="svg-din-title">
+					Distribución interna del Tablero de Protecciones Solar IP65 en riel DIN para tormentas del Llano boliviano
+				</title>
+				<rect x="0" y="0" width="760" height="410" rx="12" fill="#f8fafc" />
+				<text x="380" y="25" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+					Tablero de Protecciones Solar IP65 en Riel DIN (Vista Frontal Abierta)
+				</text>
+				<text x="380" y="42" text-anchor="middle" font-size="10.3" fill="#475569">
+					Sellado contra lluvias torrenciales y hormigas del Trópico · CERO perforaciones en la cara superior
+				</text>
+
+				<!-- Aviso techo superior -->
+				<rect x="190" y="54" width="380" height="24" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2" />
+				<text x="380" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">
+					PROHIBIDO perforar arriba: toda entrada/salida de cable va por ABAJO
+				</text>
+
+				<!-- Carcasa IP65 exterior -->
+				<rect x="165" y="88" width="430" height="244" rx="14" fill="#e2e8f0" stroke="#334155" stroke-width="2.6" />
+				<!-- Empaque goma interior -->
+				<rect x="177" y="100" width="406" height="220" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 3" />
+				<text x="190" y="116" font-size="9" font-weight="700" fill="#475569">Caja estanca IP65 (ABS/Policarbonato UV + sello silicona)</text>
+
+				<!-- Riel DIN 35 mm -->
+				<rect x="195" y="164" width="370" height="16" rx="2" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+				<text x="556" y="175" text-anchor="end" font-size="8.5" font-weight="700" fill="#334155">RIEL DIN 35 mm</text>
+
+				<!-- MÓDULO 1: Fusibles gPV opcionales (10x38) -->
+				<rect x="206" y="128" width="84" height="92" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.4" />
+				<text x="248" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Portafusible</text>
+				<text x="248" y="158" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155">gPV 10×38</text>
+				<rect x="218" y="166" width="24" height="28" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1" />
+				<text x="230" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">+</text>
+				<rect x="252" y="166" width="24" height="28" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="1" />
+				<text x="264" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">-</text>
+				<text x="248" y="210" text-anchor="middle" font-size="7.8" fill="#475569">15–20 A (si ≥ 2 str.)</text>
+
+				<!-- MÓDULO 2: Breaker DC 2P -->
+				<rect x="306" y="124" width="106" height="100" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+				<text x="359" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">Breaker DC 2P</text>
+				<text x="359" y="155" text-anchor="middle" font-size="8.5" fill="#78350f">500–1000 V DC</text>
+				<rect x="328" y="164" width="62" height="24" rx="4" fill="#1e293b" />
+				<text x="359" y="180" text-anchor="middle" font-size="9" font-weight="700" fill="#fbbf24">I · ON / OFF</text>
+				<text x="334" y="205" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">+ IN</text>
+				<text x="384" y="205" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">- IN</text>
+				<text x="359" y="218" text-anchor="middle" font-size="7.8" fill="#92400e">Respetar polaridad</text>
+
+				<!-- MÓDULO 3: SPD DC Tipo II 2P -->
+				<rect x="428" y="124" width="114" height="100" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.8" />
+				<text x="485" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">SPD DC Tipo II</text>
+				<text x="485" y="155" text-anchor="middle" font-size="8.5" fill="#166534">2P · 500–1000 V DC</text>
+				<rect x="448" y="165" width="32" height="16" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="1" />
+				<rect x="490" y="165" width="32" height="16" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="1" />
+				<text x="485" y="196" text-anchor="middle" font-size="8" font-weight="700" fill="#15803d">Verde = OK · Rojo = Cambiar</text>
+				<text x="485" y="216" text-anchor="middle" font-size="8.8" font-weight="700" fill="#14532d">Borne PE (Tierra)</text>
+
+				<!-- Puentes entre Breaker DC y SPD DC -->
+				<path d="M334,224 L334,242 L456,242 L456,224" fill="none" stroke="#dc2626" stroke-width="2" />
+				<path d="M384,224 L384,250 L504,250 L504,224" fill="none" stroke="#1e293b" stroke-width="2" />
+
+				<!-- BARRA DE TIERRA (PE) INFERIOR -->
+				<rect x="406" y="268" width="154" height="32" rx="5" fill="#fef08a" stroke="#15803d" stroke-width="1.8" />
+				<text x="483" y="288" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Barra Tierra PE (Latón)</text>
+				<line x1="485" y1="224" x2="485" y2="268" stroke="#15803d" stroke-width="3" />
+
+				<!-- PRENSAESTOPAS INFERIORES -->
+				<rect x="218" y="324" width="26" height="18" rx="3" fill="#475569" />
+				<rect x="262" y="324" width="26" height="18" rx="3" fill="#475569" />
+				<rect x="334" y="324" width="26" height="18" rx="3" fill="#475569" />
+				<rect x="374" y="324" width="26" height="18" rx="3" fill="#475569" />
+				<rect x="470" y="324" width="26" height="18" rx="3" fill="#15803d" />
+				<!-- Respiradero anti-hormigas -->
+				<rect x="530" y="324" width="28" height="18" rx="3" fill="#0284c7" />
+
+				<!-- Cables con Bucle de Goteo (Drip Loop) -->
+				<path d="M128,364 Q180,396 231,342" fill="none" stroke="#dc2626" stroke-width="2.4" />
+				<path d="M128,376 Q195,406 275,342" fill="none" stroke="#1e293b" stroke-width="2.4" />
+				<text x="72" y="362" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Desde Paneles</text>
+				<text x="72" y="376" text-anchor="middle" font-size="8.5" fill="#dc2626">Bucle de goteo</text>
+				<text x="72" y="389" text-anchor="middle" font-size="8" fill="#475569">(el agua cae antes)</text>
+
+				<!-- Salida hacia MPPT -->
+				<line x1="347" y1="342" x2="347" y2="386" stroke="#dc2626" stroke-width="2.4" />
+				<line x1="387" y1="342" x2="387" y2="386" stroke="#1e293b" stroke-width="2.4" />
+				<text x="367" y="401" text-anchor="middle" font-size="9" font-weight="700" fill="#0f172a">Hacia MPPT (interior)</text>
+
+				<!-- Salida hacia Jabalina -->
+				<line x1="483" y1="300" x2="483" y2="378" stroke="#15803d" stroke-width="3.2" />
+				<line x1="466" y1="378" x2="500" y2="378" stroke="#15803d" stroke-width="2.4" />
+				<line x1="472" y1="385" x2="494" y2="385" stroke="#15803d" stroke-width="2" />
+				<line x1="478" y1="391" x2="488" y2="391" stroke="#15803d" stroke-width="1.6" />
+				<text x="483" y="404" text-anchor="middle" font-size="8.6" font-weight="700" fill="#14532d">Cu 10–16 mm² → Jabalina</text>
+
+				<!-- Notas laterales izquierda y derecha -->
+				<rect x="16" y="128" width="136" height="114" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="84" y="147" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">Montaje Tropical</text>
+				<text x="24" y="165" font-size="8.4" fill="#334155">• Bajo alero o sombra</text>
+				<text x="24" y="180" font-size="8.4" fill="#334155">• Altura 1,4–1,6 m</text>
+				<text x="24" y="195" font-size="8.4" fill="#334155">• Lejos de humedad</text>
+				<text x="24" y="210" font-size="8.4" fill="#334155">  directa del piso</text>
+				<text x="24" y="226" font-size="8.4" fill="#b45309" font-weight="600">• Etiquetas claras</text>
+
+				<rect x="608" y="128" width="138" height="148" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+				<text x="677" y="147" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">Sellado Anti-Plagas</text>
+				<text x="616" y="165" font-size="8.4" fill="#334155">• Prensaestopas PG13.5</text>
+				<text x="616" y="180" font-size="8.4" fill="#334155">  bien ajustados al</text>
+				<text x="616" y="195" font-size="8.4" fill="#334155">  diámetro del cable</text>
+				<text x="616" y="213" font-size="8.4" fill="#0369a1" font-weight="700">• Válvula drenaje /</text>
+				<text x="616" y="228" font-size="8.4" fill="#0369a1" font-weight="700">  malla fina abajo:</text>
+				<text x="616" y="243" font-size="8.3" fill="#334155">  saca condensación</text>
+				<text x="616" y="258" font-size="8.3" fill="#334155">  y bloquea hormigas</text>
+			</svg>
+			<figcaption>
+				<strong>Tablero IP65 listo para tormentas del Llano:</strong> los prensaestopas inferiores con bucle de goteo impiden que el agua escurra hacia el riel DIN; el cable verde-amarillo de 10–16 mm² ofrece el camino más corto y recto hacia la jabalina de cobre.
+			</figcaption>
+		</figure>
+	)
+}
+
+<style>
+	.svg-diagram-card {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.svg-diagram-card svg {
+		width: 100%;
+		height: auto;
+		display: block;
+		border-radius: 0.5rem;
+	}
+	.svg-diagram-card figcaption {
+		margin-top: 0.65rem;
+		font-size: 0.86rem;
+		color: var(--sl-color-gray-2);
+		line-height: 1.45;
+	}
+</style>

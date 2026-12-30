@@ -1,0 +1,85 @@
+---
+title: "Curso 02: Energía Eléctrica Off-Grid en el Llano Boliviano"
+description: Ruta práctica de 6 lecciones 100% autocontenidas offline para diseñar, proteger y operar energía solar LiFePO4 en Santa Cruz, Beni y Pando (Escala A Patio Urbano + Escala B Quinta/Campo).
+sidebar:
+  label: Introducción y Sílabo
+  order: 0
+---
+
+import CourseProgress from '../../../../components/CourseProgress.astro';
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+
+<PrintButton label="Imprimir Sílabo del Curso 02 (Biblioteca)" />
+
+**Objetivo del curso:** Diseñar, dimensionar, proteger y operar un sistema eléctrico solar <Term id="off-grid">Off-Grid</Term> seguro y duradero, adaptado al calor extremo, la humedad, las tormentas eléctricas y las semanas de lluvia o humo del **Llano boliviano (Santa Cruz, Beni y Pando)**.
+
+Este curso cubre dos escalas reales con el mismo rigor de ingeniería:
+- **Escala A (Patio / Casa Urbana):** respaldo modular contra apagones de red (Wi-Fi, laptops, iluminación LED, ventiladores, heladera inverter y <Term id="olla-presion-electrica">olla de presión eléctrica</Term>) desde una caja portátil `12 V` hasta un banco domiciliario `24 V`.
+- **Escala B (Quinta / Campo):** autonomía completa `24 V` o `48 V` con bombeo solar DC, refrigeración continua, comunicaciones y respaldo híbrido con <Term id="generador-respaldo-dualfuel">generador dual-fuel</Term> para rachas nubladas de época de lluvias.
+
+### ¿Qué lograrás al completar este curso?
+
+- Medir tu consumo eléctrico real en <Term id="watt-watthora">Watts (W) y Watt-hora (Wh/día)</Term> antes de comprar paneles, recortando desperdicios que duplican el costo del sistema.
+- Calcular correctamente tu arreglo fotovoltaico usando <Term id="hsp-horas-sol-pico">Horas Sol Pico (HSP)</Term> del Llano, orientación al **Norte (15°–20°)** y <Term id="derating-termico">derating térmico</Term> por calor y humo de chaqueo.
+- Elegir sin errores entre `12 V`, `24 V` y `48 V`, configurar paneles en serie o paralelo respetando el límite del controlador <Term id="mppt">MPPT</Term> en mañanas frías de *surazo*, y seleccionar el <Term id="calibre-cable-awg">calibre de cable</Term> adecuado.
+- Comparar con honestidad estaciones portátiles comerciales frente a un banco modular o DIY de <Term id="lifepo4">LiFePO4</Term> con <Term id="bms-bateria">BMS</Term>, *top balancing* y gestión térmica en clima de `35–40 °C`.
+- Instalar protecciones obligatorias contra rayos y lluvias tropicales (<Term id="spd">SPD y gabinetes IP65</Term>, breakers DC, <Term id="puesta-a-tierra">puesta a tierra</Term>, <Term id="transfer-switch">transfer switch</Term> y <Term id="proteccion-anti-isla">protección anti-isla</Term>).
+- Integrar un plan de crecimiento modular por fases y validar tu hogar con un **simulacro real de apagón de 72 horas**.
+
+---
+
+## Progreso y Sílabo
+
+<CourseProgress
+	courseId="solar-offgrid"
+	lessons={[
+		{
+			id: 'l01',
+			title: 'Lección 01: Auditoría eléctrica real, eficiencia y recurso solar en el Llano (con simulador offline)',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/solar-offgrid/01-auditoria-electrica-y-sol-llano/',
+		},
+		{
+			id: 'l02',
+			title: 'Lección 02: Arquitectura 12 V / 24 V / 48 V, paneles Serie vs Paralelo, MPPT, inversor y cables',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/solar-offgrid/02-arquitectura-solar-12v-24v-48v-mppt/',
+		},
+		{
+			id: 'l03',
+			title: 'Lección 03: Baterías LiFePO4 (DIY con BMS vs estación portátil) y gestión térmica tropical',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/solar-offgrid/03-baterias-lifepo4-diy-vs-portatil/',
+		},
+		{
+			id: 'l04',
+			title: 'Lección 04: Protecciones contra rayos (SPD), cajas IP65, puesta a tierra y cableado seguro',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/solar-offgrid/04-protecciones-rayos-spd-ip65-cableado/',
+		},
+		{
+			id: 'l05',
+			title: 'Lección 05: Generador de respaldo dual-fuel e híbrido para semanas de lluvias y humo',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/solar-offgrid/05-generador-respaldo-y-hibrido-lluvias/',
+		},
+		{
+			id: 'l06',
+			title: 'Lección 06: Plan modular por fases (Escala A → B) y simulacro de apagón de 72 horas',
+			status: 'available',
+			href: '/offgrid-home-lab/courses/solar-offgrid/06-plan-modular-y-simulacro-apagon-72h/',
+		},
+	]}
+/>
+
+---
+
+## Recursos autocontenidos de apoyo
+
+- [Investigación 04: Energía Solar en el Llano Boliviano, Precios Reales y Marco AETN (Generación Distribuida)](/offgrid-home-lab/research/04-energia-solar-llano-aetn/)
+- [Guía DIY (Offline): Caja de Energía Portátil 12 V LiFePO4 (Paso a Paso)](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/)
+- [Guía DIY (Offline): Tablero de Protecciones Solar Tropical (Breaker DC + SPD + IP65)](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/)
+- [Glosario Técnico A–Z Imprimible (Biblioteca)](/offgrid-home-lab/glossary/)
+- [Guía de Archivo Offline y Respaldo 3-2-1](/offgrid-home-lab/compendium/guia-archivo-offline/)
+- [Compendio de Recursos Gratuitos Verificados (ES/EN)](/offgrid-home-lab/compendium/)

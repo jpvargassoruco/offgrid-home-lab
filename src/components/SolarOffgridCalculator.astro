@@ -1,0 +1,441 @@
+---
+---
+
+<div class="calc-box solar-planner">
+	<h3>Simulador Off-Grid Solar para el Llano Boliviano (100% Offline)</h3>
+	<p class="calc-intro">
+		Dimensiona tu voltaje de banco (12 V / 24 V / 48 V), arreglo de paneles FV, batería LiFePO4,
+		controlador MPPT, inversor de onda pura e inversión orientativa en Bolivia antes de comprar un solo equipo.
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-solar-preset="basic">
+			Escala A — Respaldo Apagones (~900 Wh/día)
+		</button>
+		<button type="button" class="preset-btn" data-solar-preset="urban">
+			Escala A — Casa + Heladera + Olla Eléctrica (~2.800 Wh/día)
+		</button>
+		<button type="button" class="preset-btn" data-solar-preset="rural">
+			Escala B — Quinta / Campo + Bomba DC (~4.500 Wh/día)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Consumo diario real (Wh/día):</span>
+			<input type="number" id="sol-wh" min="150" max="20000" step="50" value="2800" />
+		</label>
+		<label class="calc-field">
+			<span>Pico simultáneo máximo (W):</span>
+			<input type="number" id="sol-peak" min="50" max="8000" step="50" value="1400" />
+		</label>
+		<label class="calc-field">
+			<span>Ciudad del Llano boliviano:</span>
+			<select id="sol-city">
+				<option value="scz" selected>Santa Cruz de la Sierra (17,8° S)</option>
+				<option value="tdd">Trinidad, Beni (14,8° S)</option>
+				<option value="cij">Cobija, Pando (11,0° S)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Escenario climático (HSP):</span>
+			<select id="sol-season">
+				<option value="dry">Época Seca (May–Sep · despejado)</option>
+				<option value="avg" selected>Promedio Anual (diseño balanceado)</option>
+				<option value="worst">Peor Mes Lluvias / Humo (conservador)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Días de autonomía sin sol:</span>
+			<select id="sol-autonomy">
+				<option value="1">1 día (respaldo diario)</option>
+				<option value="1.5" selected>1,5 días (recomendado urbano)</option>
+				<option value="2">2 días (recomendado campo/lluvias)</option>
+				<option value="3">3 días (alta resiliencia sin generador)</option>
+			</select>
+		</label>
+		<label class="calc-field calc-checkbox">
+			<span>Derating tropical (calor + humo):</span>
+			<span class="checkbox-row">
+				<input type="checkbox" id="sol-derating" checked />
+				<span>Incluir derating térmico 38 °C + humo (+20% pérdidas)</span>
+			</span>
+		</label>
+	</div>
+
+	<div class="calc-result" aria-live="polite">
+		<div class="calc-metric">
+			<span class="calc-label">Voltaje recomendado del banco</span>
+			<strong class="calc-value" id="sol-out-voltage">24 V (LiFePO4 8S · 25,6 V)</strong>
+			<span class="calc-sub" id="sol-out-amps">Corriente pico aprox.: 55 A</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Arreglo FV requerido</span>
+			<strong class="calc-value" id="sol-out-pv">858 Wp</strong>
+			<span class="calc-sub" id="sol-out-panels">Sugerido: 2 × 550 Wp (1.100 Wp)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Banco LiFePO4 (DoD 80%)</span>
+			<strong class="calc-value" id="sol-out-batt-wh">4.667 Wh útiles / 5.833 Wh nom.</strong>
+			<span class="calc-sub" id="sol-out-batt-ah">~228 Ah a 25,6 V (ej. banco 230–280 Ah)</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Controlador MPPT mínimo</span>
+			<strong class="calc-value" id="sol-out-mppt">54 A (usar MPPT 60 A)</strong>
+			<span class="calc-sub" id="sol-out-hsp">Recurso usado: 4,9 HSP/día</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Inversor Onda Pura mínimo (+25%)</span>
+			<strong class="calc-value" id="sol-out-inv">1.800 W (220 V / 50 Hz)</strong>
+			<span class="calc-sub" id="sol-out-inv-note">Sugerido comercial: 2.000 W</span>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Inversión orientativa Bolivia (DIY/modular)</span>
+			<strong class="calc-value" id="sol-out-cost">~2.950 USD</strong>
+			<span class="calc-sub" id="sol-out-cost-bs">Ref. oficial (~6,96): ~20.530 Bs*</span>
+		</div>
+	</div>
+
+	<p class="calc-advice" id="sol-verdict" aria-live="polite"></p>
+	<p class="calc-footnote">
+		*Estimación referencial modular/DIY (paneles, celdas LiFePO4 + BMS, MPPT, inversor onda pura y protecciones).
+		En Bolivia el costo final en Bs varía según el tipo de cambio efectivo de importación; los sistemas comerciales llave en mano suelen costar 25–45% más.
+	</p>
+</div>
+
+<script>
+	interface CitySolarData {
+		name: string;
+		dry: number;
+		avg: number;
+		worst: number;
+	}
+
+	const cityHsp: Record<string, CitySolarData> = {
+		scz: { name: 'Santa Cruz (17,8° S)', dry: 5.2, avg: 4.9, worst: 3.8 },
+		tdd: { name: 'Trinidad (14,8° S)', dry: 5.3, avg: 4.8, worst: 3.7 },
+		cij: { name: 'Cobija (11,0° S)', dry: 5.0, avg: 4.5, worst: 3.4 },
+	};
+
+	const commercialMpptSizes = [20, 30, 40, 50, 60, 80, 100, 120, 150, 180, 200];
+	const commercialInverterSizes = [500, 800, 1000, 1200, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 8000, 10000];
+
+	function nextCommercial(val: number, table: number[]): number {
+		for (const step of table) {
+			if (step >= val) return step;
+		}
+		return Math.ceil(val / 500) * 500;
+	}
+
+	function fmtNum(n: number): string {
+		return Math.round(n).toLocaleString('es-BO');
+	}
+
+	function updateSolarCalculator() {
+		const whInput = document.getElementById('sol-wh') as HTMLInputElement | null;
+		const peakInput = document.getElementById('sol-peak') as HTMLInputElement | null;
+		const citySelect = document.getElementById('sol-city') as HTMLSelectElement | null;
+		const seasonSelect = document.getElementById('sol-season') as HTMLSelectElement | null;
+		const autonomySelect = document.getElementById('sol-autonomy') as HTMLSelectElement | null;
+		const deratingCheck = document.getElementById('sol-derating') as HTMLInputElement | null;
+
+		const dailyWh = Math.min(20000, Math.max(150, parseFloat(whInput?.value || '900') || 900));
+		const peakW = Math.min(8000, Math.max(50, parseFloat(peakInput?.value || '300') || 300));
+		const cityKey = citySelect?.value || 'scz';
+		const seasonKey = (seasonSelect?.value || 'avg') as 'dry' | 'avg' | 'worst';
+		const autonomyDays = Math.max(1, parseFloat(autonomySelect?.value || '1.5') || 1.5);
+		const includeDerating = deratingCheck?.checked ?? true;
+
+		const city = cityHsp[cityKey] || cityHsp.scz;
+		const hsp = city[seasonKey] || city.avg;
+
+		// 1. Elección de voltaje nominal (12V / 24V / 48V)
+		let sysV = 12;
+		let lifepo4V = 12.8;
+		let cellConfig = '4S';
+		if (peakW > 3000 || dailyWh > 4000) {
+			sysV = 48;
+			lifepo4V = 51.2;
+			cellConfig = '16S';
+		} else if (peakW > 1000 || dailyWh > 1500) {
+			sysV = 24;
+			lifepo4V = 25.6;
+			cellConfig = '8S';
+		}
+
+		const peakDcAmps = Math.round(peakW / (lifepo4V * 0.9));
+
+		// 2. Arreglo FV requerido (eficiencia base sistema ~80% + derating tropical opcional +20% pérdidas)
+		const baseSystemLossFactor = 1 / 0.8; // 1.25
+		const tropicalDeratingFactor = includeDerating ? 1.2 : 1.0;
+		const requiredWp = Math.ceil((dailyWh * baseSystemLossFactor * tropicalDeratingFactor) / hsp);
+
+		const panelUnitW = requiredWp <= 900 ? 450 : 550;
+		const panelCount = Math.max(1, Math.ceil(requiredWp / panelUnitW));
+		const installedWp = panelCount * panelUnitW;
+
+		// 3. Banco LiFePO4 (compensa ~90% eficiencia del inversor + DoD 80%)
+		const usefulWh = Math.round((dailyWh / 0.9) * autonomyDays);
+		const nominalWh = Math.round(usefulWh / 0.8);
+		const nominalAh = Math.ceil(nominalWh / lifepo4V);
+
+		// 4. Controlador MPPT mínimo (+25% margen sobre corriente de carga del arreglo instalado)
+		const rawMpptAmps = Math.ceil((installedWp / lifepo4V) * 1.25);
+		const suggestedMppt = nextCommercial(rawMpptAmps, commercialMpptSizes);
+
+		// 5. Inversor Onda Pura mínimo (+25% margen sobre pico simultáneo)
+		const minInverterW = Math.max(500, Math.ceil((peakW * 1.25) / 100) * 100);
+		const suggestedInverterW = nextCommercial(minInverterW, commercialInverterSizes);
+
+		// 6. Estimación orientativa de inversión en Bolivia (DIY / modular)
+		const pvCost = installedWp * 0.32;
+		const battCost = nominalWh * 0.25;
+		const mpptCost = suggestedMppt * 3.0;
+		const invCost = suggestedInverterW * 0.22;
+		const bosCost = 160 + (pvCost + battCost + mpptCost + invCost) * 0.12;
+		const totalUsd = Math.round((pvCost + battCost + mpptCost + invCost + bosCost) / 10) * 10;
+		const totalBsRef = Math.round((totalUsd * 6.96) / 50) * 50;
+
+		// Renderizado de métricas
+		const voltageEl = document.getElementById('sol-out-voltage');
+		const ampsEl = document.getElementById('sol-out-amps');
+		const pvEl = document.getElementById('sol-out-pv');
+		const panelsEl = document.getElementById('sol-out-panels');
+		const battWhEl = document.getElementById('sol-out-batt-wh');
+		const battAhEl = document.getElementById('sol-out-batt-ah');
+		const mpptEl = document.getElementById('sol-out-mppt');
+		const hspEl = document.getElementById('sol-out-hsp');
+		const invEl = document.getElementById('sol-out-inv');
+		const invNoteEl = document.getElementById('sol-out-inv-note');
+		const costEl = document.getElementById('sol-out-cost');
+		const costBsEl = document.getElementById('sol-out-cost-bs');
+		const verdictEl = document.getElementById('sol-verdict');
+
+		if (voltageEl) {
+			voltageEl.textContent = `${sysV} V (LiFePO4 ${cellConfig} · ${lifepo4V.toFixed(1).replace('.', ',')} V)`;
+			voltageEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (peakDcAmps > 120) {
+				voltageEl.classList.add('status-danger');
+			} else if (peakDcAmps > 85) {
+				voltageEl.classList.add('status-warn');
+			} else {
+				voltageEl.classList.add('status-ok');
+			}
+		}
+		if (ampsEl) {
+			ampsEl.textContent = `Corriente DC en pico aprox.: ${peakDcAmps} A`;
+		}
+		if (pvEl) pvEl.textContent = `${fmtNum(requiredWp)} Wp mín.`;
+		if (panelsEl) {
+			panelsEl.textContent = `Sugerido: ${panelCount} × ${panelUnitW} Wp (${fmtNum(installedWp)} Wp)`;
+		}
+		if (battWhEl) {
+			battWhEl.textContent = `${fmtNum(usefulWh)} Wh útiles / ${fmtNum(nominalWh)} Wh nom.`;
+		}
+		if (battAhEl) {
+			battAhEl.textContent = `~${fmtNum(nominalAh)} Ah a ${lifepo4V.toFixed(1).replace('.', ',')} V (DoD 80%)`;
+		}
+		if (mpptEl) {
+			mpptEl.textContent = `${rawMpptAmps} A mín. (MPPT ${suggestedMppt} A)`;
+		}
+		if (hspEl) {
+			const hspTxt = hsp.toFixed(1).replace('.', ',');
+			hspEl.textContent = `${city.name} · ${hspTxt} HSP/día${includeDerating ? ' · +20% derating' : ''}`;
+		}
+		if (invEl) invEl.textContent = `${fmtNum(minInverterW)} W mín. (220 V / 50 Hz)`;
+		if (invNoteEl) invNoteEl.textContent = `Sugerido comercial: ${fmtNum(suggestedInverterW)} W Onda Pura`;
+		if (costEl) costEl.textContent = `~${fmtNum(totalUsd)} USD`;
+		if (costBsEl) costBsEl.textContent = `Ref. oficial (~6,96): ~${fmtNum(totalBsRef)} Bs*`;
+
+		if (!verdictEl) return;
+
+		verdictEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+		const notes: string[] = [];
+
+		if (dailyWh > 7000 || peakW > 4500) {
+			verdictEl.classList.add('status-danger');
+			notes.push(
+				`Alerta de eficiencia antes de comprar: ${fmtNum(dailyWh)} Wh/día y ${fmtNum(peakW)} W de pico encarecen mucho el banco LiFePO4 (~${fmtNum(totalUsd)} USD). Revisa si estás incluyendo aire acondicionado convencional, termotanque o cocina resistiva; migra primero a equipos inverter y cocina térmica/híbrida.`
+			);
+		} else if (seasonKey === 'worst' || dailyWh >= 4000 || autonomyDays >= 3) {
+			verdictEl.classList.add('status-warn');
+			notes.push(
+				`Diseño exigente (${sysV} V · ${fmtNum(installedWp)} Wp): sobredimensionar baterías para 3 días o para el peor mes de lluvias/humo sube rápido el presupuesto. En Escala B suele ser más económico diseñar para 1,5–2 días de batería y cubrir las semanas nubladas de verano con un generador dual-fuel + cargador AC.`
+			);
+		} else {
+			verdictEl.classList.add('status-ok');
+			notes.push(
+				`Dimensionamiento equilibrado (${sysV} V · ${panelCount} × ${panelUnitW} Wp · ~${fmtNum(nominalAh)} Ah LiFePO4): excelente relación costo/autonomía para ${city.name}.`
+			);
+		}
+
+		if (!includeDerating) {
+			notes.push(
+				'Aviso tropical: desactivaste el derating de 38 °C + humo. En el Llano boliviano los paneles calientes a 60–65 °C en techo rinden 12–18% menos que su etiqueta de fábrica; activa esta casilla para evitar quedarte corto.'
+			);
+		}
+
+		if (sysV === 12) {
+			notes.push(
+				'Consejo 12 V: alimenta router Wi-Fi, luces LED y cargadores USB directamente desde DC 12 V para ahorrar el autoconsumo nocturno del inversor.'
+			);
+		}
+
+		verdictEl.textContent = notes.join(' ');
+	}
+
+	const solarPresets: Record<string, { wh: string; peak: string; autonomy: string; season: string }> = {
+		basic: { wh: '900', peak: '300', autonomy: '1.5', season: 'avg' },
+		urban: { wh: '2800', peak: '1400', autonomy: '1.5', season: 'avg' },
+		rural: { wh: '4500', peak: '2800', autonomy: '2', season: 'worst' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-solar-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.solarPreset || 'urban';
+			const p = solarPresets[key];
+			if (!p) return;
+			const wh = document.getElementById('sol-wh') as HTMLInputElement | null;
+			const pk = document.getElementById('sol-peak') as HTMLInputElement | null;
+			const au = document.getElementById('sol-autonomy') as HTMLSelectElement | null;
+			const se = document.getElementById('sol-season') as HTMLSelectElement | null;
+			if (wh) wh.value = p.wh;
+			if (pk) pk.value = p.peak;
+			if (au) au.value = p.autonomy;
+			if (se) se.value = p.season;
+			updateSolarCalculator();
+		});
+	});
+
+	['sol-wh', 'sol-peak', 'sol-city', 'sol-season', 'sol-autonomy', 'sol-derating'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('change', updateSolarCalculator);
+		el?.addEventListener('input', updateSolarCalculator);
+	});
+	updateSolarCalculator();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-3);
+	}
+	.preset-btn {
+		appearance: none;
+		padding: 0.35rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+	.preset-btn:hover,
+	.preset-btn:focus-visible {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+		gap: 0.95rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.9rem;
+	}
+	.calc-field input[type='number'],
+	.calc-field select {
+		padding: 0.5rem 0.7rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.checkbox-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding: 0.45rem 0.6rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		font-size: 0.84rem;
+		line-height: 1.35;
+		cursor: pointer;
+	}
+	.checkbox-row input[type='checkbox'] {
+		margin-top: 0.2rem;
+		flex-shrink: 0;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.02rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-sub {
+		font-size: 0.78rem;
+		color: var(--sl-color-gray-2);
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0.4rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.5;
+	}
+	.calc-footnote {
+		margin: 0.35rem 0 0;
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+		line-height: 1.4;
+	}
+</style>

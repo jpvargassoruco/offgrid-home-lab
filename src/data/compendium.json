@@ -1165,5 +1165,142 @@
     "llanoRelevance": "high",
     "summaryEs": "Guía práctica en español de la FAO para montar un huerto familiar productivo en patio o macetas: preparación de suelo y compost, siembra escalonada, riego eficiente, control natural de plagas y cosecha de semillas.",
     "summaryEn": "Practical FAO Spanish self-instruction handbook for home food gardens: soil and compost building, staggered planting, efficient watering, natural pest control, and seed saving."
+  },
+  {
+    "id": "local-research-energia-solar-llano",
+    "title": "Investigación 04: Energía Solar Tropical, PVGIS, Precios Bolivia y Normativa AETN (DS 4477 / DS 5167)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/research/04-energia-solar-llano-aetn/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "bolivia",
+    "subtopics": [
+      "bolivia",
+      "solar-fv",
+      "aetn",
+      "ds-4477",
+      "ds-5167",
+      "pvgis",
+      "cre-ende",
+      "lifepo4"
+    ],
+    "format": "Investigación técnica + Tablas HSP/Precios Bs + PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Auditoría eléctrica real (Escala A y B), HSP mensuales para Santa Cruz/Trinidad/Cobija con derating por calor (35–40 °C) y humo de chaqueo, análisis de Generación Distribuida AETN (anti-isla) y precios referenciales en Bolivia (Dic 2026). 100% offline.",
+    "summaryEn": "Real load audit (Scale A & B), monthly PSH for Santa Cruz/Trinidad/Cobija with heat/smoke derating, Bolivia AETN distributed generation rules (anti-islanding), and local Bolivia pricing. 100% offline."
+  },
+  {
+    "id": "local-diy-caja-energia-12v-lifepo4",
+    "title": "Guía DIY: Caja de Energía Portátil 12 V 100 Ah LiFePO4 (1.280 Wh)",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "diy",
+      "lifepo4",
+      "12v",
+      "caja-energia",
+      "shunt",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG cableado AWG + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Construcción paso a paso de una estación portable 12 V 100 Ah LiFePO4 (1.280 Wh) con fusible principal, monitor shunt, tomas USB-C PD/12 V, entrada solar MPPT y bornes para inversor 1.000 W. 100% offline.",
+    "summaryEn": "Step-by-step build guide for a portable 12 V 100 Ah LiFePO4 power box (1,280 Wh) with main fuse, shunt monitor, USB-C PD/12 V outputs, MPPT solar input, and inverter terminals. 100% offline."
+  },
+  {
+    "id": "local-diy-tablero-protecciones-solar-tropical",
+    "title": "Guía DIY: Tablero de Protecciones Solar IP65 para Tormentas del Llano",
+    "organization": "Off-Grid Home Lab (Guía Local)",
+    "url": "/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "diy",
+      "spd",
+      "ip65",
+      "puesta-a-tierra",
+      "breaker-dc",
+      "imprimible"
+    ],
+    "format": "Guía DIY + Plano SVG riel DIN + Imprimible PDF",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Armado de tablero estanco IP65 en riel DIN con breaker DC bipolar, descargador SPD Tipo 2, jabalina de cobre, prensaestopas inferiores anti-lluvia/hormigas y protocolo de prueba con multímetro. 100% offline.",
+    "summaryEn": "DIN-rail IP65 weatherproof solar protection box with 2-pole DC breaker, Type 2 SPD surge arrester, copper earth rod, bottom cable glands, and multimeter check protocol. 100% offline."
+  },
+  {
+    "id": "pvgis-jrc-solar-simulator",
+    "title": "PVGIS (Comisión Europea JRC) — Simulador Fotovoltaico Off-Grid y On-Grid",
+    "organization": "European Commission — Joint Research Centre (JRC)",
+    "url": "https://re.jrc.ec.europa.eu/pvg_tools/",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "category": "solar",
+    "subtopics": [
+      "pvgis",
+      "hsp",
+      "simulacion-solar",
+      "off-grid",
+      "inclinacion"
+    ],
+    "format": "Simulador web científico abierto",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Simulador solar gratuito de grado científico para calcular generación mensual por inclinación, ángulo óptimo y probabilidad de descarga de baterías en sistemas off-grid para cualquier coordenada de Bolivia.",
+    "summaryEn": "Free scientific-grade solar simulator to calculate monthly PV yield, optimal tilt, and off-grid battery empty-day probabilities for any coordinate in Bolivia."
+  },
+  {
+    "id": "aetn-bolivia-generacion-distribuida",
+    "title": "AETN Bolivia — Plataforma Oficial de Generación Distribuida (DS 4477 / DS 5167)",
+    "organization": "Autoridad de Fiscalización de Electricidad y Tecnología Nuclear (AETN)",
+    "url": "https://gendis2.aetn.gob.bo/gd",
+    "isInternal": false,
+    "availability": "online-external",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es"
+    ],
+    "category": "bolivia",
+    "subtopics": [
+      "bolivia",
+      "aetn",
+      "generacion-distribuida",
+      "ds-4477",
+      "ds-5167",
+      "cre-ende"
+    ],
+    "format": "Portal oficial regulatorio y registro",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Plataforma oficial de la AETN para consultar la normativa vigente de Generación Distribuida en Bolivia, el padrón de empresas instaladoras registradas y los trámites de inyección ante CRE y ENDE.",
+    "summaryEn": "Official AETN Bolivia portal for Distributed Generation regulations (DS 4477 / DS 5167), certified installer registry, and CRE/ENDE grid-tie procedures."
   }
 ]

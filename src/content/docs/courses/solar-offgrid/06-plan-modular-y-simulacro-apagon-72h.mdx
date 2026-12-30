@@ -1,0 +1,135 @@
+---
+title: "Lección 06: Plan Modular en 3 Fases, Compra Segura en Bolivia y Simulacro de Apagón 72 h"
+description: Ruta de inversión solar en 3 fases sin desperdiciar equipos al escalar (12 V → 24 V → 48 V), checklist anti-estafas al comprar baterías LiFePO4 e inversores en Bolivia, calendario de mantenimiento semestral en el Llano y protocolo práctico LAB-008 de Simulacro de Apagón Eléctrico 24–72 h coordinado con el Curso 01.
+sidebar:
+  label: "06. Plan Modular y Simulacro"
+  order: 6
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 06 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Cierre del Curso 02:** Ensambla tu hoja de ruta financiera sin desperdiciar equipos, blinda tus compras frente a falsificaciones del mercado local y valida tu autonomía eléctrica real en un simulacro controlado de `24 a 72 horas`.
+
+> **La regla que evita gastar el doble:** El error más caro de quien empieza en energía solar es comprar equipos baratos de `12 V` y luego intentar "hacerlos crecer" para alimentar toda una casa — terminando con un inversor pequeño, cables y regulador que ya no sirven al pasar a `24 V` o `48 V`. En esta lección final aprenderás a crecer en **3 fases modulares limpias**, donde cada fase conserva su valor al 100%.
+
+---
+
+## 1. Ruta de inversión modular en 3 fases (sin desperdiciar equipos)
+
+No necesitas gastar `4.000 USD` el primer día para dejar de sufrir por los apagones. Divide tu proyecto en tres escalones independientes y claros según tu presupuesto y prioridad familiar:
+
+| Fase | Arquitectura y Voltaje | Qué cubre realmente | Inversión ref. Bolivia (Dic 2026) | Qué pasa al pasar a la siguiente fase |
+| :--- | :--- | :--- | :--- | :--- |
+| **Fase 1: Portátil Esencial** | **Caja `12 V / 100 Ah` `LiFePO4`** (`1.280 Wh`) + Panel `200–400 W` + Inv. `1.000 W` | Router/Wi-Fi, celulares, laptops, iluminación LED, 1–2 ventiladores DC, trabajo remoto `24–48 h` | `550 – 850 USD` (`~3.800 – 5.900 Bs`) | **No se desarma ni se bota:** queda como estación portátil de camping, taller, emergencias médicas o respaldo dedicado de comunicaciones |
+| **Fase 2: Respaldo Hogar Urbano** | **Sistema fijo `24 V / 200 Ah` `LiFePO4`** (`5.120 Wh`) + `1.100–1.650 Wp` paneles + Inv. `2.500–3.000 W` | **Heladera 24 h**, iluminación, internet, ventiladores, TV/trabajo y **<Term id="olla-presion-electrica">Olla de Presión Eléctrica</Term>** al mediodía | `1.800 – 2.700 USD` | Cubre indefinidamente a la mayoría de familias urbanas (sumando generador Dual-Fuel para temporales de 5 días) |
+| **Fase 3: Casa / Finca Autónoma** | **Sistema `48 V / 200–300 Ah` `LiFePO4`** (`10–15 kWh`) + `3.300–5.500 Wp` + Inv. híbrido `5.000 W` + Generador Dual-Fuel | Toda la casa: heladera/freezer, **bomba de agua**, herramientas, lavado en horario solar y apoyo puntual de aire inverter | `4.200 – 6.800 USD` | Escalable añadiendo módulos rack `48 V` en paralelo y, si estás en red CRE/ENDE, evaluando <Term id="generacion-distribuida-aetn">Generación Distribuida AETN</Term> |
+
+### Dos reglas de oro para no tirar dinero al crecer
+
+1. **Si ya sabes que en menos de 1 año quieres mantener la heladera fija:** arranca directo con un inversor-cargador de **`24 V` (`2.500–3.000 W`)** y `1` batería `24 V / 100 Ah` (`2.560 Wh`) + `2` paneles de `550 Wp`; luego solo agregas una segunda batería idéntica en paralelo y `2` paneles más sin cambiar inversor ni cables.
+2. **Si buscas respaldo inmediato, portátil y con presupuesto acotado:** construye primero la **[Caja de Energía Portátil 12 V 100 Ah LiFePO4](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/)**. Al ser compacta y autónoma, sigue siendo útil toda la vida aunque después instales un sistema `24 V` o `48 V` fijo en la casa.
+
+---
+
+## 2. Checklist de compra e inspección de equipos en Bolivia (anti-estafas)
+
+En mercados locales e importaciones informales circulan equipos remarcados o de muy baja calidad que fallan en la primera temporada de calor del Llano. Revisa estos 6 filtros **antes de pagar**:
+
+1. **Baterías <Term id="lifepo4">LiFePO4</Term> (detectar capacidad inflada o celdas usadas):**
+   - **Peso real:** Una batería `12,8 V / 100 Ah` genuina pesa entre **`9,5 y 12,5 kg`**. Si una supuesta "100 Ah" pesa `5–6 kg`, tiene celdas recicladas o capacidad falsa (`40–50 Ah`).
+   - **<Term id="bms-bateria">BMS</Term> obligatorio:** Exige ficha técnica confirmando protección por sobrecarga, sobredescarga, cortocircuito y **corte por alta temperatura** (vital en verano de `38–40 °C`). Mejor aún si incluye monitoreo Bluetooth para ver voltaje de cada celda individual.
+   - **Prueba del vendedor:** Pide medir el voltaje en vacío con multímetro (`13,1–13,4 V` de fábrica) y consulta política de garantía escrita en Bolivia (`≥ 2–3 años`).
+2. **<Term id="inversor-onda-pura">Inversor de Onda Senoidal Pura</Term> (evitar "onda modificada" disfrazada):**
+   - **Estándar eléctrico Bolivia:** Verifica en la placa física que diga **`220 V – 230 V`** y **`50 Hz`** (los inversores de `110 V / 60 Hz` traídos de EE. UU. queman heladeras y motores locales).
+   - **Potencia continua vs. pico:** Muchos vendedores anuncian "Inversor 3.000 W" cuando en realidad es **`1.500 W` continuos** y `3.000 W` de pico por 1 segundo. Lee siempre la línea **`Continuous / Rated Power`**.
+   - **Señal de alerta en el precio:** Un inversor de `1.000 W` verdadero de onda pura pesa bastante (transformador/inductores reales) y cuesta casi el doble que uno de onda modificada. Si dice *Modified Sine Wave* o *Onda Sinusoidal Simulada*, **no lo compres para heladeras ni cargadores modernos**.
+3. **Controlador <Term id="mppt">MPPT</Term> (cuidado con los PWM falsos):**
+   - Desconfía de los controladores azules o amarillos ultra-livianos de `100–250 Bs` que dicen "MPPT 60 A" en la etiqueta: por dentro son simples **PWM**. Un MPPT real tiene un disipador grande de aluminio atrás, pesa **`≥ 1,2–2,5 kg`**, acepta voltajes altos de paneles (`Voc` de `100 V` o `150 V`) y muestra marcas reconocidas (EPEVER, Victron, SRNE, PowMr serie real verificada, Growatt).
+4. **Paneles solares (cuidar vidrio, marco y temperatura):**
+   - Prefiere paneles **Monocristalinos PERC / N-Type (450–585 Wp)** Tier-1 (Jinko, Longi, JA Solar, Canadian Solar, Trina) con buen coeficiente térmico (`-0,29%` a `-0,35% / °C`) para perder menos por <Term id="derating-termico">derating térmico</Term>.
+   - Inspecciona a contraluz que no haya celdas con micro-fisuras, burbujas en la lámina trasera blanca (*backsheet*) ni conectores MC4 flojos.
+5. **Protecciones y cables (<Term id="calibre-cable-awg">AWG / mm²</Term>):**
+   - Confirma que los breakers DC digan explícitamente **`DC`** (`500 V DC` / `1000 V DC`) y que el cable grueso de batería sea **100% cobre flexible**, jamás aluminio cobreado (CCA).
+6. **Energía conectada a red (CRE / ENDE):**
+   - Si en Fase 3 planeas inyectar excedentes solares a la red pública, recuerda que en Bolivia rige el marco de <Term id="generacion-distribuida-aetn">Generación Distribuida (DS 4477 / AETN)</Term>, que exige inversor certificado con <Term id="proteccion-anti-isla">protección anti-isla</Term> y trámite formal ante la distribuidora. Para un sistema **100% off-grid con <Term id="transfer-switch">Transfer Switch manual</Term>** (aislado físicamente de la calle) no inyectas nada a la red.
+
+---
+
+## 3. Calendario de mantenimiento semestral en el Llano boliviano
+
+La energía solar requiere poquísimo mantenimiento, pero **no es "instalar y olvidar para siempre"** en un clima con `40 °C`, lluvias torrenciales y humo de chaqueos. Agenda estas dos revisiones rápidas al año (`30–45 minutos` cada una):
+
+| Temporada | Qué revisar exactamente | Por qué es crítico en el Llano |
+| :--- | :--- | :--- |
+| **Abril (Fin de lluvias · antes de época seca)** | • Lavar paneles con agua limpia y esponja suave (temprano a las `07:00`, nunca con vidrio caliente)<br/>• Revisar ventana verde/roja del <Term id="spd">SPD DC y AC</Term><br/>• Inspeccionar sellos y prensaestopas de cajas **IP65** y humedad en el interior<br/>• Medir voltaje en reposo y verificar ajuste de bornes | Las tormentas de verano pueden haber disparado un cartucho SPD sin que te des cuenta; lavar moho y polvo devuelve `10–15%` de generación |
+| **Octubre (Fin de época seca · antes de lluvias)** | • **Limpiar ceniza de chaqueo y polvo seco** acumulado sobre los paneles<br/>• Re-apretar con llave (torque firme, sin forzar) bornes de batería, fusible principal y barras bus<br/>• Limpiar filtros de polvo del inversor/MPPT (clave contra <Term id="derating-termico">derating térmico</Term>)<br/>• Revisar presencia de hormigas o nidos de avispas en tableros y bajo paneles<br/>• Probar botón **`TEST`** del diferencial RCD y hacer prueba de carga al generador Dual-Fuel | Entre agosto y octubre la ceniza de chaqueo reduce hasta `20–30%` la producción; dejar bornes flojos o el generador sin probar te expone justo al llegar los temporales de noviembre |
+
+---
+
+## 4. Protocolo Práctico `LAB-008`: Simulacro de Apagón Eléctrico `24–72 h`
+
+Al igual que en el Curso 01 validaste tu cocina con el simulacro sin garrafa, en el Curso 02 no sabes realmente si tu sistema eléctrico aguanta hasta que **bajas el térmico de la calle en un fin de semana controlado**.
+
+### Objetivo de `LAB-008`
+Comprobar en condiciones reales cuánto dura tu banco <Term id="lifepo4">LiFePO4</Term>, verificar que tu heladera mantiene temperatura segura, coordinar la cocina sin electricidad del Curso 01 y detectar cualquier punto débil (cables calientes, picos de arranque, sombras imprevistas o consumo fantasma) **antes** de vivir un apagón real.
+
+### Preparación (Viernes por la tarde)
+1. **Carga completa:** Verifica que tu banco `LiFePO4` esté al **`100%` SoC** y que tu **respaldo de cocina del Curso 01** (<Term id="olla-bruja">Olla Bruja</Term>, <Term id="horno-solar">Horno Solar</Term>, <Term id="estufa-cohete">Estufa Cohete</Term> / <Term id="tlud">TLUD</Term> + leña seca) esté listo.
+2. **Pre-enfriamiento térmico de la heladera:** Pon `2 a 4 botellas de agua` (o geles congelantes) en el freezer el jueves por la noche; actúan como "batería de frío" gratuita.
+3. **Biblioteca offline a mano:** Ten impresa tu ficha de la [Bitácora de Laboratorio](/offgrid-home-lab/lab/) y verifica tu <Term id="respaldo-3-2-1">Respaldo Offline 3-2-1</Term> en papel/USB/celular.
+4. **Informa a toda la familia:** Acuerden el "Modo Ahorro de Apagón" (cero plancha, cero microondas, cero ducha eléctrica, no abrir la heladera innecesariamente).
+
+### Ejecución paso a paso (`24 h` nivel inicial · `72 h` nivel avanzado)
+1. **Hora `0` (Sábado `08:00`):** Cambia tu <Term id="transfer-switch">Transfer Switch</Term> a posición `II` (o desenchufa tus cargas esenciales de la pared y conéctalas a tu Caja Portátil `12 V` / inversor). Anota hora, voltaje inicial, `SoC %` y clima.
+2. **Gestión inteligente de la heladera y regla sanitaria de `4–6 h`:**
+   - **Si tienes Fase 2/3 (sistema que alimenta la heladera):** déjala conectada normalmente y mide cuántos `Wh` consume en 24 h (verás la diferencia brutal entre abrirla 3 veces al día vs. 20 veces).
+   - **Si tienes solo Fase 1 (Caja `12 V` sin heladera):** aplica la regla sanitaria de la **<Term id="zona-peligro-alimentos">Zona de Peligro Alimentario (`5 °C – 60 °C`)</Term>**: una heladera doméstica **cerrada** conserva los alimentos refrigerados seguros durante **`4 a 6 horas`** (y un freezer lleno con botellas de hielo hasta `24–48 horas`). Pasadas `4 h` sin frío en el calor del Llano (`32–36 °C`), cocina de inmediato las carnes/lácteos perecederos usando tu **Estufa Cohete / Horno Solar + Olla Bruja del Curso 01** (y pasteuriza/conserva en caliente sobre `65 °C`) antes de que se echen a perder.
+3. **Cocción coordinada (Curso 01 + Curso 02):**
+   - **Prohibido gastar tu batería cocinando de noche:** usa **Horno Solar** (día soleado) o **Estufa Cohete / TLUD + Olla Bruja** (día nublado). Solo si tienes Fase 2/3 y un mediodía despejado con la batería ya al `95–100%`, aprovecha ese excedente solar gratuito para cocinar en tu **<Term id="olla-presion-electrica">Olla de Presión Eléctrica</Term>**.
+4. **Registro cada `6 horas` en tu [Bitácora de Laboratorio](/offgrid-home-lab/lab/):**
+   - Anota: `Hora` · `SoC %` / `Voltaje` · `Cargas activas (W)` · `Temperatura de batería e inversor` · `Temperatura interior de la heladera` (con termómetro digital).
+   - **Palpado de seguridad (con dorso de mano sobre el aislante, sin tocar metal desnudo):** Verifica que los cables gruesos de batería, el porta-fusible principal y los conectores no estén calientes. Un borne caliente significa crimpado flojo o cable subdimensionado.
+5. **Cierre y evaluación (`Domingo 08:00` para `24 h` o `Martes 08:00` para `72 h`):**
+   - Responde 4 preguntas concretas:
+     - ¿Cuál fue el `SoC %` mínimo al amanecer (`06:30`)? *(Meta saludable: no bajar de `20%` SoC / `80%` <Term id="profundidad-descarga-dod">DoD</Term>)*
+     - ¿Qué aparato consumió más energía de la esperada ("consumo fantasma")?
+     - ¿La heladera y los alimentos se mantuvieron 100% seguros?
+     - ¿Qué ajuste pequeño (un cable más grueso, 1 ventilador DC de `12 W` en vez de uno AC de `65 W`, o un panel extra) elevaría tu autonomía un 30% al menor costo?
+
+---
+
+### Recursos DIY Offline del Curso 02 para imprimir y guardar en tu carpeta física
+
+- **[Guía DIY (Offline): Caja de Energía Portátil 12 V 100 Ah LiFePO4 (`1.280 Wh`)](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/)** — Lista de materiales Bolivia, plano de cableado completo y 7 pasos de armado seguro para tu Fase 1.
+- **[Guía DIY (Offline): Tablero de Protecciones Solar IP65 para el Llano](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/)** — Armado en riel DIN con Breaker DC 2P, SPD DC Tipo II, puesta a tierra y sellado contra lluvia y hormigas.
+- **[Guía de Archivo Offline y Respaldo 3-2-1](/offgrid-home-lab/compendium/guia-archivo-offline/)** — Cómo guardar toda esta documentación y <Term id="kiwix-zim">Kiwix</Term> para consultar sin internet ni luz.
+
+---
+
+<LessonGlossary
+	ids={[
+		'lifepo4',
+		'bms-bateria',
+		'profundidad-descarga-dod',
+		'inversor-onda-pura',
+		'mppt',
+		'derating-termico',
+		'calibre-cable-awg',
+		'spd',
+		'transfer-switch',
+		'generacion-distribuida-aetn',
+		'proteccion-anti-isla',
+		'olla-presion-electrica',
+		'zona-peligro-alimentos',
+		'olla-bruja',
+		'horno-solar',
+		'estufa-cohete',
+		'tlud',
+		'respaldo-3-2-1',
+		'kiwix-zim',
+	]}
+/>

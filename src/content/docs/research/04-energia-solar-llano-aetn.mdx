@@ -1,0 +1,227 @@
+---
+title: "Investigación 04: Energía Solar Fotovoltaica en el Llano Boliviano y Normativa AETN"
+description: Auditoría eléctrica real (Wh/día y picos W) en doble escala, radiación mensual (HSP) para Santa Cruz, Trinidad y Cobija con derating térmico (35–40 °C) y humo de chaqueo, análisis honesto de DS 4477/DS 5167 (CRE/ENDE) y precios Bolivia (Dic 2026).
+sidebar:
+  label: "04. Solar en el Llano y AETN"
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Investigación 04 (Biblioteca)" />
+
+**Fecha de referencia:** Diciembre 2026 · **Issue vinculado:** `#13` · **Región objetivo:** **Santa Cruz de la Sierra (~17,8° S), Trinidad (~14,8° S) y Cobija (~11,0° S)** · **Doble escala:** **Escala A** (Casa Urbana/Periurbana con patio) y **Escala B** (Propiedad en el Campo / Quinta rural).
+
+---
+
+## 1. Pregunta de investigación (y el error que cuesta miles de bolivianos)
+
+Cuando ocurren cortes eléctricos prolongados, suben las tarifas de la red o se planifica una quinta en el campo, muchas personas compran "a ojo" un panel grande, una batería barata de auto y un inversor económico. En menos de 12 meses en el **Llano boliviano** (`35–40 °C`, tormentas eléctricas severas y semanas de humo o lluvia cerrada), ese sistema suele fallar por tres causas evitables: **subdimensionamiento por calor/humo**, **destrucción prematura de baterías de plomo** o **confusión entre ahorrar factura (on-grid) y tener respaldo real en apagones (<Term id="off-grid">off-grid</Term> / híbrido)**.
+
+> **Pregunta central (`Issue #13`):** ¿Cuánta energía real (`Wh/día` y picos `W`) necesita una casa urbana (**Escala A**) o una finca rural (**Escala B**) en el Llano boliviano, cuántas <Term id="hsp-horas-sol-pico">Horas Sol Pico (HSP)</Term> útiles sobreviven al calor extremo y al humo de chaqueo, qué conviene frente a la normativa boliviana de <Term id="generacion-distribuida-aetn">Generación Distribuida (AETN / DS 4477 y DS 5167)</Term> y cuál es la arquitectura modular más sensata con precios de Bolivia a diciembre de 2026?
+
+---
+
+## 2. Auditoría eléctrica real en Bolivia (`Wh/día` y picos `W`)
+
+Antes de mirar catálogos de paneles solares, la regla de oro de Nivel 0 es separar **dos números distintos** (<Term id="watt-watthora">Watt vs. Watt-hora</Term>):
+- **Potencia pico (`W`):** la fuerza instantánea que piden todos los equipos encendidos al mismo tiempo (define el tamaño del <Term id="inversor-onda-pura">inversor de onda pura</Term> y el <Term id="calibre-cable-awg">calibre de cable AWG</Term>).
+- **Energía diaria (`Wh/día`):** la suma de `Potencia (W) × Horas reales de uso al día` (define cuántos paneles y cuántas baterías <Term id="lifepo4">LiFePO4</Term> necesitas).
+
+### A. Consumos reales de referencia en hogares del Llano
+
+| Equipo doméstico típico | Potencia (`W`) | Pico arranque (`W`) | Uso típico / día | Energía (`Wh/día`) | Nota práctica (Llano) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Router Wi-Fi + ONU fibra** | `12 W` | `15 W` | `24 h` | `288 Wh` | Mejor alimentarlo directo en DC `12 V` |
+| **4 Focos LED (`9 W` c/u)** | `36 W` | `36 W` | `5 h` | `180 Wh` | Consumo mínimo; iluminación asegurada |
+| **Ventilador de pie / techo** | `45 W` | `60 W` | `6 h` | `270 Wh` | 15–20× más eficiente que un aire acond. |
+| **Heladera Inverter (`300 L`)** | `120 W` | `400–600 W` | `~8 h` compresor | `~950–1.050 Wh` | Heladera vieja no-inverter gasta `1.800–2.400 Wh` |
+| **Freezer horizontal (`200 L`)** | `110 W` | `600–800 W` | `~9,5 h` compresor | `~1.050 Wh` | Clave en finca; conservar tapa bien sellada |
+| **<Term id="olla-presion-electrica">Olla Presión Eléctrica</Term>** | `800 W` | `800 W` | `1 comida` (~25 min) | `~350 Wh` | Ideal al mediodía solar; vs. <Term id="cocina-induccion">inducción</Term> (`1.800 W`) |
+| **Bomba de agua (`0,5 HP`)** | `550 W` | `1.800–2.200 W` (AC) | `1,5 h` | `825 Wh` | Bomba solar DC evita el pico de arranque AC |
+| **Aire Acond. Inverter `12.000 BTU`** | `950 W` | `1.300 W` | `8 h` | **`7.600 Wh`** | **Destruye presupuestos off-grid:** evitar en baterías |
+
+<Aside type="tip" title="Por qué el Curso 01 hace tu sistema solar 3 veces más barato">
+Si intentas cocinar 3 comidas al día con resistencias/inducción (`+2.500 Wh/día`, picos de `2.000 W`) o enfriar con aire acondicionado (`+7.600 Wh/día`), el costo de baterías <Term id="lifepo4">LiFePO4</Term> se dispara por encima de `50.000 Bs`. Resolviendo la cocción con la matriz del Curso 01 (Olla Bruja + Sol + Biomasa/Biogás) y la ventilación pasiva con ventiladores, un hogar o quinta funciona con apenas **`1,2` a `4,8 kWh/día`**.
+</Aside>
+
+### B. Tres perfiles reales de diseño (Escala A Urbana y Escala B Campo)
+
+| Perfil de carga | Escala | Consumo diario | Pico simultáneo | Voltaje banco | Inversor mín. (`220 V / 50 Hz`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Esencial / Emergencia** *(Wi-Fi, 4 LED, laptop, celulares, 2 ventiladores)* | **Escala A** (Urbana) | **`~1.190 Wh/día`** (`1,2 kWh`) | **`~220 W`** | **`12 V`** (`12,8 V`) | `1.000 W` onda pura |
+| **2. Casa Urbana con Heladera + EPC** *(Esencial + Heladera Inverter + TV + 1 EPC al sol)* | **Escala A** (Avanzada) | **`~2.750 Wh/día`** (`2,8 kWh`) | **`~1.500 W`** | **`24 V`** (`25,6 V`) | `2.500–3.000 W` onda pura / híbrido |
+| **3. Finca Rural con Bomba + Freezer** *(Esencial + radio + Heladera + Freezer + Bomba `0,5 HP` + taller)* | **Escala B** (Campo) | **`~4.600 Wh/día`** (`4,6 kWh`) | **`~2.600 W`** | **`48 V`** (`51,2 V`) | `4.000–5.000 W` híbrido + generador |
+
+*Nota sobre <Term id="factor-potencia-pico">potencia pico</Term>:* En los Perfiles 2 y 3, los motores de compresores y bombas AC exigen entre **3× y 5× su potencia nominal** durante 1–2 segundos al arrancar. Por eso nunca se compra un inversor "justo" al consumo promedio: se deja al menos **30–40% de margen continuo** y capacidad de sobrecarga pico (`2×` durante 5 segundos).
+
+---
+
+## 3. Recurso solar real en el Llano boliviano (HSP y pérdidas tropicales)
+
+Una <Term id="hsp-horas-sol-pico">Hora Sol Pico (HSP)</Term> equivale a recibir `1.000 W/m²` durante una hora (`1 kWh/m²`). Aunque Bolivia es famosa por la altísima radiación del Altiplano (`> 6,0 HSP`), el **Llano boliviano** cuenta con un recurso solar sólido y perfectamente viable (`4,3` a `5,1 HSP` de promedio anual horizontal según bases satelitales **Global Solar Atlas / Solargis**, **PVGIS-SARAH3** y **NASA POWER**), pero con **dos grandes diferencias frente a la zona andina**: mucha mayor humedad/nubosidad amazónica y temperaturas que castigan el silicio.
+
+### A. Estacionalidad HSP: Santa Cruz, Trinidad y Cobija
+
+| Ciudad (`Latitud` / Altitud) | Lluvias (`Nov–Mar`) | Seca fría (`May–Jul`) | Seca / Humo (`Ago–Oct`) | Media anual (`GHI`) | **HSP útil de diseño off-grid** |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Santa Cruz de la Sierra** (`~17,8° S` · `420 m`) | `4,8 – 5,3` *(temporales)* | **`3,8 – 4,3`** *(mín. Jun)* | `4,8 – 5,4` *(cae con humo)* | **`~4,8 – 5,1`** | **`3,5 HSP`** *(inclinación `18–20°` al Norte)* |
+| **Trinidad, Beni** (`~14,8° S` · `155 m`) | **`4,2 – 4,5`** *(alta nube)* | `4,4 – 4,8` | `4,8 – 5,2` *(cae con humo)* | **`~4,6 – 4,9`** | **`3,4 HSP`** *(inclinación `15°` al Norte)* |
+| **Cobija, Pando** (`~11,0° S` · `230 m`) | **`3,8 – 4,2`** *(lluvia densa)* | `4,5 – 4,9` | `4,7 – 5,2` *(humo regional)* | **`~4,3 – 4,7`** | **`3,2 HSP`** *(inclinación `15°` al Norte)* |
+
+*Regla geométrica de <Term id="latitud-altura-solar">latitud y altura solar</Term>:* En todo el Llano boliviano (hemisferio sur), los paneles se orientan mirando al **Norte geográfico**. Aunque la latitud de Cobija (`11° S`) sugeriría una inclinación muy plana, **nunca instales paneles por debajo de `12–15°`**: con menor pendiente el agua de lluvia no barre el polvo ni la ceniza, se forman bordes de lodo y aparecen hongos/manchas que reducen el rendimiento.
+
+### B. Los 4 castigos climáticos del Llano (por qué `5,0 HSP` se convierten en `3,2–3,5 HSP`)
+
+1. **<Term id="derating-termico">Derating térmico</Term> (`35–40 °C` ambiente → celdas a `60–65 °C`):** La potencia de etiqueta (`550 Wp`) se mide en laboratorio con la celda fría a `25 °C`. Bajo el sol tropical del Llano, el vidrio y silicio alcanzan **`60–65 °C`** (`+35` a `+40 °C` sobre el estándar). Con un coeficiente térmico típico de `-0,35%` a `-0,40% por °C`, el panel pierde **`12% a 18%`** de potencia real justo al mediodía.
+   - *Mitigación obligatoria:* Deja **`10–15 cm` de cámara de aire libre** debajo de los paneles (soporte elevado sobre techo o pérgola). Atornillar paneles pegados a una calamina hirviendo a `70 °C` agrava el derating térmico y acelera la degradación.
+2. **Humo de chaqueo e incendios forestales (`Ago–Oct`):** Aunque agosto, septiembre y octubre deberían ser meses de excelente radiación seca, las densas columnas de humo (`PM2.5` y `PM10`) bloquean la <Term id="radiacion-directa-difusa">radiación solar directa</Term> y reducen la cosecha diaria entre **`20% y 45%`** en días de cielo gris-naranja. Además, la ceniza fina y el hollín depositados sobre el vidrio restan otro **`5% a 15%`** hasta que los lavas (y si se acumulan en las esquinas bajas generan *hotspots* o puntos calientes).
+3. **Temporales tropicales (`Nov–Mar`) y surazos (`May–Jul`):** Un temporal amazónico o un surazo nublado de 3 a 4 días consecutivos puede bajar la producción diaria a apenas **`15–30%`** de lo normal. Diseñar un banco <Term id="lifepo4">LiFePO4</Term> para 5 días sin sol multiplicaría el costo por 3×; en **Escala B (Campo)** la ingeniería correcta es dimensionar **`1,5–2 días`** de batería + un <Term id="generador-respaldo-dualfuel">generador de respaldo</Term> para esas pocas semanas críticas del año.
+4. **Eficiencia eléctrica real (*Performance Ratio*):** Sumando pérdidas del <Term id="mppt">controlador MPPT</Term> (`~3%`), eficiencia ida-vuelta de la batería LiFePO4 (`~5%`), caída en cables (`~2%`) y conversión del <Term id="inversor-onda-pura">inversor onda pura</Term> (`~10%`), el sistema off-grid entrega aproximadamente **`72% a 78%`** de la energía teórica del panel (`PR ≈ 0,75`).
+
+<Aside type="note" title="Fórmula rápida Nivel 0 para dimensionar paneles en el Llano">
+`Potencia solar necesaria (Wp) = Consumo diario (Wh/día) ÷ (HSP de diseño × 0,75)`
+Ejemplo para el **Perfil 2 (`2.750 Wh/día`) en Santa Cruz (`3,5 HSP`)**: `2.750 ÷ (3,5 × 0,75) = 1.048 Wp` → **2 paneles de `550 Wp` (`1.100 Wp`)** en condiciones normales, o **3 paneles (`1.650 Wp`)** si quieres recargar rápido tras días nublados o con humo de chaqueo.
+</Aside>
+
+---
+
+## 4. Normativa boliviana: Generación Distribuida (AETN, DS 4477 y DS 5167) vs. Off-Grid
+
+En Bolivia la producción de energía solar conectada a la red eléctrica pública está regulada por la **AETN (Autoridad de Fiscalización de Electricidad y Tecnología Nuclear)** y ejecutada a través de las distribuidoras locales (**CRE** en Santa Cruz, **ENDE DelBeni** en Beni y **ENDE Cobija** en Pando).
+
+### A. Marco legal vigente (`DS 4477` + `DS 5167` + Resoluciones AETN)
+
+- **Decreto Supremo N° 4477 (24 de marzo de 2021):** Creó formalmente la <Term id="generacion-distribuida-aetn">Generación Distribuida</Term> en Bolivia, habilitando a usuarios regulados a instalar fuentes renovables e inyectar excedentes a la red.
+- **Decreto Supremo N° 5167 (5 de junio de 2024):** Modificó y amplió el DS 4477, formalizando el esquema de **medición neta** (*net metering* en créditos de `kWh` en factura, sin pago en efectivo) y ampliando el techo de Minigeneración de `350 kW` a `500 kW`.
+- **Resoluciones técnicas AETN (ej. N° 379/2024 y N° 380/2024):** Establecen el registro obligatorio de **empresas instaladoras habilitadas ante la AETN**, el procedimiento de solicitud ante la distribuidora (CRE / ENDE), la instalación del **medidor bidireccional** y el cálculo de créditos de energía.
+
+| Categoría AETN (`DS 4477 → DS 5167`) | Potencia instalada (AC inversor) | Perfil típico de usuario | Trámite obligatorio |
+| :--- | :---: | :--- | :--- |
+| **Nanogeneración** | **`≤ 10 kW`** | **Hogares** y pequeños comercios | Empresa habilitada AETN + CRE/ENDE |
+| **Microgeneración** | **`> 10 kW` hasta `50 kW`** | Edificios, talleres y comercios medianos | Empresa habilitada AETN + estudio red |
+| **Minigeneración** | **`> 50 kW` hasta `500 kW`** *(antes `350 kW` en DS 4477)* | Industrias y grandes usuarios (media tensión) | Ingeniería formal + aprobación AETN |
+
+### B. Tarifas reales en CRE y ENDE (bloques escalonados)
+
+Las tarifas domiciliarias en Bolivia son **progresivas por bloques** (mientras más `kWh/mes` consumes, más caro es el siguiente bloque):
+- **CRE R.L. (Santa Cruz, tarifa `D-PD-BT`):** Cargo mínimo mensual (primeros `15 kWh`, `~13,7 Bs`); **`16–120 kWh`** a `~0,76 Bs/kWh`; **`121–300 kWh`** a `~0,97 Bs/kWh`; **`301–500 kWh`** a `~1,02 Bs/kWh`; **`501–1.000 kWh`** a `~1,07–1,19 Bs/kWh`; y **`> 1.000 kWh`** desde `~1,48 Bs/kWh` (valores sujetos a ajustes periódicos indexados por AETN).
+- **ENDE DelBeni y ENDE Cobija (Beni / Pando):** También operan con bloques escalonados regulados por la AETN (en torno a `~0,95–1,05 Bs/kWh` promedio en consumos domiciliarios medios de `~300 kWh`, con mecanismos nacionales de convergencia tarifaria para sistemas aislados).
+- **Tres letras chicas que debes saber antes de tramitar Generación Distribuida:**
+  1. **Tu factura nunca llega a `0 Bs`:** Aunque inyectes excedentes, sigues pagando el **cargo mínimo/fijo** y las **tasas municipales de alumbrado público y aseo urbano** (calculadas sobre la energía total retirada de la red).
+  2. **Pérdida de tarifa social:** Si tu consumo es muy bajo (`≤ 70 kWh/mes`) y gozas de la **Tarifa Dignidad (`25%` descuento)**, entrar a Generación Distribuida hace perder ese subsidio.
+  3. **Cero DIY en inyección a red:** Para conectar a red con medidor bidireccional ante CRE o ENDE, la instalación debe ser firmada y ejecutada por una **empresa registrada ante la AETN**.
+
+### C. El punto más incomprendido: <Term id="proteccion-anti-isla">Protección Anti-Isla</Term>
+
+<Aside type="caution" title="Un sistema On-Grid estándar SE APAGA si se corta la luz de CRE o ENDE">
+Por norma internacional y exigencia obligatoria de la AETN, todo inversor **on-grid** sin baterías incorpora **<Term id="proteccion-anti-isla">protección anti-isla</Term>**: en cuanto detecta un apagón en la calle, desconecta tus paneles en **menos de 2 segundos** para evitar electrocutar a los linieros de CRE o ENDE que reparan los cables. Aunque sea mediodía y tengas `5 kWp` en el techo, **si se corta la luz, tu casa on-grid queda a oscuras igual que el vecino**.
+</Aside>
+
+### D. Comparativa honesta: On-Grid vs. Off-Grid Puro vs. Híbrido
+
+| Arquitectura | ¿Ahorra factura CRE/ENDE? | ¿Respalda en apagones? | ¿Requiere trámite AETN? | Ideal para... |
+| :--- | :---: | :---: | :---: | :--- |
+| **On-Grid puro** *(sin baterías)* | **Sí** (recorta bloques caros `> 500 kWh`) | **NO** *(se apaga por anti-isla)* | **Sí** (obligatorio) | Casa/comercio urbano con factura `> 600 Bs/mes` sin foco en apagones |
+| **Off-Grid puro / Circuito dedicado** *(sin inyección)* | Parcial (mueve cargas críticas fuera de red) | **Sí (100%)** | **No** *(aislado de la red)* | **Escala A respaldo DIY** y **Escala B (Campo/Quinta sin red)** |
+| **Híbrido con baterías + <Term id="transfer-switch">Transfer Switch</Term>** | Sí (autoconsumo + carga solar) | **Sí (conmuta en `< 20 ms`)** | Solo si inyecta excedentes | **Escala A avanzada** (factura alta + apagones) o red rural inestable |
+
+**Veredicto normativo para el Llano:**
+- Si tu objetivo principal es **resiliencia ante cortes de luz** y tu factura mensual es moderada (`150–350 Bs/mes`), **NO empieces por un sistema on-grid tramitado**: un sistema modular **off-grid de circuito dedicado** (o híbrido configurado en modo "cero inyección" / respaldo) con <Term id="lifepo4">LiFePO4</Term> te protege hoy mismo contra apagones sin trámites ni pérdida de control.
+- Si pagas **`> 600–800 Bs/mes`** en Santa Cruz por aires acondicionados diurnos, un sistema **on-grid AETN** con instalador certificado tiene excelente retorno financiero — pero si también quieres luz en apagones, pide desde el día 1 un **inversor híbrido preparado para baterías LiFePO4** con salida independiente de cargas críticas.
+
+---
+
+## 5. Precios referenciales en Bolivia (Dic 2026) con transparencia cambiaria
+
+<Aside type="note" title="Transparencia sobre tipo de cambio en Bolivia (Dic 2026)">
+Aunque el tipo de cambio oficial de referencia en Bolivia continúa en `6,96 Bs/USD`, la totalidad de paneles fotovoltaicos, controladores MPPT, inversores y baterías LiFePO4 son **equipos importados**. En la práctica comercial de Santa Cruz (ej. distribuidores solares de Av. Uruguay, 3er/4to Anillo Av. Paragua) y el eje troncal, los precios en calle en **Bolivianos (Bs)** reflejan el costo real de reposición de divisas y flete en el mercado paralelo/efectivo (equivalente aprox. a **`~10–11 Bs/USD`** frente a cotizaciones internacionales). Por rigor y utilidad práctica, la tabla muestra primero el **precio real en Bolivianos (Bs)** de plaza y su referencia aproximada en **USD de mercado/importación** (`~10,5 Bs/USD`).
+</Aside>
+
+| Componente solar | Especificación recomendada (Llano) | Precio plaza (`Bs`) | Ref. `USD` mercado | Vida útil | Nota clave |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **Panel monocristalino** | `450–550 Wp` Half-Cell (PERC/TOPCon) | **`1.650 – 1.950 Bs`** | `155 – 185 USD` | `20–25 años` | Preferir menor coef. térmico (`≤ -0,35%/°C`) |
+| **Controlador <Term id="mppt">MPPT</Term> `30–40 A`** | `12/24/48 V` auto, `Voc ≥ 100 V` | **`580 – 1.100 Bs`** | `55 – 105 USD` | `7–10 años` | Extrae `25–30%` más energía que PWM en calor |
+| **Controlador MPPT `60 A`** | `12/24/48 V`, `Voc ≥ 150 V` | **`1.450 – 1.850 Bs`** | `140 – 175 USD` | `7–10 años` | Para bancos `24/48 V` de `2–4` paneles |
+| **<Term id="inversor-onda-pura">Inversor onda pura</Term>** | `1.000–1.500 W` (`220 V / 50 Hz`) | **`2.400 – 3.100 Bs`** | `230 – 295 USD` | `5–8 años` | Obligatorio onda pura para motores/electrónica |
+| **Inversor Híbrido / `3 kW`** | `2.000–3.200 W` (`24/48 V`, MPPT incl.) | **`3.600 – 6.000 Bs`** | `345 – 570 USD` | `6–10 años` | Integra MPPT + cargador AC + conmutación |
+| **<Term id="lifepo4">LiFePO4</Term> `12,8 V 100 Ah`** | `1,28 kWh` con <Term id="bms-bateria">BMS</Term> interno (`100 A`) | **`3.800 – 5.200 Bs`** | `360 – 495 USD` | `8–12 años` | `3.000–6.000` ciclos al `80%` <Term id="profundidad-descarga-dod">DoD</Term> |
+| **LiFePO4 `25,6 V 100 Ah`** | `2,56 kWh` con BMS interno | **`7.200 – 9.500 Bs`** | `685 – 905 USD` | `8–12 años` | Mitad de corriente en cables vs. `12 V` |
+| **LiFePO4 `51,2 V 100 Ah`** | `5,12 kWh` mural/rack + BMS inteligente | **`12.000 – 16.000 Bs`** | `1.140 – 1.525 USD` | `10–15 años` | Estándar **Escala B (Campo)**, escalable en paralelo |
+| **Protecciones y cableado** | <Term id="spd">SPD DC/AC</Term> + térmicas DC + <Term id="puesta-a-tierra">jabalina</Term> + <Term id="calibre-cable-awg">AWG</Term> | **`750 – 1.800 Bs`** | `70 – 170 USD` | `10+ años` | **No negociable** por rayos en Santa Cruz/Beni/Pando |
+| **<Term id="generador-respaldo-dualfuel">Generador Dual-Fuel</Term>** | `2,8–3,2 kW` (<Term id="glp">GLP</Term> / Gasolina) + <Term id="transfer-switch">transfer</Term> | **`4.800 – 5.800 Bs`** | `455 – 550 USD` | `8–12 años` | Respaldo para temporales de 4+ días nublados |
+
+### ¿Por qué NO comprar baterías de plomo-ácido / AGM en el Llano?
+
+Aunque una batería de plomo-ácido o gel de `12 V 100 Ah` cueste inicialmente menos (`~1.400–2.100 Bs`), solo admite **`50%` de <Term id="profundidad-descarga-dod">profundidad de descarga (DoD)</Term>** (`0,6 kWh` útiles reales frente a `1,02–1,15 kWh` en una LiFePO4) y en temperaturas ambiente de `30–38 °C` pierde vida útil aceleradamente (`400–600` ciclos = `1,5 a 2 años`). Para obtener los mismos `kWh` útiles durante 8 años, el plomo exige comprar **2 bancos en paralelo y reemplazarlos 3 veces**, resultando **más caro y 3 veces más pesado** que una sola batería <Term id="lifepo4">LiFePO4</Term> con buen <Term id="bms-bateria">BMS</Term> instalada en un cuarto sombreado y ventilado.
+
+---
+
+## 6. Arquitectura recomendada: ruta modular por fases (Escala A → Escala B)
+
+En lugar de endeudarse con un sistema gigante mal dimensionado, la ingeniería off-grid recomendada avanza en **3 fases claras**. *Regla crítica de crecimiento:* decide antes si tu meta final es solo respaldo básico (`12 V`) o si escalarás a heladera/finca (`24 V` o `48 V`), porque el inversor y el voltaje del banco deben coincidir.
+
+| Fase / Escala | Generación solar | Banco LiFePO4 (útil `80% DoD`) | Electrónica y protecciones | Inversión ref. (`Bs`) | Qué resuelve en la práctica |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Fase 1 — Kit Esencial** *(Escala A Urbana `12 V`)* | `1 × 550 Wp` (`~1,4 kWh/día` útiles) | `12,8 V 100 Ah` (`1,02 kWh` útil) | MPPT `40 A` + Inv. `1.000 W` + SPD DC + jabalina | **`9.200 – 11.800 Bs`** | **Perfil 1:** Internet, luces LED, celulares, laptop y 2 ventiladores 24/7 en apagones |
+| **Fase 2 — Casa Resiliente** *(Escala A Avanzada `24 V`)* | `2–3 × 550 Wp` (`1,1–1,65 kWp`) | `25,6 V 100–150 Ah` (`2,05–3,07 kWh`) | Híbrido `3 kW / 24 V` + SPD DC/AC + tablero crítico | **`18.500 – 25.000 Bs`** | **Perfil 2:** Esencial + Heladera Inverter + TV + 1 comida en EPC al sol |
+| **Fase 3 — Finca Autónoma** *(Escala B Campo `48 V`)* | `4–6 × 550 Wp` (`2,2–3,3 kWp`) | `51,2 V 100 Ah` (`4,1 kWh`, ampliable a `8,2`) | Híbrido `4–5 kW / 48 V` + SPD IP65 + bomba solar DC + Gen. `3 kW` | **`32.000 – 45.000 Bs`** *(sin gen.: `27–39 mil`)* | **Perfil 3:** Autonomía 365d con heladera, freezer, agua por gravedad y temporales |
+
+### 4 reglas innegociables de instalación en Santa Cruz, Beni y Pando
+
+1. **Protección contra rayos (<Term id="spd">SPD DC y AC</Term> + <Term id="puesta-a-tierra">puesta a tierra</Term>):** El oriente y norte amazónico boliviano tienen altísima densidad de descargas eléctricas entre octubre y marzo. Instala descargadores SPD Tipo 2 en el lado de paneles (DC) y en la salida `220 V` (AC) conectados a una jabalina de cobre dedicada (`≥ 2 m`) con el menor recorrido posible de cable.
+2. **Sombra y ventilación para baterías e inversor:** Nunca instales baterías LiFePO4 ni inversores en galpones de calamina sin cielo raso donde el aire supera `42–45 °C`. Un cuarto fresco o gabinete ventilado bajo galería prolonga varios años la vida del <Term id="bms-bateria">BMS</Term> y de las celdas.
+3. **Respetar el <Term id="calibre-cable-awg">calibre de cable AWG</Term> en baja tensión:** En `12 V`, `1.200 W` mueven **`100 Amperios`** (necesitan cable grueso `2 AWG` / `35 mm²` muy corto y fusible cercano al borne positivo). Subir a `24 V` reduce esa corriente a la mitad (`50 A`), y a `48 V` a un cuarto (`25 A`), bajando pérdidas y riesgo de incendio.
+4. **Separar agua de baterías en el Campo (Escala B):** En vez de arrancar una bomba AC de `1 HP` desde tus baterías de noche, usa una **bomba solar DC directa** que llene un tanque elevado durante las horas de sol; el tanque actúa como una "batería de agua gratuita" que entrega presión por gravedad las 24 horas.
+
+---
+
+## 7. Continuación práctica: Curso 02 (100% Offline) y fuentes oficiales verificadas
+
+Esta investigación sirve como base técnica y económica para el **[Curso 02: Energía Eléctrica Off-Grid en el Llano Boliviano](/offgrid-home-lab/courses/solar-offgrid/)**, estructurado en **6 lecciones progresivas Nivel 0** más **2 Guías DIY imprimibles**:
+- **[Lección 01: Auditoría Eléctrica y Recurso Solar en el Llano](/offgrid-home-lab/courses/solar-offgrid/01-auditoria-electrica-y-sol-llano/):** Consumo real (`W` vs `Wh/día`), eficiencia previa, HSP en Santa Cruz/Trinidad/Cobija, derating térmico/humo y calculadora solar offline.
+- **[Lección 02: Arquitectura 12 V / 24 V / 48 V, Paneles, MPPT e Inversores](/offgrid-home-lab/courses/solar-offgrid/02-arquitectura-solar-12v-24v-48v-mppt/):** Elección de voltaje de banco, serie vs. paralelo, límite MPPT en *surazos*, onda senoidal pura `220 V / 50 Hz` y calibres de cable AWG.
+- **[Lección 03: Baterías LiFePO4 (Armado DIY vs. Estación Portátil)](/offgrid-home-lab/courses/solar-offgrid/03-baterias-lifepo4-diy-vs-portatil/):** Costo por ciclo vs. plomo-ácido, `DoD 80%`, celdas prismáticas + BMS + *top balancing*, precarga y gestión térmica a `35–40 °C`.
+- **[Lección 04: Protecciones contra Rayos, SPD, IP65 y Cableado Seguro](/offgrid-home-lab/courses/solar-offgrid/04-protecciones-rayos-spd-ip65-cableado/):** Fusible principal en batería, breakers DC bipolares, SPD DC/AC, jabalina de puesta a tierra y tableros estancos IP65.
+- **[Lección 05: Generador de Respaldo Dual-Fuel e Híbrido para Temporales](/offgrid-home-lab/courses/solar-offgrid/05-generador-respaldo-y-hibrido-lluvias/):** Estrategia eficiente de 2–3 h con cargador AC-DC dedicado para LiFePO4, `Transfer Switch` manual y seguridad absoluta contra CO.
+- **[Lección 06: Plan Modular (Fases 1–3) y Simulacro de Apagón 24–72 h](/offgrid-home-lab/courses/solar-offgrid/06-plan-modular-y-simulacro-apagon-72h/):** Crecimiento sin desperdiciar equipos, checklist de compra en Bolivia, mantenimiento semestral y protocolo práctico `LAB-008`.
+- **Guías DIY Offline asociadas:** [Caja de Energía 12 V 100 Ah LiFePO4](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/) y [Tablero de Protecciones Solar IP65](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/).
+
+### Fuentes técnicas y regulatorias oficiales (verificadas)
+
+- **[Global Solar Atlas (Banco Mundial / Solargis)](https://globalsolaratlas.info/map?c=-17.7833,-63.1821,7)** — Mapa interactivo gratuito de irradiación global horizontal (`GHI`) y potencial fotovoltaico (`PVOUT`) centrado en Santa Cruz y el Llano boliviano. *(🌐 Externo)*
+- **[PVGIS — Comisión Europea (JRC)](https://re.jrc.ec.europa.eu/pvg_tools/)** — Simulador abierto mensual y horario (`PVGIS-SARAH3`) para sistemas fotovoltaicos conectados a red y off-grid con cálculo de pérdidas por temperatura e inclinación. *(🌐 Externo)*
+- **[Plataforma de Generación Distribuida AETN Bolivia](https://gendis2.aetn.gob.bo/gd)** — Portal regulatorio oficial de Bolivia para Generación Distribuida (`DS 4477`, `DS 5167`, registro de empresas instaladoras habilitadas y trámites ante CRE y ENDE). *(🌐 Externo)*
+- **[NREL / Sandia — Best Practices for O&M of PV & Energy Storage Systems (PDF)](/offgrid-home-lab/compendium/biblioteca-pdf/)** — Manual técnico abierto de operación y mantenimiento de sistemas fotovoltaicos y baterías, indexado en nuestra Biblioteca PDF offline. *(✅ Disponible en Biblioteca PDF)*
+
+---
+
+<LessonGlossary
+	ids={[
+		'off-grid',
+		'watt-watthora',
+		'factor-potencia-pico',
+		'hsp-horas-sol-pico',
+		'radiacion-directa-difusa',
+		'latitud-altura-solar',
+		'derating-termico',
+		'mppt',
+		'lifepo4',
+		'profundidad-descarga-dod',
+		'bms-bateria',
+		'inversor-onda-pura',
+		'calibre-cable-awg',
+		'spd',
+		'puesta-a-tierra',
+		'generacion-distribuida-aetn',
+		'proteccion-anti-isla',
+		'transfer-switch',
+		'generador-respaldo-dualfuel',
+		'olla-presion-electrica',
+		'cocina-induccion',
+		'glp',
+	]}
+/>

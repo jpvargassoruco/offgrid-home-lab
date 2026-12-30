@@ -1,0 +1,147 @@
+---
+title: "Lección 01: Auditoría Eléctrica Real y Recurso Solar en el Llano"
+description: Cómo medir tu consumo en W y Wh/día, aplicar eficiencia antes de comprar paneles, aprovechar las HSP de Santa Cruz, Trinidad y Cobija con orientación al Norte, compensar el calor y humo, y ejecutar la práctica LAB-007.
+sidebar:
+  label: "01. Auditoría Eléctrica y Sol en el Llano"
+  order: 1
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsA from '../../../../components/diagrams/SolarOffgridDiagramsA.astro';
+import SolarOffgridCalculator from '../../../../components/SolarOffgridCalculator.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 01 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Práctica clave:** Auditoría eléctrica real de 7 días (`LAB-007`) antes de comprar equipos solares.
+
+> **El error número 1 al pasarse a energía solar:** comprar primero "un par de paneles y un inversor en oferta" sin saber cuánta energía consume realmente tu casa. En energía <Term id="off-grid">Off-Grid</Term>, cada dólar que inviertes primero en **eficiencia energética** te ahorra entre **3 y 5 USD** en paneles solares y baterías <Term id="lifepo4">LiFePO4</Term>.
+
+---
+
+## 1. Vista panorámica: cómo fluye la energía en un sistema Off-Grid tropical
+
+Antes de sumar consumos, mira el mapa completo de un sistema solar autónomo diseñado para el clima de Santa Cruz, Beni y Pando. Cada bloque cumple una función crítica de generación, conversión o seguridad:
+
+<SolarOffgridDiagramsA diagram="system-flow" />
+
+A lo largo de las 6 lecciones de este curso dominarás cada bloque del diagrama. Hoy empezamos por el extremo derecho (tus cargas reales) y el extremo izquierdo (el sol real del Llano boliviano).
+
+---
+
+## 2. Auditoría eléctrica real: W (potencia) vs. Wh/día (energía)
+
+Para dimensionar cualquier sistema solar solo necesitas dominar dos números distintos (<Term id="watt-watthora">Watt vs. Watt-hora</Term>):
+
+- **Potencia instantánea (`W`):** cuánta fuerza pide un aparato **en el instante en que está encendido**. La suma de los aparatos que prendes **al mismo tiempo** define el tamaño de tu <Term id="inversor-onda-pura">inversor de onda pura</Term> (<Term id="factor-potencia-pico">potencia pico</Term>).
+- **Energía diaria (`Wh/día` o `kWh/día`):** es la potencia multiplicada por las horas reales de uso (`Wh = W × horas`). Esta suma total define cuántos **paneles solares** y cuán grande debe ser tu **batería**.
+
+### Tabla orientativa de cargas domésticas en el Llano boliviano
+
+| Equipo típico | Potencia pico (`W`) | Uso real típico | Energía diaria (`Wh/día`) | Prioridad Off-Grid |
+| :--- | :---: | :--- | :---: | :--- |
+| Router Wi-Fi + ONT fibra (12 V DC) | 12–18 W | 24 h continuas | 300–430 Wh | Crítica (mejor en DC) |
+| Iluminación LED eficiente (4 focos) | 28–36 W | 5 h/noche | 140–180 Wh | Crítica (DC o AC) |
+| Laptop trabajo + 2 celulares | 45–65 W | 6 h carga/uso | 300–390 Wh | Crítica (mejor USB-C DC) |
+| Ventilador eficiente (motor DC/bajo consumo) | 25–45 W | 8 h (noche cálida) | 200–360 Wh | Alta en verano Llano |
+| Heladera moderna **Inverter** (300–400 L) | 80–140 W (cicla) | 24 h (motor ~35% del tiempo) | 900–1.300 Wh | Alta (alimentos/medicinas) |
+| Heladera **vieja sin inverter** (10+ años) | 180–250 W (pico 900 W) | 24 h (motor ~55% del tiempo) | 2.400–3.200 Wh | Evitar (reemplazar primero) |
+| <Term id="olla-presion-electrica">Olla de presión eléctrica</Term> (6 L) | 800–1.000 W | 1–2 comidas (~20 min cal.) | 300–600 Wh | Excelente complemento |
+| Bomba de agua solar DC (pozo/tanque) | 250–600 W | 1,5 h mediodía | 375–900 Wh | Ideal Escala B (sin inversor) |
+| Aire acondicionado 12.000 BTU (no inverter) | 1.100–1.300 W | 8 h/noche | 7.000–9.000 Wh | Prohibido en solar pequeño |
+
+> **Fíjate en la heladera:** cambiar una heladera vieja que traga `2.800 Wh/día` por una heladera inverter de `1.000 Wh/día` elimina `1.800 Wh/día` de demanda constante. En baterías LiFePO4 y paneles, ese ahorro equivale a **más de 1.500 USD menos** en equipo solar.
+
+---
+
+## 3. Regla de oro: eficiencia y cargas DC antes de comprar paneles
+
+Antes de gastar en silicio y litio, aplica estos 4 recortes de alto impacto en tu casa o quinta:
+
+1. **Separa las cargas térmicas fuertes fuera de la batería:** calentar agua o cocinar con resistencias eléctricas (ducha eléctrica de `4.500 W`, hornalla eléctrica común o <Term id="cocina-induccion">cocina de inducción</Term> intensiva) devora baterías. Usa la matriz híbrida del Curso 01 (<Term id="olla-bruja">Olla Bruja</Term> + <Term id="horno-solar">Cocina Solar</Term> + <Term id="estufa-cohete">Estufa Cohete</Term>/<Term id="tlud">TLUD</Term>) y limita la cocción solar eléctrica a una <Term id="olla-presion-electrica">olla de presión eléctrica</Term> al mediodía cuando sobra sol.
+2. **Alimenta cargas pequeñas en corriente continua (DC directa):** tu router Wi-Fi, el cargador de laptop USB-C PD, los focos LED y las bombas solares de quinta funcionan internamente en DC (`12 V` o `24 V`). Convertir `12 V DC → 220 V AC` en el inversor y luego `220 V AC → 12 V DC` en la fuente del router desperdicia `20–25%` de energía, además del autoconsumo continuo del inversor en vacío.
+3. **Prioriza ventilación pasiva + ventilador DC sobre aire acondicionado:** un ventilador de pedestal motor DC consume `25–35 W` (30 veces menos que un aire acondicionado antiguo). Si necesitas enfriar una habitación de noche en Santa Cruz o Trinidad, primero mejora sombra exterior, cielo falso y mosquiteros para ventilación cruzada.
+4. **Mueve consumos pesados al horario de sol pico (`10:00–15:00`):** bombear agua al tanque elevado, lavar ropa, cargar herramientas y usar la olla de presión al mediodía aprovecha la energía **directo desde los paneles** sin ciclar ni desgastar tus baterías.
+
+---
+
+## 4. El recurso solar real en el Llano boliviano (HSP, Norte y Derating)
+
+Los paneles solares se venden según su potencia de laboratorio (`Wp` o *Watt pico*), medida a `1.000 W/m²` de radiación y exactamente **`25 °C`** de temperatura de celda. En la vida real del Llano boliviano intervienen cuatro factores que debes incluir en tu cálculo:
+
+### A. Horas Sol Pico (`HSP`) por ciudad y temporada
+
+Las <Term id="hsp-horas-sol-pico">Horas Sol Pico (HSP)</Term> equivalen a cuántas horas de sol pleno estándar (`1.000 W/m²`) recibe tu techo en promedio durante un día completo. No es igual a las 12 horas de luz del día: a las 7:00 o 17:00 el sol llega inclinado y débil.
+
+| Ciudad del Llano | Latitud | Época Seca (May–Sep) | Promedio Anual | Peor Mes (Lluvias / Humo) | Inclinación recomendada |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Santa Cruz de la Sierra** | 17,8° S | ~5,2 HSP | ~4,9 HSP | ~3,8 HSP | 18°–20° hacia el **Norte** |
+| **Trinidad (Beni)** | 14,8° S | ~5,3 HSP | ~4,8 HSP | ~3,7 HSP | 15°–18° hacia el **Norte** |
+| **Cobija (Pando)** | 11,0° S | ~5,0 HSP | ~4,5 HSP | ~3,4 HSP | 15° hacia el **Norte** |
+
+*Nota de ángulo mínimo tropical:* aunque la <Term id="latitud-altura-solar">latitud</Term> de Cobija es `11° S`, jamás instales paneles completamente planos (`0°–5°`). Una inclinación mínima de **`15°–20°` orientada al Norte verdadero** (en el hemisferio sur) maximiza la cosecha anual y permite que la lluvia tropical arrastre polvo, ceniza y excremento de aves (autolimpieza), evitando puntos calientes (*hotspots*).
+
+### B. El enemigo silencioso: calor extremo (<Term id="derating-termico">derating térmico</Term>)
+
+Los paneles fotovoltaicos aman la luz intensa, pero **odian el calor**. Por cada grado centígrado que la celda sube por encima de `25 °C`, un panel moderno de silicio monocristalino pierde aproximadamente **`0,30% a 0,35%` de potencia**:
+- A las 13:00 en Santa Cruz o Trinidad con `38 °C` de temperatura ambiente, un panel pegado sobre un techo metálico de calamina alcanza fácilmente **`65 °C` en sus celdas** (`40 °C` sobre la prueba de fábrica).
+- Resultado físico inevitable: `40 °C × 0,35% = 14%` de potencia perdida **solo por calor**, incluso en un día sin una sola nube.
+- **Solución constructiva obligatoria:** deja siempre **`10 a 15 cm` de separación ventilada** entre el techo de calamina y la parte trasera del panel para que circule aire fresco por debajo.
+
+### C. Humo de chaqueo y época de lluvias (<Term id="radiacion-directa-difusa">radiación directa vs. difusa</Term>)
+
+En el Llano boliviano existen dos temporadas que golpean la generación solar:
+1. **Agosto–octubre (humo de quemas/chaqueos + polvo seco):** el humo denso convierte gran parte de la luz directa en radiación difusa y deposita una película fina de ceniza sobre el vidrio. Un panel sucio con humo espeso en el cielo puede caer entre **`20% y 35%`** de su producción normal. Lavar los paneles con agua limpia (siempre temprano en la mañana o al atardecer, nunca con el vidrio hirviendo al mediodía) recupera de inmediato `5–10%`.
+2. **Noviembre–marzo (lluvias torrenciales y cielos cubiertos):** aunque el sol pasa alto, pueden encadenarse **3 a 5 días nublados seguidos** generando apenas `20–35%` de un día despejado. Por eso dimensionamos con margen y en la Lección 05 veremos cuándo conviene apoyar con generador en vez de triplicar baterías.
+
+### D. ¿Sistema Off-Grid aislado o conectado a red (<Term id="generacion-distribuida-aetn">Generación Distribuida AETN</Term>)?
+
+Muchos usuarios urbanos en Bolivia confunden dos mundos:
+- **Sistema On-Grid puro (Generación Distribuida bajo normativa AETN con CRE/ENDE):** reduce tu factura mensual inyectando excedentes a la red, pero por seguridad (<Term id="proteccion-anti-isla">protección anti-isla</Term>) **se apaga automáticamente cuando se corta la luz del barrio**.
+- **Sistema Off-Grid o Híbrido con baterías (enfoque de este curso):** opera en circuito independiente o mediante tablero de respaldo, manteniéndote con electricidad **precisamente durante apagones**, tormentas o en quintas sin tendido eléctrico. Puedes profundizar en precios locales y normativa boliviana en la **[Investigación 04: Energía Solar en el Llano y Marco AETN](/offgrid-home-lab/research/04-energia-solar-llano-aetn/)**.
+
+---
+
+## 5. Simulador Off-Grid para el Llano Boliviano (100% Offline)
+
+Prueba los 3 escenarios rápidos (Escala A respaldo básico, Escala A casa con heladera + olla eléctrica, Escala B quinta/campo) o ingresa los `Wh/día` y `W` pico estimados de tu hogar:
+
+<SolarOffgridCalculator />
+
+---
+
+## 6. Práctica de Laboratorio (`LAB-007`): Auditoría Eléctrica de 7 Días
+
+**Regla de oro del laboratorio:** nunca compres paneles ni baterías "al ojo". Durante los próximos **7 días**, mide tus consumos reales y anótalos en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/):
+
+1. **Revisa tus últimas 3 facturas de luz (CRE / ENDE):** anota el consumo mensual en `kWh` y divídelo entre `30` para conocer tu consumo total diario actual (ejemplo: `240 kWh/mes ÷ 30 = 8 kWh/día = 8.000 Wh/día`).
+2. **Mide tus cargas críticas reales (Opción A — recomendada):** usa un medidor de consumo de enchufe (`wattmeter` digital, `~80–150 Bs` en ferreterías/electrónicas). Déjalo **24 horas completas** en tu heladera (es el dato más importante porque el compresor prende y apaga solo), y mide 1 día tu estación de trabajo (router + laptop + monitor) y tu ventilador nocturno.
+3. **Si no tienes wattmeter (Opción B):** lee la etiqueta trasera de cada equipo (`Watts` o `Voltios × Amperios`) o mira cuántas décimas de `kWh` avanza tu medidor domiciliario en 1 hora con solo la heladera y el router encendidos.
+4. **Arma tu lista de dos columnas:**
+   - *Lista Esencial de Emergencia (72 h de apagón):* solo lo indispensable (`Wh/día` y `W` pico).
+   - *Lista de Confort Diario:* sumando heladera, olla de presión o bomba de agua.
+5. **Carga ambos totales en el Simulador de arriba** (probando tanto *Promedio Anual* como *Peor Mes Lluvias/Humo*) y guarda tus números: los usaremos en la Lección 02 para definir voltaje, paneles, controlador MPPT y grosor de cables.
+
+> **Siguiente paso del Curso 02:** Con tus `Wh/día` y tu pico `W` en mano, avanza a la **[Lección 02: Arquitectura 12 V / 24 V / 48 V, Paneles Serie vs. Paralelo, MPPT y Cableado](/offgrid-home-lab/courses/solar-offgrid/02-arquitectura-solar-12v-24v-48v-mppt/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'off-grid',
+		'watt-watthora',
+		'factor-potencia-pico',
+		'hsp-horas-sol-pico',
+		'derating-termico',
+		'radiacion-directa-difusa',
+		'latitud-altura-solar',
+		'generacion-distribuida-aetn',
+		'proteccion-anti-isla',
+		'lifepo4',
+		'mppt',
+		'inversor-onda-pura',
+		'olla-presion-electrica',
+		'cocina-induccion',
+	]}
+/>

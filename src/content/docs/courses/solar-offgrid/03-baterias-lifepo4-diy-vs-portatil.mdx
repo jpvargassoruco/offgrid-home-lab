@@ -1,0 +1,123 @@
+---
+title: "Lección 03: Baterías LiFePO4 (DIY con BMS vs. Estación Portátil)"
+description: Por qué LiFePO4 supera al plomo-ácido/AGM/Gel en costo por ciclo, comparativa honesta entre estación portátil All-in-One y armado DIY con celdas prismáticas + BMS + top balancing, gestión térmica en el Llano (35–40 °C) y precarga de capacitores.
+sidebar:
+  label: "03. Baterías LiFePO4: DIY vs Portátil"
+  order: 3
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsA from '../../../../components/diagrams/SolarOffgridDiagramsA.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 03 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Guía práctica asociada:** [DIY Caja de Energía Portátil 12 V LiFePO4](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/).
+
+> **La verdad incómoda del almacenamiento solar:** una batería barata de plomo-ácido o Gel parece ahorrar dinero el día de la compra, pero suele morir a los **12–24 meses** en el calor del Llano boliviano. Las baterías <Term id="lifepo4">LiFePO4</Term> cuestan más el primer día, pero terminan saliendo **3 a 4 veces más baratas** por cada kWh real que te entregan.
+
+---
+
+## 1. Por qué LiFePO4 derrota al plomo-ácido, AGM y Gel
+
+Para comparar baterías con honestidad no mires solo el precio de etiqueta: mira la <Term id="profundidad-descarga-dod">profundidad de descarga útil (DoD)</Term> y cuántos **ciclos completos** aguanta antes de degradarse al 80% de su capacidad.
+
+| Parámetro clave | Plomo-Ácido / AGM / Gel | <Term id="lifepo4">LiFePO4</Term> (Litio-Ferrofosfato) | Impacto real en tu bolsillo |
+| :--- | :---: | :---: | :--- |
+| <Term id="profundidad-descarga-dod">DoD útil segura</Term> | `50%` (descargar más la mata) | **`80–90%`** diario sin sufrir | Para `1.000 Wh` útiles necesitas `2.000 Wh` en Gel vs. `1.250 Wh` en LiFePO4 |
+| Ciclos de vida típicos | `300 – 600` ciclos (1–2 años) | **`3.000 – 6.000`** ciclos (8–12 años) | Reemplazas 4 o 5 bancos de Gel mientras 1 banco LiFePO4 sigue vivo |
+| Eficiencia de carga | `~78 – 82%` (pierde calor/gas) | **`~95 – 98%`** | Aprovechas casi toda la energía de tus paneles |
+| Velocidad de recarga | Lenta (último 20% tarda horas) | **Rápida** (`0,5 C`: llena en ~2–3 h) | Vital entre lluvias tropicales cuando solo hay 3 horas de sol |
+| Seguridad y peso | Muy pesada; emite hidrógeno | **Química muy estable**, 1/3 del peso | No sufre fuga térmica explosiva como litio de celular (NMC) |
+| Costo real por `kWh` entregado | `~0,40 – 0,65 USD / kWh` | **`~0,06 – 0,10 USD / kWh`** | LiFePO4 gana por goleada a mediano plazo |
+
+> **¿Cuándo todavía tiene sentido una batería de plomo/AGM?** Únicamente como respaldo de emergencia **que casi nunca se descarga** (por ejemplo, si solo hay 3 apagones al año) o si reciclas temporalmente una batería que ya tienes mientras juntas presupuesto para LiFePO4. Para uso solar diario, invierte directo en LiFePO4.
+
+---
+
+## 2. Comparativa honesta: Estación Portátil All-in-One vs. Armado DIY / Modular
+
+Hoy tienes dos caminos legítimos para tener almacenamiento LiFePO4 en Bolivia. Ninguno es "siempre mejor": depende de tu presupuesto, tiempo y ganas de aprender.
+
+| Criterio | Estación Portátil All-in-One (EcoFlow / Bluetti / Anker LiFePO4) | Banco Modular o DIY (Celdas prismáticas EVE/CATL + <Term id="bms-bateria">BMS</Term> + MPPT + Inversor) |
+| :--- | :--- | :--- |
+| Puesta en marcha | **Enchufar y usar en 5 minutos** (trae batería, MPPT, inversor, AC y USB integrados) | Requiere 1–2 fines de semana de armado, herramientas y pruebas |
+| Costo orientativo por `kWh` | Más alto (`~700 – 1.100 USD / kWh` todo incluido) | Más bajo (`~250 – 450 USD / kWh` en banco; mucho mejor al crecer > 2 kWh) |
+| Reparabilidad en Bolivia | **Baja:** si falla la placa del inversor o MPPT interno, queda toda la caja fuera de servicio | **Alta:** cada pieza es independiente; si falla el MPPT o inversor, cambias solo esa pieza |
+| Expansión futura | Limitada a baterías propietarias caras de la misma marca | **Totalmente abierta:** sumas paneles, cambias inversor o agregas otro banco |
+| Portabilidad | Excelente (asa integrada, liviana para llevar al campo o prestar a un familiar) | Media en caja `12 V` portátil; fija en bancos `24 V / 48 V` |
+| Mejor escenario de uso | **Escala A rápida (`500–1.500 Wh`):** cero tiempo para cablear, alquiler/departamento | **Escala A avanzada y Escala B (`1,3–15 kWh`):** casa propia, quinta, máxima resiliencia offline |
+
+*Consejo honesto:* si vives en departamento sin espacio de taller y solo quieres salvar tu router, laptops y ventilador hoy mismo, una estación portátil **con química LiFePO4** (verifica que sea `LiFePO4` y `220 V / 50 Hz`, no NMC vieja ni `110 V`) es una compra excelente. Si quieres proteger heladera, crecer a `24 V / 48 V` o poder reparar tu sistema sin depender de garantías importadas, el camino **modular / DIY** es imbatible.
+
+---
+
+## 3. Anatomía de un banco LiFePO4 prismático (`4S / 8S / 16S`) y el papel del BMS
+
+Cada celda prismática LiFePO4 (marcas reconocidas de Grado A como **EVE, CATL, REPT o Lishen**, en formatos comunes de `100 Ah`, `105 Ah`, `230 Ah` o `280 Ah`) tiene un voltaje nominal de **`3,2 V`**:
+- **Banco `12 V` (`12,8 V`):** `4` celdas en serie (`4S`).
+- **Banco `24 V` (`25,6 V`):** `8` celdas en serie (`8S`).
+- **Banco `48 V` (`51,2 V`):** `16` celdas en serie (`16S`).
+
+<SolarOffgridDiagramsA diagram="lifepo4-bms" />
+
+### Las 5 piezas obligatorias de un armado DIY seguro
+
+1. **<Term id="bms-bateria">BMS (Battery Management System)</Term> inteligente:** JAMÁS operes celdas LiFePO4 sin BMS. El BMS mide cada celda individualmente mediante sus cables finos de balanceo (`B−, B1, B2...`) y desconecta automáticamente el banco ante sobrecarga (`> 3,65 V/celda`), sobredescarga (`< 2,50 V/celda`), cortocircuito o temperatura peligrosa. Elige un BMS con **corriente continua ≥ 1,25× tu demanda máxima** (ej. BMS `100–150 A` con Bluetooth/pantalla y balanceo activo o pasivo).
+2. **Top Balancing (balanceo superior antes de armar la serie):** aunque compres 4 u 8 celdas nuevas, llegan a estados de carga ligeramente distintos (ej. 40% vs. 48%). Si las armas directo en serie, la celda más llena llegará a `3,65 V` primero y el BMS cortará la carga dejando el resto a medio llenar.
+   - *Cómo hacerlo:* conecta todas las celdas **en paralelo** (`+ con +` y `− con −`), carga suavemente el paquete completo con una fuente regulada de laboratorio a **`3,60–3,65 V`** hasta que la corriente caiga por debajo de `1–2 A` (nunca excedas `3,65 V` ni la dejes sin supervisión). Desarma el paralelo, deja reposar 2 horas y recién arma tu serie `4S/8S/16S` con el BMS.
+3. **Separadores aislantes + barras bus limpias + compresión suave:** las carcasas de aluminio de las celdas prismáticas son conductoras bajo el plástico azul. Coloca siempre láminas aislantes (fibra epóxica FR4 o plástico rígido delgado) entre celda y celda, sujeta el bloque firmemente para evitar que se hinchen con los años, y aprieta las tuercas de las barras bus con llave aislada y torque moderado (los espárragos de aluminio se roban fácil si aprietas de más).
+4. **Fusible principal a `< 15 cm` del borne positivo (`+`):** una celda LiFePO4 de `280 Ah` puede entregar más de **`2.000–3.000 Amperios`** en un cortocircuito, fundiendo llaves y cables en milisegundos. Un fusible **Class-T** (ideal para bancos grandes `≥ 200 Ah`) o **Mega/ANL** (para bancos pequeños `12 V` de `100 Ah`) justo a la salida del borne positivo salva tu casa de un incendio.
+5. **Voltajes suaves de carga en el MPPT (para duplicar la vida útil):** no hace falta exprimir las celdas hasta el borde (`3,65 V`) cada día. Configura tu MPPT con perfil LiFePO4 conservador:
+   - **Absorción / Bulk:** `3,50 – 3,55 V/celda` → **`14,0 – 14,2 V`** (`12 V`), **`28,0 – 28,4 V`** (`24 V`), **`56,0 – 56,8 V`** (`48 V`).
+   - **Flotación (Float):** `3,35 – 3,37 V/celda` → **`13,4 – 13,5 V`** (`12 V`), **`26,8 – 27,0 V`** (`24 V`), **`53,6 – 54,0 V`** (`48 V`).
+   - **Desconexión por voltaje bajo (inversor):** `~3,00 V/celda` (`12,0 V` / `24,0 V` / `48,0 V`) para que el inversor apague antes que el BMS de emergencia.
+
+---
+
+## 4. Gestión térmica en el Llano boliviano (`35–40 °C`)
+
+El clima de Santa Cruz, Beni y Pando exige reglas claras para no envejecer tus baterías antes de tiempo:
+
+- **Zona óptima de vida útil:** `15 °C a 30 °C`. Por encima de **`35–40 °C` continuos**, la degradación química se acelera; si las celdas superan **`45–50 °C`** bajo carga pesada, pierdes años de ciclos.
+- **Dónde SÍ instalar el banco:** dentro de la vivienda o depósito sombreado con buena ventilación natural, sobre una repisa o tarima elevada (`≥ 30 cm` del suelo por si entra agua de lluvia torrencial) y lejos de paredes que reciban sol directo de la tarde (lado Oeste).
+- **Dónde JAMÁS instalarlo:** en un gabinete metálico cerrado a la intemperie bajo sol directo, debajo de un techo de calamina sin cielo falso (donde el aire llega a `50–55 °C`), ni pegado a una estufa o generador.
+- **Protección por frío (`< 0 °C`):** las celdas LiFePO4 **NO deben cargarse nunca por debajo de `0 °C`** (se daña irreversiblemente el ánodo por *lithium plating*). En el Llano rara vez se llega a `0 °C`, pero en un *surazo* histórico o si trasladas tu caja portátil hacia los Valles o Altiplano, verifica que el **sensor térmico del BMS esté pegado firmemente entre las celdas centrales** y configurado con corte de carga en `2–5 °C` y corte por sobrecalentamiento en `50–55 °C`.
+
+---
+
+## 5. El truco de los 5 segundos: precarga de capacitores del inversor
+
+Cuando termines de armar tu banco LiFePO4 (o tras desconectarlo por mantenimiento) y vayas a conectar el inversor de onda pura, **NO cierres el cable o breaker de golpe**:
+- Por dentro, los inversores tienen grandes capacitores completamente descargados. En el primer milisegundo actúan casi como un cortocircuito: la batería LiFePO4 intenta empujar cientos de amperios de golpe, produce un **chispazo violento**, pica los contactos del borne y suele disparar la **protección de cortocircuito del BMS** (apagando todo el banco).
+- **Procedimiento seguro de precarga:**
+  1. Asegúrate de que el interruptor de encendido del inversor esté en **`OFF`** y el breaker principal DC esté **abierto**.
+  2. Toma una **resistencia de potencia (`10 a 30 Ohm, 10–25 W`, ~10 Bs en casa de electrónica)** o una **bombilla incandescente automotriz de `12 V` (o dos en serie para `24 V`)** con cables aislados.
+  3. Puenta durante **5 a 8 segundos** los dos terminales del breaker abierto (o el cable positivo hacia el borne positivo del inversor) a través de la resistencia/bombilla. Verás que la bombilla enciende fuerte y luego se atenúa/apaga suavemente (los capacitores ya están cargados).
+  4. Retira la resistencia y **cierra inmediatamente el breaker principal**: cero chispas, cero estrés en el BMS.
+
+---
+
+## 6. Guía práctica DIY asociada y siguiente paso
+
+Si quieres llevar esta lección directo al taller con lista completa de compras en Bolivia, diagrama de conexión y pruebas paso a paso, consulta nuestra guía autocontenida:
+- **[Guía DIY (Offline): Caja de Energía Portátil 12 V LiFePO4 (`100 Ah / 1.280 Wh`)](/offgrid-home-lab/compendium/diy-caja-energia-12v-lifepo4/)**
+
+> **Siguiente paso del Curso 02:** Ya tienes paneles, MPPT, inversor y baterías LiFePO4 bien elegidos. En la **[Lección 04: Protecciones contra Rayos (SPD), Cajas IP65, Puesta a Tierra y Cableado Seguro](/offgrid-home-lab/courses/solar-offgrid/04-protecciones-rayos-spd-ip65-cableado/)** blindaremos tu inversión contra las tormentas eléctricas y lluvias torrenciales del Llano boliviano.
+
+---
+
+<LessonGlossary
+	ids={[
+		'lifepo4',
+		'profundidad-descarga-dod',
+		'bms-bateria',
+		'mppt',
+		'inversor-onda-pura',
+		'calibre-cable-awg',
+		'derating-termico',
+		'watt-watthora',
+		'off-grid',
+	]}
+/>

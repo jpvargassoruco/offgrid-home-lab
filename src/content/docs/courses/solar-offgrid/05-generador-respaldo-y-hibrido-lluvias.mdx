@@ -1,0 +1,136 @@
+---
+title: "Lección 05: Generador de Respaldo y Estrategia Híbrida para Temporales de Lluvia"
+description: "Cómo sobrevivir 4–7 días seguidos de temporal nublado (Nov–Mar) en el Llano sin triplicar tu presupuesto en baterías: estrategia híbrida generador + cargador AC-DC para LiFePO4, simulador interactivo offline, Gasolina vs Dual-Fuel GLP vs Biogás, Transfer Switch manual, mantenimiento tropical y seguridad contra CO."
+sidebar:
+  label: "05. Generador y Lluvias"
+  order: 5
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsB from '../../../../components/diagrams/SolarOffgridDiagramsB.astro';
+import SolarBackupPlanner from '../../../../components/SolarBackupPlanner.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 05 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Enfoque Llano Boliviano:** En Santa Cruz, Beni y Pando un temporal cerrado de noviembre a marzo puede dejarte **4 a 7 días seguidos casi sin sol directo**. Aquí aprenderás la ingeniería exacta para cruzar esas semanas con el menor costo posible y sin intoxicarte con gases.
+
+> **La regla económica de oro del diseño off-grid tropical:** Dimensiona tus paneles y baterías <Term id="lifepo4">LiFePO4</Term> para **1,5 a 2 días de autonomía real** (lo que cubre el 92% del año sin gastar un solo centavo de combustible). Para las 3 o 4 semanas al año de temporales largos y apagones simultáneos, **un generador pequeño + un cargador AC-DC dedicado para LiFePO4 cuesta 3 a 4 veces menos** que triplicar tu banco de baterías.
+
+---
+
+## 1. La matemática real de los temporales de Noviembre a Marzo
+
+Durante la época seca (mayo–septiembre), el Llano boliviano disfruta de **`4,8 a 5,6` <Term id="hsp-horas-sol-pico">Horas Sol Pico (HSP)</Term>** casi a diario. Pero cuando entra un frente lluvioso cerrado o un temporal amazónico en enero o febrero, la radiación solar útil cae brutalmente a **`0,6 – 1,2 HSP/día`** (apenas **10% a 20%** de tu producción normal).
+
+Imagina una casa urbana en modo ahorro que consume **`2.000 Wh/día`** (heladera eficiente + luces LED + router + 2 ventiladores + laptops):
+
+- **Opción A — "Solo baterías" para aguantar 5 días nublados sin generador:**
+  - Déficit neto en 5 días (`15%` de aporte solar difuso): `5 × 1.700 Wh = 8.500 Wh` reales necesarios.
+  - Considerando `80%` de <Term id="profundidad-descarga-dod">profundidad de descarga (DoD)</Term>, necesitarías **`~10,6 kWh`** de baterías `LiFePO4` (más de `8` baterías de `12 V 100 Ah` o `2` racks grandes de `48 V 100 Ah`), con un costo adicional de **`2.500 a 3.400 USD`** que permanecería ocioso **más de 330 días al año**.
+- **Opción B — Diseño Híbrido Inteligente (Banco `1,5–2 días` + Generador + Cargador LiFePO4):**
+  - Mantienes un banco razonable de **`2,5 a 5,1 kWh`** (cubriendo el 90%+ del año solo con el sol).
+  - Cuando el estado de carga baja del `25%` en el día 2 de lluvia, enciendes un generador compacto de `2.000 W` con un **cargador AC-DC dedicado de `600–1.200 W`** solo durante **`2 a 3 horas al día`**.
+  - Costo del kit completo de respaldo: **`~550 a 750 USD`** — ahorras más de **`2.000 USD`** y además obtienes respaldo infinito si un temporal dura 10 días.
+
+---
+
+## 2. Por qué usar Generador + Cargador LiFePO4 (y NO generador directo 24 h)
+
+Un error muy común en cortes de luz largos es dejar el generador prendido `16 a 24 horas al día` alimentando directamente la heladera, unas luces LED y el router (`~150–250 W` promedio). Eso es un desperdicio enorme:
+
+- Un generador portátil de `2.000–3.000 W` consume casi **la mitad de su combustible máximo incluso trabajando casi en vacío** (`~0,5–0,7 L/hora`), porque tiene que mantener el motor girando a `3.000 RPM` para generar `50 Hz`.
+- En cambio, si conectas el generador a un **cargador AC-DC específico para baterías <Term id="lifepo4">LiFePO4</Term>** (o a la entrada AC de un inversor-cargador híbrido), el motor trabaja en su **zona de máxima eficiencia (`60–80%` de carga)**, inyecta energía rápida en tu batería (`0,2C` a `0,4C`) durante **`2 a 3 horas`** y luego **apagas el generador**.
+- Durante las siguientes **`21 horas`** tu casa funciona en **silencio total**, con energía pura de tu batería e <Term id="inversor-onda-pura">inversor de onda pura</Term>, reduciendo el gasto de combustible y el desgaste del motor entre **`65% y 80%`**.
+
+<SolarOffgridDiagramsB diagram="hybrid-generator" />
+
+### Qué cargador AC-DC comprar para LiFePO4 (regla simple)
+
+- **Nunca uses un cargador viejo de batería de auto (plomo-ácido con modo "desulfatación")** en una batería LiFePO4: los picos de `15–16 V` disparan la protección del <Term id="bms-bateria">BMS</Term> o dañan las celdas.
+- Busca un **cargador dedicado LiFePO4 (perfil CC/CV)** del voltaje exacto de tu banco:
+  - Banco `12 V` (`12,8 V`): cargador **`14,6 V`** de `20 A` (`~300 W`) o `40 A` (`~600 W`).
+  - Banco `24 V` (`25,6 V`): cargador **`29,2 V`** de `20 A` (`~600 W`) o `40 A` (`~1.200 W`).
+  - Banco `48 V` (`51,2 V`): cargador **`58,4 V`** de `15–25 A` (`~900–1.500 W`).
+- **Límite de tasa de carga:** No superes **`0,5C`** (la mitad de la capacidad en Ah de tu banco; por ejemplo, máximo `50 A` en una batería de `100 Ah`). Cargar entre `0,2C` y `0,35C` es ideal para el calor del Llano.
+- **Ventaja extra en ciudad:** Cuando hay electricidad de red (CRE/ENDE) pero está nublado por 5 días, ese mismo cargador AC-DC enchufado a la pared recarga tu banco en 3 horas por unos pocos bolivianos sin gastar combustible ni hacer ruido.
+
+---
+
+## 3. Simulador Interactivo de Respaldo para Temporales (100% Offline)
+
+Ajusta tu consumo en modo ahorro, el tamaño de tu banco `LiFePO4`, la duración del temporal y el combustible para ver el ahorro real en horas, litros/kg y presupuesto:
+
+<SolarBackupPlanner />
+
+---
+
+## 4. Comparativa de combustibles en Bolivia: Gasolina vs. Dual-Fuel GLP vs. Biogás
+
+En el contexto boliviano de filas intermitentes en surtidores y calor tropical, elegir bien el combustible del generador es tan importante como elegir su potencia:
+
+| Combustible | Ventajas clave en Bolivia | Desventajas / Riesgos | Almacenamiento seguro | Recomendación práctica |
+| :--- | :--- | :--- | :--- | :--- |
+| **Gasolina** | Equipos más baratos y fáciles de conseguir en cualquier ferretería | Filas en surtidores; se degrada en **3–6 meses** con el calor y tapa el carburador | Bidón homologado sellado (máx. 20–40 L) + estabilizador, en sombra ventilada | Útil si ya tienes generador; exige disciplina estricta de vaciado de carburador |
+| **<Term id="generador-respaldo-dualfuel">GLP (Dual-Fuel)</Term>** | Funciona con **garrafa doméstica de 10 kg** o gasolina; combustión muy limpia (aceite dura más); **nunca se pudre ni tapa carburador** | Generador `~15–25%` más caro; potencia baja `~10%` respecto a gasolina | **1 o 2 garrafas de 10 kg** duran años listas en el patio bajo sombra ventilada | **Ganador indiscutido para casas urbanas y periurbanas en Bolivia** |
+| **Biogás adaptado** | Combustible `0 Bs` si tienes finca ganadera con gran <Term id="biodigestor">biodigestor</Term> | Requiere reactor grande (`≥ 8–12 m³`, no sirve tambor 200 L) y excelente filtro <Term id="acido-sulfhidrico">H₂S</Term> | Almacenamiento en gasómetro exterior de baja presión | Solo viable en fincas/granjas con abundante estiércol diario |
+
+> **El dato clave de la garrafa de GLP:** Con el método híbrido (cargando tu banco `LiFePO4` `2,5–3 h/día`), **una sola garrafa doméstica de `10 kg` de <Term id="glp">GLP</Term>** entrega entre **`16 y 20 horas` de carga eficiente** — suficiente para cruzar **un temporal completo de 5 a 7 días nublados** sin hacer una sola fila por gasolina.
+
+---
+
+## 5. Transfer Switch manual y prohibición absoluta de "cables suicidas"
+
+Cuando quieras alimentar circuitos de tu casa desde tu sistema solar o desde el generador durante un apagón, existe **una única forma legal y segura**: instalar un **<Term id="transfer-switch">Transfer Switch manual (conmutador de transferencia I–0–II)</Term>** en tu tablero eléctrico.
+
+- **Cómo funciona la palanca `I – 0 – II`:**
+  - **Posición `I`:** Tu tablero esencial recibe energía de la red pública (CRE/ENDE). El inversor/generador queda físicamente desconectado.
+  - **Posición `0` (Centro — Apagado):** Aísla completamente ambas fuentes antes de cambiar.
+  - **Posición `II`:** Tu tablero esencial recibe energía de tu inversor solar o generador. La calle queda **100% desconectada físicamente**.
+- **PROHIBIDO usar cables "macho-macho" (enchufar el generador a un tomacorriente de la pared):**
+  1. **Riesgo de electrocución mortal (tú y los linieros):** Las clavijas expuestas llevan `220 V` vivos y, si alguien olvidó bajar el térmico general de la calle, tu generador inyecta electricidad hacia el transformador del poste (violando la <Term id="proteccion-anti-isla">protección anti-isla</Term>) y puede **matar a un técnico de CRE/ENDE** que trabaja creyendo que la línea está muerta.
+  2. **Destrucción instantánea del equipo:** Si vuelve la luz de la calle mientras el generador o inversor off-grid sigue conectado a un tomacorriente, chocan dos ondas fuera de fase y **explotas el inversor o el generador al instante**.
+  3. **Alternativa simple sin tocar el tablero:** Si todavía no instalaste un Transfer Switch (por ejemplo con la Caja Portátil de `12 V`), simplemente **desenchufa** la heladera, el router y el ventilador de la pared y **enchúfalos directo a un alargador grueso (`2,5 mm²`) conectado al inversor**. Cero riesgo de retroalimentación.
+
+---
+
+## 6. Mantenimiento tropical y seguridad absoluta contra Monóxido de Carbono (CO)
+
+Un generador abandonado 8 meses en un galpón húmedo del Llano casi siempre falla justo la noche del apagón. Aplica estas dos rutinas innegociables:
+
+### A. Protocolo de seguridad contra <Term id="monoxido-carbono">Monóxido de Carbono (CO)</Term> (salva vidas)
+
+El monóxido de carbono de un generador mata en minutos porque es **invisible y no tiene olor** (puedes sentirte con sueño y perder el conocimiento antes de reaccionar).
+
+1. **Distancia mínima obligatoria: `≥ 6 metros`** de cualquier puerta, ventana, rejilla de aire acondicionado o ventilación de la casa, con el tubo de escape apuntando **en dirección opuesta** a tu vivienda y a la de tus vecinos.
+2. **NUNCA en interiores ni semi-interiores:** Prohibido en cuartos, garajes (ni siquiera con el portón abierto), pasillos estrechos o galerías cerradas con techo bajo.
+3. **Cómo protegerlo de la lluvia sin encerrarlo:** Usa una carpa metálica abierta de 4 patas o un techito desmontable (`≥ 1 m` por encima del motor, abierto por los 4 costados) sobre una base elevada (dos ladrillos o tarima) para que el agua que corre por el patio no alcance el alternador.
+4. **Regla de recarga de combustible:** Apaga el generador y déjalo enfriar **`15 minutos`** antes de cargar gasolina (un chorrito sobre el escape caliente provoca incendio inmediato).
+
+### B. Checklist de mantenimiento tropical del generador (15 minutos al mes)
+
+- [ ] **Vaciado de carburador (si usas gasolina):** Al terminar cada uso, cierra la llave de paso de gasolina y deja que el motor se apague solo por falta de combustible (y abre el tornillo de drenaje de la cuba). Así la gasolina vieja no se convierte en goma pegajosa que tapa los chiclés.
+- [ ] **Estabilizador de combustible:** Si guardas gasolina de reserva, agrega estabilizador (o rótala cada 60–90 días pasándola al tanque de tu auto/moto y comprando gasolina fresca).
+- [ ] **Arranque de ejercicio mensual:** Enciende el generador **1 vez al mes durante `15 minutos` con una carga real** (por ejemplo el cargador de baterías o una plancha/hervidor). Esto lubrica los sellos, evapora la humedad del bobinado eléctrico y confirma que arrancará cuando haya emergencia.
+- [ ] **Cambio de aceite y filtro de aire:** Primer cambio a las `20 h` de uso (asentamiento) y luego cada `50–100 h` o **1 vez al año** (aceite `10W-30` o `15W-40` adecuado al calor del Llano). Limpia la espuma del filtro de aire con más frecuencia en época de polvo/chaqueo (Ago–Oct).
+
+---
+
+<LessonGlossary
+	ids={[
+		'hsp-horas-sol-pico',
+		'profundidad-descarga-dod',
+		'lifepo4',
+		'bms-bateria',
+		'inversor-onda-pura',
+		'generador-respaldo-dualfuel',
+		'transfer-switch',
+		'proteccion-anti-isla',
+		'monoxido-carbono',
+		'glp',
+		'biodigestor',
+		'acido-sulfhidrico',
+		'off-grid',
+	]}
+/>

@@ -1,0 +1,130 @@
+---
+title: "Guía DIY (Offline): Caja de Energía Portátil 12 V 100 Ah LiFePO4 (1.280 Wh)"
+description: Plano completo y paso a paso para armar tu propia estación de energía portátil 12 V / 100 Ah LiFePO4 (1.280 Wh) con fusible principal, shunt monitor, salidas USB-C PD + 12 V, entrada solar MPPT y bornes para inversor de 1.000 W en Bolivia.
+sidebar:
+  label: "DIY: Caja Energía 12 V LiFePO4"
+  order: 11
+---
+
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsB from '../../../components/diagrams/SolarOffgridDiagramsB.astro';
+
+<PrintButton label="Imprimir Guía DIY de Caja 12 V LiFePO4 (Biblioteca)" />
+
+**Disponibilidad:** ✅ **100% Offline (integrada en el Compendio)** · **Capacidad:** `1.280 Wh` nominales (`~1.024 Wh` útiles al `80%` <Term id="profundidad-descarga-dod">DoD</Term>) · **Costo estimado (solo caja sin panel ni inversor):** `380 – 530 USD` (`~2.650 – 3.700 Bs`, ref. Dic 2026) · **Con panel `200–300 W` + inversor `1.000 W`:** `580 – 850 USD` · **Tiempo de armado:** 1 tarde (`3–5 horas`).
+
+---
+
+## 1. Por qué armar esta caja DIY (vs. comprar una estación comercial)
+
+Una estación de energía portátil comercial de `1.000–1.280 Wh` en Bolivia suele costar **`950 a 1.400 USD`** y, si se daña su placa electrónica interna en una tormenta o por calor del Llano, toda la unidad queda inutilizable. Al construir tu propia **Caja de Energía `12 V / 100 Ah` <Term id="lifepo4">LiFePO4</Term>**:
+
+- **Ahorras `35–45%` del presupuesto** y obtienes mayor potencia solar y repuestos estándar fáciles de conseguir en cualquier ferretería eléctrica.
+- **Mantenimiento modular:** Si falla un puerto USB, un fusible o el inversor, lo cambias en 10 minutos sin perder la batería.
+- **Fase 1 sin desperdicio:** Resuelve hoy mismo internet (router/Starlink mini), laptops, celulares, luces LED y ventiladores `12 V` durante `24–48 h` de apagón, y queda como estación portátil de por vida incluso si más adelante instalas un sistema fijo `24 V` o `48 V`.
+
+<SolarOffgridDiagramsB diagram="diy-powerbox-12v" />
+
+---
+
+## 2. Lista de materiales y precios referenciales (Bolivia — Dic 2026)
+
+| Componente | Especificación exacta | Precio ref. (USD / Bs) | Notas clave |
+| :--- | :--- | :--- | :--- |
+| **Batería <Term id="lifepo4">LiFePO4</Term> `12,8 V / 100 Ah`** | Con <Term id="bms-bateria">BMS</Term> interno `100 A` (peso real `10–12 kg`) | `260 – 350 USD` (`1.800 – 2.450 Bs`) | Verificar peso real y corte por alta temperatura |
+| **Caja rígida de herramientas / maleta técnica** | Largo interno `≥ 45 cm` (que quepa la batería + zona técnica) | `25 – 45 USD` (`175 – 315 Bs`) | Base gruesa; mejor con manijas laterales reforzadas |
+| **Fusible principal ANL / MEGA + portafusible** | `100 A` o `125 A` (máx. `< 15 cm` del borne `+`) | `10 – 18 USD` (`70 – 125 Bs`) | **Obligatorio** antes de cualquier otro componente |
+| **Llave de corte rotativa DC + Barras Bus (`+` y `-`)** | Llave `200 A` + 2 barras bus de cobre/latón `150 A` con tapa | `22 – 35 USD` (`155 – 245 Bs`) | Con cubierta aislante plástica para evitar cortos |
+| **Monitor de batería con Shunt `100 A`** | Coulombímetro LCD (mide `SoC %`, `V`, `A`, `W`) | `22 – 38 USD` (`155 – 265 Bs`) | Mucho más preciso que un voltímetro simple en LiFePO4 |
+| **Panel auxiliar DC + Caja de fusibles Blade (ATC)** | Caja `4–6` vías + fusibles `10–15 A` + USB-C PD `65–100 W` + toma `12 V` + interruptores | `20 – 35 USD` (`140 – 245 Bs`) | Permite cargar laptops directo por USB-C sin encender el inversor |
+| **Conectores de potencia y entrada solar** | Par bornes externos M8 (rojo/negro) + conector Anderson SB50 o XT60 | `12 – 20 USD` (`85 – 140 Bs`) | Para enchufar/desenchufar panel solar y cargador sin herramientas |
+| **Cables 100% cobre + terminales de ojal + termocontraíble** | `2 m` <Term id="calibre-cable-awg">`AWG 4` (`25 mm²`)</Term> + `3 m` `AWG 10–12` + terminales M6/M8 | `20 – 35 USD` (`140 – 245 Bs`) | Jamás usar cable de audio aluminio cobreado (CCA) |
+| **Opcional: Regulador <Term id="mppt">MPPT</Term> `20–30 A` + Inversor `1.000 W`** | MPPT real `12/24 V` + <Term id="inversor-onda-pura">Inversor Onda Pura `1.000 W` `220 V / 50 Hz`</Term> | `200 – 320 USD` (`1.400 – 2.240 Bs`) | Montar el inversor **fuera** de la caja o con ventilación forzada abierta |
+
+**Herramientas necesarias:** taladro + sierra copa (para tomas redondas USB/`12 V` y pantalla shunt), **pinza crimpadora** (mecánica o hidráulica para terminales `AWG 4` y `AWG 10–12`), pelacables, llave fija o tubo `10–13 mm` **con mango aislado con cinta**, pistola de calor o encendedor (termocontraíble) y **multímetro digital**.
+
+---
+
+## 3. Reglas de calibre de cable (`AWG`) y protecciones por circuito
+
+| Circuito interno | Corriente máx. | Calibre mínimo (100% cobre) | Fusible dedicado | Longitud máxima recomendada |
+| :--- | :---: | :---: | :---: | :---: |
+| **Batería → Fusible → Llave → Bus `+` / Shunt → Bus `-`** | `100 A` | **`AWG 4` (`25 mm²`)** | ANL / MEGA `125 A` | Lo más corto posible (`< 40 cm`) |
+| **Bus `+`/`-` → Bornes externos → Inversor `1.000 W`** | `90 A` | **`AWG 4` (`25 mm²`)** | Protegido por el `125 A` | `< 60 cm` desde la caja al inversor |
+| **Bus `+`/`-` → Controlador MPPT → Entrada Solar** | `20–30 A` | **`AWG 10` (`6 mm²`)** | Fusible / Breaker DC `30–40 A` | `< 50 cm` interno (panel externo en `4–6 mm²`) |
+| **Bus `+`/`-` → Caja Fusibles Blade → USB-C / `12 V`** | `10–15 A` | **`AWG 12` (`4 mm²`)** (rama `AWG 14`) | Blade `10 A` o `15 A` por salida | `< 50 cm` |
+
+---
+
+## 4. Armado seguro paso a paso (7 pasos)
+
+> **Regla de seguridad antes de empezar:** Quítate anillos, relojes metálicos y pulseras. **NO conectes la batería hasta el Paso 6.** Arma y verifica todo el tablero con la batería desconectada y con los bornes de la batería cubiertos con sus tapones plásticos.
+
+### Paso 1: Distribución física en seco y ventilación
+1. Coloca la batería `LiFePO4` dentro de la caja (preferiblemente centrada o cargada hacia atrás para balancear el peso al cargarla) y mide el espacio libre para la placa de montaje (una tabla liviana de madera fenólica o PVC espumado de `10 mm` atornillada al lateral interior).
+2. Inmoviliza la batería con una correa de nylon resistente y cuñas de espuma EVA/goma para que **jamás golpee ni se desplace** al transportar la caja.
+3. Si vas a instalar el controlador MPPT dentro de la caja, perfora **dos rejillas de ventilación opuestas** cubiertas con **malla fina anti-hormigas**; **el inversor de `1.000 W` NO debe ir encerrado adentro** (genera demasiado calor en el clima del Llano; conéctalo por fuera a los bornes externos M8 cuando lo uses).
+
+### Paso 2: Perforación del panel frontal (tomas, interruptor y pantalla)
+1. Marca con cinta de papel el frente o costado superior de la caja y perfora con sierra copa los huecos exactos para:
+   - Pantalla LCD del coulombímetro (shunt).
+   - Llave rotativa principal `ON/OFF`.
+   - Módulo USB-C PD `65–100 W`, toma `12 V` e interruptores individuales.
+   - Conector empotrable Anderson SB50 o XT60 para entrada solar/cargador AC-DC.
+   - Par de bornes pasamuros externos M8 (rojo `+` y negro `-`) bien separados entre sí (`≥ 8 cm`) y con capuchones de goma protectores.
+
+### Paso 3: Montaje y cableado de potencia en rojo (`+`) con `AWG 4`
+1. Fija en la placa interna: el **portafusible ANL/MEGA**, la **llave rotativa**, la **barra bus positiva (`+`)**, la **barra bus negativa (`-`)** y el **shunt de `100 A`**.
+2. Corta cables rojos `AWG 4` (`25 mm²`) a medida exacta, crimpa los terminales de ojal firmemente (tira con fuerza de cada terminal para comprobar que no se suelte) y sella los cuellos con **tubo termocontraíble rojo**.
+3. Arma la cadena positiva en orden estricto (aún sin atornillar a la batería):
+   - Cable desde borne `+` batería → **Fusible `125 A` (`< 15 cm` de longitud)** → entrada de **Llave de corte** → salida de Llave de corte → **Barra Bus Positiva (`+`)**.
+
+### Paso 4: Cableado de potencia en negro (`-`) pasando por el Shunt
+1. **Regla de oro del Shunt:** El lado marcado **`B-` (Battery Negative)** del shunt se conecta **exclusivamente** al borne negativo (`-`) de la batería mediante un cable negro `AWG 4`. **Ningún otro cable debe tocar jamás el borne `-` de la batería** (si conectas algo directo al borne `-`, el shunt no medirá esa corriente y el `% SoC` quedará mal calibrado).
+2. El lado marcado **`P-` (Load / Pack Negative)** del shunt se conecta mediante cable negro `AWG 4` a la **Barra Bus Negativa (`-`)**.
+3. Conecta el cablecito fino de alimentación positiva del monitor shunt (generalmente con su mini-fusible integrado) a la Barra Bus `+` o al lado protegido del fusible principal.
+
+### Paso 5: Ramas auxiliares (USB-C, `12 V`, entrada solar y bornes del inversor)
+1. **Bornes externos para inversor:** Desde Barra Bus `+` y Barra Bus `-`, lleva cables `AWG 4` cortos hacia los bornes pasamuros M8 rojo y negro.
+2. **Caja de fusibles Blade (cargas DC):** Alimenta la caja de fusibles desde las Barras Bus con cable `AWG 10–12`. De cada salida con fusible individual (`10–15 A`) alimenta el módulo USB-C PD, la toma `12 V` y el interruptor de luces LED.
+3. **Entrada solar MPPT:** Si el MPPT va integrado, conecta su salida de batería (`BATT +` / `BATT -`) a las Barras Bus con cable `AWG 10` pasando por un fusible/breaker DC de `30 A` en el positivo; conecta su entrada solar (`PV +` / `PV -`) al conector externo Anderson/XT60 respetando polaridad.
+
+### Paso 6: Verificación en frío y energización segura (cero chispas)
+1. Pon la llave rotativa principal en **`OFF`** y retira todos los fusibles Blade.
+2. Usa el **multímetro en modo continuidad (`Ω`)** entre la Barra Bus `+` y la Barra Bus `-`: **NO debe pitar cortocircuito** (lectura abierta / alta resistencia). Si pita, revisa todo antes de conectar la batería.
+3. Verifica polaridad de todos los cables rojo (`+`) y negro (`-`) dos veces.
+4. Atornilla primero el cable negativo (`B-` del shunt) al borne `-` de la batería y luego el cable positivo (con el fusible `125 A`) al borne `+` usando llave aislada. Coloca los capuchones protectores sobre los bornes.
+
+### Paso 7: Prueba inicial de carga y calibración del monitor Shunt
+1. Gira la llave principal a **`ON`** y mide con multímetro el voltaje en las Barras Bus y en los bornes externos: debes leer **`13,1 a 13,4 V`** con polaridad correcta (`+` rojo, `-` negro).
+2. Inserta los fusibles Blade de uno en uno y prueba cargar un celular o laptop en el puerto USB-C PD verificando que la pantalla del shunt muestre corriente negativa (ej. `-3,5 A` / `-45 W`).
+3. **Prueba con inversor `1.000 W`:** Conecta el inversor en `OFF` a los bornes externos (si el inversor da una chispa pequeña al cargar sus capacitores internos, es normal; puedes pre-cargar 2 segundos con una resistencia de `25 Ω / 10 W` o una bombilla `12 V` de auto). Enciéndelo y prueba un ventilador o una carga de `300–500 W` durante `15 minutos` tocando el aislante de los cables `AWG 4` y el portafusible: deben permanecer fríos.
+4. **Calibración del `100% SoC`:** Carga la batería al `100%` con tu panel solar o cargador AC-DC `14,6 V` dedicado para LiFePO4 y, apenas termine la carga, configura en la pantalla del shunt la capacidad real (`100 Ah`) y márcala en **`100%`**.
+
+---
+
+## 5. Lista de 6 errores fatales que debes evitar
+
+1. **Omitir el fusible principal a `< 15 cm` del borne `+`:** Un corto accidental en una LiFePO4 de `100 Ah` suelda metales e incendia la caja en segundos.
+2. **Apretar cables pelados sin terminal de ojal ni crimpadora:** Con el movimiento y `80–90 A`, un cable flojo se calienta a más de `120 °C` y derrite la caja plástica.
+3. **Encerrar el inversor de `1.000 W` dentro de la caja cerrada:** A `35 °C` en Santa Cruz/Beni/Pando el inversor entra en corte térmico en 10 minutos y cocina la batería LiFePO4 a su lado.
+4. **Invertir polaridad (`+` con `-`) al conectar el inversor o el MPPT:** Quema los MOSFET internos en un milisegundo y anula cualquier garantía. Mide siempre con multímetro antes de apretar.
+5. **Conectar algo directo al borne `-` de la batería saltándose el shunt:** Arruina el cálculo de porcentaje restante (`SoC %`).
+6. **Cargar una batería LiFePO4 con un cargador viejo de auto (plomo-ácido):** Usa siempre controlador MPPT en perfil `LiFePO4` o cargador AC-DC dedicado de `14,6 V`.
+
+---
+
+<LessonGlossary
+	ids={[
+		'lifepo4',
+		'bms-bateria',
+		'profundidad-descarga-dod',
+		'calibre-cable-awg',
+		'mppt',
+		'inversor-onda-pura',
+		'watt-watthora',
+		'off-grid',
+	]}
+/>

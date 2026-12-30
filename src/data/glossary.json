@@ -570,5 +570,115 @@
     "boliviaNoteEs": "Puedes descargar Kiwix gratis mientras tienes Wi-Fi y guardar Appropedia (~1–2 GB) y Wikipedia Médica/Práctica en tu teléfono o laptop para consultas de emergencia en el Llano.",
     "simpleEn": "Free open-source offline reader for compressed .zim archives (Wikipedia, Appropedia, medical & appropriate-technology manuals) on phones or laptops without internet.",
     "related": ["respaldo-3-2-1", "off-grid"]
+  },
+  {
+    "id": "hsp-horas-sol-pico",
+    "termEs": "HSP (Horas Sol Pico)",
+    "termEn": "PSH (Peak Sun Hours)",
+    "category": "solar",
+    "simpleEs": "Forma práctica de medir cuánta energía solar aprovechable llega a un techo en un día completo: equivale al número de horas equivalentes de sol a máxima intensidad estándar (1.000 W/m²). Si un panel de 500 W recibe 4,5 HSP, genera aproximadamente 500 × 4,5 = 2.250 Wh brutos ese día (antes de pérdidas).",
+    "analogyEs": "Aunque haya 11 horas de luz de día, el sol temprano y el de la tarde son débiles; las HSP condensan toda esa luz variable en un número equivalente de 'horas de sol pleno de mediodía'.",
+    "boliviaNoteEs": "En el Llano boliviano (Santa Cruz, Trinidad, Cobija) las HSP oscilan aproximadamente entre 4,8–5,8 en meses despejados y caen a 3,2–4,0 en los peores meses de lluvia o humo denso de chaqueo. Siempre dimensiona con el peor mes si quieres autonomía real.",
+    "simpleEn": "Equivalent daily hours of full standard sunlight (1,000 W/m²); multiplying panel Watts by PSH gives raw daily Watt-hours before system losses.",
+    "related": ["derating-termico", "watt-watthora", "mppt", "radiacion-directa-difusa"]
+  },
+  {
+    "id": "derating-termico",
+    "termEs": "Derating Térmico (Pérdida por Calor y Humo)",
+    "termEn": "Thermal Derating (Heat & Smoke Power Loss)",
+    "category": "solar",
+    "simpleEs": "Reducción real de potencia que sufre un panel solar (y un inversor o batería) cuando trabaja a altas temperaturas. Los paneles se prueban en fábrica a 25 °C de celda, pero bajo el sol del Llano superan fácilmente 60–65 °C y pierden alrededor de 0,35% a 0,40% de potencia por cada grado sobre 25 °C (12–18% menos salida real).",
+    "analogyEs": "Un panel solar ama la luz brillante, pero NO le gusta el calor excesivo: a 38 °C de aire en Santa Cruz trabaja acalorado y rinde menos de lo que dice su etiqueta de fábrica.",
+    "boliviaNoteEs": "En el Llano suma además el polvo y el humo de chaqueo (agosto–octubre): aplica siempre un factor realista de 0,72–0,78 (22–28% de pérdidas totales) y deja 10–15 cm de ventilación debajo de los paneles.",
+    "simpleEn": "Output drop caused by high solar cell temperatures (60–65 °C in tropical sun) plus dust and smoke haze, reducing real-world PV yield by 15–28% below nameplate Watts.",
+    "related": ["hsp-horas-sol-pico", "mppt", "lifepo4"]
+  },
+  {
+    "id": "generacion-distribuida-aetn",
+    "termEs": "Generación Distribuida en Bolivia (AETN / DS 4477 y DS 5167)",
+    "termEn": "Distributed Generation in Bolivia (AETN Net Metering)",
+    "category": "solar",
+    "simpleEs": "Marco normativo boliviano regulado por la Autoridad de Fiscalización de Electricidad y Tecnología Nuclear (AETN) que permite a hogares y empresas instalar paneles solares conectados a la red pública (CRE, ENDE, DELAPAZ, etc.) e inyectar excedentes eléctricos a cambio de créditos en su factura.",
+    "analogyEs": "Es como tener un medidor bidireccional que gira hacia adelante cuando compras luz de noche y hacia atrás (descontando crédito) cuando tus paneles producen de sobra al mediodía.",
+    "boliviaNoteEs": "Un sistema puro de Generación Distribuida (on-grid) ahorra en la factura de CRE/ENDE, pero por seguridad (protección anti-isla) SE APAGA si se corta la luz del barrio. Para tener respaldo ante apagones necesitas baterías e inversor híbrido u off-grid.",
+    "simpleEn": "Bolivia's AETN regulatory framework (DS 4477 / DS 5167) allowing grid-tied residential solar installations to export surplus power for utility bill credits.",
+    "related": ["proteccion-anti-isla", "off-grid", "inversor-onda-pura"]
+  },
+  {
+    "id": "proteccion-anti-isla",
+    "termEs": "Protección Anti-Isla (En Inversores On-Grid)",
+    "termEn": "Anti-Islanding Protection (Grid-Tied Inverters)",
+    "category": "safety",
+    "simpleEs": "Mecanismo de seguridad obligatorio en inversores conectados a la red pública que apaga automáticamente tus paneles en menos de 2 segundos cuando ocurre un corte de luz en la calle, evitando electrocutar a los técnicos que reparan el tendido eléctrico.",
+    "analogyEs": "Es un freno de emergencia automático: si la calle se queda sin luz, tu inversor on-grid se desconecta por completo para no enviar corriente hacia los postes donde hay gente trabajando.",
+    "boliviaNoteEs": "Es la razón #1 por la que mucha gente compra paneles 'conectados a red' y luego descubre sorprendida que se queda a oscuras durante un apagón. Si buscas resiliencia real, necesitas modo off-grid o inversor híbrido con transferencia aislada.",
+    "simpleEn": "Mandatory safety shutoff on grid-tied inverters that halts solar output during utility outages to protect lineworkers, leaving standard on-grid homes without backup power.",
+    "related": ["generacion-distribuida-aetn", "transfer-switch", "off-grid"]
+  },
+  {
+    "id": "profundidad-descarga-dod",
+    "termEs": "Profundidad de Descarga (DoD)",
+    "termEn": "Depth of Discharge (DoD)",
+    "category": "solar",
+    "simpleEs": "Porcentaje de la capacidad total de una batería que puedes usar en cada ciclo diario sin dañarla prematuramente. Las baterías de plomo-ácido/AGM solo toleran 50% de DoD, mientras que las LiFePO4 permiten usar de forma segura 80–90% diario.",
+    "analogyEs": "Si tienes un tanque de agua de 100 litros, en plomo-ácido solo puedes usar 50 litros antes de arruinar el tanque; en LiFePO4 puedes usar 80 a 90 litros todos los días durante 10 años.",
+    "boliviaNoteEs": "Por eso una batería LiFePO4 de 100 Ah entrega casi la misma energía útil real (1.024 Wh útiles) que DOS baterías pesadas de plomo/AGM de 100 Ah (~1.200 Wh útiles), costando mucho menos por ciclo de vida.",
+    "simpleEn": "Percentage of a battery's rated capacity safely usable per cycle: ~50% for lead-acid/AGM versus 80–90% for LiFePO4.",
+    "related": ["lifepo4", "bms-bateria", "watt-watthora"]
+  },
+  {
+    "id": "bms-bateria",
+    "termEs": "BMS (Sistema de Gestión de Batería)",
+    "termEn": "BMS (Battery Management System)",
+    "category": "solar",
+    "simpleEs": "Placa electrónica inteligente conectada a cada celda de una batería LiFePO4 que vigila voltaje, corriente y temperatura en tiempo real: corta automáticamente la energía si hay sobrecarga, descarga excesiva, cortocircuito o sobrecalentamiento, y balancea las celdas entre sí.",
+    "analogyEs": "Es el 'ángel guardián' y director de orquesta dentro de tu batería de litio: impide que una sola celda se dañe y protege toda tu inversión.",
+    "boliviaNoteEs": "Nunca compres ni armes un banco LiFePO4 sin un BMS adecuado (ej. JK, Daly o JBD con sensor de temperatura y balanceo activo/pasivo), especialmente en el calor del Llano (35–40 °C).",
+    "simpleEn": "Electronic protection board monitoring every lithium cell's voltage, current, and temperature to prevent overcharge, over-discharge, shorts, and cell imbalance.",
+    "related": ["lifepo4", "profundidad-descarga-dod", "calibre-cable-awg"]
+  },
+  {
+    "id": "calibre-cable-awg",
+    "termEs": "Calibre de Cable (AWG / mm²) y Caída de Tensión",
+    "termEn": "Wire Gauge (AWG / mm²) & Voltage Drop",
+    "category": "solar",
+    "simpleEs": "El calibre indica el grosor del conductor de cobre (en AWG, un número MÁS BAJO significa cable MÁS GRUESO: ej. AWG 4 es mucho más grueso que AWG 12). Usar cable demasiado fino en sistemas DC de 12 V o 24 V provoca calentamiento peligroso y pérdida de energía (caída de tensión).",
+    "analogyEs": "Es igual que una cañería de agua: intentar empujar un caudal enorme (100 Amperios en 12 V) por una manguera delgada genera fricción, calor y casi no llega presión al final.",
+    "boliviaNoteEs": "Mantén siempre la caída de tensión por debajo del 3% y usa cable solar certificado con doble aislación UV (4–6 mm²) en techo, y cable grueso de cobre puro (no aluminio bañado CCA) entre batería e inversor.",
+    "simpleEn": "Copper conductor thickness (lower AWG = thicker wire) required to carry high DC currents safely with less than 3% voltage drop and zero overheating.",
+    "related": ["watt-watthora", "lifepo4", "inversor-onda-pura", "spd"]
+  },
+  {
+    "id": "puesta-a-tierra",
+    "termEs": "Puesta a Tierra (Jabalina de Cobre)",
+    "termEn": "Electrical Grounding / Earthing Rod",
+    "category": "safety",
+    "simpleEs": "Conexión física de baja resistencia que enlaza los marcos metálicos de los paneles, la carcasa del inversor y la salida de los protectores SPD con una varilla (jabalina) de cobre enterrada en suelo húmedo, ofreciendo una ruta segura para descargar rayos y fallas eléctricas.",
+    "analogyEs": "Es un desagüe de emergencia hacia la tierra: sin ese desagüe, un protector SPD no tiene adónde desviar el pico de un rayo y el golpe atraviesa tus equipos.",
+    "boliviaNoteEs": "En tormentas eléctricas de Santa Cruz, Beni y Pando una jabalina de cobre de 1,5–2,4 m con conector de bronce y cable verde-amarillo de 10–16 mm² cuesta ~120–220 Bs y puede salvar miles de bolivianos en electrónica solar.",
+    "simpleEn": "Low-resistance copper ground rod buried in moist soil giving SPDs and metallic frames a safe path to divert lightning surges and electrical faults.",
+    "related": ["spd", "calibre-cable-awg", "off-grid"]
+  },
+  {
+    "id": "generador-respaldo-dualfuel",
+    "termEs": "Generador de Respaldo Dual-Fuel (Gasolina / GLP / Biogás)",
+    "termEn": "Dual-Fuel Backup Generator (Gasoline / LPG / Biogas)",
+    "category": "resilience",
+    "simpleEs": "Generador eléctrico portátil capaz de operar con gasolina o con gas (GLP en garrafa o biogás con adaptador), usado en sistemas off-grid únicamente durante rachas largas de lluvia nublada (3–7 días) para recargar rápido el banco LiFePO4 en 2–3 horas a través de un cargador AC-DC dedicado.",
+    "analogyEs": "En lugar de comprar una batería gigante carísima solo para 10 días nublados al año, usas el generador como un 'cargador turbo ocasional' que trabaja 2 horas al día y luego se apaga.",
+    "boliviaNoteEs": "En Bolivia, un modelo dual-fuel permite elegir entre gasolina o garrafa de GLP según qué combustible esté disponible. Operar SIEMPRE al aire libre a más de 6 metros de ventanas por riesgo letal de monóxido de carbono (CO).",
+    "simpleEn": "Portable backup generator running on gasoline or LPG/biogas, operated briefly (2–3 h) via a dedicated AC-DC charger to top up LiFePO4 banks during extended rainy spells.",
+    "related": ["monoxido-carbono", "transfer-switch", "lifepo4", "glp"]
+  },
+  {
+    "id": "transfer-switch",
+    "termEs": "Conmutador de Transferencia Manual (Transfer Switch)",
+    "termEn": "Manual Transfer Switch (MTS)",
+    "category": "safety",
+    "simpleEs": "Llave selectora de 3 posiciones (Red Pública / Apagado 0 / Respaldo Solar o Generador) instalada en el tablero eléctrico que garantiza físicamente que NUNCA puedan conectarse al mismo tiempo tu inversor/generador y los cables de la red pública.",
+    "analogyEs": "Es un desvío ferroviario mecánico: el tren puede ir por la vía A o por la vía B, pero es físicamente imposible que choque contra ambas vías a la vez.",
+    "boliviaNoteEs": "Es obligatorio para cualquier respaldo domiciliario seguro. JAMÁS uses cables improvisados 'macho-macho' enchufados a un tomacorriente de la pared: pueden incendiar la casa o electrocutar a un técnico de CRE/ENDE en el poste.",
+    "simpleEn": "Mechanical break-before-make switch isolating home backup power (inverter or generator) from the public grid, preventing lethal backfeeding and equipment destruction.",
+    "related": ["proteccion-anti-isla", "generador-respaldo-dualfuel", "inversor-onda-pura", "puesta-a-tierra"]
   }
 ]

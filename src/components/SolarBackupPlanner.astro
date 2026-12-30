@@ -1,0 +1,380 @@
+---
+---
+
+<div class="calc-box backup-planner">
+	<h3>Simulador de Respaldo para Temporales Nublados (Época de Lluvias · Nov–Mar)</h3>
+	<p class="calc-intro">
+		Compara en vivo cuántas horas de generador y cuánto combustible necesitas recargando tus baterías
+		LiFePO4 a alta eficiencia frente a dejar el generador encendido todo el día, y evalúa cuánto
+		ahorras frente a sobredimensionar tu banco de baterías para 5–7 días sin sol.
+	</p>
+
+	<div class="preset-bar" role="group" aria-label="Escenarios rápidos de temporal">
+		<span class="preset-label">Escenarios rápidos:</span>
+		<button type="button" class="preset-btn" data-sb-preset="box12v">
+			Caja 12 V (800 Wh/día · 4 d)
+		</button>
+		<button type="button" class="preset-btn" data-sb-preset="urban">
+			Casa urbana + heladera (2.000 Wh · 5 d)
+		</button>
+		<button type="button" class="preset-btn" data-sb-preset="family">
+			Familia + bomba agua (3.500 Wh · 5 d)
+		</button>
+		<button type="button" class="preset-btn" data-sb-preset="extreme">
+			Temporal extremo (2.400 Wh · 7 d)
+		</button>
+	</div>
+
+	<div class="calc-grid">
+		<label class="calc-field">
+			<span>Consumo diario en modo ahorro (Wh/día):</span>
+			<input type="number" id="sb-load" min="300" max="8000" step="100" value="2000" />
+		</label>
+		<label class="calc-field">
+			<span>Capacidad banco LiFePO4 (Wh nominales):</span>
+			<input type="number" id="sb-battery" min="640" max="15360" step="128" value="2560" />
+		</label>
+		<label class="calc-field">
+			<span>Días seguidos de lluvia cerrada:</span>
+			<select id="sb-days">
+				<option value="2">2 días nublados</option>
+				<option value="3">3 días nublados</option>
+				<option value="4">4 días nublados</option>
+				<option value="5" selected>5 días nublados (típico temporal)</option>
+				<option value="6">6 días nublados</option>
+				<option value="7">7 días nublados (extremo)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Potencia del cargador AC-DC LiFePO4:</span>
+			<select id="sb-charger">
+				<option value="300">300 W (ej. 12 V / 20 A · compacto)</option>
+				<option value="600" selected>600 W (ej. 24 V / 20 A o 12 V / 40 A)</option>
+				<option value="1200">1.200 W (ej. 24 V / 40 A o 48 V / 20 A)</option>
+			</select>
+		</label>
+		<label class="calc-field">
+			<span>Combustible del generador:</span>
+			<select id="sb-fuel">
+				<option value="gasoline">Gasolina (estándar)</option>
+				<option value="glp" selected>GLP — Garrafa 10 kg (Dual-Fuel)</option>
+				<option value="biogas">Biogás adaptado (finca / biodigestor)</option>
+			</select>
+		</label>
+	</div>
+
+	<div class="calc-result" aria-live="polite">
+		<div class="calc-metric">
+			<span class="calc-label">Horas de generador / día (híbrido vs. directo)</span>
+			<strong class="calc-value" id="sb-hours">3,1 h/día vs. 18 h/día</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Combustible total en el temporal</span>
+			<strong class="calc-value" id="sb-fuel-used">5,9 kg GLP vs. 27,0 kg</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Ahorro de combustible y ruido</span>
+			<strong class="calc-value status-ok" id="sb-savings">78% menos combustible</strong>
+		</div>
+		<div class="calc-metric">
+			<span class="calc-label">Inversión extra: Solo Baterías vs. Kit Híbrido</span>
+			<strong class="calc-value calc-value-sm" id="sb-economics">~2.720 USD vs. ~640 USD</strong>
+		</div>
+	</div>
+
+	<p class="calc-advice" id="sb-verdict"></p>
+</div>
+
+<script>
+	interface FuelProfile {
+		label: string;
+		unit: string;
+		/** Consumo horario del generador (~2 kW) trabajando cargado al 50–75% */
+		loadedPerHour: number;
+		/** Consumo horario del generador operando 18 h/día en baja carga directa */
+		directPerHour: number;
+		/** Costo referencial en Bolivia (USD) del kit generador + cargador */
+		genKitUsd: number;
+		note: string;
+	}
+
+	const FUEL_PROFILES: Record<string, FuelProfile> = {
+		gasoline: {
+			label: 'Gasolina',
+			unit: 'L gasolina',
+			loadedPerHour: 0.72,
+			directPerHour: 0.52,
+			genKitUsd: 520,
+			note: 'La gasolina se degrada en 3–6 meses con el calor del Llano: usa estabilizador y vacía el carburador después de cada temporal.',
+		},
+		glp: {
+			label: 'GLP (Dual-Fuel)',
+			unit: 'kg GLP',
+			loadedPerHour: 0.52,
+			directPerHour: 0.36,
+			genKitUsd: 640,
+			note: 'Una garrafa doméstica de 10 kg de GLP se almacena años sin vencer ni tapar carburadores: ideal ante filas de combustible en Bolivia.',
+		},
+		biogas: {
+			label: 'Biogás adaptado',
+			unit: 'm³ biogás',
+			loadedPerHour: 0.75,
+			directPerHour: 0.55,
+			genKitUsd: 690,
+			note: 'Requiere biodigestor grande de finca (≥ 8–12 m³) y filtro H₂S excelente para no corroer el motor; para casas urbanas conviene Dual-Fuel GLP.',
+		},
+	};
+
+	function fmtNum(val: number, dec = 1): string {
+		return val.toFixed(dec).replace('.', ',');
+	}
+
+	function updateSolarBackup() {
+		const loadEl = document.getElementById('sb-load') as HTMLInputElement | null;
+		const battEl = document.getElementById('sb-battery') as HTMLInputElement | null;
+		const daysEl = document.getElementById('sb-days') as HTMLSelectElement | null;
+		const chargerEl = document.getElementById('sb-charger') as HTMLSelectElement | null;
+		const fuelEl = document.getElementById('sb-fuel') as HTMLSelectElement | null;
+
+		const dailyLoadWh = Math.min(8000, Math.max(300, parseFloat(loadEl?.value || '2000') || 2000));
+		const battWh = Math.min(15360, Math.max(640, parseFloat(battEl?.value || '2560') || 2560));
+		const stormDays = Math.min(7, Math.max(2, parseInt(daysEl?.value || '5', 10) || 5));
+		const chargerW = parseFloat(chargerEl?.value || '600') || 600;
+		const fuelKey = fuelEl?.value || 'glp';
+		const fuel = FUEL_PROFILES[fuelKey] || FUEL_PROFILES.glp;
+
+		// Ingeniería conservadora para temporal cerrado en el Llano:
+		// - En día de lluvia cerrada los paneles apenas aportan ~15% del consumo diario.
+		// - El banco LiFePO4 útil (80% DoD) arranca cargado al 100% y cubre una reserva inicial (~70% útil disponible antes de encender generador).
+		// - Eficiencia combinada cargador AC-DC + batería LiFePO4 (~88%).
+		const usableBattWh = battWh * 0.8;
+		const solarTricklePerDay = dailyLoadWh * 0.15;
+		const netDeficitPerDay = Math.max(0, dailyLoadWh - solarTricklePerDay);
+		const totalStormDeficitWh = Math.max(0, netDeficitPerDay * stormDays - usableBattWh * 0.75);
+
+		// Energía que el cargador debe entregar a la batería (dividiendo por eficiencia 0.88)
+		const totalChargerHours = totalStormDeficitWh > 0 ? totalStormDeficitWh / (chargerW * 0.88) : 0;
+		const hybridHoursPerDay = totalChargerHours / stormDays;
+		const directHoursPerDay = 18; // Generador directo prendido 18 h/día para mantener heladera/casa
+
+		// Consumo combustible en todo el temporal
+		const hybridFuelTotal = totalChargerHours * fuel.loadedPerHour;
+		const directFuelTotal = directHoursPerDay * stormDays * fuel.directPerHour;
+		const fuelSavedPct =
+			directFuelTotal > 0 ? Math.max(0, Math.round((1 - hybridFuelTotal / directFuelTotal) * 100)) : 0;
+
+		// Comparativa económica referencial Bolivia Dic 2026:
+		// - Costo promedio LiFePO4 comercial de calidad en Bolivia: ~320 USD por cada kWh nominal (~400 USD por 1,28 kWh)
+		// - Banco necesario para aguantar N días nublados SIN generador: (netDeficitPerDay * stormDays) / 0.80 DoD
+		// - Restamos el banco base de 1,5 días que ya tendrías en un sistema normal
+		const idealBaseBattWh = (dailyLoadWh * 1.5) / 0.8;
+		const fullStormBattWh = (netDeficitPerDay * stormDays) / 0.8;
+		const extraBattWh = Math.max(0, fullStormBattWh - idealBaseBattWh);
+		const extraBattCostUsd = Math.round((extraBattWh / 1000) * 320);
+		const chargerExtraUsd = chargerW >= 1200 ? 180 : chargerW >= 600 ? 110 : 75;
+		const hybridKitUsd = fuel.genKitUsd + chargerExtraUsd;
+
+		// Chequeo de tasa de carga (C-rate) recomendada para LiFePO4 (<= 0.5C)
+		const cRate = chargerW / battWh;
+
+		const hoursOut = document.getElementById('sb-hours');
+		const fuelOut = document.getElementById('sb-fuel-used');
+		const savingsOut = document.getElementById('sb-savings');
+		const econOut = document.getElementById('sb-economics');
+		const verdictOut = document.getElementById('sb-verdict');
+
+		if (hoursOut) {
+			hoursOut.textContent = `${fmtNum(hybridHoursPerDay, 1)} h/día vs. ${directHoursPerDay} h/día`;
+			hoursOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (hybridHoursPerDay <= 3.5) {
+				hoursOut.classList.add('status-ok');
+			} else if (hybridHoursPerDay <= 6) {
+				hoursOut.classList.add('status-warn');
+			} else {
+				hoursOut.classList.add('status-danger');
+			}
+		}
+
+		if (fuelOut) {
+			fuelOut.textContent = `${fmtNum(hybridFuelTotal, 1)} ${fuel.unit} vs. ${fmtNum(directFuelTotal, 1)}`;
+		}
+
+		if (savingsOut) {
+			savingsOut.textContent = `${fuelSavedPct}% menos combustible`;
+			savingsOut.classList.remove('status-ok', 'status-warn', 'status-danger');
+			if (fuelSavedPct >= 65) {
+				savingsOut.classList.add('status-ok');
+			} else if (fuelSavedPct >= 40) {
+				savingsOut.classList.add('status-warn');
+			} else {
+				savingsOut.classList.add('status-danger');
+			}
+		}
+
+		if (econOut) {
+			const extraKwh = fmtNum(extraBattWh / 1000, 1);
+			econOut.textContent = `~${extraBattCostUsd.toLocaleString('es-BO')} USD (+${extraKwh} kWh) vs. ~${hybridKitUsd.toLocaleString('es-BO')} USD`;
+		}
+
+		if (verdictOut) {
+			let msg = '';
+			if (totalStormDeficitWh <= 0) {
+				msg = `Tu banco actual (${fmtNum(battWh / 1000, 2)} kWh) ya alcanza para cubrir ${stormDays} días nublados con este consumo en modo ahorro sin encender el generador. `;
+			} else if (cRate > 0.55) {
+				msg = `Atención con la tasa de carga (${fmtNum(cRate, 2)}C): un cargador de ${chargerW} W es demasiado grande para un banco de ${battWh} Wh (máximo recomendado 0,5C = ${Math.round(battWh * 0.5)} W). Baja la potencia del cargador para cuidar la vida útil de tus celdas LiFePO4. `;
+			} else if (hybridHoursPerDay > 5.5) {
+				msg = `Con un cargador de ${chargerW} W necesitarías ~${fmtNum(hybridHoursPerDay, 1)} h/día de generador. Subir a un cargador de ${chargerW < 600 ? '600 W' : '1.200 W'} recortará a la mitad el ruido y el consumo de ${fuel.label.toLowerCase()}. `;
+			} else {
+				msg = `Punto óptimo logrado: apenas ~${fmtNum(hybridHoursPerDay, 1)} h/día de generador (${fmtNum(totalChargerHours, 1)} h en todo el temporal de ${stormDays} días) te dan más de ${fmtNum(24 - hybridHoursPerDay, 1)} h diarias de silencio total con tus baterías LiFePO4, ahorrando ${fuelSavedPct}% de combustible frente a operar directo. `;
+			}
+
+			if (extraBattCostUsd > hybridKitUsd) {
+				const diffUsd = extraBattCostUsd - hybridKitUsd;
+				msg += `En inversión inicial, el esquema híbrido te ahorra ~${diffUsd.toLocaleString('es-BO')} USD frente a comprar baterías extra que quedarían ociosas 340 días al año. `;
+			} else {
+				msg += `Para un consumo bajo o pocos días nublados, ampliar ligeramente tu banco LiFePO4 puede resultar casi tan económico como comprar un generador. `;
+			}
+
+			msg += `${fuel.note} Opera siempre el generador al aire libre a ≥ 6 m de ventanas (peligro mortal de CO).`;
+			verdictOut.textContent = msg;
+		}
+	}
+
+	const PRESETS: Record<string, { load: number; battery: number; days: number; charger: number; fuel: string }> = {
+		box12v: { load: 800, battery: 1280, days: 4, charger: 300, fuel: 'glp' },
+		urban: { load: 2000, battery: 2560, days: 5, charger: 600, fuel: 'glp' },
+		family: { load: 3500, battery: 5120, days: 5, charger: 1200, fuel: 'glp' },
+		extreme: { load: 2400, battery: 2560, days: 7, charger: 1200, fuel: 'gasoline' },
+	};
+
+	document.querySelectorAll<HTMLButtonElement>('[data-sb-preset]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.sbPreset || 'urban';
+			const p = PRESETS[key];
+			if (!p) return;
+			const loadEl = document.getElementById('sb-load') as HTMLInputElement | null;
+			const battEl = document.getElementById('sb-battery') as HTMLInputElement | null;
+			const daysEl = document.getElementById('sb-days') as HTMLSelectElement | null;
+			const chargerEl = document.getElementById('sb-charger') as HTMLSelectElement | null;
+			const fuelEl = document.getElementById('sb-fuel') as HTMLSelectElement | null;
+			if (loadEl) loadEl.value = String(p.load);
+			if (battEl) battEl.value = String(p.battery);
+			if (daysEl) daysEl.value = String(p.days);
+			if (chargerEl) chargerEl.value = String(p.charger);
+			if (fuelEl) fuelEl.value = p.fuel;
+			updateSolarBackup();
+		});
+	});
+
+	['sb-load', 'sb-battery', 'sb-days', 'sb-charger', 'sb-fuel'].forEach((id) => {
+		const el = document.getElementById(id);
+		el?.addEventListener('input', updateSolarBackup);
+		el?.addEventListener('change', updateSolarBackup);
+	});
+
+	updateSolarBackup();
+</script>
+
+<style>
+	.calc-box {
+		border: 1px solid var(--sl-color-accent);
+		border-radius: 0.75rem;
+		padding: 1.25rem;
+		margin: 1.5rem 0;
+		background: var(--sl-color-bg-nav);
+	}
+	.calc-box h3 {
+		margin-top: 0;
+	}
+	.calc-intro {
+		font-size: 0.92rem;
+		color: var(--sl-color-gray-2);
+	}
+	.preset-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.preset-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		margin-right: 0.2rem;
+	}
+	.preset-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		border-radius: 999px;
+		padding: 0.32rem 0.72rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background 0.15s ease;
+	}
+	.preset-btn:hover {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+	}
+	.calc-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+		gap: 0.9rem;
+		margin: 0.85rem 0 1rem;
+	}
+	.calc-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		font-size: 0.88rem;
+	}
+	.calc-field input,
+	.calc-field select {
+		padding: 0.5rem 0.65rem;
+		border-radius: 0.45rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		width: 100%;
+	}
+	.calc-result {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+		gap: 0.75rem;
+		margin-top: 0.85rem;
+	}
+	.calc-metric {
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.7rem 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+	.calc-label {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+	.calc-value {
+		font-size: 1.02rem;
+		color: var(--sl-color-text-accent);
+	}
+	.calc-value-sm {
+		font-size: 0.9rem;
+		line-height: 1.35;
+	}
+	.calc-advice {
+		margin-top: 0.85rem;
+		margin-bottom: 0;
+		font-size: 0.9rem;
+		padding: 0.75rem;
+		border-left: 3px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		line-height: 1.48;
+	}
+</style>

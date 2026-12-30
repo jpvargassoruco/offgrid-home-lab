@@ -217,6 +217,11 @@ export default defineConfig({
 							translations: { en: 'Course 01: Gas-Free Cooking (Lowlands)' },
 							items: [{ autogenerate: { directory: 'courses/cooking-offgrid' } }],
 						},
+						{
+							label: 'Curso 02: Energía Solar Off-Grid (Llano)',
+							translations: { en: 'Course 02: Off-Grid Solar Power (Lowlands)' },
+							items: [{ autogenerate: { directory: 'courses/solar-offgrid' } }],
+						},
 					],
 				},
 				{

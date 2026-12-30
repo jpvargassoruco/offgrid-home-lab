@@ -146,11 +146,15 @@ async function downloadPdf(url, destPath, timeoutMs = 150000) {
 
 function printUploadInstructions(cacheDir) {
 	const bucket = process.env.R2_BUCKET || 'offgrid-home-lab-pdfs';
-	const endpoint = process.env.R2_ENDPOINT || 'https://<ACCOUNT_ID>.r2.cloudflarestorage.com';
+	const endpoint =
+		process.env.R2_ENDPOINT || 'https://9ca8f0d4f7db9ebbfaac042f6d3c41ec.r2.cloudflarestorage.com';
+	const publicUrl =
+		process.env.PUBLIC_PDF_BASE_URL || 'https://pub-35c13a4d811044788c523691d76c116f.r2.dev';
 	const pdfsDir = path.relative(ROOT_DIR, path.join(cacheDir, 'pdfs')) || path.join(cacheDir, 'pdfs');
 
 	console.log('\n--- Comandos listos para subir a Cloudflare R2 ($0 egreso) ---');
-	console.log('\nOpción 1 — Con AWS CLI v2 (API compatible S3):');
+	console.log('\nOpción 1 — Con AWS CLI v2 (API compatible S3 — crear R2 API Token con permiso Object Read & Write):');
+	console.log(`  AWS_ACCESS_KEY_ID="<R2_ACCESS_KEY_ID>" AWS_SECRET_ACCESS_KEY="<R2_SECRET_ACCESS_KEY>" AWS_DEFAULT_REGION="auto" \\`);
 	console.log(`  aws s3 sync "${pdfsDir}" "s3://${bucket}/pdfs" \\`);
 	console.log(`    --endpoint-url "${endpoint}" \\`);
 	console.log('    --content-type "application/pdf" \\');
@@ -159,9 +163,10 @@ function printUploadInstructions(cacheDir) {
 	console.log('\nOpción 2 — Con rclone (remote "r2" configurado como Cloudflare R2):');
 	console.log(`  rclone sync "${pdfsDir}" "r2:${bucket}/pdfs" --progress --transfers 4`);
 
-	console.log('\nOpción 3 — Activar en el sitio web (Astro / GitHub Actions):');
-	console.log('  PUBLIC_PDF_BASE_URL="https://pdfs.tu-dominio.org" npm run build');
-	console.log('  (o usa tu URL pública r2.dev; todos los enlaces del catálogo cambiarán automáticamente a R2)');
+	console.log('\nOpción 3 — Activar en GitHub Pages / Astro (una vez subidos los 16 PDFs):');
+	console.log(`  En GitHub → Settings → Secrets and variables → Actions → Variables → crear:`);
+	console.log(`  PUBLIC_PDF_BASE_URL = ${publicUrl}`);
+	console.log(`  (O en local: PUBLIC_PDF_BASE_URL="${publicUrl}" npm run build)`);
 }
 
 function runUpload(cacheDir) {

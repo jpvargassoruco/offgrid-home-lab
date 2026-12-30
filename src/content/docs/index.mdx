@@ -5,34 +5,34 @@ template: splash
 hero:
   tagline: Preparación práctica, autocontenida offline y a costo $0 para autonomía energética y cocción sin combustibles fósiles en el Llano boliviano (Santa Cruz · Beni · Pando).
   actions:
-    - text: Empezar Curso 01 (Cocción sin Gas)
+    - text: Curso 01 (Cocción sin Gas)
       link: /offgrid-home-lab/courses/cooking-offgrid/
       icon: right-arrow
-    - text: Glosario A–Z (Imprimible)
-      link: /offgrid-home-lab/glossary/
-      icon: open-book
+    - text: Curso 02 (Energía Solar Off-Grid)
+      link: /offgrid-home-lab/courses/solar-offgrid/
+      icon: sun
       variant: secondary
-    - text: Explorar Compendio
-      link: /offgrid-home-lab/compendium/
+    - text: Biblioteca PDF y Compendio
+      link: /offgrid-home-lab/compendium/biblioteca-pdf/
       icon: document
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## Enfoque del Laboratorio (Casa con patio · Llano / Trópico)
+## Enfoque del Laboratorio (Escala A: Casa con Patio · Escala B: Campo en el Llano)
 
 <CardGrid stagger>
 	<Card title="1. Cursos Nivel 0 (100% Offline)" icon="laptop">
-		Lecciones paso a paso con **popups interactivos de glosario**, **diagramas técnicos SVG locales**, calculadoras y formato **imprimible en PDF** para tu Biblioteca domiciliaria.
+		**Curso 01 (Cocción sin Gas, 6/6)** y **Curso 02 (Energía Solar Off-Grid, 6/6)** con popups de glosario, diagramas SVG locales, simuladores interactivos y formato **imprimible en PDF**.
 	</Card>
-	<Card title="2. Cocción sin GLP (Fase 1 activa)" icon="sun">
-		Estrategia híbrida adaptada al clima tropical: **olla bruja**, **hornos solares**, **estufas cohete/TLUD** y **biodigestores domésticos** aprovechando temperaturas de 25–35 °C.
+	<Card title="2. 9 Guías DIY + 4 Investigaciones Bolivia" icon="sun">
+		Planos acotados con precios fechados en **Bs/USD** para el Llano: Olla Bruja, Horno Solar, CooKit, Cohete, TLUD, Leñero, Biodigestor 200 L, **Caja 12 V LiFePO4** y **Tablero IP65 SPD**.
 	</Card>
-	<Card title="3. Glosario + Compendio Abierto (ES / EN)" icon="open-book">
-		Diccionario técnico con analogías cotidianas + base de datos filtrable de manuales, planos open-source, simuladores solares y normativa boliviana 100% gratuitos.
+	<Card title="3. Compendio (50) + Biblioteca PDF (R2 + USB)" icon="open-book">
+		**62 términos** en el Glosario A–Z + **50 recursos verificados** + **16 manuales PDF open-source** listos para Cloudflare R2 (`$0` egreso) y **FlashDrive autocontenido** en 1 comando.
 	</Card>
-	<Card title="4. Ingeniería con Handoffs e Issues" icon="github">
-		Documentación viva mediante `ROADMAP.md`, `SESSION_STATE.md`, handoffs de sesión y GitHub Issues para avanzar de forma constante hacia 2027–2028.
+	<Card title="4. Hoja de Ruta 6 Pilares (2026–2028+)" icon="github">
+		Ingeniería abierta con `ROADMAP.md`, `SESSION_STATE.md`, handoffs y GitHub Issues cubriendo Agua, Energía, Alimentos, Vivienda Bioclimática, Saneamiento y Comunicaciones Offline.
 	</Card>
 </CardGrid>

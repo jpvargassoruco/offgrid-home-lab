@@ -1,0 +1,122 @@
+---
+title: "Guía DIY (Offline): Tablero de Protecciones Solar IP65 para Tormentas del Llano"
+description: Plano paso a paso con materiales de ferretería eléctrica en Bolivia para armar un tablero solar estanco IP65 en riel DIN con Breaker DC bipolar, SPD DC Tipo II, jabalina de puesta a tierra, prensaestopas inferiores contra lluvia y hormigas, y verificación con multímetro antes de energizar.
+sidebar:
+  label: "DIY: Tablero Protecciones IP65"
+  order: 12
+---
+
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsB from '../../../components/diagrams/SolarOffgridDiagramsB.astro';
+
+<PrintButton label="Imprimir Guía DIY de Tablero Solar IP65 (Biblioteca)" />
+
+**Disponibilidad:** ✅ **100% Offline (integrada en el Compendio)** · **Costo estimado:** `550 – 980 Bs` (`~80 – 140 USD`, ref. Dic 2026) · **Tiempo de armado:** `2–3 horas` · **Protege:** Cualquier sistema solar domiciliario (`12 V`, `24 V` o `48 V`, `1` o `2` cadenas de paneles) contra tormentas eléctricas, aguaceros y hormigas del Llano boliviano.
+
+---
+
+## 1. Qué logra este tablero (y por qué vale cada boliviano)
+
+Instalar este tablero entre tus paneles del techo y tu controlador <Term id="mppt">MPPT</Term> cumple cuatro funciones vitales que salvan miles de bolivianos en equipos electrónicos:
+
+1. **Corte seguro manual:** Te permite desconectar los paneles con un solo movimiento (Breaker DC 2P) cuando necesitas hacer mantenimiento o ante una emergencia.
+2. **Escudo contra rayos cercanos:** El <Term id="spd">SPD DC Tipo II</Term> conectado a una <Term id="puesta-a-tierra">jabalina de puesta a tierra</Term> real desvía hacia el subsuelo los picos de voltaje inducidos durante las tormentas eléctricas de noviembre a marzo.
+3. **Hermeticidad tropical (`IP65`):** Sellado por goma y cables entrando **solo por abajo con bucle de goteo** para resistir lluvias horizontales y `85%` de humedad.
+4. **Barrera contra insectos y hormigas:** Malla fina de drenaje que evita condensación interna sin dejar entrar *hormigas locas* ni arañas.
+
+<SolarOffgridDiagramsB diagram="din-panel-ip65" />
+
+---
+
+## 2. Lista de materiales (Ferretería eléctrica y tiendas solares en Bolivia — Dic 2026)
+
+| Material | Especificación exacta | Precio ref. (Bs) | Dónde conseguir / Nota clave |
+| :--- | :--- | :---: | :--- |
+| **Caja estanca de sobreponer IP65** | `6 a 8 módulos DIN` (policarbonato/ABS con empaque de goma y riel DIN 35 mm) | `90 – 160 Bs` | Ferreterías eléctricas (ej. Chint, Schneider, Abb, Scame); verificar sello de goma intacto |
+| **Breaker DC Bipolar (`2P`)** | Certificado **`DC`** (`500 V DC` o `1.000 V DC`, `16 A` a `32 A` según tus paneles) | `95 – 160 Bs` | Tiendas solares; **NUNCA** reemplazar por térmico AC de 25 Bs |
+| **Protector <Term id="spd">SPD DC Tipo II (`2P`)</Term>** | `500 V DC` o `1.000 V DC` (o `150 V DC` para arrays bajos `Voc < 100 V`), cartuchos intercambiables | `140 – 240 Bs` | Verificar ventana verde de estado y borne inferior `PE` |
+| **Barra colectora de Tierra (`PE`) + Prensaestopas** | 1 barra de latón/cobre `4–6` tornillos + `5` prensaestopas **PG13.5 / M20** con goma | `35 – 60 Bs` | 1 prensaestopas por cada cable individual (no pasar 2 cables por el mismo hueco) |
+| **Jabalina de puesta a tierra + prensa/grapa** | Varilla de cobre / acero cobreado (`Copperweld`) `5/8" × 1,5 m` o `2,4 m` + grapa de bronce | `95 – 160 Bs` | Ferretería eléctrica; agregar caja de registro plástica pequeña en el suelo (`25 Bs`) |
+| **Cable de tierra verde-amarillo (`PE`)** | Cobre 100% <Term id="calibre-cable-awg">`10 mm²` (`AWG 8`) o `16 mm²` (`AWG 6`)</Term> (longitud según distancia a jabalina) | `60 – 130 Bs` | Camino lo más corto y recto posible del SPD a la jabalina |
+| **Insumos de sellado y montaje** | Silicona neutra (NO acética), punteras huecas (*ferrules*), tornillos + tarugos, malla fina inox/mosquitera | `35 – 70 Bs` | **Silicona neutra:** la silicona ácida (olor a vinagre) corroe el cobre |
+| **Opcional (si tienes `≥ 2` strings paralelos)** | Portafusibles riel DIN `10×38 mm` + fusibles cerámicos **`gPV`** `15–20 A` | `70 – 110 Bs` | Obligatorio si unes 3 o más cadenas en paralelo |
+| **TOTAL ESTIMADO** | — | **550 – 980 Bs** | **~80 – 140 USD** |
+
+**Herramientas:** destornilladores aislados (plano y estrella), pelacables + crimpadora de punteras (*ferrules*), sierra copa `20 mm` (para prensaestopas), combo/maza de `2–4 kg` (para clavar la jabalina), llave inglesa y **multímetro digital** capaz de medir hasta `600 V DC`.
+
+---
+
+## 3. Construcción y montaje paso a paso (6 pasos)
+
+### Paso 1: Elegir ubicación sombreada y perforar SOLO la base inferior
+1. Escoge una pared exterior **bajo alero o protegida del sol directo de la tarde**, a **`1,4 – 1,6 m`** del suelo (altura cómoda para operar el breaker y lejos de salpicaduras de barro).
+2. Marca y perfora con sierra copa los orificios para los prensaestopas **exclusivamente en la cara inferior** de la caja IP65. **Jamás perfores la cara superior ni los costados altos.**
+3. En la esquina inferior libre, perfora un orificio de `8–10 mm` para drenaje/ventilación y pega por dentro **doble capa de malla fina de acero inoxidable o tela mosquitera sintética** usando **silicona neutra** (deja escapar condensación tropical y bloquea hormigas).
+4. Instala todos los prensaestopas con su contratuerca y anillo de goma bien ajustados.
+
+### Paso 2: Montar los módulos en el Riel DIN y la Barra de Tierra (`PE`)
+1. Fija la caja a la pared con tarugos y tornillos inoxidables (pon una gotita de silicona neutra en los tornillos traseros para que no filtre humedad por la pared).
+2. Engancha en el riel DIN de izquierda a derecha:
+   - *(Opcional si aplica)* Portafusible `gPV` `10×38`.
+   - **Breaker DC Bipolar (`2P`)**.
+   - **SPD DC Tipo II (`2P`)**.
+3. Atornilla la **barra de tierra de latón (`PE`)** en el soporte inferior interno de la caja, justo debajo del SPD.
+
+### Paso 3: Cableado interno limpio (respetando polaridad DC)
+1. **Con el Breaker DC en `OFF`** (y los paneles desconectados o tapados con cartón/lona opaca):
+2. Revisa las marcas **`+` / `-`** y **`LINE` / `LOAD`** (o flechas de sentido) impresas en el cuerpo de tu Breaker DC 2P. Si es polarizado, conéctalo **exactamente** según el diagrama impreso en el lateral del breaker.
+3. Engarza **punteras metálicas (*ferrules*)** en cada punta de cable flexible (`4–6 mm²`) antes de meterla al borne del breaker o del SPD: esto evita pelitos sueltos que provocan arcos eléctricos.
+4. Haz los puentes cortos entre la salida/entrada protegida del Breaker DC y los bornes `+` y `-` superiores del **SPD DC** (mientras más cortos los cables al SPD, más rápido ataja el rayo; meta `< 15–20 cm`).
+5. Conecta el borne inferior **`PE` del SPD DC** a la **Barra de Tierra (`PE`)** con cable verde-amarillo de **`10 a 16 mm²`**.
+
+### Paso 4: Clavar la jabalina y tender el cable de tierra (`PE`)
+1. Busca un punto de tierra natural húmeda en el patio (cerca del alero donde cae agua de lluvia es ideal en el Llano porque la humedad baja la resistencia del suelo).
+2. Clava la **jabalina de `1,5 a 2,4 m`** verticalmente con combo hasta dejar solo `5–8 cm` visibles dentro de una pequeña caja de registro con tapa.
+3. Baja el cable verde-amarillo **`10–16 mm²`** desde la Barra de Tierra del tablero IP65 hacia la jabalina **en línea lo más recta posible** (evita ángulos cerrados de `90°` o enrollar cable sobrante en espiral, porque las espirales frenan el paso de la onda de rayo).
+4. Conecta también a la **Barra de Tierra (`PE`)** el cable de tierra (`6 mm²`) que viene atornillado al **marco de aluminio de los paneles solares** con arandela dentada/terminal de cobre-aluminio o tornillo inoxidable.
+5. Aprieta firmemente la **grapa de bronce** en la jabalina y aplica un poco de grasa dieléctrica o vaselina neutra sobre la unión para frenar la corrosión por humedad tropical.
+
+### Paso 5: Ingreso de cables con Bucle de Goteo (*Drip Loop*)
+1. Pasa los cables solares `+` y `-` que bajan del techo (cable solar UV `4–6 mm²`) y los cables que salen hacia el regulador <Term id="mppt">MPPT</Term> por sus respectivos prensaestopas inferiores.
+2. **Forma un bucle de goteo (`10–15 cm` hacia abajo en forma de "U")** antes de cada prensaestopas para que cualquier gota de lluvia que escurra por el forro del cable caiga al suelo antes de llegar a la caja.
+3. Aprieta la tuerca exterior de cada prensaestopas hasta que la goma abrace herméticamente el cable (tira suavemente: no debe deslizarse).
+
+### Paso 6: Verificación obligatoria con multímetro ANTES de energizar
+> **Nunca subas el breaker a ciegas.** Una inversión de polaridad quema tu regulador MPPT en el primer segundo.
+
+1. Mantén el **Breaker DC en `OFF`** y **desconecta temporalmente** la entrada del MPPT.
+2. Destapa los paneles solares al sol y coloca tu **multímetro en `V DC`** (escala `200 V` o `600 V DC`).
+3. **Prueba 1 — Voltaje y polaridad de entrada:** Coloca la punta **roja** en el borne `+` de entrada del breaker y la **negra** en el borne `-`:
+   - Debes leer un voltaje **positivo** (sin signo `-` adelante) cercano a la suma de `Voc` de tus paneles (ej. `45–49 V` por cada panel moderno de `550 Wp`).
+   - **Si aparece un signo `-`**, invertiste los cables `+` y `-` en el techo: corrígelo de inmediato antes de seguir.
+   - **Verifica que el voltaje medido sea menor al límite máximo (`Voc máx`) de tu controlador MPPT** (dejando al menos `15%` de margen).
+4. **Prueba 2 — Ausencia de fuga a tierra:** Mide voltaje DC entre `+` y la Barra de Tierra `PE`, y entre `-` y `PE` (en sistemas flotantes no debe existir cortocircuito directo a tierra).
+5. **Prueba 3 — Continuidad de tierra:** En modo `Ω` (continuidad), verifica que haya continuidad directa (`< 1 Ω`) entre el marco del panel, el borne `PE` del SPD, la Barra de Tierra y la cabeza de la jabalina.
+6. **Prueba 4 — Verificación visual de SPD:** Confirma que las ventanas de ambos cartuchos del SPD estén en color **VERDE**.
+7. **Secuencia de encendido final:** Conecta primero la **batería** al controlador MPPT (así el MPPT detecta si el sistema es `12 V`, `24 V` o `48 V`), conecta la salida del tablero al MPPT verificando polaridad y, **recién al final**, sube el **Breaker DC 2P a `ON`**. Cierra la tapa IP65 comprobando que el empaque de goma asiente parejo.
+
+---
+
+## 4. Checklist de mantenimiento post-tormenta (2 minutos)
+
+Después de cualquier tormenta eléctrica intensa en Santa Cruz, Beni o Pando:
+
+- [ ] Mira a través de la tapa transparente del tablero IP65 que las ventanitas del **SPD DC** sigan en **VERDE** (si alguna está en **ROJO**, el protector salvó tu equipo: compra solo el cartucho enchufable de repuesto y cámbialo con el breaker en `OFF`).
+- [ ] Revisa que no haya humedad condensada ni rastros de hormigas dentro de la caja.
+- [ ] Verifica que ningún bucle de goteo se haya soltado ni que los cables solares rocen contra bordes filosos de calamina del techo.
+
+---
+
+<LessonGlossary
+	ids={[
+		'spd',
+		'puesta-a-tierra',
+		'calibre-cable-awg',
+		'mppt',
+		'lifepo4',
+		'inversor-onda-pura',
+		'off-grid',
+	]}
+/>

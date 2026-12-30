@@ -91,23 +91,27 @@ OffGrid_Lab/
 
 ---
 
-## Sincronización Opcional con tu Bucket Cloudflare R2 (`0 USD` Egreso)
+## Sincronización con tu Bucket Cloudflare R2 (`0 USD` Egreso)
 
-Si quieres hospedar tu propio espejo ultrarrápido de los 16 PDFs en **Cloudflare R2 Free Tier** (`10 GB` almacenamiento gratuito, `10M` lecturas/mes y `0 USD` de egreso):
+El bucket gratuito del proyecto (**`offgrid-home-lab-pdfs`**) ya está creado con dominio público habilitado (`https://pub-35c13a4d811044788c523691d76c116f.r2.dev`, `10 GB` gratis y `0 USD` de egreso). Para poblarlo o sincronizar actualizaciones desde tu caché local:
 
 ```bash
 # 1. Descargar y verificar los 16 PDFs en .cache/pdf-library/ (ignorado por Git) + generar SHA-256
 npm run sync:r2
-# Equivalente directo:
-node scripts/sync-pdfs-r2.mjs
 
-# 2. Subir automáticamente a tu bucket R2 usando rclone o aws s3 sync
-R2_ENDPOINT="https://<ACCOUNT_ID>.r2.cloudflarestorage.com" \
+# 2. Subir los 16 PDFs con AWS CLI v2 usando un R2 API Token (Object Read & Write)
+AWS_ACCESS_KEY_ID="<R2_ACCESS_KEY_ID>" \
+AWS_SECRET_ACCESS_KEY="<R2_SECRET_ACCESS_KEY>" \
+AWS_DEFAULT_REGION="auto" \
+R2_ENDPOINT="https://9ca8f0d4f7db9ebbfaac042f6d3c41ec.r2.cloudflarestorage.com" \
 R2_BUCKET="offgrid-home-lab-pdfs" \
 npm run sync:r2 -- --upload
 ```
 
-Luego, cuando configures `PUBLIC_PDF_BASE_URL="https://pdfs.tu-dominio.org"` (o tu URL pública `r2.dev`) en las variables de entorno de GitHub Actions / compilación Astro, todos los botones de descarga de esta página apuntarán automáticamente a tu CDN R2 manteniendo el enlace al espejo oficial como respaldo.
+Luego, define la variable de repositorio en **GitHub → Settings → Secrets and variables → Actions → Variables**:
+- `PUBLIC_PDF_BASE_URL` = `https://pub-35c13a4d811044788c523691d76c116f.r2.dev`
+
+El flujo [.github/workflows/deploy.yml](https://github.com/jpvargassoruco/offgrid-home-lab/blob/main/.github/workflows/deploy.yml) leerá esa variable automáticamente y todos los botones de descarga de esta página pasarán a servirse desde tu CDN R2 manteniendo el enlace al espejo oficial como respaldo.
 
 ---
 

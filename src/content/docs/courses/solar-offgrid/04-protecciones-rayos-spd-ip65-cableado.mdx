@@ -1,0 +1,131 @@
+---
+title: "Lección 04: Protecciones Tropicales — Rayos, SPD, IP65, Fusibles y Cableado"
+description: "Cómo proteger una instalación solar off-grid contra tormentas eléctricas, lluvias torrenciales y 85% de humedad en el Llano boliviano: fusible principal a < 15 cm en LiFePO4, breaker DC bipolar vs AC, SPD DC/AC, jabalina de puesta a tierra, cajas IP65 anti-hormigas y disyuntor diferencial RCD."
+sidebar:
+  label: "04. Protecciones, Rayos e IP65"
+  order: 4
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsB from '../../../../components/diagrams/SolarOffgridDiagramsB.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 04 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Enfoque Llano Boliviano:** Las tormentas eléctricas de verano, las lluvias torrenciales y la humedad del 85% en Santa Cruz, Beni y Pando queman en una sola noche cualquier sistema solar armado "a la rápida" sin protecciones.
+
+> **La verdad incómoda que ahorra miles de bolivianos:** El 80% de las fallas graves en sistemas solares domésticos en Bolivia **no** son paneles defectuosos; son inversores y reguladores <Term id="mppt">MPPT</Term> quemados por **rayos cercanos sin <Term id="spd">SPD</Term> ni <Term id="puesta-a-tierra">puesta a tierra</Term>**, cables derretidos por usar **breakers de corriente alterna (AC) en corriente continua (DC)**, o cortocircuitos por agua y hormigas dentro de cajas mal selladas. Proteger bien tu instalación cuesta apenas **10–15% del presupuesto total** y multiplica por diez su vida útil y la seguridad de tu familia.
+
+---
+
+## 1. Por qué el Llano destruye instalaciones solares mal protegidas
+
+Un sistema solar en el Llano boliviano enfrenta cuatro enemigos simultáneos que rara vez aparecen en manuales europeos o del Altiplano seco:
+
+1. **Tormentas eléctricas muy densas (Nov–Mar):** No hace falta que un rayo caiga directo sobre tu techo para quemar tu equipo. Una descarga a `300–500 metros` induce un pico violento de voltaje (sobretensión transitoria) a lo largo de los cables solares que actúan como antenas en el techo, entrando directo al regulador <Term id="mppt">MPPT</Term> y al <Term id="inversor-onda-pura">inversor</Term>.
+2. **Lluvia torrencial con viento horizontal:** En aguaceros fuertes y surazos con viento, el agua sube por capilaridad por los cables y entra por cualquier perforación hecha en la parte superior de una caja eléctrica.
+3. **Humedad del 80–90% y condensación:** Los bornes de cobre mal apretados o sin terminal crimpado se sulfatan en meses, elevan su resistencia eléctrica y se recalientan hasta derretir el aislamiento.
+4. **Insectos y hormigas tropicales (*hormiga loca*):** En Santa Cruz, Beni y Pando las hormigas buscan el calor suave de los inversores, controladores y tableros eléctricos; sus cuerpos forman puentes conductores sobre las placas electrónicas y provocan cortocircuitos instantáneos.
+
+Observa cómo se ordenan las tres barreras obligatorias de protección desde los paneles del techo hasta los tomacorrientes de tu casa:
+
+<SolarOffgridDiagramsB diagram="tropical-protections" />
+
+---
+
+## 2. Regla de oro #1: El fusible principal en la batería (`< 15 cm` del borne `+`)
+
+Una batería <Term id="lifepo4">LiFePO4</Term> de `12 V / 100 Ah` parece inofensiva porque solo tiene `12,8 V` (no te da descarga eléctrica al tocarla con la mano seca). **Pero esconde un poder de cortocircuito brutal:** si una llave metálica o un cable pelado une el borne `+` y el `-`, la batería puede entregar **`1.000 a 3.000 amperios` en una fracción de segundo**, poniendo un cable grueso al rojo vivo e incendiando la madera o plástico cercano antes de que alcances a desconectarlo.
+
+- **Dónde va el fusible:** **A menos de `15 cm` del borne positivo (`+`)** de la batería (o de la barra colectora principal del banco). Nunca pongas 2 metros de cable sin fusible entre la batería y la protección.
+- **Para qué sirve realmente un fusible:** El fusible **no protege al equipo**; protege al **cable** para que se corte el fusible antes de que el cable se derrita y cause un incendio.
+- **Qué tipo elegir según voltaje:**
+  - En **`12 V` y `24 V`**: fusible **ANL** o **MEGA** de buena calidad (o mejor aún, **Clase T** para bancos grandes de `≥ 200 Ah`).
+  - En **`48 V` (y bancos grandes de litio):** exige fusible **Clase T** (capacidad de ruptura de `20.000 A` en DC; un fusible automotriz barato puede explotar o mantener el arco interno con un banco de `48 V LiFePO4`).
+- **No confíes solo en el <Term id="bms-bateria">BMS</Term>:** El BMS interno de la batería es un circuito electrónico; si falla un MOSFET por un pico de cortocircuito, queda pegado en conducción. El fusible físico es tu seguro mecánico innegociable.
+
+---
+
+## 3. Jamás uses breakers de casa (AC) en corriente continua (DC)
+
+Este es el error más común —y peligroso— al comprar protecciones en ferreterías locales: comprar un disyuntor térmico común de casa (`220 V AC`) porque cuesta `25 Bs` y ponerlo en los cables de los paneles solares o de la batería.
+
+- **Por qué un breaker AC se incendia en DC:** La corriente alterna (AC) de la red CRE/ENDE cambia de sentido y cruza por **cero voltios `100 veces por segundo`** (`50 Hz`), lo que apaga de forma natural la chispa (arco eléctrico) al abrir el interruptor. En cambio, la **corriente continua (DC)** de paneles y baterías es un flujo constante que **nunca pasa por cero**: si abres un breaker AC bajo carga solar DC, se forma un arco eléctrico sostenido (como una soldadora) que funde el plástico del tablero.
+- **Qué debes instalar en el lado solar y batería:**
+  - **Breaker DC Bipolar (`2P`)** certificado para corriente continua (ej. `500 V DC` o `1.000 V DC` para paneles, con cámara apagachispas magnética interna) que corta **positivo (`+`) y negativo (`-`) al mismo tiempo**.
+  - **Respeta la polaridad marcada (`+` / `-`):** Muchos breakers DC económicos son polarizados; si los conectas al revés, el imán empuja el arco hacia adentro en lugar de hacia la cámara apagachispas. (Si puedes elegir, prefiere breakers DC **no polarizados**).
+  - **Llave seccionadora DC (corte de batería):** Entre el fusible principal y el inversor instala una llave rotativa DC de `200–300 A` (tipo marino/batería) para aislar todo el sistema de forma segura cuando hagas mantenimiento.
+
+---
+
+## 4. Calibres de cable (`AWG` / `mm²`) y regla del `< 3%` de caída de tensión
+
+En corriente continua de bajo voltaje (`12 V` o `24 V`), las corrientes son muy altas: alimentar un inversor de `1.000 W` en `12 V` exige casi **`95 A`** (mientras que en `220 V` esos mismos `1.000 W` solo piden `4,5 A`). Usar cables delgados provoca dos desastres: **pérdida de energía en calor** y **apagados falsos del inversor por "bajo voltaje"**.
+
+Usa esta guía práctica de <Term id="calibre-cable-awg">calibre de cable (AWG y mm²)</Term> manteniendo los tramos de batería a inversor **lo más cortos posible (`≤ 1,5 metros`)**:
+
+| Tramo del sistema | Corriente típica | Cable recomendado (cobre 100%) | Fusible / Breaker | Nota clave en Bolivia |
+| :--- | :--- | :--- | :--- | :--- |
+| **Paneles → Tablero IP65 → MPPT** | `10 – 20 A` | Solar doble aislamiento UV `4 – 6 mm²` (`AWG 12–10`) | Breaker DC 2P `16–25 A` | Exige cable solar PV (negro/rojo) resistente al sol UV y conectores MC4 crimpados |
+| **MPPT → Banco Batería (`12/24 V`)** | `30 – 60 A` | `10 – 16 mm²` (`AWG 8–6`) | Breaker DC / Fusible `40–80 A` | Tramo corto (`< 2 m`) para no engañar la lectura de voltaje del MPPT |
+| **Batería `12 V` → Inversor `1.000 W`** | `85 – 100 A` | `25 – 35 mm²` (`AWG 4–2`) | ANL/MEGA `125–150 A` | Tramo `< 1 m`; cable flexible de cobre puro (nunca aluminio cobreado CCA) |
+| **Batería `24 V` → Inversor `2.000–3.000 W`** | `90 – 140 A` | `35 – 50 mm²` (`AWG 2–1/0`) | Clase T / ANL `150–200 A` | A `24 V` necesitas la mitad de corriente que a `12 V` para igual potencia |
+| **Batería `48 V` → Inversor `3.000–5.000 W`** | `65 – 115 A` | `25 – 35 mm²` (`AWG 4–2`) | Clase T `125–150 A` | Ideal para casas completas: menos cobre y menos pérdidas por calor |
+| **Salidas `12 V` auxiliares (USB / luces)** | `5 – 15 A` | `2,5 – 4 mm²` (`AWG 14–12`) | Fusible Blade `10–15 A` | Un fusible individual por cada rama |
+
+> **Alerta contra cables falsos ("CCA"):** En el mercado abunda el cable grueso barato de **aluminio bañado en cobre (CCA)** para audio de auto. Conduce `~40%` menos que el cobre puro y se sulfata rápido con la humedad tropical. Raspa un pelito con una navaja: si el interior se ve plateado/blanco, **no lo compres**; exige **100% cobre flexible** (como cable de soldadora o cable THHN/flexible normado).
+
+---
+
+## 5. Protectores contra rayos (`SPD`) y Puesta a Tierra real
+
+Un <Term id="spd">protector contra sobretensiones (SPD Tipo II)</Term> actúa como una válvula de seguridad ultrarrápida: en condiciones normales no hace nada, pero si un rayo cercano induce un pico de `2.000 V` en los cables del techo, el SPD abre un camino en nanosegundos para **desviar esa energía destructiva hacia la tierra** antes de que alcance tu <Term id="mppt">MPPT</Term> o tu <Term id="inversor-onda-pura">inversor</Term>.
+
+- **Regla física innegociable:** **Un SPD sin <Term id="puesta-a-tierra">jabalina de puesta a tierra</Term> es un adorno caro que no sirve para nada.** La energía del pico tiene que disiparse en el subsuelo húmedo.
+- **Dónde van los SPD:**
+  1. **SPD DC Tipo II (`2P`):** En el tablero exterior IP65, lo más cerca posible del ingreso de los cables solares. Su voltaje nominal (`Uc`) debe superar la tensión máxima de tu cadena de paneles (ej. `500 V DC` o `1.000 V DC`, o `60–150 V DC` si usas un solo string de `12/24 V` con `Voc < 100 V`).
+  2. **SPD AC Tipo II (`275 V AC`):** En tu tablero de salida `220 V AC` (fundamental si además te conectas a la red CRE/ENDE con un inversor híbrido o cargador).
+- **Ventana indicadora de salud:** Los SPD de riel DIN tienen una ventanita de color: **Verde = sano**; **Rojo = el cartucho se sacrificó atajando un rayo y debes reemplazar el cartucho enchufable** (se cambia en 10 segundos sin recablear).
+- **Una sola tierra equipotencial:** Conecta a la misma barra de tierra (cable verde-amarillo de cobre **`10 a 16 mm²`**) el marco metálico de los paneles, el borne `PE` del SPD DC, el tornillo de tierra del chasis del inversor y el SPD AC, y baja por el camino **más corto y recto posible** (sin curvas cerradas en 90°) hasta una **jabalina de cobre (o acero cobreado Copperweld) de `1,5 a 2,4 metros`** clavada en tierra húmeda del patio.
+
+---
+
+## 6. Cajas estancas `IP65`, prensacables por abajo y blindaje anti-hormigas
+
+El grado **IP65** certifica protección total contra polvo (`6`) y contra chorros de agua desde cualquier ángulo (`5`), ideal para tableros expuestos bajo alero o en paredes exteriores del Llano. Pero la mejor caja IP65 del mundo se inunda si la instalas mal:
+
+1. **CERO perforaciones arriba:** Todo cable debe entrar y salir **exclusivamente por la cara inferior** de la caja mediante **prensaestopas (glándulas PG o métricas)** apretados al diámetro exacto del cable (un solo cable por prensaestopas).
+2. **Bucle de goteo (*drip loop*):** Antes de subir hacia el prensaestopas inferior, haz que el cable forme una pequeña curva en "U" hacia abajo. Así el agua de lluvia que resbala por el cable cae al suelo desde la parte baja de la curva y jamás entra al tablero.
+3. **Condensación y hormigas locas:** En el clima húmedo tropical, los cambios de temperatura entre el sol de mediodía y la tormenta de la tarde condensan agua dentro de cajas selladas. Coloca un **tapón de drenaje/respiradero con membrana** (o un micro-orificio inferior tapado con **malla fina de acero inoxidable o tela mosquitera sintética doble pegada con silicona neutra**) que deje salir la humedad pero impida el paso de hormigas y arañas.
+4. **Inversor y baterías siempre bajo techo fresco:** Las cajas de protecciones DC son IP65 para exterior, pero tu inversor, tu MPPT y tus baterías <Term id="lifepo4">LiFePO4</Term> (que suelen ser IP20/IP21) van siempre en un lugar **interior o galería protegida, sombreada, seca y ventilada**, lejos de la lluvia directa y del sol de la tarde.
+
+> **¿Listo para armar tu propio tablero paso a paso?** Consulta el plano de riel DIN, la lista de materiales en ferreterías de Bolivia y el chequeo con multímetro en la **[Guía DIY (Offline): Tablero de Protecciones Solar IP65](/offgrid-home-lab/compendium/diy-tablero-protecciones-solar-tropical/)**.
+
+---
+
+## 7. Protección de personas en `220 V AC`: Disyuntor Diferencial (`RCD 30 mA`)
+
+Una vez que tu <Term id="inversor-onda-pura">inversor de onda pura</Term> convierte los `12/24/48 V DC` en **`220 V / 50 Hz AC`**, esa electricidad es **exactamente igual de mortal** que la electricidad de la red pública CRE/ENDE.
+
+Un breaker térmico AC normal (`10 A` o `16 A`) solo salta cuando hay sobrecarga o cortocircuito; **NO te salva si tocas un cable pelado o una heladera con fuga a tierra** (bastan `0,05 A` a través del corazón para ser fatales). Por eso en la salida AC de tu inversor debes instalar siempre dos protecciones en serie dentro de tu tablero AC:
+
+1. **Breaker térmico AC bipolar (`10 A` a `16 A` según potencia del inversor):** Protege los cables domésticos contra sobrecargas y cortocircuitos.
+2. **Interruptor Diferencial / Disyuntor `RCD` de `30 mA` (sensibilidad humana):** Compara la corriente que sale por fase y la que vuelve por neutro; si detecta una fuga mínima de `30 miliamperios` (por ejemplo a través de una persona o de una carcasa húmeda), corta toda la corriente en **menos de `30 milisegundos`**.
+3. **Verificación del neutro-tierra en inversores off-grid:** Muchos inversores portátiles pequeños entregan `220 V` con salida "flotante" (dos fases de `110 V` respecto a tierra). Para que un diferencial RCD dispare correctamente ante una fuga a tierra en una instalación domiciliaria fija, verifica en el manual del inversor si ya incluye enlace interno Neutro-Tierra (`N-PE`) o si debes realizar la puesta a tierra del sistema según especificación del fabricante, y prueba siempre el botón **`TEST`** del RCD una vez al mes.
+
+---
+
+<LessonGlossary
+	ids={[
+		'spd',
+		'puesta-a-tierra',
+		'calibre-cable-awg',
+		'lifepo4',
+		'bms-bateria',
+		'mppt',
+		'inversor-onda-pura',
+		'off-grid',
+		'watt-watthora',
+	]}
+/>

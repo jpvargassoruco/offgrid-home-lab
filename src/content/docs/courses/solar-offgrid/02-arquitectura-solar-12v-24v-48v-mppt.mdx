@@ -1,0 +1,149 @@
+---
+title: "Lección 02: Arquitectura 12 V / 24 V / 48 V, Paneles, MPPT y Cables"
+description: Cómo elegir el voltaje del banco de baterías, conectar paneles en serie o paralelo sin quemar el MPPT en mañanas frías de surazo, elegir MPPT vs PWM, inversor de onda senoidal pura 220 V / 50 Hz y tabla práctica de calibres AWG/mm².
+sidebar:
+  label: "02. Arquitectura 12V/24V/48V, Paneles y MPPT"
+  order: 2
+---
+
+import Term from '../../../../components/Term.astro';
+import PrintButton from '../../../../components/PrintButton.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import SolarOffgridDiagramsA from '../../../../components/diagrams/SolarOffgridDiagramsA.astro';
+
+<PrintButton label="Imprimir / Guardar Lección 02 en PDF (Biblioteca)" />
+
+**Tiempo estimado:** 30–35 minutos · **Nivel:** Desde cero (100% autocontenida offline) · **Resultado clave:** Definir el voltaje correcto de tu sistema, tu arreglo de paneles, tu MPPT, tu inversor y los calibres de cable sin errores costosos.
+
+> **La decisión que no querrás rehacer:** cambiar de `12 V` a `24 V` o `48 V` después de haber comprado el inversor te obliga a vender o reemplazar el inversor (y a veces el cargador y las protecciones). Elegir bien el voltaje hoy te ahorra cientos de dólares y evita cables hirviendo en tu casa.
+
+---
+
+## 1. Cómo elegir el voltaje del banco: 12 V vs. 24 V vs. 48 V
+
+La electricidad obedece una ley simple: **`Potencia (W) = Voltaje (V) × Corriente (A)`**, es decir, **`Amperios = Watts ÷ Voltios`**. Para entregar la misma potencia a tu casa, si bajas el voltaje, los amperios se disparan; y el calor perdido en los cables crece con el **cuadrado** de la corriente (`P_calor = I² × R`).
+
+Mira lo que ocurre cuando le pides **`1.500 W`** (por ejemplo, heladera + olla de presión eléctrica + luces) a un banco de `12 V`, `24 V` o `48 V`:
+
+<SolarOffgridDiagramsA diagram="voltage-choice" />
+
+### Guía rápida de decisión para el Llano boliviano
+
+| Voltaje banco | Config. <Term id="lifepo4">LiFePO4</Term> | Potencia continua ideal | Ventaja principal | Cuándo elegirlo |
+| :---: | :---: | :---: | :--- | :--- |
+| **12 V** (`12,8 V`) | `4S` (4 celdas) | Hasta `1.000 W` | Acceso directo a accesorios 12 V (router, luces, USB, heladeras camping) | **Escala A básica:** caja portátil de apagones, comunicaciones, iluminación |
+| **24 V** (`25,6 V`) | `8S` (8 celdas) | `1.000 – 3.000 W` | Mitad de corriente que 12 V; un MPPT de 60 A maneja el doble de paneles (`~1.600 Wp`) | **Escala A urbana completa:** heladera inverter + olla de presión + trabajo remoto |
+| **48 V** (`51,2 V`) | `16S` (16 celdas) | `> 3.000 W` | Cables delgados, mínima pérdida térmica, fácil expansión de banco y paneles | **Escala B quinta/campo:** bomba solar, herramientas, casa completa o híbrido |
+
+> **Regla práctica:** si hoy solo necesitas respaldo de Wi-Fi, laptops y luces (`< 1.000 W`), **12 V** es simple y económico. Si planeas conectar heladera + cocina eléctrica eficiente (`1.200–2.500 W`), arranca directo en **24 V**. Si construyes una quinta o quieres crecer hacia `3.000–5.000 W`, salta sin dudar a **48 V**.
+
+---
+
+## 2. Paneles solares en Serie vs. Paralelo (y el truco del *surazo*)
+
+En la etiqueta trasera de todo panel fotovoltaico verás cuatro datos clave:
+- **`Vmp` (Voltaje de máxima potencia):** voltaje real mientras trabaja bajo sol (ej. `38 V` en un panel moderno de `450 Wp`).
+- **`Imp` (Corriente de máxima potencia):** amperios bajo sol (ej. `11,8 A`).
+- **`Voc` (Voltaje en circuito abierto):** voltaje máximo cuando el panel está desconectado o sin carga (ej. `45 V`). **Es el número que puede quemar tu MPPT.**
+- **`Isc` (Corriente de cortocircuito):** corriente máxima en cortocircuito (ej. `12,6 A`), usada para elegir fusibles y cables.
+
+<SolarOffgridDiagramsA diagram="series-parallel" />
+
+### Cuándo usar Serie, Paralelo o Mixto (`2S2P`)
+
+- **En Serie (`2S`, `3S`):** ideal cuando no hay sombras sobre los paneles y el recorrido de cable desde el techo hasta el tablero es largo (`10–25 metros`). Al subir el voltaje bajas la corriente, usas cable solar `4 mm²` o `6 mm²` sin pérdidas y el controlador <Term id="mppt">MPPT</Term> empieza a cargar más temprano en la mañana.
+- **En Paralelo (`2P`):** ideal en patios urbanos rodeados de árboles de manga, palmeras o muros vecinos. Si cae sombra sobre 1 panel en paralelo, el otro panel sigue entregando su `100%`; en serie, un solo panel sombreado estrangula toda la cadena.
+- **En Serie-Paralelo (`2S2P` = 4 paneles):** combina lo mejor de ambos mundos: armas dos parejas en serie (sube el voltaje para el MPPT) y unes esas dos ramas en paralelo (mantienes el voltaje dentro del límite seguro y toleras mejor sombras parciales). *Nota:* con **3 o más cadenas en paralelo**, cada cadena debe llevar su propio fusible de cadena (`15–20 A DC`) antes de unirse.
+
+### ¡Cuidado con el *surazo*! Cómo NO quemar tu MPPT en una mañana fría
+
+En la Lección 01 vimos que el calor baja el voltaje del panel. El efecto inverso es peligroso: **el frío sube el `Voc`**. En Santa Cruz o Trinidad, un frente frío (*surazo*) puede bajar la madrugada a **`8–10 °C`** y amanecer con cielo cristalino:
+- El `Voc` sube aproximadamente **`+0,35%` por cada °C debajo de `25 °C`**. A `8 °C` (`17 °C` por debajo), el voltaje sube **`~6%`** (y conviene dejar un margen de seguridad mínimo de **`+15%`** en el Llano).
+- **Ejemplo peligroso:** imagina un controlador MPPT con límite máximo **`100 V`** y conectas **2 paneles en serie** de `Voc = 49 V`. A `25 °C` suman `98 V` (parece entrar), pero en una mañana fría de *surazo* suben a **`104–106 V`** y **queman instantáneamente la etapa de entrada del MPPT**.
+- **Regla de oro:** verifica siempre que `(Voc del panel × paneles en serie) × 1,15 ≤ Voltaje máximo del MPPT`. Para 2 paneles modernos de `45–50 Voc` en serie (`~90–100 Voc`), usa siempre un MPPT de **`150 V`** (no de `100 V`), o conéctalos en paralelo (`2P`) si tu MPPT es de `100 V`.
+
+---
+
+## 3. Controlador MPPT vs. PWM: por qué en el Llano el MPPT se paga solo
+
+Entre los paneles y la batería va el regulador de carga. Existen dos tecnologías:
+
+| Característica | Controlador PWM (económico) | Controlador <Term id="mppt">MPPT</Term> (recomendado) |
+| :--- | :--- | :--- |
+| Cómo trabaja | Conecta el panel casi directo al voltaje de la batería (arrastra el panel hacia abajo) | Convierte electrónicamente el voltaje sobrante en **amperios extra** de carga |
+| Uso con paneles modernos (`450–550 Wp`, `38–42 Vmp`) | **Desperdicia 50–65%** en banco 12 V (y 30% en 24 V) | Aprovecha **96–98%** en `12 V`, `24 V` o `48 V` |
+| Rendimiento en días nublados / calor Llano | Bajo | **`+25% a +35%` más energía real** cosechada cada día |
+| Cableado desde techo | Exige cables muy gruesos | Permite series de mayor voltaje con cables `4–6 mm²` |
+
+**Cómo dimensionar tu controlador MPPT (2 pasos):**
+1. **Amperaje mínimo:** `Amperios MPPT = Potencia total paneles (Wp) ÷ Voltaje nominal batería (12,8 / 25,6 / 51,2 V)`. Ejemplo: `1.100 Wp` en un banco de `24 V` (`25,6 V`) → `1.100 ÷ 25,6 = 43 A`. Eliges un **MPPT de `50 A` o `60 A`** (con margen para no trabajar al límite a `38 °C` ambiente).
+2. **Voltaje máximo PV (`Voc máx`):** asegúrate de cumplir la regla del *surazo* (`Voc serie × 1,15 ≤ Voc máx del MPPT`, típicamente `100 V`, `150 V` o `250 V`).
+
+---
+
+## 4. Inversor de Onda Senoidal Pura (`220 V / 50 Hz`) y autoconsumo en vacío
+
+En Bolivia la red domiciliaria es **`220–230 V` y `50 Hz`** (verifica siempre la etiqueta: NO compres inversores importados de `110 V / 60 Hz` de EE. UU. salvo que todos tus equipos sean bivoltaje).
+
+### Onda Senoidal Pura vs. Onda Modificada
+
+- **Onda Modificada (barata):** genera una onda cuadrada "a escalones". Hace zumbar y sobrecalienta motores de heladera, ventiladores y bombas; quema cargadores modernos y bloquea placas electrónicas de ollas digitales. **Descartada** para un sistema serio.
+- **<Term id="inversor-onda-pura">Inversor de Onda Senoidal Pura</Term>:** entrega electricidad limpia igual (o más estable) que la red de CRE/ENDE. Protege heladeras inverter, laptops, routers y herramientas. Dimensiona su potencia continua con **`+25%` de margen** sobre tu pico simultáneo (y verifica que soporte `2×` de pico momentáneo de arranque por 2–3 segundos si tienes motores).
+
+### El vampiro oculto: autoconsumo en vacío (*idle draw*)
+
+Todo inversor consume energía **solo por estar encendido**, aunque no tengas nada enchufado:
+- Un inversor pequeño eficiente (`500–800 W`) consume `~6–10 W` en vacío (`144–240 Wh/día`).
+- Un inversor grande híbrido todo-en-uno (`3.000–5.000 W`) suele consumir **`35–55 W` en vacío**, lo que equivale a **`840 a 1.320 Wh/día` evaporados** en 24 horas (¡más que una heladera inverter entera!).
+- **Estrategia inteligente:** no compres un inversor de `5.000 W` si solo vas a usar `600 W`. En sistemas pequeños, apaga el inversor por la noche y alimenta tu router y luces en `12 V DC`, o usa el modo *ECO/Search* si tu inversor lo trae.
+
+> **Seguridad eléctrica crítica:** jamás conectes la salida de un inversor a un tomacorriente común de la pared con un cable "macho-macho" (cable suicida). Podrías electrocutar a técnicos de la distribuidora en la calle (<Term id="proteccion-anti-isla">protección anti-isla</Term>) o incendiar tu inversor cuando vuelva la luz. Usa tomacorrientes dedicados del inversor o un <Term id="transfer-switch">transfer switch</Term> homologado (lo instalaremos paso a paso en la Lección 04).
+
+---
+
+## 5. Tabla práctica de calibres de cable (<Term id="calibre-cable-awg">AWG / mm²</Term>) para baja caída de tensión
+
+En corriente continua de bajo voltaje (`12–48 V`), un cable demasiado delgado se calienta, roba voltaje y hace que el inversor se apague por "batería baja" aunque la batería esté llena. Apunta siempre a una **caída de tensión `< 3%`** en paneles y **`< 2%`** entre batería e inversor.
+
+### Calibre mínimo recomendado en cobre 100% puro (distancia ida simple de `2 metros` = `4 m` totales)
+
+| Corriente máxima (`A`) | Tramo típico | `12 V` (caída `< 2%`) | `24 V` (caída `< 2%`) | `48 V` (caída `< 2%`) | Fusible / Breaker típico |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| Hasta `20 A` | Paneles / cargas DC | `10 AWG` (`6 mm²`) | `12 AWG` (`4 mm²`) | `12 AWG` (`4 mm²`) | `25 A` |
+| Hasta `40 A` | MPPT 40 A / Inversor 500 W (12 V) | `6 AWG` (`16 mm²`) | `8 AWG` (`10 mm²`) | `10 AWG` (`6 mm²`) | `50 A` |
+| Hasta `60 A` | MPPT 60 A / Inversor 1.200 W (24 V) | `4 AWG` (`25 mm²`) | `6 AWG` (`16 mm²`) | `8 AWG` (`10 mm²`) | `75–80 A` |
+| Hasta `100 A` | Inversor 1.000 W (12 V) / 2.200 W (24 V) | `1/0 AWG` (`50 mm²`) | `4 AWG` (`25 mm²`) | `6 AWG` (`16 mm²`) | `125 A` |
+| Hasta `150 A` | Inversor 1.500 W (12 V) / 3.000 W (24 V) | `2/0 AWG` (`70 mm²`) | `2 AWG` (`35 mm²`) | `4 AWG` (`25 mm²`) | `175–200 A` |
+
+*Reglas prácticas de cableado en Bolivia:*
+1. **Para recorridos largos desde paneles al MPPT (`10–20 m`):** usa siempre **cable solar PV con doble aislamiento UV (`4 mm²` o `6 mm²`)** y pon los paneles en serie cuando el MPPT lo permita para mantener la corriente baja (`< 12–15 A`).
+2. **Huye del cable CCA (aluminio bañado en cobre):** es barato, se vende mucho en mercados informales, pero conduce **`35%` menos corriente**, se oxida en la humedad del Llano y provoca falsos contactos peligrosos. Pide siempre **100% cobre flexible multifilar** (o cable de soldadora de cobre puro para tramos cortos de batería-inversor) y prensa terminales de ojal con prensa hidráulica o pinza crimpeadora adecuada.
+
+---
+
+## 6. Verificación rápida antes de pasar a baterías
+
+Antes de avanzar a la Lección 03, completa estas 4 líneas en tu cuaderno de laboratorio usando tus datos de `LAB-007`:
+1. **Voltaje elegido:** `12 V` / `24 V` / `48 V` (justificado por tu pico `W`).
+2. **Arreglo FV elegido:** cantidad de paneles, configuración (`1S`, `2S`, `2P`, `2S2P`) y cálculo de seguridad del *surazo* (`Voc × serie × 1,15`).
+3. **MPPT e Inversor:** amperaje y voltaje máximo del MPPT + potencia continua (`220 V / 50 Hz` onda pura) del inversor.
+4. **Calibre de cobre:** sección en `AWG / mm²` para el tramo corto batería → inversor y para la bajada de paneles.
+
+> **Siguiente paso del Curso 02:** Tu cerebro (MPPT) y músculo (inversor) ya están definidos. En la **[Lección 03: Baterías LiFePO4 (DIY con BMS vs. Estación Portátil) y Gestión Térmica Tropical](/offgrid-home-lab/courses/solar-offgrid/03-baterias-lifepo4-diy-vs-portatil/)** elegiremos el corazón más caro y decisivo del sistema: tu banco de almacenamiento.
+
+---
+
+<LessonGlossary
+	ids={[
+		'mppt',
+		'inversor-onda-pura',
+		'calibre-cable-awg',
+		'watt-watthora',
+		'factor-potencia-pico',
+		'lifepo4',
+		'derating-termico',
+		'proteccion-anti-isla',
+		'transfer-switch',
+		'off-grid',
+	]}
+/>
