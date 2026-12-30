@@ -211,6 +211,11 @@ export default defineConfig({
 							translations: { en: 'Integrated Master Manual (v2.1)' },
 							slug: 'manual-maestro',
 						},
+						{
+							label: 'Guía de Pruebas QA (v2.2)',
+							translations: { en: 'QA Testing Guide (v2.2)' },
+							slug: 'guia-pruebas-qa',
+						},
 					],
 				},
 				{

@@ -583,8 +583,8 @@
     "url": "https://aprovecho.org/publications/",
     "isInternal": false,
     "availability": "online-external",
-    "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
     "languages": [
       "en"
     ],
@@ -605,11 +605,11 @@
     "id": "redbiolac-ikiam-manual-pdf",
     "title": "Biodigestores Tubulares: Guía de Diseño y Manual de Instalación (Jaime Martí-Herrero / RedBioLAC)",
     "organization": "RedBioLAC / Repositorio Universidad IKIAM",
-    "url": "https://repositorio.ikiam.edu.ec/jspui/handle/RD_IKIAM/351",
+    "url": "https://repositorio.ikiam.edu.ec/jspui/bitstream/RD_IKIAM/351/1/L-IKIAM-000005.pdf",
     "isInternal": false,
     "availability": "online-external",
     "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "verifiedAt": "2026-12-30",
     "languages": [
       "es"
     ],
@@ -684,8 +684,8 @@
     "url": "https://ocw.mit.edu/courses/2-627-fundamentals-of-photovoltaics-fall-2013/",
     "isInternal": false,
     "availability": "online-external",
-    "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
     "languages": [
       "en"
     ],
@@ -706,11 +706,11 @@
     "id": "fao-manual-biogas-es",
     "title": "FAO: Manual de Biogás — Guía Técnica Completa de Digestión Anaeróbica (PDF)",
     "organization": "FAO / Ministerio de Energía / PNUD",
-    "url": "https://www.fao.org/3/as400s/as400s.pdf",
+    "url": "https://openknowledge.fao.org/server/api/core/bitstreams/3763f13e-2295-42c6-902a-37477a406719/content",
     "isInternal": false,
     "availability": "online-external",
     "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "verifiedAt": "2026-12-30",
     "languages": [
       "es"
     ],
@@ -836,8 +836,8 @@
     "url": "https://mecs.org.uk/publications/",
     "isInternal": false,
     "availability": "online-external",
-    "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
     "languages": [
       "en"
     ],
@@ -1042,11 +1042,11 @@
     "id": "fao-captacion-agua-lluvia-es",
     "title": "FAO: Captación y Almacenamiento de Agua de Lluvia en América Latina (Manual PDF)",
     "organization": "FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura)",
-    "url": "https://www.fao.org/3/i3247s/i3247s.pdf",
+    "url": "https://openknowledge.fao.org/server/api/core/bitstreams/74ed2270-a914-48e1-a744-c27788fe9f36/content",
     "isInternal": false,
     "availability": "online-external",
     "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "verifiedAt": "2026-12-30",
     "languages": [
       "es"
     ],
@@ -1144,11 +1144,11 @@
     "id": "fao-una-huerta-para-todos-es",
     "title": "FAO: Una Huerta para Todos — Manual de Auto-Instrucción de Huerto Familiar Orgánico (PDF)",
     "organization": "FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura)",
-    "url": "https://www.fao.org/3/i3846s/i3846s.pdf",
+    "url": "https://openknowledge.fao.org/server/api/core/bitstreams/a7b544d0-a107-4616-a05e-f88a2de6a7ce/content",
     "isInternal": false,
     "availability": "online-external",
     "downloadablePdf": true,
-    "verifiedAt": "2026-12-29",
+    "verifiedAt": "2026-12-30",
     "languages": [
       "es"
     ],

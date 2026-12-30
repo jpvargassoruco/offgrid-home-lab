@@ -65,6 +65,18 @@ npm run build:flashdrive -- --out /media/tu-pendrive/OffGrid_Lab --pack all
 node scripts/build-flashdrive.mjs --out /media/tu-pendrive/OffGrid_Lab --pack all
 ```
 
+### 4. Agregar el Pack Pesado Offline (`Kiwix .zim` + APKs Android + 16 Repos Git)
+
+Para un pendrive de **8–32 GB** con enciclopedias médicas y técnicas sin internet (`WikiMed ES`, `MedlinePlus ES`, `Appropedia`), instaladores Android (`F-Droid`, `Kiwix`, `Organic Maps`, `Meshtastic`, `Briar`) y respaldo `.tar.gz` de los repositorios Git open-source del compendio:
+
+```bash
+# Pack Estándar (~2–4 GB): WikiMed ES + MedlinePlus ES + Appropedia + APKs + 16 Repos Git
+npm run build:usb-heavy -- --pack standard --out /media/tu-pendrive/OffGrid_Lab
+
+# Pack Completo (~8–12 GB): añade WikiMed EN + iFixit ES
+npm run build:usb-heavy -- --pack full --out /media/tu-pendrive/OffGrid_Lab
+```
+
 ### Opciones útiles del generador
 
 | Bandera CLI | Efecto práctico |

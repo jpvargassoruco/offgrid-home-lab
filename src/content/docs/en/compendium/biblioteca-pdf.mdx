@@ -1,0 +1,124 @@
+---
+title: "PDF Library (23 Open-Source Manuals · R2 + FlashDrive)"
+description: "Verified master catalog of 23 open-source technical manuals (10 ES + 13 EN, 201.23 MB) with an ultra-lightweight Git repository (< 10 MB), agnostic Cloudflare R2 CDN support (0 USD egress), and a 1-command self-contained USB FlashDrive builder."
+sidebar:
+  label: "PDF Library (R2 + FlashDrive)"
+  order: 10
+---
+
+import PrintButton from '../../../../components/PrintButton.astro';
+import Term from '../../../../components/Term.astro';
+import LessonGlossary from '../../../../components/LessonGlossary.astro';
+import PdfLibraryCatalog from '../../../../components/PdfLibraryCatalog.astro';
+
+<PrintButton label="Print PDF Library Catalog & FlashDrive Commands" />
+
+**Summary:** **23 live-verified open-source technical manuals (`HTTP 200`, `%PDF-` header)** spanning all 9 self-reliance pillars (**10 in Spanish + 13 in English** · **`73.76 MB`** Core Pack · **`201.23 MB`** Complete Pack).
+
+---
+
+## Architecture: 0 Binaries in Git + Cloudflare R2 + 1-Command FlashDrive
+
+Instead of committing 60–200 MB of binary `.pdf` files into Git (which slows down `git clone` on mobile connections in Bolivia and risks Git LFS limits), **Off-Grid Home Lab** uses a clean 3-piece architecture for <Term id="off-grid" lang="en" /> backups under the <Term id="respaldo-3-2-1" lang="en" /> rule:
+
+1. **Ultra-Lightweight Git Repository (`< 10 MB` permanently):** tracks only the verified master index (`src/data/pdf-library.json`), legal license attribution, and CLI scripts.
+2. **Agnostic S3 / Cloudflare R2 Storage (`10 GB` free · `0 USD` unlimited egress):** you can mirror all 23 PDFs to your own **Cloudflare R2** bucket (or any S3/MinIO server) and set `PUBLIC_PDF_BASE_URL` at build time. Without a custom bucket, every download button automatically falls back to the **verified official institutional mirror**.
+3. **Self-Contained USB FlashDrive Builder (`scripts/build-flashdrive.mjs`):** with **a single command**, it builds a complete emergency library onto your USB drive containing the compiled static website (`sitio-web/`), verified PDFs with `SHA256SUMS.txt`, license files, and an `ABRIR_OFFLINE.html` launcher that works with zero internet and no local server.
+
+> **Legal notice & license separation:** All 23 manuals belong to their original publishers (U.S. Federal Public Domain, `CC-BY-SA 3.0`, `CC-BY-NC-SA 3.0 IGO` FAO, `CC-BY-NC-ND 3.0` IKIAM/RedBioLAC, and institutional/humanitarian Open Access such as ICRC). Review the full attribution table in [Third-Party Attribution & Licenses (`ATTRIBUTION_AND_LICENSES.md`)](/offgrid-home-lab/library/ATTRIBUTION_AND_LICENSES.md).
+
+---
+
+## Interactive Catalog of the 23 Verified Manuals
+
+Use the filters to browse by **language (ES / EN)**, **technical pillar**, or **download pack** (**Core Pack `73.76 MB`** vs. **Heavy Treatises `127.47 MB`**):
+
+<PdfLibraryCatalog lang="en" />
+
+---
+
+## How to Build Your 100% Self-Contained USB FlashDrive (1 Command)
+
+While you have home Wi-Fi, plug in a USB drive (any `1 GB+` stick easily fits the entire website + all 23 PDFs; use `32–64 GB` if you also plan to add <Term id="kiwix-zim" lang="en" /> encyclopedias) and run from the repository folder:
+
+### 1. Safe dry run without downloading or writing files (`--dry-run`)
+
+```bash
+npm run build:flashdrive -- --dry-run
+# Direct equivalent with Node 20+/24:
+node scripts/build-flashdrive.mjs --dry-run
+```
+
+### 2. Build FlashDrive with Core Pack (19 PDFs · `73.76 MB` + website)
+
+```bash
+npm run build:flashdrive -- --out /media/your-usb/OffGrid_Lab --pack core
+# Direct equivalent:
+node scripts/build-flashdrive.mjs --out /media/your-usb/OffGrid_Lab --pack core
+```
+
+### 3. Build Complete FlashDrive (23 PDFs · `201.23 MB` + website)
+
+```bash
+npm run build:flashdrive -- --out /media/your-usb/OffGrid_Lab --pack all
+# Direct equivalent:
+node scripts/build-flashdrive.mjs --out /media/your-usb/OffGrid_Lab --pack all
+```
+
+### Useful CLI flags
+
+| CLI Flag | Practical Effect |
+| :--- | :--- |
+| `--out <path>` | Target folder on your USB drive (defaults to `./flashdrive-dist`). |
+| `--pack core\|all` | `core` downloads the 19 essential manuals (`73.76 MB`); `all` includes the 4 heavy treatises (`201.23 MB`). |
+| `--r2-base <url>` | Downloads first from your Cloudflare R2 / S3 bucket (or `PUBLIC_PDF_BASE_URL`) with automatic fallback to the official mirror. |
+| `--skip-build` | Reuses an already-built `dist/` directory without running `npm run build` again. |
+| `--dry-run` | Validates the manifest, computes total sizes, and previews the output tree without writing or downloading files. |
+
+### Exact folder layout created on your USB drive
+
+```text
+OffGrid_Lab/
+├── ABRIR_OFFLINE.html                  (Double-click to open: full offline index with no internet)
+├── README_EMERGENCIA.txt               (Plain-text instructions readable even in Notepad)
+├── sitio-web/                          (Static site copy in sitio-web/offgrid-home-lab/ + local redirect index.html)
+└── library/
+    ├── ATTRIBUTION_AND_LICENSES.md     (Legal attribution & licenses for all 23 PDFs)
+    ├── SHA256SUMS.txt                  (Cryptographic hashes to verify every PDF's integrity)
+    ├── manifest.json                   (Structured inventory with hashes and local paths)
+    └── pdfs/<pillar>/<filename>.pdf    (Verified PDFs organized by technical pillar)
+```
+
+---
+
+## Syncing with Your Cloudflare R2 Bucket (`0 USD` Egress)
+
+The project's free bucket (**`offgrid-home-lab-pdfs`**) is already provisioned with a public domain (`https://pub-35c13a4d811044788c523691d76c116f.r2.dev`, `10 GB` free and `0 USD` egress). To populate or sync updates from your local cache:
+
+```bash
+# 1. Download and verify all 23 PDFs into .cache/pdf-library/ (git-ignored) + generate SHA-256
+npm run sync:r2
+
+# 2. Upload all 23 PDFs via AWS CLI v2 using an R2 API Token (Object Read & Write)
+AWS_ACCESS_KEY_ID="<R2_ACCESS_KEY_ID>" \
+AWS_SECRET_ACCESS_KEY="<R2_SECRET_ACCESS_KEY>" \
+AWS_DEFAULT_REGION="auto" \
+R2_ENDPOINT="https://9ca8f0d4f7db9ebbfaac042f6d3c41ec.r2.cloudflarestorage.com" \
+R2_BUCKET="offgrid-home-lab-pdfs" \
+npm run sync:r2 -- --upload
+```
+
+Then set the repository variable in **GitHub → Settings → Secrets and variables → Actions → Variables**:
+- `PUBLIC_PDF_BASE_URL` = `https://pub-35c13a4d811044788c523691d76c116f.r2.dev`
+
+The workflow [.github/workflows/deploy.yml](https://github.com/jpvargassoruco/offgrid-home-lab/blob/main/.github/workflows/deploy.yml) picks up that variable automatically, switching every download button on this page to your R2 CDN while keeping the official mirror link as a backup.
+
+---
+
+## Recommended Next Step
+
+To combine your USB FlashDrive with a **printed paper binder (zero electricity)** and **Kiwix (`.zim`)** encyclopedias on your phone, follow the **[Offline Archive & 3-2-1 Backup Guide (Español)](/offgrid-home-lab/compendium/guia-archivo-offline/)**.
+
+---
+
+<LessonGlossary ids={['respaldo-3-2-1', 'kiwix-zim', 'off-grid']} title="Self-contained glossary for this page (auto-expands when printing)" />

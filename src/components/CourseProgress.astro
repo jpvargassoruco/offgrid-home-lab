@@ -9,15 +9,19 @@ interface LessonItem {
 interface Props {
 	courseId: string;
 	lessons: LessonItem[];
+	lang?: 'es' | 'en';
 }
 
-const { courseId, lessons } = Astro.props;
+const { courseId, lessons, lang = 'es' } = Astro.props;
+const isEn = lang === 'en';
 ---
 
-<div class="progress-widget" data-course-id={courseId}>
+<div class="progress-widget" data-course-id={courseId} data-lang={lang}>
 	<div class="progress-header">
-		<strong>Tu progreso local en este curso</strong>
-		<span class="progress-summary" id={`summary-${courseId}`}>0 / {lessons.length} completadas</span>
+		<strong>{isEn ? 'Your local progress in this course' : 'Tu progreso local en este curso'}</strong>
+		<span class="progress-summary" id={`summary-${courseId}`}>
+			0 / {lessons.length} {isEn ? 'completed' : 'completadas'}
+		</span>
 	</div>
 	<div class="progress-bar-track">
 		<div class="progress-bar-fill" id={`fill-${courseId}`} style="width: 0%"></div>
@@ -36,7 +40,12 @@ const { courseId, lessons } = Astro.props;
 							<a href={lesson.href}>{lesson.title}</a>
 						) : (
 							<span>
-								{lesson.title} <em>(próximamente — ver GitHub Issues)</em>
+								{lesson.title}{' '}
+								<em>
+									{isEn
+										? '(coming soon — see GitHub Issues)'
+										: '(próximamente — ver GitHub Issues)'}
+								</em>
 							</span>
 						)}
 					</label>
@@ -45,7 +54,15 @@ const { courseId, lessons } = Astro.props;
 		}
 	</ul>
 	<p class="progress-note">
-		Guardado automáticamente en tu navegador (<code>localStorage</code>, 100% offline y gratis).
+		{isEn ? (
+			<>
+				Saved automatically in your browser (<code>localStorage</code>, 100% offline &amp; free).
+			</>
+		) : (
+			<>
+				Guardado automáticamente en tu navegador (<code>localStorage</code>, 100% offline y gratis).
+			</>
+		)}
 	</p>
 </div>
 
@@ -53,6 +70,7 @@ const { courseId, lessons } = Astro.props;
 	document.querySelectorAll<HTMLElement>('.progress-widget').forEach((widget) => {
 		const courseId = widget.dataset.courseId;
 		if (!courseId) return;
+		const isEn = widget.dataset.lang === 'en';
 		const storageKey = `offgrid-progress:${courseId}`;
 		const checkboxes = Array.from(
 			widget.querySelectorAll<HTMLInputElement>('input[type="checkbox"][data-lesson-id]')
@@ -76,7 +94,11 @@ const { courseId, lessons } = Astro.props;
 			});
 			const total = checkboxes.length;
 			const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-			if (summaryEl) summaryEl.textContent = `${done} / ${total} completadas (${pct}%)`;
+			if (summaryEl) {
+				summaryEl.textContent = isEn
+					? `${done} / ${total} completed (${pct}%)`
+					: `${done} / ${total} completadas (${pct}%)`;
+			}
 			if (fillEl) fillEl.style.width = `${pct}%`;
 		}
 

@@ -1,0 +1,74 @@
+---
+title: "Guía de Pruebas QA y Arranque Práctico (v2.2)"
+description: "Checklist práctico de verificación para PC, móvil, impresión PDF, FlashDrive USB 100% offline y plan escalonado de 3 fines de semana para iniciar tus pruebas físicas en casa y patio."
+sidebar:
+  label: "Guía de Pruebas QA (v2.2)"
+  order: 4
+---
+
+import PrintButton from '../../components/PrintButton.astro';
+
+<PrintButton label="Imprimir Checklist de Pruebas QA" />
+
+Usa esta guía hoy mismo para validar tres capas del proyecto: **el sitio web en producción**, **el pendrive USB 100% offline** y **tus primeras pruebas físicas en casa/patio** (Issue #2). Marca cada casilla conforme avances.
+
+---
+
+## 1. Pruebas del Sitio Web (PC + Móvil + Impresión PDF)
+
+Abre el sitio publicado en **GitHub Pages**: [https://jpvargassoruco.github.io/offgrid-home-lab/](https://jpvargassoruco.github.io/offgrid-home-lab/) y verifica estos 7 puntos clave:
+
+| # | Prueba a ejecutar | Cómo verificarla | Resultado esperado | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| **1.1** | **Carga general y navegación** | Abre portada, [Manual Maestro](/offgrid-home-lab/manual-maestro/) y un curso (ej. Curso 01). | Carga rápida, sin enlaces rotos (`404`) ni estilos desbordados. | `[ ]` |
+| **1.2** | **Modo Estudio (`Alt+S`)** | Presiona `Alt+S` (o botón de enfoque en escritorio) dentro de una lección. | Oculta barras laterales para lectura limpia y vuelve al estado normal al repetir `Alt+S`. | `[ ]` |
+| **1.3** | **Tablas responsivas en móvil** | Abre el sitio desde el celular (o DevTools `375 px`) en [Manual Maestro](/offgrid-home-lab/manual-maestro/). | Las tablas permiten desplazamiento horizontal suave sin romper el ancho de pantalla. | `[ ]` |
+| **1.4** | **Impresión PDF limpia** | Pulsa cualquier botón **Imprimir** (o `Ctrl+P`) en una guía DIY o en esta hoja. | Vista previa sin barra lateral, sin menú superior ni botones; texto e imágenes nítidos. | `[ ]` |
+| **1.5** | **Buscador del Compendio** | Entra al [Compendio](/offgrid-home-lab/compendium/), escribe `biogás` y filtra por **formato** / **PDF**. | Filtra en tiempo real por texto, categoría, idioma y formato sin recargar la página. | `[ ]` |
+| **1.6** | **Cambio de idioma ES / EN** | Usa el selector de idioma en la barra superior (Español ↔ English). | Cambia la interfaz y navega a la versión `/en/` sin perder estructura. | `[ ]` |
+| **1.7** | **Descarga PDF desde Cloudflare R2** | Abre [Biblioteca PDF](/offgrid-home-lab/compendium/biblioteca-pdf/) y descarga 1 manual ES y 1 EN. | Descarga rápida desde R2 (`pub-35c13a4d811044788c523691d76c116f.r2.dev`) y abre como PDF válido. | `[ ]` |
+
+---
+
+## 2. Pruebas del FlashDrive USB Autocontenido (100% Offline)
+
+Para validar tu respaldo físico bajo la regla 3-2-1 sin depender de internet ni de la red eléctrica:
+
+### A. Preparación del pendrive
+
+- **Capacidad recomendada:** pendrive de **`4 GB`** para el **Pack Estándar** (sitio web + 23 PDFs `~201 MB`), o **`16–32 GB`** si además incluirás archivos `.zim` de Kiwix y mapas offline.
+- **Copia limpia:** genera o actualiza `flashdrive-dist/` con `npm run build:flashdrive -- --pack all` y copia todo su contenido a la raíz del pendrive (ej. `USB_OFFGRID/`).
+
+### B. Checklist de verificación con Wi-Fi apagado
+
+| # | Prueba offline | Comando o acción exacta | Resultado esperado | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| **2.1** | **Modo Avión / Sin Wi-Fi** | Desconecta Wi-Fi y cable Ethernet en tu PC o activa Modo Avión en Android. | Cero tráfico de red durante todas las pruebas siguientes. | `[ ]` |
+| **2.2** | **Índice `ABRIR_OFFLINE.html`** | Haz doble clic en `ABRIR_OFFLINE.html` en la raíz del pendrive. | Abre el catálogo local y permite abrir PDFs de `library/pdfs/` sin internet. | `[ ]` |
+| **2.3** | **Servidor local de la web** | En terminal dentro de `sitio-web/`: `python3 -m http.server 8080` y abre `http://localhost:8080`. | Navega todo el sitio compilado (cursos, glosario, compendio y búsqueda local). | `[ ]` |
+| **2.4** | **Integridad `SHA-256`** | En terminal dentro de `library/`: `sha256sum -c SHA256SUMS.txt` | Todos los PDFs reportan `OK` (cero archivos corruptos o incompletos). | `[ ]` |
+| **2.5** | **Kiwix + Mapas + APKs (Android)** | Instala APKs desde el USB (Kiwix y Organic Maps), carga un `.zim` (Wikipedia/WikiMed) y el mapa de Bolivia. | Búsqueda offline en `.zim` y cálculo de ruta GPS en Bolivia en Modo Avión. | `[ ]` |
+
+---
+
+## 3. Ruta de Arranque para tus Pruebas Físicas (Issue #2 — Casa / Patio)
+
+No intentes construir todo a la vez. Sigue este plan escalonado de **3 fines de semana** empezando por el mayor ahorro inmediato con inversión mínima:
+
+| Fin de semana | Experimentos / Simulacro | Materiales y presupuesto ref. | Objetivo medible de aprobación | Estado |
+| :---: | :--- | :--- | :--- | :---: |
+| **Semana 1** | **[`LAB-001`](/offgrid-home-lab/lab/)** Auditoría de garrafa GLP (3 días) + **[`LAB-002`](/offgrid-home-lab/compendium/diy-olla-bruja/)** Olla Bruja | Caja de cartón, toallas/frazadas o espuma, olla con tapa y termómetro (`0–50 Bs`). | Medir minutos diarios de hornalla y lograr temperatura `>= 65 °C` tras `2–3 h` en la Olla Bruja. | `[ ]` |
+| **Semana 2** | **[`LAB-003`](/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/)** Estufa Cohete (16 ladrillos) **o** **[Deshidratador Solar](/offgrid-home-lab/compendium/diy-deshidratador-solar-indirecto/)** / **[First-Flush](/offgrid-home-lab/compendium/diy-desviador-first-flush-lluvia/)** | 16 ladrillos macizos + ramitas secas (`20–150 Bs`) o tubo PVC/malla (`120–250 Bs`). | Hervir `2 L` de agua en patio con poco humo **o** deshidratar fruta/desviar primera lluvia sin fugas. | `[ ]` |
+| **Semana 3** | **[Simulacro Urbano 01](/offgrid-home-lab/drills/01-simulacro-urbano-7d-sin-glp/)** (7 días sin GLP) **o** **[Simulacro Urbano 02](/offgrid-home-lab/drills/02-simulacro-urbano-72h-apagon-salud/)** (`72 h` Apagón + Salud) | Capas ya probadas en Semanas 1–2 + agua almacenada + botiquín doméstico (`0 Bs` extra). | Completar al menos `48–72 h` reales anotando fricciones, tiempos y mejoras necesarias. | `[ ]` |
+
+---
+
+## 4. Cómo Reportar Hallazgos o Registrar Datos
+
+Cada prueba solo genera valor real si queda documentada con números honestos (costos en Bs, tiempos, temperaturas y fallos):
+
+| Qué encontraste | Dónde registrarlo | Qué incluir siempre |
+| :--- | :--- | :--- |
+| **Medición física de patio (`LAB-001` a `LAB-019`)** | Actualiza el estado en [`src/content/docs/lab/index.mdx`](/offgrid-home-lab/lab/) y crea una ficha `src/content/docs/lab/00X-nombre.md` usando la plantilla al final de la bitácora. | Fecha, ciudad, temperatura ambiente, costo real en `Bs`, tabla de mediciones (`0/30/60/120/180 min`) y mejoras para la iteración 2. |
+| **Avance semanal, fotos o dudas de campo** | Comenta directamente en el **[Issue #2 en GitHub](https://github.com/jpvargassoruco/offgrid-home-lab/issues/2)** (seguimiento práctico de casa/patio). | ID del experimento (`LAB-00X`), qué funcionó, qué falló y foto o captura si aplica. |
+| **Error web, enlace roto o problema en USB** | Abre un comentario en el repositorio o ejecuta `npm run check:compendium -- --live` para detectar URLs caídas. | URL exacta, dispositivo/navegador (PC o móvil), paso para reproducir y mensaje de error. |

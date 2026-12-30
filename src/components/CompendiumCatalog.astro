@@ -23,6 +23,31 @@ const categoryLabels: Record<string, { es: string; en: string }> = {
 	resilience: { es: 'Resiliencia / Baja Tech', en: 'Resilience / Low-Tech' },
 };
 
+const formatLabels: Record<string, { es: string; en: string }> = {
+	all: { es: 'Todos los formatos', en: 'All formats' },
+	diy: { es: '🛠️ Guías Locales / DIY', en: '🛠️ Local Guides / DIY' },
+	git: { es: '💻 Repositorios Git', en: '💻 Git Repositories' },
+	kiwix: { es: '📚 Kiwix (.zim)', en: '📚 Kiwix (.zim)' },
+	pdf: { es: '📥 Manuales PDF', en: '📥 PDF Manuals' },
+	web: { es: '🌐 Web / Herramientas', en: '🌐 Web / Tools' },
+};
+
+type FormatType = 'diy' | 'git' | 'kiwix' | 'pdf' | 'web';
+
+function getFormatType(item: (typeof sources)[number]): FormatType {
+	if (item.availability === 'offline-local') return 'diy';
+	const url = (item.url || '').toLowerCase();
+	if (url.includes('github.com/') || url.includes('gitlab.com/') || url.includes('codeberg.org/')) {
+		return 'git';
+	}
+	const subtopics = (item.subtopics || []).map((s) => s.toLowerCase());
+	if (url.includes('kiwix') || subtopics.includes('kiwix') || subtopics.includes('zim')) {
+		return 'kiwix';
+	}
+	if (item.downloadablePdf === true) return 'pdf';
+	return 'web';
+}
+
 const offlineCount = sources.filter((s) => s.availability === 'offline-local').length;
 const onlineCount = sources.filter((s) => s.availability === 'online-external').length;
 ---
@@ -59,6 +84,13 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 				))
 			}
 		</select>
+		<select id="comp-format" class="comp-select" aria-label={isEn ? 'Resource format' : 'Tipo de recurso'}>
+			{
+				Object.entries(formatLabels).map(([key, labels]) => (
+					<option value={key}>{isEn ? labels.en : labels.es}</option>
+				))
+			}
+		</select>
 		<select id="comp-language" class="comp-select" aria-label={isEn ? 'Language' : 'Idioma'}>
 			<option value="all">ES + EN</option>
 			<option value="es">Español</option>
@@ -74,11 +106,13 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 		{
 			sources.map((item) => {
 				const isLocal = item.availability === 'offline-local';
+				const formatType = getFormatType(item);
 				return (
 					<article
 						class={`comp-card ${isLocal ? 'comp-card-local' : ''}`}
 						data-category={item.category}
 						data-availability={item.availability}
+						data-format={formatType}
 						data-languages={item.languages.join(',')}
 						data-search={`${item.title} ${item.organization} ${item.summaryEs} ${item.summaryEn} ${item.subtopics.join(' ')}`.toLowerCase()}
 					>
@@ -98,6 +132,16 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 							<span class="comp-badge comp-badge-lang">
 								{item.languages.map((l) => l.toUpperCase()).join(' / ')}
 							</span>
+							{formatType === 'git' && (
+								<span class="comp-badge comp-badge-git">
+									💻 {isEn ? 'Git Repo' : 'Repo Git'}
+								</span>
+							)}
+							{formatType === 'kiwix' && (
+								<span class="comp-badge comp-badge-kiwix">
+									📚 Kiwix .zim
+								</span>
+							)}
 							{item.downloadablePdf && (
 								<span class="comp-badge comp-badge-pdf">
 									📥 {isEn ? 'PDF Download' : 'PDF descargable'}
@@ -140,6 +184,7 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 	const searchInput = document.getElementById('comp-search') as HTMLInputElement | null;
 	const availSelect = document.getElementById('comp-availability') as HTMLSelectElement | null;
 	const catSelect = document.getElementById('comp-category') as HTMLSelectElement | null;
+	const formatSelect = document.getElementById('comp-format') as HTMLSelectElement | null;
 	const langSelect = document.getElementById('comp-language') as HTMLSelectElement | null;
 	const grid = document.getElementById('comp-grid');
 	const countEl = document.getElementById('comp-count');
@@ -151,6 +196,7 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 		const query = (searchInput?.value || '').trim().toLowerCase();
 		const avail = availSelect?.value || 'all';
 		const cat = catSelect?.value || 'all';
+		const format = formatSelect?.value || 'all';
 		const lang = langSelect?.value || 'all';
 		const cards = Array.from(grid.querySelectorAll<HTMLElement>('.comp-card'));
 		let visible = 0;
@@ -158,15 +204,17 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 		for (const card of cards) {
 			const cardAvail = card.dataset.availability || '';
 			const cardCat = card.dataset.category || '';
+			const cardFormat = card.dataset.format || '';
 			const cardLangs = (card.dataset.languages || '').split(',');
 			const cardSearch = card.dataset.search || '';
 
 			const matchesAvail = avail === 'all' || cardAvail === avail;
 			const matchesCat = cat === 'all' || cardCat === cat;
+			const matchesFormat = format === 'all' || cardFormat === format;
 			const matchesLang = lang === 'all' || cardLangs.includes(lang);
 			const matchesQuery = !query || cardSearch.includes(query);
 
-			const show = matchesAvail && matchesCat && matchesLang && matchesQuery;
+			const show = matchesAvail && matchesCat && matchesFormat && matchesLang && matchesQuery;
 			card.style.display = show ? '' : 'none';
 			if (show) visible++;
 		}
@@ -181,6 +229,7 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 	searchInput?.addEventListener('input', applyFilters);
 	availSelect?.addEventListener('change', applyFilters);
 	catSelect?.addEventListener('change', applyFilters);
+	formatSelect?.addEventListener('change', applyFilters);
 	langSelect?.addEventListener('change', applyFilters);
 </script>
 
@@ -206,11 +255,11 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 	}
 	.compendium-controls {
 		display: grid;
-		grid-template-columns: 1fr auto auto auto;
+		grid-template-columns: 1fr repeat(4, auto);
 		gap: 0.65rem;
 		margin-bottom: 1rem;
 	}
-	@media (max-width: 860px) {
+	@media (max-width: 960px) {
 		.compendium-controls {
 			grid-template-columns: 1fr;
 		}
@@ -276,6 +325,16 @@ const onlineCount = sources.filter((s) => s.availability === 'online-external').
 	.comp-badge-pdf {
 		color: var(--sl-color-orange-high);
 		border-color: var(--sl-color-orange);
+	}
+	.comp-badge-git {
+		background: color-mix(in srgb, var(--sl-color-purple) 14%, transparent);
+		color: var(--sl-color-purple-high);
+		border-color: var(--sl-color-purple);
+	}
+	.comp-badge-kiwix {
+		background: color-mix(in srgb, var(--sl-color-blue) 14%, transparent);
+		color: var(--sl-color-blue-high);
+		border-color: var(--sl-color-blue);
 	}
 	.comp-title {
 		margin: 0.15rem 0 0;

@@ -198,7 +198,7 @@ function formatMB(mb: number): string {
 function getPageLabel(path: string): string {
 	const found = pageLabels[path];
 	if (found) return isEn ? found.en : found.es;
-	return path.replace(/^\/offgrid-home-lab\//, '').replace(/\/$/, '') || 'Inicio';
+	return path.replace(/^\/offgrid-home-lab\//, '').replace(/\/$/, '') || (isEn ? 'Home' : 'Inicio');
 }
 ---
 

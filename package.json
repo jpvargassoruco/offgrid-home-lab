@@ -11,6 +11,7 @@
     "check:compendium": "node scripts/check-compendium.mjs",
     "check:links": "node scripts/check-compendium.mjs --live",
     "build:flashdrive": "node scripts/build-flashdrive.mjs",
+    "build:usb-heavy": "node scripts/build-usb-heavy.mjs",
     "sync:r2": "node scripts/sync-pdfs-r2.mjs"
   },
   "dependencies": {
