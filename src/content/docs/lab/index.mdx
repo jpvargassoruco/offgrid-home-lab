@@ -1,0 +1,91 @@
+---
+title: Bitácora del Laboratorio Domiciliario
+description: Registro de experimentos prácticos, mediciones de temperatura/consumo, ficha de campo imprimible en blanco y validaciones reales en casa y patio.
+sidebar:
+  label: Bitácora y Plantilla
+  order: 1
+---
+
+import PrintButton from '../../../components/PrintButton.astro';
+
+<PrintButton label="Imprimir Bitácora y Ficha de Campo en Blanco (Biblioteca)" />
+
+La teoría solo sirve si la validas en tu propia casa. En esta sección registraremos cada prueba real (costos locales en Bs/USD, materiales conseguidos en ferretería, fotos/datos medidos y lecciones aprendidas).
+
+---
+
+## Experimentos planificados (Fase 1 — Curso 01)
+
+| ID | Experimento | Lección | Costo ref. Bolivia | Estado |
+| :--- | :--- | :---: | :--- | :---: |
+| **LAB-001** | Auditoría de consumo de GLP y tiempos de cocción (3 días) | Lección 01 | `0 Bs` | Pendiente |
+| **LAB-002** | Prototipo de Olla Bruja (caja + aislante) y curva de temperatura a 1 h, 2 h y 3 h (`> 65 °C`) | Lección 02 | `0–50 Bs` | Pendiente |
+| **LAB-003** | Prototipo de Estufa Cohete (16 ladrillos) o TLUD (doble lata) en patio + prueba de hervido de 2 L | Lección 04 | `20–150 Bs` | Pendiente |
+| **LAB-004** | Prototipo de Cocina Solar CooKit o Horno Doble Caja + curva de temperatura máxima en patio | Lección 03 | `10–250 Bs` | Pendiente |
+| **LAB-005** | Auditoría de 7 días pesando residuos orgánicos aptos en cocina/patio (cálculo real de biogás) | Lección 05 | `0 Bs` | Pendiente |
+| **LAB-006** | Ensayo controlado de 48 horas (fin de semana) sin garrafa de GLP combinando tus capas | Lección 06 | `0 Bs` | Pendiente |
+
+---
+
+## Ficha de Registro en Blanco (Imprimible para Patio)
+
+Imprime esta hoja para llevarla al patio con lápiz y termómetro sin depender de celular ni electricidad:
+
+| Campo de control | Registro de campo (llenar a mano) | Campo de control | Registro de campo (llenar a mano) |
+| :--- | :--- | :--- | :--- |
+| **Experimento ID** | `LAB-___` | **Fecha** | `____ / ____ / 202__` |
+| **Ciudad / Zona** | `________________________` | **Clima / Temp. amb.** | `______ °C · Sol / Nublado / Lluvia` |
+| **Equipo probado** | `________________________` | **Combustible / Carga** | `________________________` |
+| **Costo real (Bs)** | `______ Bs` | **Responsable** | `________________________` |
+
+### Curva de mediciones en campo
+
+| Tiempo | Hora real | Temp. / Medición (°C, g, kWh) | Observaciones (humo, viento, sombra, textura, seguridad `≥ 65 °C`) |
+| :---: | :---: | :--- | :--- |
+| **`0 min`** | `__:__` | | |
+| **`30 min`** | `__:__` | | |
+| **`60 min`** | `__:__` | | |
+| **`120 min`** | `__:__` | | |
+| **`180 min`** | `__:__` | | |
+
+**Conclusiones rápidas y ajustes para la iteración 2:**
+
+- *¿Qué funcionó bien?:* ____________________________________________________________________
+- *¿Qué fricción o falla ocurrió?:* __________________________________________________________
+- *¿Aprobó seguridad alimentaria (`≥ 65 °C`) / ventilación sin humo?:* `[ ] Sí` · `[ ] No — corregir`
+
+---
+
+## Plantilla Markdown para subir un experimento al repositorio
+
+Cuando pases tus notas de papel al archivo digital, copia esta estructura en un archivo nuevo (ej. `src/content/docs/lab/001-olla-bruja.md`):
+
+```markdown
+---
+title: "LAB-00X: [Nombre del experimento]"
+description: "[Resumen de 1 línea]"
+---
+
+- **Fecha y Ciudad:** YYYY-MM-DD · [Ciudad, Bolivia]
+- **Clima / Temperatura ambiente:** [ej. 31 °C, parcialmente nublado]
+- **Issue vinculado:** `#X`
+- **Costo total:** [XX Bs / XX USD]
+
+## 1. Hipótesis y objetivo
+...
+
+## 2. Materiales locales y herramientas
+...
+
+## 3. Mediciones reales
+| Tiempo | Temperatura / Medición | Observación |
+| :--- | :--- | :--- |
+| 0 min | ... | ... |
+| 30 min | ... | ... |
+| 60 min | ... | ... |
+| 120 min | ... | ... |
+| 180 min | ... | ... |
+
+## 4. Conclusiones y qué mejorar en la iteración 2
+...
+```

@@ -40,7 +40,7 @@
 			</label>
 		</div>
 
-		<div class="calc-result">
+		<div class="calc-result" aria-live="polite">
 			<div class="calc-metric">
 				<span class="calc-label">Consumo diario</span>
 				<strong class="calc-value" id="ac-daily-kwh">0,70 kWh/día</strong>
@@ -101,7 +101,7 @@
 			</label>
 		</div>
 
-		<div class="calc-result">
+		<div class="calc-result" aria-live="polite">
 			<div class="calc-metric">
 				<span class="calc-label">Nivel de preparación ante crisis</span>
 				<strong class="calc-value" id="ac-readiness">Alta Resiliencia</strong>
@@ -246,13 +246,13 @@
 		if (hasBiogas) score += 1;
 
 		let readiness = 'Básico';
-		let color = '#dc2626';
+		let statusClass = 'status-danger';
 		if (hasDryBackbone && hasRainBackbone && hasHaybox && score >= 6) {
 			readiness = 'Alta Resiliencia';
-			color = '#15803d';
+			statusClass = 'status-ok';
 		} else if (hasDryBackbone && hasRainBackbone && score >= 4) {
 			readiness = 'Sólido';
-			color = '#b45309';
+			statusClass = 'status-warn';
 		}
 
 		// Próximo hueco crítico a cubrir
@@ -286,7 +286,8 @@
 
 		if (readyEl) {
 			readyEl.textContent = readiness;
-			readyEl.style.color = color;
+			readyEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			readyEl.classList.add(statusClass);
 		}
 		if (dryEl) dryEl.textContent = dryParts.slice(0, 2).join(' + ');
 		if (rainEl) rainEl.textContent = rainParts.slice(0, 2).join(' + ');

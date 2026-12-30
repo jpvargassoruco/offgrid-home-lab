@@ -320,6 +320,34 @@
     "summaryEn": "How to archive this entire site, print your paper survival binder, organize critical PDFs, and carry Appropedia + Wikipedia offline via Kiwix under the 3-2-1 backup rule. 100% offline."
   },
   {
+    "id": "local-biblioteca-pdf",
+    "title": "Biblioteca PDF Open-Source (16 Manuales ES/EN · Cloudflare R2 + FlashDrive)",
+    "organization": "Off-Grid Home Lab (Índice Maestro)",
+    "url": "/offgrid-home-lab/compendium/biblioteca-pdf/",
+    "isInternal": true,
+    "availability": "offline-local",
+    "downloadablePdf": false,
+    "verifiedAt": "2026-12-30",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "category": "resilience",
+    "subtopics": [
+      "biblioteca-pdf",
+      "cloudflare-r2",
+      "flashdrive",
+      "open-source",
+      "es",
+      "en"
+    ],
+    "format": "Catálogo interactivo + Generador FlashDrive CLI",
+    "cost": "free",
+    "llanoRelevance": "high",
+    "summaryEs": "Índice maestro de 16 manuales PDF open-source verificados (8 ES + 8 EN, 184,6 MB) listos para alojar en Cloudflare R2 (10 GB gratis, 0 egreso) y ensamblar en un FlashDrive 100% autocontenido en 1 comando.",
+    "summaryEn": "Master index of 16 live-verified open-source PDF manuals (8 ES + 8 EN, 184.6 MB) ready for Cloudflare R2 (10 GB free, $0 egress) and 1-command self-contained USB FlashDrive assembly."
+  },
+  {
     "id": "appropedia-retained-heat-cooker",
     "title": "Appropedia: Retained Heat Cooker (Olla Bruja / Haybox — Principios y DIY)",
     "organization": "Appropedia",

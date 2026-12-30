@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import PrintButton from '../../../components/PrintButton.astro';
+import Term from '../../../components/Term.astro';
 import LessonGlossary from '../../../components/LessonGlossary.astro';
 
 <PrintButton label="Imprimir Guía de Archivo Offline y Respaldo 3-2-1 (Biblioteca)" />
@@ -19,7 +20,7 @@ import LessonGlossary from '../../../components/LessonGlossary.astro';
 
 Un manual guardado solo en «marcadores del navegador» desaparece justo cuando más lo necesitas: durante un corte prolongado de luz, una caída de internet móvil tras tormentas tropicales o si una página externa cambia de dirección.
 
-La estrategia de **Off-Grid Home Lab** funciona en **cuatro capas progresivas** (de cero electricidad hasta biblioteca digital completa) protegidas con la **regla de respaldo 3-2-1**:
+La estrategia de **Off-Grid Home Lab** funciona en **cuatro capas progresivas** (de cero electricidad hasta biblioteca digital <Term id="off-grid" /> completa) protegidas con la <Term id="respaldo-3-2-1" />:
 
 1. **Capa 1 — Carpeta Física en Papel:** funciona con **0 electricidad** y **0 pantallas**.
 2. **Capa 2 — Copia Local de este Sitio Web y Repositorio:** todo este proyecto funcionando sin internet en tu laptop o PC.
@@ -37,7 +38,7 @@ Si hoy hubiera un apagón de 72 horas sin batería en tu celular, **el papel sig
 | Prioridad | Documento dentro de este sitio | Qué resuelve con 0 electricidad |
 | :--- | :--- | :--- |
 | **1 (Crítico)** | `Curso 01 — Lección 02: Olla Bruja` (incluye recetario de 50 platos y regla de seguridad `> 65 °C`) | Ahorro inmediato de 50–75% de combustible + evitar intoxicaciones alimentarias |
-| **2 (Crítico)** | Las **6 Guías DIY con planos SVG** (`Olla Bruja`, `Horno Solar`, `CooKit`, `Estufa Cohete`, `TLUD`, `Leñero Seco`) | Medidas exactas en cm, perforaciones y materiales locales para construir en patio |
+| **2 (Crítico)** | Las **7 Guías DIY con planos SVG** (`Olla Bruja`, `Horno Solar`, `CooKit`, `Estufa Cohete`, `TLUD`, `Leñero Seco` y `Biodigestor 200 L`) | Medidas exactas en cm, perforaciones y materiales locales para construir en patio |
 | **3 (Alto)** | `Curso 01 — Lección 01: Estrategia Híbrida del Llano` y `Glosario Técnico A–Z` | Matriz sol/lluvias y consulta rápida de conceptos y temperaturas seguras |
 | **4 (Alto)** | Esta misma `Guía de Archivo Offline y Respaldo 3-2-1` | Inventario de tus pendrives, carpetas y rutina semestral de mantenimiento |
 
@@ -85,21 +86,42 @@ Luego entra en tu navegador a la dirección local que imprime la consola (por de
 
 ---
 
-## 3. Biblioteca de PDFs Críticos (Descargar Mientras Hay Wi-Fi)
+## 3. Biblioteca de PDFs Críticos y FlashDrive Autocontenido en 1 Comando
 
-Además de nuestras guías locales, el Compendio reúne manuales técnicos gratuitos y completos en PDF de instituciones científicas (FAO, RedBioLAC, Aprovecho, MECS, MIT). Descárgalos una sola vez cuando tengas buena conexión Wi-Fi y guárdalos en tu archivo local.
+Además de nuestras guías locales, hemos curado y verificado en vivo (`HTTP 200` + cabecera `%PDF-`) un catálogo maestro de **16 manuales técnicos gratuitos (8 ES + 8 EN · `184,62 MB` totales)** de FAO, Aprovecho, GIZ, NREL, RedBioLAC/IKIAM, INTI/SuSanA, USDA, CONAVI, UN-Habitat, Eawag y CISA.
 
-### Lista priorizada de PDFs gratuitos del Compendio
+👉 Explora y filtra los 16 manuales por idioma, pilar y peso en **[Biblioteca PDF (16 Manuales ES/EN + Cloudflare R2)](/offgrid-home-lab/compendium/biblioteca-pdf/)**.
 
-| Archivo sugerido | Fuente (verificada en el Compendio) | Idioma | Tema clave |
-| :--- | :--- | :--- | :--- |
-| `RedBioLAC_IKIAM_Biodigestores_Tubulares.pdf` | RedBioLAC / Universidad IKIAM (~29 MB) | ES | Diseño e instalación paso a paso de biodigestores tubulares en Latinoamérica y Bolivia |
-| `FAO_Manual_Biogas_as400s.pdf` | FAO (`as400s.pdf`) | ES | Digestión anaeróbica, sustratos, seguridad del biogás y biofertilizante |
-| `FAO_Captacion_Agua_Lluvia_i3247s.pdf` | FAO (`i3247s.pdf`) | ES | Cálculo de techos, separador de primeras aguas, filtros y cisternas |
-| `FAO_Una_Huerta_Para_Todos_i3846s.pdf` | FAO (`i3846s.pdf`) | ES | Huerto familiar orgánico, compostaje, riego y semillas |
-| `Aprovecho_Manuales_Estufas/` | Aprovecho Research Center (publicaciones PDF) | EN | Ingeniería de estufas cohete, TLUD y reducción de humo |
-| `MECS_eCooking_EPC/` | Programa MECS (publicaciones PDF) | EN | Ollas a presión eléctricas eficientes acopladas a paneles solares |
-| `MIT_2627_Photovoltaics/` | MIT OpenCourseWare (apuntes PDF) | EN | Fundamentos de electricidad solar fotovoltaica para Fase 3 |
+### Nuevo: Genera tu FlashDrive USB 100% autocontenido en 1 comando
+
+Para mantener el repositorio Git ultraliviano (`< 10 MB`, sin binarios en Git) pero permitirte armar un pendrive de emergencia listo para usar sin internet, ejecuta **un solo comando** mientras tengas Wi-Fi:
+
+```bash
+# Paquete Completo (sitio web compilado + los 16 PDFs verificados = ~192 MB totales)
+npm run build:flashdrive -- --out /media/tu-pendrive --pack all
+
+# Paquete Core ligero (sitio web + los 12 manuales esenciales = ~64 MB totales)
+npm run build:flashdrive -- --out /media/tu-pendrive --pack core
+
+# Vista previa segura sin descargar archivos (verifica el manifiesto y muestra el plan)
+node scripts/build-flashdrive.mjs --dry-run
+```
+
+El script copia automáticamente `dist/` (`sitio-web/`), descarga y verifica cada PDF por pilar, calcula `SHA256SUMS.txt`, incluye `ATTRIBUTION_AND_LICENSES.md` y crea **`ABRIR_OFFLINE.html`** + **`README_EMERGENCIA.txt`** en la raíz del pendrive.
+
+### Lista destacada de PDFs del catálogo (con pesos reales verificados)
+
+| Archivo sugerido | Fuente (verificada en Biblioteca PDF) | Idioma | Peso real | Tema clave |
+| :--- | :--- | :---: | :---: | :--- |
+| `redbiolac-ikiam-biodigestores-tubulares-es.pdf` | RedBioLAC / Universidad IKIAM (`L-IKIAM-000005.pdf`) | ES | **`28,29 MB`** | Diseño e instalación paso a paso de biodigestores tubulares en Latinoamérica y Bolivia |
+| `fao-manual-biogas-as400s-es.pdf` | FAO (`as400s.pdf`) | ES | **`2,85 MB`** | Digestión anaeróbica, sustratos, seguridad del biogás y biofertilizante |
+| `fao-captacion-agua-lluvia-i3247s-es.pdf` | FAO (`i3247s.pdf`) | ES | **`4,66 MB`** | Cálculo de techos, separador de primeras aguas, filtros y cisternas |
+| `fao-una-huerta-para-todos-i3846s-es.pdf` | FAO (`i3846s.pdf`) — *descargar solo con Wi-Fi* | ES | **`32,39 MB`** | Huerto familiar orgánico, compostaje, riego y semillas |
+| `aprovecho-principios-diseno-estufas-lena-es.pdf` | Aprovecho / PCIA / EPA | ES | **`1,07 MB`** | Ingeniería de estufas cohete y reducción de humo |
+| `giz-guia-instalacion-sfd-es.pdf` | GIZ / EnDev / Energypedia | ES | **`6,15 MB`** | Instalación práctica de sistemas solares fotovoltaicos domiciliarios |
+| `eawag-sandec-sodis-manual-2016-en.pdf` | Eawag / Sandec — *descargar solo con Wi-Fi* | EN | **`36,33 MB`** | Manual maestro ilustrado de desinfección solar de agua (SODIS) |
+
+*(Los 16 archivos completos, incluyendo NREL Solar+Baterías, INTI Baño Seco UDDT, USDA Conservación, CONAVI/UN-Habitat Vivienda Tropical y CISA Radio de Emergencia, están listados con descarga directa en [Biblioteca PDF (R2 + FlashDrive)](/offgrid-home-lab/compendium/biblioteca-pdf/).)*
 
 ### Estructura recomendada de carpetas limpias
 
@@ -123,7 +145,7 @@ Biblioteca_OffGrid/
 
 ## 4. Kiwix y Archivos `.zim` en tu Celular Android/iOS o Laptop
 
-**Kiwix** es una aplicación gratuita, libre y sin publicidad que permite leer sitios web y enciclopedias enteras sin internet a partir de un único archivo comprimido con extensión **`.zim`**.
+<Term id="kiwix-zim" /> es una aplicación gratuita, libre y sin publicidad que permite leer sitios web y enciclopedias enteras sin internet a partir de un único archivo comprimido con extensión **`.zim`**.
 
 ### Paso a paso para instalar Kiwix (en 10 minutos con Wi-Fi)
 

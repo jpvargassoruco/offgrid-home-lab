@@ -47,7 +47,7 @@
 			</label>
 		</div>
 
-		<div class="calc-result">
+		<div class="calc-result" aria-live="polite">
 			<div class="calc-metric">
 				<span class="calc-label">Altura solar al mediodía</span>
 				<strong class="calc-value" id="sp-elev">49°</strong>
@@ -90,7 +90,7 @@
 			</label>
 		</div>
 
-		<div class="calc-result">
+		<div class="calc-result" aria-live="polite">
 			<div class="calc-metric">
 				<span class="calc-label">Hora ideal para sacar al patio</span>
 				<strong class="calc-value" id="sp-start">10:00</strong>
@@ -224,7 +224,8 @@
 			if (timeEl) timeEl.textContent = 'No recomendado';
 			if (statusEl) {
 				statusEl.textContent = 'USAR RESPALDO';
-				statusEl.style.color = '#dc2626';
+				statusEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+				statusEl.classList.add('status-danger');
 			}
 			if (dishNoteEl) {
 				dishNoteEl.textContent =
@@ -237,7 +238,8 @@
 			if (timeEl) timeEl.textContent = dish.cookitTime;
 			if (statusEl) {
 				statusEl.textContent = 'MEJOR HORNO CAJA';
-				statusEl.style.color = '#d97706';
+				statusEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+				statusEl.classList.add('status-warn');
 			}
 			if (dishNoteEl) dishNoteEl.textContent = dish.tip;
 			return;
@@ -248,7 +250,8 @@
 			if (timeEl) timeEl.textContent = `${baseTime} (+45 min)`;
 			if (statusEl) {
 				statusEl.textContent = cooker === 'box' ? 'MEDIA (VIGILAR)' : 'JUSTA';
-				statusEl.style.color = '#d97706';
+				statusEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+				statusEl.classList.add('status-warn');
 			}
 			if (dishNoteEl) {
 				dishNoteEl.textContent =
@@ -258,7 +261,8 @@
 			if (timeEl) timeEl.textContent = baseTime;
 			if (statusEl) {
 				statusEl.textContent = 'ÓPTIMA (0 GAS)';
-				statusEl.style.color = '#15803d';
+				statusEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+				statusEl.classList.add('status-ok');
 			}
 			if (dishNoteEl) {
 				dishNoteEl.textContent = `${dish.tip} Bono híbrido: si terminas a las 13:00 y pasas la olla tapada a tu Olla Bruja, tendrás comida caliente hasta las 17:00–19:00 con 0 gas.`;

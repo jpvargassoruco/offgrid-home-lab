@@ -9,7 +9,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:compendium": "node scripts/check-compendium.mjs",
-    "check:links": "node scripts/check-compendium.mjs --live"
+    "check:links": "node scripts/check-compendium.mjs --live",
+    "build:flashdrive": "node scripts/build-flashdrive.mjs",
+    "sync:r2": "node scripts/sync-pdfs-r2.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",

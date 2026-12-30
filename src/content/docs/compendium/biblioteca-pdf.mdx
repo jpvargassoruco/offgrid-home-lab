@@ -1,0 +1,120 @@
+---
+title: "Biblioteca PDF (16 Manuales Open-Source · R2 + FlashDrive)"
+description: Catálogo maestro verificado de 16 manuales técnicos open-source (8 ES + 8 EN, 184,62 MB) con repositorio Git ultraliviano (< 10 MB), soporte agnóstico para Cloudflare R2 (0 USD egreso) y generador de FlashDrive USB 100% autocontenido.
+sidebar:
+  label: "Biblioteca PDF (R2 + FlashDrive)"
+  order: 10
+---
+
+import PrintButton from '../../../components/PrintButton.astro';
+import Term from '../../../components/Term.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+import PdfLibraryCatalog from '../../../components/PdfLibraryCatalog.astro';
+
+<PrintButton label="Imprimir Catálogo de Biblioteca PDF y Comandos FlashDrive" />
+
+**Resumen:** **16 manuales técnicos open-source verificados en vivo (`HTTP 200`, cabecera `%PDF-`)** cubriendo los 8 pilares de autosustentabilidad (**8 en Español + 8 en Inglés** · **`57,15 MB`** Paquete Core · **`184,62 MB`** Paquete Completo).
+
+---
+
+## Arquitectura: 0 Binarios en Git + Cloudflare R2 + FlashDrive en 1 Comando
+
+En lugar de guardar 60–185 MB de archivos binarios `.pdf` dentro del repositorio Git (lo que ralentiza `git clone` en conexiones móviles de Bolivia y arriesga límites de Git LFS), **Off-Grid Home Lab** usa una arquitectura limpia de 3 piezas para respaldo <Term id="off-grid" /> bajo la regla <Term id="respaldo-3-2-1" />:
+
+1. **Repositorio Git Ultraliviano (`< 10 MB` permanente):** solo versiona el índice maestro verificado (`src/data/pdf-library.json`), el aviso legal de licencias y los scripts CLI.
+2. **Almacenamiento Agnóstico S3 / Cloudflare R2 (`10 GB` gratis · `0 USD` de egreso ilimitado):** puedes subir los 16 PDFs a tu propio bucket **Cloudflare R2** (o cualquier servidor S3/MinIO) y definir `PUBLIC_PDF_BASE_URL` en el build. Si no hay bucket configurado, cada botón descarga automáticamente desde el **espejo institucional oficial verificado**.
+3. **Generador de FlashDrive USB Autocontenido (`scripts/build-flashdrive.mjs`):** con **un solo comando** crea en tu pendrive una biblioteca de emergencia completa con el sitio web compilado (`sitio-web/`), los PDFs verificados con `SHA256SUMS.txt`, las licencias y un índice `ABRIR_OFFLINE.html` que funciona sin internet ni servidor.
+
+> **Aviso legal y separación de licencias:** Los 16 manuales pertenecen a sus instituciones originales (Dominio Público Federal EE. UU., `CC-BY-SA 3.0`, `CC-BY-NC-SA 3.0 IGO` FAO, `CC-BY-NC-ND 3.0` IKIAM/RedBioLAC y Acceso Abierto institucional). Revisa el detalle completo en [Atribución y Licencias de Terceros (`ATTRIBUTION_AND_LICENSES.md`)](/offgrid-home-lab/library/ATTRIBUTION_AND_LICENSES.md).
+
+---
+
+## Catálogo Interactivo de los 16 Manuales Verificados
+
+Usa los filtros para explorar por **idioma (ES / EN)**, **pilar técnico** o **paquete de descarga** (**Core Esencial `57,15 MB`** vs. **Tratados Pesados `127,47 MB`**):
+
+<PdfLibraryCatalog />
+
+---
+
+## Cómo Generar tu FlashDrive USB 100% Autocontenido (1 Comando)
+
+Mientras tengas Wi-Fi en casa, conecta un pendrive (cualquier memoria de `1 GB` o más sobra para todo el sitio + los 16 PDFs; si además agregarás enciclopedias <Term id="kiwix-zim" />, usa `32–64 GB`) y ejecuta desde la carpeta del repositorio:
+
+### 1. Vista previa segura sin descargar nada (`--dry-run`)
+
+```bash
+npm run build:flashdrive -- --dry-run
+# Equivalente directo con Node 20+/24:
+node scripts/build-flashdrive.mjs --dry-run
+```
+
+### 2. Construir FlashDrive con Paquete Core (12 PDFs · `57,15 MB` + sitio web)
+
+```bash
+npm run build:flashdrive -- --out /media/tu-pendrive/OffGrid_Lab --pack core
+# Equivalente directo:
+node scripts/build-flashdrive.mjs --out /media/tu-pendrive/OffGrid_Lab --pack core
+```
+
+### 3. Construir FlashDrive Completo (16 PDFs · `184,62 MB` + sitio web)
+
+```bash
+npm run build:flashdrive -- --out /media/tu-pendrive/OffGrid_Lab --pack all
+# Equivalente directo:
+node scripts/build-flashdrive.mjs --out /media/tu-pendrive/OffGrid_Lab --pack all
+```
+
+### Opciones útiles del generador
+
+| Bandera CLI | Efecto práctico |
+| :--- | :--- |
+| `--out <ruta>` | Carpeta destino del pendrive (por defecto `./flashdrive-dist`). |
+| `--pack core\|all` | `core` descarga los 12 manuales esenciales (`57,15 MB`); `all` incluye los 4 tratados pesados (`184,62 MB`). |
+| `--r2-base <url>` | Descarga primero desde tu bucket Cloudflare R2 / S3 (o usa `PUBLIC_PDF_BASE_URL`) con fallback automático al espejo oficial. |
+| `--skip-build` | Reutiliza una carpeta `dist/` ya compilada sin volver a ejecutar `npm run build`. |
+| `--dry-run` | Valida el manifiesto, calcula tamaños y muestra el árbol resultante sin escribir ni descargar archivos. |
+
+### Estructura exacta que queda lista en tu pendrive
+
+```text
+OffGrid_Lab/
+├── ABRIR_OFFLINE.html                  (Ábrelo con doble clic: índice completo sin internet)
+├── README_EMERGENCIA.txt               (Instrucciones en texto plano legibles hasta en Bloc de Notas)
+├── sitio-web/                          (Copia completa de dist/: cursos, guías DIY, SVGs y Pagefind)
+└── library/
+    ├── ATTRIBUTION_AND_LICENSES.md     (Atribución legal y licencias de los 16 PDFs)
+    ├── SHA256SUMS.txt                  (Huellas criptográficas para verificar integridad de cada PDF)
+    ├── manifest.json                   (Inventario estructurado con hashes y rutas locales)
+    └── pdfs/<pilar>/<archivo>.pdf      (PDFs verificados ordenados por pilar técnico)
+```
+
+---
+
+## Sincronización Opcional con tu Bucket Cloudflare R2 (`0 USD` Egreso)
+
+Si quieres hospedar tu propio espejo ultrarrápido de los 16 PDFs en **Cloudflare R2 Free Tier** (`10 GB` almacenamiento gratuito, `10M` lecturas/mes y `0 USD` de egreso):
+
+```bash
+# 1. Descargar y verificar los 16 PDFs en .cache/pdf-library/ (ignorado por Git) + generar SHA-256
+npm run sync:r2
+# Equivalente directo:
+node scripts/sync-pdfs-r2.mjs
+
+# 2. Subir automáticamente a tu bucket R2 usando rclone o aws s3 sync
+R2_ENDPOINT="https://<ACCOUNT_ID>.r2.cloudflarestorage.com" \
+R2_BUCKET="offgrid-home-lab-pdfs" \
+npm run sync:r2 -- --upload
+```
+
+Luego, cuando configures `PUBLIC_PDF_BASE_URL="https://pdfs.tu-dominio.org"` (o tu URL pública `r2.dev`) en las variables de entorno de GitHub Actions / compilación Astro, todos los botones de descarga de esta página apuntarán automáticamente a tu CDN R2 manteniendo el enlace al espejo oficial como respaldo.
+
+---
+
+## Siguiente paso recomendado
+
+Para combinar tu FlashDrive con una **carpeta impresa en papel (0 electricidad)** y enciclopedias **Kiwix (`.zim`)** en tu celular, sigue la **[Guía de Archivo Offline y Respaldo 3-2-1](/offgrid-home-lab/compendium/guia-archivo-offline/)**.
+
+---
+
+<LessonGlossary ids={['respaldo-3-2-1', 'kiwix-zim', 'off-grid']} />

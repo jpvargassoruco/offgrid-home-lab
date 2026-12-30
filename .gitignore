@@ -17,5 +17,10 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local PDF cache & generated portable flashdrive builds (keep Git < 10 MB)
+.cache/
+flashdrive-dist/
+public/library/pdfs/*.pdf
+
 # macOS-specific files
 .DS_Store

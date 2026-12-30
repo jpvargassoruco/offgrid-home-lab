@@ -13,8 +13,12 @@ const clientEnhancementsScript = `
   function saveFlag(key, val) {
     try { localStorage.setItem(key, val ? '1' : '0'); } catch (e) {}
   }
+  function isEnglish() {
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  }
   function applyLayoutState() {
     var root = document.documentElement;
+    var isEn = isEnglish();
     var hideLeft = readFlag(LS_LEFT);
     var hideRight = readFlag(LS_RIGHT);
     if (hideLeft) root.dataset.hideLeft = 'true'; else delete root.dataset.hideLeft;
@@ -24,16 +28,22 @@ const clientEnhancementsScript = `
     var btnAll = document.getElementById('study-toggle-all');
     if (btnLeft) {
       btnLeft.setAttribute('aria-pressed', String(hideLeft));
-      btnLeft.textContent = hideLeft ? '◧ Mostrar menú' : '◧ Ocultar menú';
+      btnLeft.textContent = isEn
+        ? (hideLeft ? '◧ Show menu' : '◧ Hide menu')
+        : (hideLeft ? '◧ Mostrar menú' : '◧ Ocultar menú');
     }
     if (btnRight) {
       btnRight.setAttribute('aria-pressed', String(hideRight));
-      btnRight.textContent = hideRight ? '◨ Mostrar índice' : '◨ Ocultar índice';
+      btnRight.textContent = isEn
+        ? (hideRight ? '◨ Show outline' : '◨ Hide outline')
+        : (hideRight ? '◨ Mostrar índice' : '◨ Ocultar índice');
     }
     if (btnAll) {
       var both = hideLeft && hideRight;
       btnAll.setAttribute('aria-pressed', String(both));
-      btnAll.textContent = both ? '⤡ Salir Modo Estudio' : '⤢ Modo Estudio';
+      btnAll.textContent = isEn
+        ? (both ? '⤡ Exit Study Mode' : '⤢ Study Mode')
+        : (both ? '⤡ Salir Modo Estudio' : '⤢ Modo Estudio');
     }
   }
 
@@ -64,19 +74,22 @@ const clientEnhancementsScript = `
     var hasSidebar = document.documentElement.hasAttribute('data-has-sidebar');
     var hasToc = document.documentElement.hasAttribute('data-has-toc');
     if (!hasSidebar && !hasToc) return;
+    var isEn = isEnglish();
 
     var bar = document.createElement('div');
     bar.id = 'study-toolbar';
     bar.className = 'study-toolbar print-hide';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Controles de Modo Estudio');
+    bar.setAttribute('aria-label', isEn ? 'Study Mode controls' : 'Controles de Modo Estudio');
 
     if (hasSidebar) {
       var btnLeft = document.createElement('button');
       btnLeft.type = 'button';
       btnLeft.id = 'study-toggle-left';
       btnLeft.className = 'study-btn';
-      btnLeft.title = 'Colapsar o mostrar menú lateral izquierdo';
+      btnLeft.title = isEn
+        ? 'Collapse or show left navigation menu'
+        : 'Colapsar o mostrar menú lateral izquierdo';
       btnLeft.addEventListener('click', function () {
         saveFlag(LS_LEFT, !readFlag(LS_LEFT));
         applyLayoutState();
@@ -89,7 +102,9 @@ const clientEnhancementsScript = `
       btnRight.type = 'button';
       btnRight.id = 'study-toggle-right';
       btnRight.className = 'study-btn';
-      btnRight.title = 'Colapsar o mostrar índice derecho';
+      btnRight.title = isEn
+        ? 'Collapse or show right table of contents'
+        : 'Colapsar o mostrar índice derecho';
       btnRight.addEventListener('click', function () {
         saveFlag(LS_RIGHT, !readFlag(LS_RIGHT));
         applyLayoutState();
@@ -101,7 +116,9 @@ const clientEnhancementsScript = `
     btnAll.type = 'button';
     btnAll.id = 'study-toggle-all';
     btnAll.className = 'study-btn';
-    btnAll.title = 'Colapsar o restaurar ambas columnas laterales (Alt+S)';
+    btnAll.title = isEn
+      ? 'Collapse or restore both sidebars (Alt+S)'
+      : 'Colapsar o restaurar ambas columnas laterales (Alt+S)';
     btnAll.addEventListener('click', function () {
       var next = !(readFlag(LS_LEFT) && readFlag(LS_RIGHT));
       saveFlag(LS_LEFT, next);

@@ -38,7 +38,11 @@
 	.term-popup,
 	.compendium-controls,
 	.glossary-controls,
-	.progress-note {
+	.progress-note,
+	.preset-bar,
+	.calc-grid,
+	.calc-methods,
+	.calc-fieldset {
 		display: none !important;
 	}
 
@@ -98,9 +102,37 @@
 		color: #0f172a !important;
 	}
 
-	/* Asegurar que el recetario de 50 platos imprima siempre todas sus filas aunque haya filtro activo */
+	/* Asegurar que el recetario de 50 platos, el Glosario, el Compendio y la Biblioteca PDF
+	   impriman siempre todas sus fichas aunque haya un filtro activo */
 	.haybox-recipe-table tbody tr {
 		display: table-row !important;
+	}
+
+	.glossary-entry-card {
+		display: block !important;
+	}
+
+	.comp-card,
+	.pdf-card {
+		display: flex !important;
+	}
+
+	/* Colores semáforo de alto contraste en papel */
+	.status-ok {
+		color: #15803d !important;
+	}
+
+	.status-warn {
+		color: #b45309 !important;
+	}
+
+	.status-danger {
+		color: #b91c1c !important;
+	}
+
+	/* Diagramas SVG siempre 100% nítidos sin atenuación de modo oscuro */
+	.svg-diagram-card svg {
+		filter: none !important;
 	}
 
 	.rb-cat-tag {
@@ -133,9 +165,11 @@
 		display: block !important;
 	}
 
-	/* Evitar cortes a la mitad de diagramas SVG, filas de tabla o fichas de glosario */
+	/* Evitar cortes a la mitad de diagramas SVG, filas de tabla o fichas de glosario/compendio */
 	.svg-diagram-card,
 	.glossary-entry-card,
+	.comp-card,
+	.pdf-card,
 	.lesson-glossary-item,
 	.calc-box,
 	tr,

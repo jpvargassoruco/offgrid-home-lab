@@ -15,6 +15,7 @@ if (!entry) {
 
 const isEn = lang === 'en';
 const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offgrid-home-lab/glossary/#${entry.id}`;
+const popupId = `term-pop-${entry.id}-${Math.random().toString(36).slice(2, 7)}`;
 ---
 
 <span class="term-wrap" data-term-id={entry.id}>
@@ -23,14 +24,27 @@ const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offg
 		class="term-trigger"
 		aria-expanded="false"
 		aria-haspopup="dialog"
+		aria-controls={popupId}
 		data-term-trigger
 	>
 		<slot>{isEn ? entry.termEn : entry.termEs}</slot>
 	</button>
-	<span class="term-popup" role="dialog" aria-label={isEn ? entry.termEn : entry.termEs} hidden>
+	<span
+		class="term-popup"
+		id={popupId}
+		role="dialog"
+		aria-label={isEn ? entry.termEn : entry.termEs}
+		data-pagefind-ignore
+		hidden
+	>
 		<span class="term-popup-header">
 			<strong class="term-popup-title">{isEn ? entry.termEn : entry.termEs}</strong>
-			<button type="button" class="term-popup-close" aria-label="Cerrar" data-term-close>✕</button>
+			<button
+				type="button"
+				class="term-popup-close"
+				aria-label={isEn ? 'Close' : 'Cerrar'}
+				data-term-close
+			>✕</button>
 		</span>
 		<span class="term-popup-en">
 			{isEn ? `ES: ${entry.termEs}` : `EN: ${entry.termEn}`}
@@ -103,7 +117,10 @@ const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offg
 
 			const closeBtn = target.closest('[data-term-close]');
 			if (closeBtn) {
+				const wrap = closeBtn.closest<HTMLElement>('.term-wrap');
+				const triggerBtn = wrap?.querySelector<HTMLButtonElement>('[data-term-trigger]');
 				closeAll();
+				triggerBtn?.focus();
 				return;
 			}
 
@@ -128,7 +145,13 @@ const glossaryUrl = isEn ? `/offgrid-home-lab/en/glossary/#${entry.id}` : `/offg
 		});
 
 		document.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape') closeAll();
+			if (e.key === 'Escape') {
+				const openTrigger = document.querySelector<HTMLButtonElement>(
+					'.term-wrap [data-term-trigger][aria-expanded="true"]'
+				);
+				closeAll();
+				if (openTrigger) openTrigger.focus();
+			}
 		});
 	}
 </script>

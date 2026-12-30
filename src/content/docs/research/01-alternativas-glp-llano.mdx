@@ -1,0 +1,84 @@
+---
+title: "Investigación 01: Alternativas al GLP en el Llano Boliviano"
+description: Comparativa técnica, energética y de viabilidad doméstica para casas con patio en Santa Cruz, Beni y Pando (precios armonizados Bolivia Dic 2026).
+sidebar:
+  label: "01. Alternativas al GLP (Llano)"
+  order: 1
+---
+
+import Term from '../../../components/Term.astro';
+import PrintButton from '../../../components/PrintButton.astro';
+import LessonGlossary from '../../../components/LessonGlossary.astro';
+
+<PrintButton label="Imprimir Investigación 01 (Biblioteca)" />
+
+**Fecha inicial:** 2026-12 · **Estado:** Actualizado v2 (Fase 1 completa — Dic 2026) · **Región objetivo:** Santa Cruz, Beni, Pando (casa con patio/terraza).
+
+---
+
+## 1. Pregunta de investigación
+
+¿Qué combinación de tecnologías de cocción <Term id="off-grid">off-grid</Term> ofrece la mejor relación **costo / confiabilidad anual / seguridad / disponibilidad de materiales en Bolivia** para una familia urbana o periurbana con patio en el Llano boliviano ante desabastecimiento o encarecimiento del <Term id="glp">GLP</Term>?
+
+---
+
+## 2. Matriz comparativa técnica (Precios Bolivia — Dic 2026)
+
+| Tecnología | Energía / Insumo | Inversión ref. Bolivia (Dic 2026) | Eficiencia / Rendimiento | Lluvia, noche y patio (Llano) | Rol óptimo en <Term id="matriz-estacional">matriz híbrida</Term> |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **<Term id="olla-bruja">Olla Bruja</Term>** *(retención térmica)* | Ninguno (conserva calor inicial) | **`0–50 Bs`** (DIY) | Reduce **50–75%** combustible en cocciones largas | **100% todo clima** (interior o patio) | **Base obligatoria:** multiplicador de todas las demás capas |
+| **<Term id="cocina-solar-panel">Cocina Solar CooKit</Term> / <Term id="horno-solar">Horno Doble Caja</Term>** | <Term id="radiacion-directa-difusa">Radiación solar directa</Term> | **`10–30 Bs`** (CooKit) / **`100–250 Bs`** (Horno Doble Caja) | `95–150 °C` en días despejados (`0 Bs` operativo) | **Solo sol directo** (excelente May–Sep en patio) | Almuerzos, sopas, horneado y pasteurización en época seca |
+| **<Term id="estufa-cohete">Estufa Cohete</Term> (16 ladrillos) / <Term id="tlud">TLUD</Term> (doble lata)** | <Term id="biomasa">Biomasa seca</Term> (`< 20%` humedad): ramas de poda, astillas | **`40–150 Bs`** (Cohete 16 ladrillos) / **`20–120 Bs`** (TLUD doble lata) | `30–45%` (**60–80%** menos leña que fogón abierto; TLUD deja <Term id="biocarbon">biocarbón</Term>) | **Sí** (bajo alero/galería ventilada; muy bajo humo) | **Respaldo principal** en época de lluvias (Nov–Mar) y noches |
+| **<Term id="biodigestor">Biodigestor Doméstico</Term>** | Estiércol y/o residuos orgánicos + agua | **`250–350 Bs`** (experimental 200 L) / **`1.200–4.500 Bs`** (tubular) | Llama azul limpia (`55–65%` metano) + <Term id="biol">biol</Term> diario | **Sí** (clima `25–35 °C` ideal; depende de kg/día de residuos) | Capa opcional urbana (200 L + biol) o fuerte en finca con animales |
+| **<Term id="olla-presion-electrica">Olla Presión Eléctrica</Term> / <Term id="cocina-induccion">Inducción</Term>** | Electricidad (red CRE/ENDE o solar + baterías) | **`450–850 Bs`** (EPC) / **`300–650 Bs`** (Inducción 1 hornalla) | **`70–85%`** (`~0,30–0,65 kWh` por comida) | **Sí** con red estable; cara si depende 100% de baterías | Complemento rápido y limpio con red eléctrica o excedente solar |
+
+---
+
+## 3. Hallazgos clave específicos para Santa Cruz, Beni y Pando
+
+### A. El mito del biodigestor "solo con sobras de cocina"
+Aunque el clima del Llano (`25–35 °C`) es **ideal** para la <Term id="digestion-mesofilica">digestión anaeróbica mesofílica</Term> (<Term id="tiempo-retencion-hidraulico">TRH</Term> de solo `20–30 días` frente a `60–90 días` en el Altiplano), la **cantidad de biogás** depende directamente de los kilogramos diarios de materia orgánica digerible:
+- Los restos de cocina de una familia urbana de 3–4 personas (`~1–2 kg/día`) generan biogás útil pero **insuficiente para el 100% de la cocción diaria** (`~18–30 minutos` de llama al día a `320 L/h`).
+- Para cubrir `1,5–3 horas` diarias de cocina se necesita estiércol (animales) o co-digestión de `≥ 10 kg/día`.
+- **Veredicto confirmado en Fase 1:** Para una casa urbana con patio mediano, **Olla Bruja + Cocina Solar + Estufa Cohete/TLUD** entrega resultados mucho más rápidos y económicos; el biodigestor de `200 L` (`250–350 Bs`) es una excelente opción complementaria de aprendizaje y abono <Term id="biol">biol</Term>.
+
+### B. La importancia crítica del almacenamiento de biomasa seca
+En el Trópico húmedo, la humedad ambiental (`75–85%` en verano) dificulta encender leña mal almacenada y genera humo molesto para los vecinos. Una <Term id="estufa-cohete">Estufa Cohete</Term> o <Term id="tlud">TLUD</Term> solo quema limpio ("sin humo") si la <Term id="biomasa">biomasa</Term> tiene **`< 20%` de humedad**.
+- **Recomendación práctica:** Construir desde el inicio un <Term id="lenero-seco">leñero seco ventilado</Term> elevado del suelo y bajo techo en el patio (ver **[Guía DIY: Leñero Seco Tropical](/offgrid-home-lab/compendium/diy-lenero-seco-tropical/)**) con ramas secas de poda troceadas a `2–4 cm`.
+
+### C. Seguridad alimentaria en cocción solar y olla bruja
+Para evitar proliferación bacteriana (<Term id="zona-peligro-alimentos">zona de peligro: `5 °C` a `60 °C`</Term>), los alimentos en <Term id="olla-bruja">Olla Bruja</Term> deben entrar **hirviendo (`100 °C`)** y permanecer por encima de **`65 °C`** al abrir para servir (verificable con un termómetro digital de cocina de `35–60 Bs`).
+
+---
+
+## 4. Preguntas abiertas (Investigaciones completadas en Fase 1)
+
+- [x] Levantamiento de precios locales en Bolivia (Dic 2026) de termómetro digital, ladrillos, latas/acero para TLUD, materiales de leñero y opciones de biodigestor → completado en **[Investigación 02: Estufa Cohete vs TLUD y Precios Locales](/offgrid-home-lab/research/02-estufa-cohete-vs-tlud/)** y **[Investigación 03: Viabilidad del Biodigestor](/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/)**.
+- [x] Comparativa detallada **Estufa Cohete L-tube vs Gasificadora TLUD** (facilidad de construcción en casa, humo frente a vecinos y producción de biocarbón) → resuelto en **[Investigación 02: Estufa Cohete vs Gasificadora TLUD](/offgrid-home-lab/research/02-estufa-cohete-vs-tlud/)**.
+- [x] Cálculo detallado de biomasa orgánica diaria disponible en domicilio para validar viabilidad de mini-biodigestor urbano vs. tubular → resuelto en **[Investigación 03: Viabilidad Real de Biodigestor Doméstico en el Llano](/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/)**.
+
+---
+
+<LessonGlossary
+	ids={[
+		'glp',
+		'off-grid',
+		'matriz-estacional',
+		'olla-bruja',
+		'cocina-solar-panel',
+		'horno-solar',
+		'radiacion-directa-difusa',
+		'estufa-cohete',
+		'tlud',
+		'biomasa',
+		'biocarbon',
+		'lenero-seco',
+		'biodigestor',
+		'digestion-mesofilica',
+		'tiempo-retencion-hidraulico',
+		'biol',
+		'olla-presion-electrica',
+		'cocina-induccion',
+		'zona-peligro-alimentos',
+	]}
+/>

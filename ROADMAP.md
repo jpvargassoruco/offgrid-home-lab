@@ -1,77 +1,105 @@
-# Hoja de Ruta Maestra — Off-Grid Home Lab (2026–2028)
+# Hoja de Ruta Maestra v2.0 — Off-Grid Home Lab (2026–2028+)
 
-**Objetivo central:** Alcanzar resiliencia energética y autosustentabilidad progresiva en domicilio (**casa con patio/terraza en el Llano / Trópico boliviano: Santa Cruz, Beni, Pando**) ante posibles escenarios de desabastecimiento o encarecimiento de GLP (gas) y gasolina en 2027–2028.
+**Objetivo central:** Alcanzar resiliencia energética y autosustentabilidad integral en el **Llano / Trópico boliviano (Santa Cruz, Beni, Pando)** mediante una ruta progresiva de **doble escala** ante escenarios de escasez o encarecimiento de GLP, combustibles líquidos, cortes eléctricos o caída de telecomunicaciones:
+
+- **Escala A — Casa Urbana / Periurbana con Patio o Terraza:** soluciones compactas, de bajo costo y mínimo humo compatibles con vecinos cercanos y redes intermitentes.
+- **Escala B — Propiedad en el Campo / Quinta o Finca Autosuficiente:** autonomía completa todo el año (época seca vs. época de lluvias y *surazos*) integrando los **6 Pilares Fundamentales de Autosuficiencia Off-Grid**.
 
 **Principios rectores:**
-1. **Estrategia híbrida y modular:** nunca depender de una sola fuente; combinar bajo costo inmediato con inversiones escalonadas.
-2. **Aprender haciendo:** cada módulo teórico deriva en pruebas reales documentadas en el laboratorio domiciliario (`src/content/docs/lab/`).
-3. **Costo \$0 en plataforma y conocimiento abierto:** compendio bilingüe (ES/EN), usable offline y alojado gratuitamente en GitHub Pages.
-4. **Trazabilidad total:** todo hito se gestiona con GitHub Issues, Handoffs de sesión y registros de decisión.
+1. **Arquitectura circular y redundante:** nunca depender de una sola fuente; conectar residuos, agua, energía y alimentos en ciclos cerrados donde el subproducto de un sistema alimenta al siguiente.
+2. **Primero física pasiva, después equipos complejos:** aislamiento, retención térmica, sombra, ventilación cruzada y gravedad antes de sobredimensionar baterías o motores.
+3. **Aprender haciendo y midiendo:** cada curso teórico deriva en prototipos reales validados en `src/content/docs/lab/` con precios fechados en Bolivia (Bs / USD).
+4. **Costo \$0 en plataforma y 100% offline/imprimible:** cursos Nivel 0, planos SVG, calculadoras locales, repositorio Git ultraliviano (`< 10 MB`), índice maestro de PDFs open-source para **Cloudflare R2** (`10 GB` gratis, `0` egreso) y generador de **FlashDrive 100% autocontenido**.
 
 ---
 
-## Fase 0 — Fundación y Plataforma (Dic 2026) · *En curso*
+## Mapa de los 6 Pilares × Doble Escala (Urbana vs. Campo)
 
-- [x] Definir nombre (`offgrid-home-lab`) y alcance orientado al Llano boliviano.
-- [x] Inicializar plataforma web bilingüe (ES/EN) con **Astro + Starlight**.
+| Pilar Off-Grid | Escala A: Casa con Patio | Escala B: Propiedad en el Campo | Fase principal |
+| :--- | :--- | :--- | :--- |
+| **1. Agua Segura 365d** | Lluvia en techo (`1–2,5 m³`) + filtro cerámico + WAPI/SODIS/hervido | Cosecha pluvial (`10–30 m³`) + pozo solar DC/arroyo + BioSand + carbón + desinfección | **Fase 3** |
+| **2. Energía y Cocción** | Matriz sin GLP (Curso 01) + Solar FV modular `12/24 V` LiFePO4 + SPD | Biogás co-digestión + Solar FV `24/48 V` LiFePO4 + generador de respaldo + SPD/IP65 | **Fase 1 y 3** |
+| **3. Alimentos** | Macetohuerto/camas + Olla Bruja + deshidratador solar + despensa | Camas drenadas, semillas, aves/peces ↔ biodigestor, *canning*, secado, fermentos y granos herméticos | **Fase 1 y 4** |
+| **4. Vivienda y Clima** | Sombra en patio/oeste, techo reflectivo y ventilación cruzada | Diseño bioclimático pasivo: galerías `1,5–2 m`, techo ventilado, pilotes y cierre contra *surazos* | **Fase 5** |
+| **5. Saneamiento e Higiene** | Regla `> 65 °C`, descarte `4–6 h` en apagón, control de mosquitos | Baño seco UDDT o séptico seguro, trampa de grasas + biofiltro de plátanos e inocuidad estricta | **Fase 4** |
+| **6. Comunicaciones** | Kiwix + este sitio offline (`3-2-1`) + mapas offline Bolivia + radio | Organic Maps/OsmAnd, nodo solar LoRa/Meshtastic, radios VHF/UHF/HF y mensajero satelital SOS | **Fase 2 y 5** |
+
+---
+
+## Fase 0 — Fundación y Plataforma Bilingüe (Dic 2026) · *Completada (100%)*
+
+- [x] Definir identidad (`offgrid-home-lab`) y enfoque climático en el Llano boliviano.
+- [x] Inicializar plataforma estática bilingüe (ES/EN) con **Astro 7 + Starlight + Pagefind offline**.
 - [x] Configurar despliegue gratuito automático con **GitHub Actions + GitHub Pages**.
-- [x] Establecer sistema de continuidad: `ROADMAP.md`, `SESSION_STATE.md`, `docs/handoffs/`, `AGENTS.md`, `docs/WORKFLOW.md`.
-- [x] Crear plantillas de GitHub Issues y etiquetas por tipo/prioridad/fase.
-- [x] Poblar primera versión de la base de datos del compendio (`src/data/compendium.json`) con 12 fuentes abiertas verificadas.
-- [x] Publicar esqueleto y Lección 1 del **Curso 01: Cocción sin Gas en el Llano Boliviano** + Calculadora interactiva.
+- [x] Establecer gobernanza continua: `ROADMAP.md`, `SESSION_STATE.md`, `docs/handoffs/`, `AGENTS.md`, `docs/WORKFLOW.md` y plantillas de Issues.
+- [x] Implementar Modo Estudio (`Alt+S`), tablas responsivas en tarjetas móviles (`<= 820px`) y hoja de estilos de impresión limpia (`src/styles/print.css`).
 
 ---
 
-## Fase 1 — Cocción sin Gas (GLP) en el Llano Boliviano (Ene – Mar 2027) · *Prioridad Alta*
+## Fase 1 — Cocción sin Gas (GLP) en el Llano Boliviano (Ene – Mar 2027) · *Curso y Guías 100% Completos · En Práctica Lab*
 
-*Meta práctica:* Reducir la dependencia de garrafas de GLP en **60–85%** mediante una matriz híbrida que funcione tanto en **época seca** (sol intenso) como en **época de lluvias** (días nublados).
+*Meta práctica:* Reducir la dependencia de garrafas de GLP en **60–90%** todo el año (sol intenso en época seca May–Sep y temporales en época de lluvias Nov–Mar).
 
-- [x] **Investigación 01–03 (Fase 1):** Matriz de alternativas al GLP, comparativa Cohete vs TLUD (+ precios Dic 2026) y viabilidad numérica de biodigestor en el Llano.
-- [x] **Curso 01 — Lección 2:** *Olla bruja / retención térmica* (física del aislamiento, construcción casera < 50 Bs, recetario de 50 platos bolivianos, pruebas de seguridad alimentaria > 65 °C).
-- [x] **Curso 01 — Lección 3:** *Cocina y horno solar de caja / panel* (geometría solar en latitudes 11°–18° S, materiales locales en ferretería, curva de temperatura).
-- [x] **Curso 01 — Lección 4:** *Estufas cohete (rocket) y gasificadoras TLUD* (diseño sin humo para patio, uso de podas y biomasa seca local, producción de biocarbón).
-- [x] **Curso 01 — Lección 5:** *Biodigestor doméstico en clima tropical* (ventaja del Llano: 25–35 °C permiten digestión mesofílica sin calefacción; cálculo real de residuos orgánicos y producción de metano + DIY 200 L).
-- [x] **Curso 01 — Lección 6:** *Cocción eléctrica eficiente (inducción / olla de presión eléctrica) + estrategia híbrida anual* (combinación día soleado vs lluvia).
-- [ ] **Laboratorio (Prácticas reales):** Construir y medir al menos 2 prototipos (1. Olla bruja; 2. Cocina solar o estufa cohete) y registrar resultados en `lab/`.
-
----
-
-## Fase 2 — Compendio Abierto y Base de Datos Estructurada (Feb – Abr 2027)
-
-*Meta práctica:* Construir una biblioteca curada de **50+ recursos gratuitos (ES/EN)** con metadatos estructurados, búsqueda instantánea offline y archivo local de PDFs clave.
-
-- [x] Ampliar `src/data/compendium.json` con taxonomía completa (44 recursos verificados: 12 offline locales + 32 externos HTTP 200 cubriendo cocción, biogás, solar, movilidad, agua, Bolivia y resiliencia).
-- [x] Agregar script de validación automática de esquema, IDs/URLs únicos y enlaces en CI (`npm run check:compendium` y `npm run check:links`).
-- [x] Crear guía de respaldo offline (`guia-archivo-offline.mdx`: descarga local de PDFs críticos, Kiwix/ZIM de Wikipedia y Appropedia y regla 3-2-1).
-- [ ] Traducir al inglés las guías y fichas clave para colaboración abierta.
+- [x] **Investigaciones 01–03:** Matriz de alternativas al GLP, comparativa Cohete vs. TLUD (+ precios Bolivia Dic 2026) y viabilidad numérica honesta de biodigestor en el Llano (`25–35 °C`).
+- [x] **Curso 01 completo (6/6 lecciones Nivel 0 + 6 simuladores offline + 14 diagramas SVG):**
+  - *L01:* Estrategia híbrida de cocción · *L02:* Olla Bruja (`< 50 Bs`), regla `> 65 °C` y recetario de 50 platos bolivianos · *L03:* Cocinas solares CooKit y Doble Caja (`11°–18° S`) + pasteurización de agua · *L04:* Estufas Cohete y TLUD sin humo + biocarbón · *L05:* Biogás doméstico y biol · *L06:* Cocción eléctrica eficiente (EPC vs. Inducción) y Matriz Anual de 12 meses.
+- [x] **7 Guías DIY 100% Offline e Imprimibles:** Olla Bruja, Horno Solar de Caja, Cocina Panel CooKit, Estufa Cohete 16 Ladrillos, Gasificadora TLUD, Leñero Seco Tropical y Biodigestor Tambor 200 L + Filtro H₂S.
+- [x] **Pulido QA Fase 1:** Modernizar `01-alternativas-glp-llano.mdx` a Nivel 0, armonizar precios Dic 2026 y sincronizar enlaces cruzados y `lab/index.mdx` (`LAB-005`, `LAB-006` y ficha de campo imprimible).
+- [ ] **Laboratorio domiciliario (`Issue #2`):** Medir y registrar en `src/content/docs/lab/` la auditoría de GLP (`LAB-001`), curva térmica de Olla Bruja (`LAB-002`) y al menos 1 prototipo solar o de biomasa (`LAB-003`/`LAB-004`).
 
 ---
 
-## Fase 3 — Electricidad Solar Fotovoltaica Off-Grid por Fases (Abr – Ago 2027)
+## Fase 2 — Compendio Abierto, Biblioteca PDF en Repo y Paridad Bilingüe (Feb – Abr 2027) · *En cierre*
 
-*Meta práctica:* Diseñar e implementar autonomía eléctrica progresiva adaptada al calor y tormentas del Llano boliviano.
+*Meta práctica:* Consolidar **50+ recursos gratuitos verificados (ES/EN)**, alojar los manuales open-source esenciales directamente en el repositorio para descarga sin internet externo y asegurar paridad base en inglés.
 
-- [ ] **Investigación 02:** Auditoría energética del hogar + análisis de radiación solar en tu ciudad (PVGIS / Global Solar Atlas) + impacto térmico en paneles y baterías LiFePO4 en el Trópico.
-- [ ] **Investigación 03:** Mapeo de proveedores, precios locales y normativa boliviana de Generación Distribuida (AETN).
-- [ ] **Curso 02:** *Electricidad Solar Domiciliaria desde Cero* (W/Wh, dimensionamiento de cargas críticas, paneles, reguladores MPPT, baterías LiFePO4, inversores de onda pura, protecciones DC/AC y descargadores contra rayos SPD).
-- [ ] **Herramienta interactiva:** Calculadora de dimensionamiento solar por fases (Fase A: comunicaciones/iluminación → Fase B: refrigeración/trabajo → Fase C: respaldo de cocción).
-
----
-
-## Fase 4 — Movilidad sin Gasolina, Agua y Conservación (Sep – Dic 2027)
-
-*Meta práctica:* Reducir vulnerabilidad ante escasez de gasolina/diésel y reforzar resiliencia doméstica integral.
-
-- [ ] **Investigación 04:** Movilidad eléctrica urbana/periurbana en el Llano (bicicletas eléctricas, kits de conversión, carga con panel solar, autonomía real).
-- [ ] **Curso 03:** *Agua, Conservación de Alimentos y Huerto Tropical Resiliente* (captación de agua de lluvia en techo, filtrado cerámico/arena/UV solar SODIS, deshidratador solar, huerto adaptado al calor húmedo).
-- [ ] **Laboratorio:** Pruebas de deshidratación solar y captación pluvial.
+- [x] Ampliar `src/data/compendium.json` a **45 recursos verificados** (13 locales offline + 32 enlaces profundos HTTP 200 en 7 categorías) y Glosario A–Z a **52 términos**.
+- [x] Validación automática en CI (`npm run check:compendium` con verificación de rutas en disco + `pdf-library.json` y `npm run check:links`) + Guía `guia-archivo-offline.mdx` (carpeta en papel, Kiwix `.zim` y respaldo `3-2-1`).
+- [x] **Biblioteca PDF Open-Source (Repo `< 10 MB` + Cloudflare R2 + FlashDrive Autocontenido):** Índice maestro `src/data/pdf-library.json` con **16 PDFs verificados (8 ES + 8 EN, `184,62 MB`)**, página interactiva `biblioteca-pdf.mdx`, `public/library/ATTRIBUTION_AND_LICENSES.md`, sincronizador S3/R2 (`npm run sync:r2`) y generador de pendrive portable en 1 comando (`npm run build:flashdrive`).
+- [x] **Mejoras UX/Print P0–P1 aplicadas:** Impresión completa de filtros/calculadoras en `print.css`, contraste WCAG AA oscuro, i18n/breakpoint de Modo Estudio, `aria-live`/`aria-controls`, `data-pagefind-ignore` y `CourseProgress` en `/en/courses/cooking-offgrid/`.
+- [ ] **Paridad EN extendida (opcional):** Publicar `/en/roadmap` y añadir `analogyEn` / `boliviaNoteEn` al glosario.
 
 ---
 
-## Fase 5 — Simulacros y Resiliencia Operativa (2028)
+## Fase 3 — Agua Potable 365 Días, Energía Solar FV + Respaldo y Movilidad (Abr – Ago 2027)
 
-*Meta práctica:* Validar el sistema completo antes de cualquier contingencia real.
+*Meta práctica:* Garantizar **agua segura todo el año (Pilar 1)** y **autonomía eléctrica tropical escalable (Pilar 2)** tanto en casa urbana como en propiedad rural, más movilidad ligera sin gasolina.
 
-- [ ] **Simulacro 1:** 7 días cocinando sin GLP (documentando tiempos, comodidad, fallos y ajustes).
-- [ ] **Simulacro 2:** 48–72 horas de autonomía eléctrica parcial para cargas críticas.
-- [ ] Publicar **Manual Integrado de Resiliencia Domiciliaria para el Llano Boliviano (v1.0)** descargable en PDF/offline.
+- [ ] **Investigación 04 (Pilar 2 — Solar Tropical y Normativa Bolivia):** Auditoría eléctrica real (`Wh/día` y picos `W`), radiación mensual PVGIS/Global Solar Atlas en Santa Cruz/Trinidad/Cobija, derating térmico (`35–40 °C` y humo de chaqueo), precios locales y Generación Distribuida (AETN).
+- [ ] **Curso 02 (Pilar 2 — Electricidad Solar Off-Grid y Respaldo en el Campo):** Diseño modular `12 V / 24 V / 48 V`, paneles, controladores MPPT, inversores de onda senoidal pura `220 V / 50 Hz`, bancos **LiFePO4** (armado DIY con BMS vs. estaciones portátiles), protecciones obligatorias contra rayos y humedad (**SPD DC/AC, puesta a tierra, IP65**) e integración eficiente de **generador de respaldo** (*dual-fuel* / biogás + cargador AC-DC rápido para semanas de lluvia cerrada) + **Calculadora Solar Interactiva**.
+- [ ] **Curso 03 (Pilar 1 — Agua Potable Segura Todo el Año: Urbana y Campo):** Balance hídrico bimodal del Llano (lluvias Nov–Mar vs. seca May–Sep), cálculo de techos, desviador de primeras lluvias (*first-flush*), cisternas cerradas anti-mosquitos, **pozos con bombeo solar DC a tanque elevado por gravedad**, captación de arroyo y tren multi-etapa (**sedimentación → filtro BioSand/cerámico + carbón activado → hervido, pasteurización solar WAPI o SODIS**) + Guías DIY offline.
+- [ ] **Investigación 05 (Movilidad Ligera sin Gasolina):** Bicicletas eléctricas y de carga, conversión DIY y recarga directa desde el sistema solar domiciliario en ciudades planas y caminos rurales.
+
+---
+
+## Fase 4 — Alimentos Tropicales, Conservación de Baja Energía y Saneamiento Ecológico (Sep – Dic 2027)
+
+*Meta práctica:* Cerrar el ciclo biológico agua–alimento–nutrientes (**Pilares 3 y 5**) adaptando producción, conservación sin cadena de frío vulnerable e higiene al calor húmedo del Llano.
+
+- [ ] **Curso 04 (Pilar 3 — Producción Agroecológica y Conservación de Baja Energía):**
+  - *Producción en patio y finca:* Camas elevadas drenadas contra lluvias intensas, cultivos calóricos del Trópico (yuca, plátano, camote, maíz, frejol cumanda, chaya/moringa), **guardado hermético de semillas criollas en alta humedad** y **crianza menor integrada** (gallinas, patos, peces locales) acoplada por co-digestión al biodigestor (`estiércol → biogás + biol + biocarbón → suelo`).
+  - *Conservación y despensa tropical:* **Deshidratador solar indirecto DIY** (charque, frutas, chivé), **envasado seguro (*home canning*)** diferenciando baño María (`pH < 4,6`) vs. olla de presión con manómetro (`116–121 °C` contra botulismo), **fermentación láctica** en clima cálido, cocción térmica y **sellado hermético de granos secos** (bidones HDPE, Mylar/`O₂`, PET) contra gorgojos y micotoxinas.
+- [ ] **Curso 05 (Pilar 5 — Saneamiento Ecológico, Aguas Grises e Inocuidad en Apagones):**
+  - *Saneamiento sin contaminar pozos:* **Baño seco compostero con separación de orina (UDDT de doble cámara)** para zonas de napa freática alta/inundables vs. sistema séptico biodigestor seguro (`≥ 30 m` aguas abajo del agua potable).
+  - *Aguas grises y vectores:* **Trampa de grasas DIY** + **biofiltro subsuperficial con círculos de plátano/cañas** (cero charcos y cero cría de mosquitos *Aedes*).
+  - *Inocuidad alimentaria estricta:* Protocolo de zona de peligro (`5–60 °C`) y **regla innegociable de apagón eléctrico en el Trópico** (descarte obligatorio tras `4–6 horas` sin frío en heladera `> 5 °C`; gestión preventiva de freezer `24–48 h` y rescate por cocción/salazón antes de las 4 h).
+
+---
+
+## Fase 5 — Vivienda Bioclimática Pasiva y Comunicaciones Off-Grid (Ene – May 2028)
+
+*Meta práctica:* Asegurar habitabilidad térmica pasiva sin depender de aire acondicionado (**Pilar 4**) y coordinación/navegación autónoma cuando caen las redes celulares e internet (**Pilar 6**).
+
+- [ ] **Curso 06 (Pilar 4 — Vivienda Bioclimática y Clima Pasivo para el Llano):** Física pasiva antes de climatización mecánica: orientación Este–Oeste, **galerías/verandas profundas (`1,5–2 m`)**, techos reflectivos con cámara de aire ventilada y aislamiento radiante, ventilación cruzada con malla mosquitera integral, elevación sobre pilotes/zócalo contra inundaciones y termitas (*turiro*), y **cerramiento Sur contra frentes fríos de *surazo***.
+- [ ] **Curso 07 (Pilar 6 — Comunicaciones, Navegación y Conocimiento sin Torres):** Cartografía vectorial 100% offline de Bolivia (**Organic Maps / OsmAnd** + brújula y mapa físico plastificado), despliegue de **red malla LoRa / Meshtastic (`915 MHz`)** con **nodo repetidor solar autónomo** para finca/comunidad, radios de dos vías (**VHF/UHF** corto/medio alcance y fundamentos **HF** regional con normativa ATT Bolivia) y mensajeros satelitales SOS para zonas remotas de Beni, Pando y Chiquitanía.
+
+---
+
+## Fase 6 — Simulacros Operativos (Urbano y Campo) y Manual Maestro Offline (Jun – Dic 2028)
+
+*Meta práctica:* Estresar todos los sistemas integrados en condiciones reales antes de cualquier crisis prolongada.
+
+- [ ] **Simulacro Urbano 1 (Cocción):** 7 días continuos cocinando con **0 GLP** combinando Olla Bruja, Sol, Biomasa limpia y/o EPC.
+- [ ] **Simulacro Urbano 2 (Apagón Integral 72 h):** Corte eléctrico simulado aplicando respaldo LiFePO4, protocolo sanitario de heladera (`< 4–6 h`), potabilización de agua y enlace por radio/malla offline.
+- [ ] **Simulacro Rural / Campo 3 (7 Días 6 Pilares):** Operación autónoma integral documentando balance real de agua (lluvia/pozo filtrado), energía solar + generador, cocina/conservación, baño seco/aguas grises y red Meshtastic/VHF.
+- [ ] Publicar el **Manual Maestro Integrado de Autosuficiencia para el Llano Boliviano — Edición Casa con Patio y Propiedad en el Campo (v2.0)** compilado e imprimible 100% offline.

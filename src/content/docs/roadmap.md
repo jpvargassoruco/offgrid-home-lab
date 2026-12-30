@@ -1,38 +1,60 @@
 ---
-title: Hoja de Ruta (2026–2028)
-description: Plan progresivo por fases para alcanzar autonomía en cocción, energía solar y resiliencia domiciliaria en el Llano boliviano.
+title: Hoja de Ruta Maestra v2.0 (2026–2028+)
+description: Plan progresivo de doble escala (Casa con Patio y Propiedad en el Campo) cubriendo los 6 pilares de autosuficiencia off-grid en el Llano boliviano.
 sidebar:
   order: 1
 ---
 
-El archivo fuente maestro de esta hoja de ruta vive también en la raíz del repositorio (`ROADMAP.md`) y se sincroniza con nuestros **GitHub Issues**.
+El archivo fuente maestro de esta hoja de ruta vive en la raíz del repositorio (`ROADMAP.md`) y guía nuestros **GitHub Issues** y bitácoras de sesión.
 
-## Resumen de Fases
+## Dos Escalas Progresivas en el Llano Boliviano (Santa Cruz · Beni · Pando)
 
-| Fase | Horizonte | Foco principal | Meta concreta |
+La versión **v2.0** de la hoja de ruta articula todo el aprendizaje en **dos escalas complementarias** adaptadas al clima cálido-húmedo, la doble estación lluvias/seca y los *surazos* del oriente y norte amazónico de Bolivia:
+
+1. **Escala A — Casa Urbana o Periurbana con Patio/Terraza:** tecnologías compactas, económicas y sin humo molestando a vecinos para resistir desabastecimiento de GLP, cortes eléctricos o fallas de agua/internet.
+2. **Escala B — Propiedad en el Campo / Quinta o Finca Autosuficiente:** integración circular completa de los **6 Pilares de Autosuficiencia Off-Grid** para operar los 365 días del año fuera de las redes públicas.
+
+---
+
+## Los 6 Pilares de Autosuficiencia Off-Grid (Urbano → Campo)
+
+| Pilar | Escala A: Casa con Patio | Escala B: Propiedad en el Campo | Fase |
 | :--- | :--- | :--- | :--- |
-| **Fase 0** | Dic 2026 | Fundación, Astro Starlight, GitHub Pages, Handoffs | Plataforma bilingüe operativa a costo \$0 |
-| **Fase 1** | Ene–Mar 2027 | **Cocción sin gas (GLP)** en el Llano boliviano | Reducir 60–85% el consumo de GLP con matriz híbrida + 2 prototipos medidos |
-| **Fase 2** | Feb–Abr 2027 | **Compendio y Base de Datos abierta (ES/EN)** | 50+ fuentes gratuitas verificadas + validación CI + copia offline |
-| **Fase 3** | Abr–Ago 2027 | **Electricidad solar fotovoltaica por fases** | Auditoría del hogar + diseño modular (LiFePO4, MPPT, protecciones tropicales) |
-| **Fase 4** | Sep–Dic 2027 | **Movilidad sin gasolina, agua y conservación** | E-bike + carga solar, captación pluvial y deshidratador solar |
-| **Fase 5** | 2028 | **Simulacros reales de resiliencia** | 7 días sin GLP y 48–72 h de respaldo eléctrico crítico |
+| **1. Agua Potable** | Captación en techo (`1–2,5 m³`) + filtro cerámico + WAPI / SODIS | Cosecha pluvial (`10–30 m³`) + pozo solar DC/arroyo + BioSand + carbón + hervido/UV | **Fase 3** |
+| **2. Energía y Calor** | Matriz sin GLP (Curso 01) + Solar FV modular `12/24 V` LiFePO4 + SPD | Biogás co-digestión + Solar FV `24/48 V` LiFePO4 + generador respaldo + SPD/IP65 | **Fase 1 y 3** |
+| **3. Alimentos** | Camas/macetas + Olla Bruja + deshidratador solar + despensa básica | Camas drenadas, semillas, aves/peces ↔ biodigestor, envasado, secado, fermentos y granos herméticos | **Fase 1 y 4** |
+| **4. Vivienda Pasiva** | Sombra al Oeste, techo claro reflectivo y ventilación cruzada | Galerías `1,5–2 m`, techo ventilado aislado, pilotes anti-inundación/termitas y escudo Sur (*surazos*) | **Fase 5** |
+| **5. Saneamiento** | Regla `> 65 °C`, descarte `4–6 h` en apagón y control de mosquitos | Baño seco UDDT o séptico seguro (`≥ 30 m`), trampa de grasas + biofiltro de plátanos e inocuidad | **Fase 4** |
+| **6. Comunicaciones** | Kiwix + sitio local (`3-2-1`) + mapas offline Bolivia + radio básica | Organic Maps/OsmAnd, malla LoRa/Meshtastic con nodo solar, radios VHF/UHF/HF y SOS satelital | **Fase 2 y 5** |
 
 ---
 
-## ¿Por qué priorizamos el Llano / Trópico boliviano?
+## Cronograma y Estado Real de Fases (2026–2028+)
 
-Vivir en una **casa con patio o terraza** en Santa Cruz, Beni o Pando cambia drásticamente las reglas técnicas frente al Altiplano o a un departamento cerrado:
-
-1. **Gran ventaja para biogás:** las temperaturas de 25–35 °C permiten digestión anaeróbica mesofílica natural sin calefacción externa.
-2. **Gran disponibilidad de biomasa de poda:** el patio y entorno tropical facilitan el uso seguro al aire libre de estufas cohete o pirolíticas (TLUD) con mínimo humo.
-3. **Doble estación solar marcada:** radiación excelente en época seca (mayo–septiembre), pero semanas muy nubladas/lluviosas en verano (noviembre–marzo) → **ninguna solución basada solo en sol basta por sí sola**.
-4. **Calor y tormentas eléctricas:** en Fase 3 (solar fotovoltaica), la ventilación de baterías LiFePO4, protección IP65+ contra lluvia y descargadores contra sobretensiones (SPD) son obligatorios.
+| Fase | Horizonte | Estado actual | Entregables y meta verificable |
+| :--- | :--- | :--- | :--- |
+| **Fase 0** | Dic 2026 | **Completada (100%)** | Plataforma Astro 7 + Starlight bilingüe a costo \$0, Modo Estudio (`Alt+S`), tarjetas móviles e impresión limpia. |
+| **Fase 1** | Ene–Mar 2027 | **Teoría/DIY 100% · En Lab** | **Curso 01 completo (6/6 lecciones)** + Investigaciones 01–03 + **7 Guías DIY offline**; en curso medición real `LAB-001` a `LAB-006`. |
+| **Fase 2** | Feb–Abr 2027 | **Completada (95% · Falta EN)** | **45 recursos verificados** + **52 términos A–Z** + Guía `3-2-1` + **Biblioteca PDF (16 manuales ES/EN en índice Cloudflare R2 + FlashDrive en 1 comando)** + QA P0/P1 cerrado. |
+| **Fase 3** | Abr–Ago 2027 | Planificada (Siguiente) | **Curso 02 (Solar FV + LiFePO4 + SPD + Generador respaldo)**, **Curso 03 (Agua 365d: lluvia, pozo solar DC y BioSand/SODIS)** y movilidad eléctrica. |
+| **Fase 4** | Sep–Dic 2027 | Planificada | **Curso 04 (Huerta tropical, crianza menor ↔ biogás, envasado, secado, fermentos y granos herméticos)** y **Curso 05 (Baño seco UDDT, aguas grises y regla 4–6 h)**. |
+| **Fase 5** | Ene–May 2028 | Planificada | **Curso 06 (Vivienda bioclimática pasiva tropical y surazos)** y **Curso 07 (Mapas offline Bolivia, Meshtastic solar, VHF/UHF/HF y SOS satelital)**. |
+| **Fase 6** | Jun–Dic 2028 | Planificada | **Simulacros reales** (7 días sin GLP, 72 h apagón eléctrico y 7 días operación rural 6 pilares) + **Manual Maestro Offline v2.0**. |
 
 ---
 
-## Próximos pasos inmediatos (Cierre Fase 1 → Inicio Fase 3)
+## Sinergias Circulares del Llano (Por qué los 6 Pilares se Multiplican)
 
-1. **Curso 01 completado al 100% (Lecciones 01 a 06)** + **7 Guías DIY 100% offline** + **Compendio con 44 recursos verificados** + **Guía de Archivo Offline 3-2-1**.
-2. Ejecutar y documentar tus primeros experimentos reales en casa (`Issue #2`: `LAB-001` auditoría de GLP y `LAB-002` curva térmica de Olla Bruja).
-3. Arrancar la **Fase 3: Electricidad Solar Fotovoltaica Off-Grid por Fases** (auditoría eléctrica del hogar, radiación solar PVGIS/Global Solar Atlas en el Llano y **Curso 02**).
+En una propiedad rural o periurbana de Santa Cruz, Beni o Pando, diseñar los 6 pilares juntos reduce costos y trabajo diario:
+
+1. **Crianza menor ↔ Biodigestor ↔ Suelo fértil (*Terra Preta*):** Gallinas, patos o conejos aportan el estiércol diario que estabiliza el biodigestor a `25–35 °C` (`2–3 h/día` de gas limpio); el **biol** resultante se mezcla con el **biocarbón** cosechado en tu estufa TLUD y con compost para nutrir camas elevadas y frutales.
+2. **Techo bioclimático ↔ Cosecha de lluvia ↔ Biofiltro productivo:** Un techo fresco de amplia galería (`1,5–2 m`) enfría pasivamente la casa, capta más de `100.000 L/año` de agua de lluvia por cada `100 m²` hacia cisternas cerradas, y tras pasar por la cocina (trampa de grasas), las aguas grises riegan subsuperficialmente círculos de plátano y caña sin crear charcos de mosquitos.
+3. **Baja energía térmica ↔ Sistema solar compacto:** Al resolver cocción (Olla Bruja + Sol + Biomasa/Biogás), climatización (vivienda pasiva) y conservación de alimentos (deshidratado, envasado, fermentación y granos herméticos) sin derrochar electricidad, tu banco solar **LiFePO4** + generador de respaldo puede ser **3 veces más económico** y cubrir sin estrés agua, frío crítico, iluminación, herramientas y tu nodo repetidor **Meshtastic / radios VHF-HF**.
+
+---
+
+## Próximos pasos inmediatos
+
+1. **Crear tu primer FlashDrive autocontenido (Fase 2 operativa):** Ejecuta `npm run build:flashdrive -- --out /ruta/pendrive --pack core` (o conecta tu bucket **Cloudflare R2** gratuito de `10 GB` en [Biblioteca PDF](/offgrid-home-lab/compendium/biblioteca-pdf/)).
+2. **Práctica física en domicilio (`Issue #2`):** Ejecutar y documentar `LAB-001` (auditoría GLP) y `LAB-002` (curva térmica de Olla Bruja) usando la ficha imprimible en la [Bitácora de Laboratorio](/offgrid-home-lab/lab/).
+3. **Inicio de Fase 3 (Energía Solar FV + Agua Segura 365d):** Avanzar con los Issues del **Curso 02 (Electricidad Solar + LiFePO4 + SPD + Generador de Respaldo)** y **Curso 03 (Agua Potable Todo el Año en Patio y Campo)**.

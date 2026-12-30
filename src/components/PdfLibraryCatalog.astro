@@ -1,0 +1,548 @@
+---
+import pdfLibrary from '../data/pdf-library.json';
+
+interface Props {
+	lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+const isEn = lang === 'en';
+
+const rawR2Base = (import.meta.env.PUBLIC_PDF_BASE_URL || '').trim().replace(/\/+$/, '');
+const hasR2 = rawR2Base.length > 0;
+
+const pillarLabels: Record<string, { es: string; en: string }> = {
+	all: { es: 'Todos los pilares (8)', en: 'All pillars (8)' },
+	cooking: { es: 'Cocción y Biomasa', en: 'Cooking & Biomass' },
+	biogas: { es: 'Biogás y Biodigestores', en: 'Biogas & Biodigesters' },
+	solar: { es: 'Energía Solar FV y Baterías', en: 'Solar PV & Storage' },
+	water: { es: 'Agua y Potabilización', en: 'Water & Treatment' },
+	food: { es: 'Alimentos y Conservación', en: 'Food & Preservation' },
+	shelter: { es: 'Vivienda Bioclimática', en: 'Bioclimatic Shelter' },
+	sanitation: { es: 'Saneamiento Ecológico', en: 'Ecological Sanitation' },
+	comms: { es: 'Comunicaciones y Radio', en: 'Comms & Emergency Radio' },
+};
+
+const pageLabels: Record<string, { es: string; en: string }> = {
+	'/offgrid-home-lab/courses/cooking-offgrid/04-estufas-cohete-tlud-lluvias/': {
+		es: 'Curso 01 · L04 Cohete y TLUD',
+		en: 'Course 01 · L04 Rocket & TLUD',
+	},
+	'/offgrid-home-lab/courses/cooking-offgrid/05-biogas-domestico-llano/': {
+		es: 'Curso 01 · L05 Biogás',
+		en: 'Course 01 · L05 Biogas',
+	},
+	'/offgrid-home-lab/courses/cooking-offgrid/06-coccion-electrica-y-plan-anual/': {
+		es: 'Curso 01 · L06 Eléctrica y Plan Anual',
+		en: 'Course 01 · L06 Electric & Annual Plan',
+	},
+	'/offgrid-home-lab/en/courses/cooking-offgrid/': {
+		es: 'Course 01 (EN)',
+		en: 'Course 01 Overview',
+	},
+	'/offgrid-home-lab/research/02-estufa-cohete-vs-tlud/': {
+		es: 'Investigación 02: Cohete vs TLUD',
+		en: 'Research 02: Rocket vs TLUD',
+	},
+	'/offgrid-home-lab/research/03-viabilidad-biodigestor-llano/': {
+		es: 'Investigación 03: Viabilidad Biogás',
+		en: 'Research 03: Biogas Viability',
+	},
+	'/offgrid-home-lab/compendium/diy-estufa-cohete-ladrillo/': {
+		es: 'DIY Estufa Cohete 16 Ladrillos',
+		en: 'DIY 16-Brick Rocket Stove',
+	},
+	'/offgrid-home-lab/compendium/diy-estufa-tlud-latas/': {
+		es: 'DIY Estufa TLUD Doble Lata',
+		en: 'DIY Double-Can TLUD Stove',
+	},
+	'/offgrid-home-lab/compendium/diy-biodigestor-tambor-200l/': {
+		es: 'DIY Biodigestor Tambor 200 L',
+		en: 'DIY 200 L Drum Biodigester',
+	},
+	'/offgrid-home-lab/compendium/guia-archivo-offline/': {
+		es: 'Guía Archivo Offline 3-2-1',
+		en: 'Offline Archive 3-2-1 Guide',
+	},
+	'/offgrid-home-lab/compendium/': {
+		es: 'Compendio General',
+		en: 'Main Compendium',
+	},
+	'/offgrid-home-lab/roadmap/': {
+		es: 'Hoja de Ruta 2026–2028',
+		en: 'Roadmap 2026–2028',
+	},
+};
+
+const coreItems = pdfLibrary.filter((item) => item.tier === 'core');
+const heavyItems = pdfLibrary.filter((item) => item.tier === 'heavy');
+const coreTotalMB = coreItems.reduce((sum, item) => sum + item.sizeMB, 0);
+const heavyTotalMB = heavyItems.reduce((sum, item) => sum + item.sizeMB, 0);
+const allTotalMB = coreTotalMB + heavyTotalMB;
+const esCount = pdfLibrary.filter((item) => item.language === 'es').length;
+const enCount = pdfLibrary.filter((item) => item.language === 'en').length;
+
+function formatMB(mb: number): string {
+	return isEn ? `${mb.toFixed(2)} MB` : `${mb.toFixed(2).replace('.', ',')} MB`;
+}
+
+function getPageLabel(path: string): string {
+	const found = pageLabels[path];
+	if (found) return isEn ? found.en : found.es;
+	return path.replace(/^\/offgrid-home-lab\//, '').replace(/\/$/, '') || 'Inicio';
+}
+---
+
+<div class="pdf-lib-app" data-lang={lang}>
+	<div class="pdf-summary-bar">
+		<div class="pdf-stat pdf-stat-core">
+			<span class="pdf-stat-label">{isEn ? 'Core Pack (12 PDFs)' : 'Paquete Core (12 PDFs)'}</span>
+			<strong>{formatMB(coreTotalMB)}</strong>
+		</div>
+		<div class="pdf-stat pdf-stat-all">
+			<span class="pdf-stat-label">{isEn ? 'Complete Pack (16 PDFs)' : 'Paquete Completo (16 PDFs)'}</span>
+			<strong>{formatMB(allTotalMB)}</strong>
+		</div>
+		<div class="pdf-stat">
+			<span class="pdf-stat-label">{isEn ? 'Languages' : 'Idiomas verificados'}</span>
+			<strong>{esCount} ES · {enCount} EN</strong>
+		</div>
+		<div class={`pdf-stat ${hasR2 ? 'pdf-stat-r2-on' : 'pdf-stat-mirror'}`}>
+			<span class="pdf-stat-label">{isEn ? 'Active PDF Origin' : 'Origen activo de descarga'}</span>
+			<strong>
+				{hasR2
+					? isEn
+						? 'Cloudflare R2 CDN (+ mirror)'
+						: 'Cloudflare R2 CDN (+ espejo)'
+					: isEn
+						? 'Official Open Mirrors (R2 ready)'
+						: 'Espejos Oficiales (R2 listo)'}
+			</strong>
+		</div>
+	</div>
+
+	<div class="pdf-controls print-hide">
+		<input
+			type="search"
+			id="pdf-search"
+			class="pdf-input"
+			placeholder={isEn
+				? 'Search manuals, agency, topic (e.g. FAO, biogas, solar, radio)...'
+				: 'Buscar manuales, institución, tema (ej. FAO, biogás, solar, radio)...'}
+			aria-label={isEn ? 'Search PDF library' : 'Buscar en la biblioteca PDF'}
+		/>
+		<select id="pdf-language" class="pdf-select" aria-label={isEn ? 'Language' : 'Idioma'}>
+			<option value="all">{isEn ? `ES + EN (${pdfLibrary.length})` : `ES + EN (${pdfLibrary.length})`}</option>
+			<option value="es">{isEn ? `Spanish (${esCount})` : `Español (${esCount})`}</option>
+			<option value="en">{isEn ? `English (${enCount})` : `Inglés (${enCount})`}</option>
+		</select>
+		<select id="pdf-pillar" class="pdf-select" aria-label={isEn ? 'Pillar' : 'Pilar'}>
+			{
+				Object.entries(pillarLabels).map(([key, labels]) => (
+					<option value={key}>{isEn ? labels.en : labels.es}</option>
+				))
+			}
+		</select>
+		<select id="pdf-pack" class="pdf-select" aria-label={isEn ? 'Pack' : 'Paquete'}>
+			<option value="all">
+				{isEn
+					? `Complete Pack (${pdfLibrary.length} · ${formatMB(allTotalMB)})`
+					: `Completo (${pdfLibrary.length} · ${formatMB(allTotalMB)})`}
+			</option>
+			<option value="core">
+				{isEn
+					? `Core Pack (${coreItems.length} · ${formatMB(coreTotalMB)})`
+					: `Core Esencial (${coreItems.length} · ${formatMB(coreTotalMB)})`}
+			</option>
+			<option value="heavy">
+				{isEn
+					? `Heavy Treatises (${heavyItems.length} · ${formatMB(heavyTotalMB)})`
+					: `Pesados / Tratados (${heavyItems.length} · ${formatMB(heavyTotalMB)})`}
+			</option>
+		</select>
+	</div>
+
+	<p class="pdf-count" id="pdf-count" aria-live="polite">
+		{isEn
+			? `Showing ${pdfLibrary.length} of ${pdfLibrary.length} verified PDFs · Selection total: ${formatMB(allTotalMB)}`
+			: `Mostrando ${pdfLibrary.length} de ${pdfLibrary.length} PDFs verificados · Peso de selección: ${formatMB(allTotalMB)}`}
+	</p>
+
+	<div class="pdf-grid" id="pdf-grid">
+		{
+			pdfLibrary.map((item) => {
+				const primaryUrl = hasR2 ? `${rawR2Base}/${item.r2Key}` : item.mirrorUrl;
+				const isCore = item.tier === 'core';
+				return (
+					<article
+						class={`pdf-card ${isCore ? 'pdf-card-core' : 'pdf-card-heavy'}`}
+						data-language={item.language}
+						data-pillar={item.pillar}
+						data-tier={item.tier}
+						data-size={item.sizeMB}
+						data-search={`${item.title} ${item.organization} ${item.filename} ${item.license} ${item.summaryEs} ${item.summaryEn} ${item.pillar}`.toLowerCase()}
+					>
+						<div class="pdf-card-badges">
+							<span class={`pdf-badge ${isCore ? 'pdf-badge-core' : 'pdf-badge-heavy'}`}>
+								{isCore ? (isEn ? 'Core' : 'Core') : isEn ? 'Heavy' : 'Pesado'}
+							</span>
+							<span class="pdf-badge pdf-badge-pillar">
+								{pillarLabels[item.pillar]?.[lang] ?? item.pillar}
+							</span>
+							<span class="pdf-badge pdf-badge-lang">{item.language.toUpperCase()}</span>
+							<span class="pdf-badge pdf-badge-size">{formatMB(item.sizeMB)}</span>
+						</div>
+
+						<h3 class="pdf-card-title">{item.title}</h3>
+						<p class="pdf-card-org">
+							<strong>{item.organization}</strong> · <code>{item.filename}</code>
+						</p>
+						<p class="pdf-card-summary">{isEn ? item.summaryEn : item.summaryEs}</p>
+
+						<div class="pdf-card-license">
+							<span class="pdf-license-label">{isEn ? 'License:' : 'Licencia:'}</span>
+							<a
+								href={item.licenseUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="pdf-license-badge"
+							>
+								{item.license} ↗
+							</a>
+						</div>
+
+						{item.linkedPages.length > 0 && (
+							<div class="pdf-card-links">
+								<span class="pdf-links-label">
+									{isEn ? 'Used in:' : 'Relacionado con:'}
+								</span>
+								<div class="pdf-links-list">
+									{item.linkedPages.map((pagePath) => (
+										<a href={pagePath} class="pdf-page-chip">
+											{getPageLabel(pagePath)}
+										</a>
+									))}
+								</div>
+							</div>
+						)}
+
+						<div class="pdf-card-actions">
+							<a
+								href={primaryUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="pdf-download-btn"
+							>
+								📥 {isEn ? 'Download PDF' : 'Descargar PDF'} ({formatMB(item.sizeMB)})
+							</a>
+							{hasR2 && (
+								<a
+									href={item.mirrorUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="pdf-mirror-link"
+								>
+									{isEn ? 'Official mirror ↗' : 'Espejo oficial ↗'}
+								</a>
+							)}
+							<span class="pdf-verified">
+								HTTP 200 · {item.verifiedAt}
+							</span>
+						</div>
+					</article>
+				);
+			})
+		}
+	</div>
+</div>
+
+<script>
+	const searchInput = document.getElementById('pdf-search') as HTMLInputElement | null;
+	const langSelect = document.getElementById('pdf-language') as HTMLSelectElement | null;
+	const pillarSelect = document.getElementById('pdf-pillar') as HTMLSelectElement | null;
+	const packSelect = document.getElementById('pdf-pack') as HTMLSelectElement | null;
+	const grid = document.getElementById('pdf-grid');
+	const countEl = document.getElementById('pdf-count');
+	const app = document.querySelector('.pdf-lib-app');
+	const isEn = app?.getAttribute('data-lang') === 'en';
+
+	function fmtMB(mb: number): string {
+		return isEn ? `${mb.toFixed(2)} MB` : `${mb.toFixed(2).replace('.', ',')} MB`;
+	}
+
+	function applyPdfFilters() {
+		if (!grid) return;
+		const query = (searchInput?.value || '').trim().toLowerCase();
+		const lang = langSelect?.value || 'all';
+		const pillar = pillarSelect?.value || 'all';
+		const pack = packSelect?.value || 'all';
+
+		const cards = Array.from(grid.querySelectorAll<HTMLElement>('.pdf-card'));
+		let visible = 0;
+		let totalSize = 0;
+
+		for (const card of cards) {
+			const cLang = card.dataset.language || '';
+			const cPillar = card.dataset.pillar || '';
+			const cTier = card.dataset.tier || '';
+			const cSearch = card.dataset.search || '';
+			const cSize = Number(card.dataset.size || '0');
+
+			const matchLang = lang === 'all' || cLang === lang;
+			const matchPillar = pillar === 'all' || cPillar === pillar;
+			const matchPack = pack === 'all' || cTier === pack;
+			const matchQuery = !query || cSearch.includes(query);
+
+			const show = matchLang && matchPillar && matchPack && matchQuery;
+			card.style.display = show ? '' : 'none';
+			if (show) {
+				visible++;
+				totalSize += cSize;
+			}
+		}
+
+		if (countEl) {
+			countEl.textContent = isEn
+				? `Showing ${visible} of ${cards.length} verified PDFs · Selection total: ${fmtMB(totalSize)}`
+				: `Mostrando ${visible} de ${cards.length} PDFs verificados · Peso de selección: ${fmtMB(totalSize)}`;
+		}
+	}
+
+	searchInput?.addEventListener('input', applyPdfFilters);
+	langSelect?.addEventListener('change', applyPdfFilters);
+	pillarSelect?.addEventListener('change', applyPdfFilters);
+	packSelect?.addEventListener('change', applyPdfFilters);
+</script>
+
+<style>
+	.pdf-lib-app {
+		margin-top: 1.25rem;
+	}
+	.pdf-summary-bar {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+		gap: 0.65rem;
+		margin-bottom: 1rem;
+	}
+	.pdf-stat {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.65rem 0.85rem;
+		border-radius: 0.6rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-nav);
+		font-size: 0.86rem;
+	}
+	.pdf-stat-core {
+		border-color: var(--sl-color-green);
+	}
+	.pdf-stat-all {
+		border-color: var(--sl-color-accent);
+	}
+	.pdf-stat-r2-on {
+		border-color: var(--sl-color-green);
+	}
+	.pdf-stat-label {
+		font-size: 0.74rem;
+		color: var(--sl-color-gray-3);
+	}
+	.pdf-controls {
+		display: grid;
+		grid-template-columns: 1.3fr auto auto auto;
+		gap: 0.65rem;
+		margin-bottom: 0.9rem;
+	}
+	@media (max-width: 920px) {
+		.pdf-controls {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (max-width: 580px) {
+		.pdf-controls {
+			grid-template-columns: 1fr;
+		}
+	}
+	.pdf-input,
+	.pdf-select {
+		padding: 0.55rem 0.8rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.9rem;
+	}
+	.pdf-count {
+		font-size: 0.88rem;
+		color: var(--sl-color-gray-3);
+		margin: 0 0 1rem;
+	}
+	.pdf-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+		gap: 1rem;
+	}
+	.pdf-card {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		padding: 1rem 1.1rem;
+		background: var(--sl-color-bg-nav);
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+	.pdf-card-core {
+		border-left: 4px solid var(--sl-color-green);
+	}
+	.pdf-card-heavy {
+		border-left: 4px solid var(--sl-color-orange);
+	}
+	.pdf-card-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+	}
+	.pdf-badge {
+		font-size: 0.72rem;
+		font-weight: 600;
+		padding: 0.14rem 0.5rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-gray-5);
+	}
+	.pdf-badge-core {
+		background: color-mix(in srgb, var(--sl-color-green) 16%, transparent);
+		color: var(--sl-color-green-high);
+		border-color: var(--sl-color-green);
+	}
+	.pdf-badge-heavy {
+		background: color-mix(in srgb, var(--sl-color-orange) 16%, transparent);
+		color: var(--sl-color-orange-high);
+		border-color: var(--sl-color-orange);
+	}
+	.pdf-badge-pillar {
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
+		border-color: var(--sl-color-accent);
+	}
+	.pdf-badge-size {
+		font-variant-numeric: tabular-nums;
+	}
+	.pdf-card-title {
+		margin: 0.1rem 0 0;
+		font-size: 1rem;
+		line-height: 1.35;
+	}
+	.pdf-card-org {
+		margin: 0;
+		font-size: 0.8rem;
+		color: var(--sl-color-gray-3);
+		word-break: break-word;
+	}
+	.pdf-card-org code {
+		font-size: 0.75rem;
+	}
+	.pdf-card-summary {
+		margin: 0;
+		font-size: 0.89rem;
+		line-height: 1.5;
+	}
+	.pdf-card-license {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.78rem;
+	}
+	.pdf-license-label,
+	.pdf-links-label {
+		color: var(--sl-color-gray-3);
+		font-size: 0.76rem;
+		font-weight: 600;
+	}
+	.pdf-license-badge {
+		padding: 0.12rem 0.45rem;
+		border-radius: 0.35rem;
+		border: 1px solid var(--sl-color-gray-5);
+		text-decoration: none;
+		color: var(--sl-color-text);
+		background: var(--sl-color-bg);
+	}
+	.pdf-license-badge:hover {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent);
+	}
+	.pdf-card-links {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	.pdf-links-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+	.pdf-page-chip {
+		font-size: 0.74rem;
+		padding: 0.12rem 0.45rem;
+		border-radius: 0.35rem;
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		text-decoration: none;
+		color: var(--sl-color-text-accent);
+	}
+	.pdf-page-chip:hover {
+		text-decoration: underline;
+	}
+	.pdf-card-actions {
+		margin-top: auto;
+		padding-top: 0.55rem;
+		border-top: 1px solid var(--sl-color-gray-6);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.pdf-download-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.42rem 0.75rem;
+		border-radius: 0.45rem;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-text-invert);
+		font-size: 0.84rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.pdf-download-btn:hover {
+		opacity: 0.92;
+	}
+	.pdf-mirror-link {
+		font-size: 0.78rem;
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+	}
+	.pdf-mirror-link:hover {
+		text-decoration: underline;
+	}
+	.pdf-verified {
+		margin-left: auto;
+		font-size: 0.72rem;
+		color: var(--sl-color-gray-3);
+	}
+	@media print {
+		.pdf-controls {
+			display: none !important;
+		}
+		.pdf-card {
+			display: flex !important;
+			break-inside: avoid;
+			border: 1px solid #999;
+		}
+		.pdf-download-btn {
+			background: #eee;
+			color: #000;
+			border: 1px solid #333;
+		}
+	}
+</style>

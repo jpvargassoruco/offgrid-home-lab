@@ -30,7 +30,7 @@
 			</label>
 		</div>
 
-		<div class="calc-result">
+		<div class="calc-result" aria-live="polite">
 			<div class="calc-metric">
 				<span class="calc-label">Espesor recomendado por lado</span>
 				<strong class="calc-value" id="hb-thick">10 cm</strong>
@@ -81,7 +81,7 @@
 			</label>
 		</div>
 
-		<div class="calc-result">
+		<div class="calc-result" aria-live="polite">
 			<div class="calc-metric">
 				<span class="calc-label">Hervor previo con tapa</span>
 				<strong class="calc-value" id="hb-boil">4–5 min</strong>
@@ -241,17 +241,17 @@
 		if (tempEl) tempEl.textContent = `~${estEndTemp} °C`;
 
 		let safetyText = 'SEGURO';
-		let safetyColor = '#15803d';
+		let safetyClass = 'status-ok';
 		let safetyAdvice = `Ahorro estimado: ${dish.savings}. ${dish.soakTip} ${dish.waterTip}`;
 
 		if (estEndTemp < 60) {
 			safetyText = 'RIESGO (< 60 °C)';
-			safetyColor = '#dc2626';
+			safetyClass = 'status-danger';
 			safetyAdvice =
 				`ALERTA: Con esta combinación la comida caería por debajo de 60 °C (zona de peligro bacteriano). Solución: usa una olla más pequeña (llena al 75–85%), aumenta el aislante a 10 cm o rehierve 5 min a mitad del tiempo. ${dish.extraSafety || ''}`;
 		} else if (estEndTemp < 68) {
 			safetyText = 'JUSTO (60–67 °C)';
-			safetyColor = '#d97706';
+			safetyClass = 'status-warn';
 			safetyAdvice =
 				`Margen ajustado: verifica con termómetro al abrir. Si baja de 65 °C, hierve 5 min antes de servir y mejora el sello superior. ${dish.waterTip} ${dish.extraSafety || ''}`;
 		} else if (dish.extraSafety) {
@@ -260,7 +260,8 @@
 
 		if (safetyEl) {
 			safetyEl.textContent = safetyText;
-			safetyEl.style.color = safetyColor;
+			safetyEl.classList.remove('status-ok', 'status-warn', 'status-danger');
+			safetyEl.classList.add(safetyClass);
 		}
 		if (dishNoteEl) dishNoteEl.textContent = safetyAdvice;
 	}

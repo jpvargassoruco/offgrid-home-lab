@@ -12,7 +12,7 @@ const items = ids
 	.filter((item): item is (typeof glossary)[number] => Boolean(item));
 ---
 
-<details class="lesson-glossary">
+<details class="lesson-glossary" data-pagefind-ignore>
 	<summary>
 		📖 {title} ({items.length} términos)
 	</summary>
